@@ -17,3 +17,5 @@ colored_traceback==0.4.2
 av==13.1.0
 Pillow==11.0.0
 pytest==8.3.4
+# Required by JAX's bounded persistent compilation cache.
+filelock==3.16.1

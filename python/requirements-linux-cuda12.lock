@@ -63,3 +63,6 @@ scipy==1.17.1
 toolz==1.2.0
 typing-extensions==4.16.0
 urllib3==2.8.0
+
+# Bounded JAX cache dependency; validated with JAX0.4.33 on macOS.
+filelock==3.16.1
