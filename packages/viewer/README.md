@@ -23,7 +23,7 @@ python scripts/evidence/serve.py runs/recorded-viewer --port 8788
 
 Open `http://127.0.0.1:8788`. The included server supports byte ranges, which browsers need for reliable video seeking. Direct `file://` loading is not supported because the viewer fetches its JSON manifest. The static files can also be served by GitHub Pages or another static host with byte-range support.
 
-The package includes continuous drive videos, short prediction videos, result records, saved states, and file hashes. Large training replay and checkpoint files are excluded from this bounded viewer package. Publish a compatible checkpoint separately and record its hash.
+The package includes continuous drive videos, short prediction videos, result records, saved states, raw evaluation arrays (`trajectory.npz`), and file hashes. Large training replay and checkpoint files are excluded from this bounded viewer package. Publish a compatible checkpoint separately and record its hash.
 
 The prediction clip has its own playback timeline. It shows an observed reconstruction period followed by an open-loop prediction under the same recorded actions. Its metadata records the absolute episode steps. It must not be presented as a prediction of the entire lap.
 

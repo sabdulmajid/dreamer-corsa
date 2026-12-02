@@ -80,6 +80,8 @@ Training and remote evaluation ran through WATcloud SLURM on an RTX 3090. Later 
 
 Before the final rectangle test, conservative aggregate GPU allocation was 1.0533 hours, including failed setup jobs. This is allocated elapsed time, not a claim about full-GPU utilization. Engineering and review time were longer.
 
+The final test added 610 allocated seconds. Total conservative GPU allocation for all reported jobs was **1.2228 hours**. No GPU job remains running for this release.
+
 Independent review checked all twelve successful oval laps, 23,256 executed-action/state pairs, continuous video timing, 48 prediction windows, checkpoint bytes, and recovery masks. The project also passed a fresh public-checkout integration test. Exact records and limits accompany the release artifacts.
 
 ## What this enables next

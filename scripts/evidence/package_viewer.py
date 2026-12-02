@@ -47,7 +47,7 @@ def main():
             raise ValueError('Reference controller found in learned-policy evidence')
         dest = target / folder.name
         dest.mkdir()
-        for name in ['result.json','states.json','actual.mp4','spectator.mp4','spectator.json',
+        for name in ['result.json','states.json','trajectory.npz','actual.mp4','spectator.mp4','spectator.json',
                      'prediction.json','predicted-vs-actual.mp4','prediction-report.npz']:
             if (folder / name).is_file():
                 shutil.copyfile(folder / name, dest / name)
