@@ -6,7 +6,7 @@ The target experiment trains a driver on original generated circuits, evaluates 
 
 **Status: implementation and validation in progress. There is no learned full-lap result yet.**
 
-Verified so far: two original track shapes; exact 500 Hz physics with 25 Hz actions; camera capture from authoritative car state; identical images for identical state; and three native Dreamer optimizer updates using actual simulator observations. Checkpoint reload, action-aligned prediction export, and recorded video playback also passed. The short checkpoint test completes no lap. These checks do not establish driving performance.
+Verified so far: original training, validation, and test tracks; exact 500 Hz physics with 25 Hz actions; synchronized camera capture; and native Dreamer optimizer updates using actual simulator observations on an RTX 3090. Checkpoint reload, action-aligned prediction export, recorded video playback, and a fresh public checkout also passed. See the [measured integration records](evidence/integrity-v1/README.md). The short checkpoint test completes no lap. These checks do not establish driving performance.
 
 ## Project structure
 

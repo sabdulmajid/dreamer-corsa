@@ -1,0 +1,255 @@
+{
+  "status": "passed",
+  "source_revision": "e6678f473fc8120624228715a3c29055d5d33e4d",
+  "simulator_revision": "db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580",
+  "python": "3.11.12",
+  "node": "v24.23.0",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "source_status": "",
+  "npm_install": {
+    "passed": true,
+    "installed_packages": 19,
+    "audit_vulnerabilities": 0
+  },
+  "physics": {
+    "kind": "physics_pipeline_check",
+    "learned_driver": false,
+    "checks": [
+      "One action is exactly 20 physics ticks and 40 ms; agent mode is explicit.",
+      "Identical reset and action prefixes reproduce identical selected numeric state in this runtime.",
+      "Brake reduces speed; positive steering causes positive right yaw; non-finite controls are rejected.",
+      "Time-limit truncation differs from terminal failure; ended episodes require reset.",
+      "An actual steering departure produces failure, an invalid lap, and no completed lap.",
+      "A hidden-state teleport is rejected as invalid progress and earns no checkpoints or lap.",
+      "The privileged built-in reference driver completes valid laps on both original track shapes."
+    ],
+    "reference_laps": [
+      {
+        "environment_version": 1,
+        "track_id": "oval_train_001",
+        "track_split": "train",
+        "seed": 42,
+        "initial_speed_mps": 5,
+        "random_start": false,
+        "max_steps": 6000,
+        "track_glb_path": "oval_train_001/track.glb",
+        "track_glb_url": "/assets/tracks/oval_train_001/track.glb",
+        "track_length_m": 494.32,
+        "source_hash": "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+        "mode": "teacher",
+        "controller_kind": "librecorsa_builtin_reference",
+        "vehicle": "liana",
+        "assist_preset": "semi_pro",
+        "auto_gearbox": true,
+        "auto_clutch": true,
+        "action_dt": 0.04,
+        "physics_dt": 0.002,
+        "action_clipped": false,
+        "valid_progress_m": 494.7461557242279,
+        "route_progress_m": 494.7461557242279,
+        "lap_count": 1,
+        "lap_valid": true,
+        "completed_checkpoints": 16,
+        "off_track_time_s": 0,
+        "wall_contact_time_s": 0,
+        "termination_reason": "lap_complete",
+        "off_track": false,
+        "lateral_offset_m": -4.9524056309721916,
+        "track_s_m": 0.4312867513509673,
+        "observed_controls": [
+          -0.06722993406249389,
+          1
+        ],
+        "learned_driver": false,
+        "steps": 986,
+        "simulated_seconds": 39.44,
+        "wall_seconds": 1.6024293330000006
+      },
+      {
+        "environment_version": 1,
+        "track_id": "rect_test_1001",
+        "track_split": "test",
+        "seed": 42,
+        "initial_speed_mps": 5,
+        "random_start": false,
+        "max_steps": 6000,
+        "track_glb_path": "rect_test_1001/track.glb",
+        "track_glb_url": "/assets/tracks/rect_test_1001/track.glb",
+        "track_length_m": 617.74,
+        "source_hash": "cfde120b0f4c6a9b14463d04c7d48ff590ca7add2ce0d9aeca1d4a7fb5f996f3",
+        "mode": "teacher",
+        "controller_kind": "librecorsa_builtin_reference",
+        "vehicle": "liana",
+        "assist_preset": "semi_pro",
+        "auto_gearbox": true,
+        "auto_clutch": true,
+        "action_dt": 0.04,
+        "physics_dt": 0.002,
+        "action_clipped": false,
+        "valid_progress_m": 617.8544271213162,
+        "route_progress_m": 617.8544271213162,
+        "lap_count": 1,
+        "lap_valid": true,
+        "completed_checkpoints": 16,
+        "off_track_time_s": 0,
+        "wall_contact_time_s": 0,
+        "termination_reason": "lap_complete",
+        "off_track": false,
+        "lateral_offset_m": -4.953123499925274,
+        "track_s_m": 0.11941103270021358,
+        "observed_controls": [
+          -0.04208403908849341,
+          1
+        ],
+        "learned_driver": false,
+        "steps": 1160,
+        "simulated_seconds": 46.4,
+        "wall_seconds": 1.6601828750000005
+      }
+    ],
+    "passed": true
+  },
+  "transport_checks_passed": true,
+  "renderer": {
+    "kind": "renderer_smoke_not_learned_driver",
+    "first": {
+      "episode_id": 1,
+      "step_id": 0,
+      "tick": 0,
+      "sim_time": 0,
+      "position": [
+        -65.55888677710969,
+        5.000145835544493,
+        37.00841531363627
+      ],
+      "quaternion": [
+        -0.00364711226758347,
+        0.6868920153684938,
+        0.003280556085996553,
+        0.7267429364960373
+      ],
+      "speed_mps": 4.999759511780043,
+      "yaw_rate": 0,
+      "requested_action": [
+        0,
+        0
+      ]
+    },
+    "moved": {
+      "episode_id": 1,
+      "step_id": 30,
+      "tick": 600,
+      "sim_time": 1.2,
+      "position": [
+        -59.079270177893285,
+        4.999943598573777,
+        37.37449710921874
+      ],
+      "quaternion": [
+        -0.004359358291558842,
+        0.6868689653909206,
+        0.004224831543928958,
+        0.7267559226979288
+      ],
+      "speed_mps": 5.830492888997774,
+      "yaw_rate": -0.00035815023618080024,
+      "requested_action": [
+        0,
+        0.2
+      ]
+    },
+    "repeat_pixels_equal": true,
+    "motion_changes_pixels": true,
+    "track": "oval_train_001/track.glb"
+  },
+  "python_tests": {
+    "passed": 20,
+    "failed": 0,
+    "elapsed_seconds": 27.3
+  },
+  "actual_adapter": {
+    "passed": true,
+    "backend": "sim",
+    "learned_driver": false,
+    "renderer": "automatically_started_fresh_process",
+    "transitions": 32,
+    "tick": 640,
+    "simulation_seconds": 1.28,
+    "elapsed_seconds": 3.3330605420051143,
+    "distinct_frame_hashes": 33,
+    "observation_keys": [
+      "image",
+      "proprio",
+      "reward",
+      "is_first",
+      "is_last",
+      "is_terminal"
+    ],
+    "time_limit_last": true,
+    "time_limit_terminal": false,
+    "final_info": {
+      "environment_version": 1,
+      "track_id": "oval_train_001",
+      "track_split": "train",
+      "seed": 17,
+      "initial_speed_mps": 5,
+      "random_start": false,
+      "max_steps": 32,
+      "track_glb_path": "oval_train_001/track.glb",
+      "track_glb_url": "/assets/tracks/oval_train_001/track.glb",
+      "track_length_m": 494.32,
+      "source_hash": "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+      "mode": "agent",
+      "controller_kind": "external_agent",
+      "vehicle": "liana",
+      "assist_preset": "semi_pro",
+      "auto_gearbox": true,
+      "auto_clutch": true,
+      "action_dt": 0.04,
+      "physics_dt": 0.002,
+      "action_clipped": false,
+      "valid_progress_m": 6.948103946056847,
+      "route_progress_m": 6.948103946056847,
+      "lap_count": 0,
+      "lap_valid": true,
+      "completed_checkpoints": 0,
+      "off_track_time_s": 0,
+      "wall_contact_time_s": 0,
+      "termination_reason": "time_limit",
+      "off_track": false,
+      "lateral_offset_m": 0.2676888218517656,
+      "track_s_m": 6.953234973179917,
+      "observed_controls": [
+        0,
+        0.20000000298023224
+      ],
+      "backend": "sim",
+      "adapter_time_limit": false
+    }
+  },
+  "webgl": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "WebKit",
+    "renderer": "WebKit WebGL",
+    "unmasked_vendor": "Google Inc. (Apple)",
+    "unmasked_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+    "chrome_version": "158.0.8127.89"
+  },
+  "artifact_sha256": {
+    "runs/renderer-smoke/spectator.png": "c8af20cfaf3295b224c9d89b7010b78bf6eb592cc682e1a5933b359e74349981",
+    "work/reproduction/adapter-start.png": "268a9a8f3b80a612d60327184cf021d2ff6810b3c50784c0fcbe1ed40f584da0",
+    "work/reproduction/adapter-final.png": "683f754f78d80f32070c01182f20379ee1c556a55592fd5c123f644dea374d77",
+    "work/reproduction/python-freeze.txt": "d53853ca15f8947a52196c7bc9e74276ae32ebb82e75b32c08e2de0aebe62db1"
+  },
+  "limits": [
+    "macOS Apple Silicon only; Linux/CUDA not tested in this reproduction",
+    "No training or learned-policy driving evaluation",
+    "Python transitive requirements are not fully locked; resolved versions saved separately"
+  ],
+  "setup_notes": [
+    "npm ci succeeded with host Node23.10.0 but emitted expected engine warning; executed runtime Node24.23.0",
+    "Published track assets are sufficient; Python track regeneration is not required",
+    "Python3.11 and Chrome are host prerequisites; package installation uses a fresh isolated virtual environment",
+    "Renderer port0 selected an unused local port56564 to avoid any existing service"
+  ]
+}
