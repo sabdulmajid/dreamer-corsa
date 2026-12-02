@@ -56,6 +56,9 @@ def main(argv=None):
     checkpoint.agent, checkpoint.replay, checkpoint.step = agent, replay, step
     if args.resume:
         checkpoint.load()
+        if int(step) > 0 and len(replay) == 0:
+            raise RuntimeError('Resume found no readable replay sequences. Copy the complete '
+                'learner directory, including replay/*.npz, rather than only its checkpoint.')
     else:
         initial = elements.Checkpoint(logdir / 'initial-ckpt', keep=1)
         initial.agent = agent

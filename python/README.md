@@ -33,6 +33,8 @@ PYTHONPATH=python python -m corsa_learning.train --backend sim --model debug --p
 
 The mock check only tests the training software. The debug model has very few parameters. Neither check establishes driving skill. Both save a real Dreamer checkpoint and a JSON summary. A fresh run also saves `initial-ckpt` for an untrained baseline with the same initialization. `--resume` restores model, optimizer, replay, and step count from the same run. A resumed simulator starts a new episode; it does not restore a half-complete physics episode. `--steps` and `--max-updates` are total run limits, including restored counts. Resume requires matching model and environment arguments. Metrics include elapsed loop time and the run's starting step for throughput checks.
 
+To continue in a new directory, copy the complete learner directory first. Replay data is stored in `replay/*.npz`, separate from the checkpoint files. A checkpoint-only copy supports evaluation but cannot restore the training replay.
+
 After the small checks, profile a real pilot:
 
 ```sh
