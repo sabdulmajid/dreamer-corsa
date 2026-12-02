@@ -5,7 +5,7 @@ import elements
 import jax.numpy as jnp
 from corsa_env.env import CorsaEnv
 from corsa_learning.demonstrations import (dataset_episodes, executed_action_carry,
-    import_replay, sha256, validate_episode)
+    import_replay, sha256, validate_episode, RECOVERY_SOURCE)
 from corsa_learning.offline import copy_run
 from corsa_learning.collect import train_manifests
 
@@ -71,6 +71,27 @@ def test_import_rejects_false_train_track_identity(dataset):
     manifest['tracks']['oval_train_001']['manifest_sha256'] = 'incorrect'
     (path / 'dataset.json').write_text(json.dumps(manifest))
     with pytest.raises(ValueError, match='authoritative TRAIN'):
+        list(dataset_episodes(path, CorsaEnv().obs_space))
+
+
+def test_recovery_mask_is_verified_without_changing_actual_actions(dataset):
+    path, data, manifest, states = dataset
+    manifest['policy_source'] = RECOVERY_SOURCE
+    manifest['collection'] = {'steering_perturbation': {'enabled': True}}
+    manifest['episodes'][0]['bc_excluded_action_indices'] = [1]
+    for index, row in enumerate(states):
+        row.update(policy_source=RECOVERY_SOURCE, action_perturbed=index == 1,
+            bc_target_valid=index in (0, 2),
+            reference_action=None if index == 3 else data['action'][index].tolist())
+    states[1]['reference_action'][0] = -.1  # Forced action differs; it is not an imitation target.
+    (path / 'states.json').write_text(json.dumps(states))
+    manifest['episodes'][0]['states_sha256'] = sha256(path / 'states.json')
+    (path / 'dataset.json').write_text(json.dumps(manifest))
+    loaded = list(dataset_episodes(path, CorsaEnv().obs_space))[0][1]
+    np.testing.assert_array_equal(loaded['action'], data['action'])
+    manifest['episodes'][0]['bc_excluded_action_indices'] = []
+    (path / 'dataset.json').write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match='mask differs'):
         list(dataset_episodes(path, CorsaEnv().obs_space))
 
 

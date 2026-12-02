@@ -8,6 +8,8 @@ from .policy import executed_action_carry
 
 OBSERVATION_KEYS = {'image', 'proprio', 'reward', 'is_first', 'is_last', 'is_terminal'}
 IMPORT_COUNTER_BASE = 2_000_000_000_000
+REFERENCE_SOURCE = 'privileged_reference_controller'
+RECOVERY_SOURCE = 'privileged_reference_controller_with_perturbations'
 
 
 def sha256(path):
@@ -48,8 +50,11 @@ def validate_episode(data, obs_space):
 def dataset_episodes(directory, obs_space):
     directory = Path(directory).resolve()
     manifest = json.loads((directory / 'dataset.json').read_text())
-    if manifest.get('schema_version') != 1 or manifest.get('policy_source') != 'privileged_reference_controller':
+    if manifest.get('schema_version') != 1 or manifest.get('policy_source') not in (REFERENCE_SOURCE, RECOVERY_SOURCE):
         raise ValueError('Expected explicitly labelled privileged reference data')
+    recovery = manifest['policy_source'] == RECOVERY_SOURCE
+    if recovery and not manifest.get('collection', {}).get('steering_perturbation', {}).get('enabled'):
+        raise ValueError('Recovery data must declare its steering perturbation settings')
     if not manifest.get('episodes'):
         raise ValueError('Demonstration dataset is empty')
     authoritative_tracks = train_manifests(set(ep['track_id'] for ep in manifest['episodes']))
@@ -76,6 +81,13 @@ def dataset_episodes(directory, obs_space):
         states = json.loads(states_path.read_text())
         if len(states) != count:
             raise ValueError('Demonstration state count does not match observations')
+        excluded = episode.get('bc_excluded_action_indices', [])
+        if (not isinstance(excluded, list) or any(type(index) is not int or not 0 <= index < count - 1
+                for index in excluded) or len(set(excluded)) != len(excluded)):
+            raise ValueError('Invalid behavior-cloning exclusion mask')
+        if excluded and not recovery:
+            raise ValueError('Masked actions require a labelled recovery dataset')
+        excluded = set(excluded)
         for index, row in enumerate(states):
             state, info = row['state'], row['info']
             if (row['observation_index'] != index or state['step_id'] != index
@@ -87,6 +99,21 @@ def dataset_episodes(directory, obs_space):
                 raise ValueError('Demonstration controller or TRAIN track identity is invalid')
             if index and not np.array_equal(state['requested_action'], data['action'][index - 1]):
                 raise ValueError('Demonstration action does not produce the next observation')
+            if recovery:
+                perturbed, valid = index in excluded, index < count - 1 and index not in excluded
+                if (row.get('action_perturbed') is not perturbed
+                        or row.get('bc_target_valid') is not valid
+                        or row.get('policy_source') != RECOVERY_SOURCE):
+                    raise ValueError('Recovery supervision mask differs from its sidecar')
+                reference = row.get('reference_action')
+                if index == count - 1:
+                    if reference is not None:
+                        raise ValueError('Final unexecuted observation must not have a reference target')
+                elif (np.asarray(reference).shape != (2,) or not np.isfinite(reference).all()
+                        or np.any(np.abs(reference) > 1)):
+                    raise ValueError('Invalid recovery reference action')
+                elif valid and not np.array_equal(reference, data['action'][index]):
+                    raise ValueError('Unforced recovery target differs from the executed action')
         yield episode, data
 
 
@@ -123,7 +150,7 @@ def import_replay(agent, replay, directory, max_steps=20000):
         raise ValueError('No whole demonstration episode fits the import limit')
     manifest = json.loads((Path(directory) / 'dataset.json').read_text())
     return {'dataset_manifest_sha256': sha256(Path(directory) / 'dataset.json'),
-        'policy_source': 'privileged_reference_controller',
+        'policy_source': manifest['policy_source'],
         'imported_action_transitions': imported_steps,
         'imported_observations': imported_observations, 'episodes': episodes,
         'encoder_policy_counter_base': IMPORT_COUNTER_BASE,
@@ -134,5 +161,8 @@ def import_replay(agent, replay, directory, max_steps=20000):
         'controller_sha256': manifest['controller_sha256'],
         'controller_helper_sha256': manifest['controller_helper_sha256'],
         'collection_provenance': manifest['provenance'],
+        'collection_settings': manifest.get('collection'),
+        'collector_source_path': manifest.get('collector_source_path'),
+        'collector_sha256': manifest.get('collector_sha256'),
         'tracks': manifest['tracks'],
         'privileged_state_imported_into_policy': False}

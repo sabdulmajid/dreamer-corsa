@@ -66,7 +66,7 @@ The offline command copies the complete source learner into a new directory. It 
 
 Imported demonstrations and offline updates have separate counts. They do not increase the online environment-step counter. Source history, reset counters, and the original learner remain intact. Use `train --resume` on the new learner to continue online, with the original model/environment arguments and a larger total `--steps` limit. The demonstration label remains in later run and evaluation records. A successful software check does not establish that this procedure will improve driving.
 
-An optional behavior-cloning stage trains only the actor on frozen Dreamer recurrent features. Behavior cloning means fitting the reference controller's recorded actions. This is a different training objective from ordinary Dreamer reinforcement learning (RL). Each target action follows its current image and complete preceding action history. Final zero actions are excluded because they were never executed. The world model, critic, native optimizer state, replay, and reset counters stay unchanged. A separate Adam optimizer and `behavior_cloning_updates` counter record this stage.
+An optional behavior-cloning stage trains only the actor on frozen Dreamer recurrent features. Behavior cloning means fitting the reference controller's recorded actions. This is a different training objective from ordinary Dreamer reinforcement learning (RL). Each target action follows its current image and complete preceding action history. Final zero actions are excluded because they were never executed. The world model, critic, native optimizer state, replay, and reset counters stay unchanged. Each invocation starts a fresh separate Adam optimizer from the source actor weights. The cumulative `behavior_cloning_updates` counter records all BC stages.
 
 ```sh
 PYTHONPATH=python python -m corsa_learning.behavior_clone --source-run runs/oval-demo-stage --dataset runs/reference-data --logdir runs/oval-bc-stage --platform cuda --updates 1000 --batch-size 256 --learning-rate 0.0003
@@ -74,5 +74,13 @@ PYTHONPATH=python python -m corsa_learning.evaluate --checkpoint runs/oval-bc-st
 ```
 
 Use a stopped source learner. The command copies it before training. It checks frozen parameter and replay hashes, then writes an ordinary evaluation-compatible checkpoint. Report this result as a behavior-cloned actor using a Dreamer world model. Compare both sampled and mean readouts against the corresponding source-checkpoint readout. The native RL update count does not include BC updates. A later online RL resume retains the saved native optimizer moments; treat it as a separate experiment. Reference laps close to the centerline provide little evidence about recovery after a large driving error.
+
+Recovery collection can add small, declared steering pulses to move the car away from the centerline. The reference controller then supplies recovery controls. For example:
+
+```sh
+PYTHONPATH=python python -m corsa_learning.collect --logdir runs/recovery-data --tracks oval_train_001 --episodes 10 --seed 1000 --steering-perturbation 0.25 --perturbation-steps 12 --perturbation-interval 125 --perturbation-warmup 25
+```
+
+This schedule applies a 12-decision pulse every 125 decisions, starting after 25 decisions. Pulse signs alternate. The manifest records the amplitude and starting-sign rule. Every executed action stays in the trajectory and recurrent history. Forced pulse actions are excluded from BC targets; only unforced reference controls are copied. The importer verifies this exclusion mask against the separate state records. This is labelled privileged recovery data, not learned driving. Ordinary world-model replay, when used, still includes all actual actions and resulting observations.
 
 Use fixed track/seed lists for comparisons. Keep test tracks out of training and selection. Checkpoint selection uses validation tracks. Report full-lap success, return, failures, and latency on all attempts. A lap-success Wilson interval is included; a few episodes give a wide interval. A later experiment should use paired seeds and several independent training seeds before it makes a generalization claim.
