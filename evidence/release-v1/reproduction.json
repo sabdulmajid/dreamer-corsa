@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "evidence_class": "portable_checkpoint_training_track_reproduction",
+  "claim": "The portable behavior-cloned actor using the Dreamer world model completes one strict valid TRAIN-oval lap with mean-action readout on local CPU JAX.",
+  "limitations": [
+    "One training-track episode; no unseen-track claim",
+    "Mean actor action; native posterior latent remains stochastic",
+    "CPU float32 and Apple Metal rendering differ from Linux CUDA inference; bitwise trajectory equality is not claimed",
+    "This evaluation did not run training or a remote GPU job"
+  ],
+  "checkpoint_agent_sha256": "29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445",
+  "checkpoint_hash_unchanged_after_evaluation": true,
+  "evaluation_source": {
+    "source_kind": "git_worktree",
+    "project_commit": "0a5f91cd4e8602a916f5bd1982a59dd3240e0f1a",
+    "project_has_uncommitted_changes": true,
+    "simulator_commit": "db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580",
+    "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c"
+  },
+  "runtime_source_files_match_evaluation_commit": true,
+  "runtime_source_sha256": {
+    "package-lock.json": "a152fe58f06284691e49ea39e0a01f937c17107375f66770fcb287bedb7fa75c",
+    "package.json": "63187e2c9e0d7bbd094131764df18284a40ae7af7da05fb397ced1428596151d",
+    "packages/sensor-renderer/build.mjs": "95c254e4b325800af47cc627d304e0a960d482f31545baf20a38563199ff450d",
+    "packages/sensor-renderer/render-entry.js": "7b8933b346f6337cbf22769e7619f0c16b40bf38a13e2b5d73fe2c9cedcad089",
+    "packages/sensor-renderer/server.mjs": "6171fd01aa4b316e55834e540aaf9052a4d087eee49488c09e25677e1f48044a",
+    "packages/sim-runner/README.md": "1c9c1f1c1b990336bb332b083f1b7ae5bb480464eb30d08eeff7a1b1f5d9cdd2",
+    "packages/sim-runner/episode.ts": "e724e9ccb49d084f5ee6a531e6133c7094dd262342f97520db5b41a4591c2f15",
+    "packages/sim-runner/server.ts": "f4865bbb0488bf6115d100bea3565ece33ca776cee98008f0cd3a812f1acadbc",
+    "packages/sim-runner/tsconfig.json": "bc369a58ccadc20e35b772143983b5f07c8df77898f65415d611f29fe6052991",
+    "python/corsa_env/__init__.py": "e5d05dd5422199c41567c5765c87264a01571041fb3f47672647d0b7ff689746",
+    "python/corsa_env/env.py": "e9cf91561ef42eb468b9763e2ba127d452c8a60fa74dbfaf837e2420a2abd65d",
+    "python/corsa_env/reset.py": "ffe2b88669bf727199357467c5231f9d3cd9e1f3b075bc3391ea0cfe1452b4ff",
+    "python/corsa_env/transport.py": "68b863e5e6dc696add9280d08a8adea9c4712f66d02427eda606f662c283a903",
+    "python/corsa_learning/__init__.py": "073d6f08d6d43a0df3f69b0489316c1cf4a212b33c12efe456dfb6104f7fd700",
+    "python/corsa_learning/behavior_clone.py": "bfea191836e0ff3f015d36eb7074b1c558ee33c47925b3c6ddcb8176bb365497",
+    "python/corsa_learning/collect.py": "6a72aa50f4cc91af88b1d0b8da03c27cf6a7173a1b1764c20bf84a077f81c7ab",
+    "python/corsa_learning/common.py": "9479784f7e8a752899cdc88053ef0b39151cf95997d93cb3b3cec959b90a8a52",
+    "python/corsa_learning/demonstrations.py": "e1de56956e375789df2f3dcc739dc28a828cb32044c6ec3e000a1d47b048f51d",
+    "python/corsa_learning/evaluate.py": "7708ed42bc2bbf4967e1dafdf63bf8955643a3498b2da77884539e0c610a42db",
+    "python/corsa_learning/offline.py": "6fdc7d52da1b2ac59bc11e3c3dca35374835f4cb3a9b899e5071594f62c27716",
+    "python/corsa_learning/policy.py": "406ec5159f289a636a6513b281f77658993d78c56337e6e2933a1472917b5b3a",
+    "python/corsa_learning/reference.py": "2210ab7845b5dbb4f877a414882064e8212dad441dfa12d8db5ee094060405e9",
+    "python/corsa_learning/train.py": "cc3022ab394340065f7c3128738331c189b10923fe389cc5622ca99bb000bb1f",
+    "python/corsa_learning/video.py": "39099d7572652911d02aba7d90c62bd8434eaea042f99a1f110906944722658c"
+  },
+  "dirty_source_note": "Evaluation recorded a dirty worktree during concurrent compute-script/documentation work. A post-run comparison verified all 24 tracked Python, simulator, renderer, and npm manifest files against the reported evaluation commit; their exact hashes are preserved.",
+  "host": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.11.12",
+    "jax": "0.4.33",
+    "numpy": "1.26.4",
+    "jax_devices": [
+      "TFRT_CPU_0"
+    ],
+    "compute_dtype": "float32"
+  },
+  "policy": {
+    "action_readout": "mean",
+    "policy_seed": 0,
+    "teacher_enabled": false,
+    "demonstration_assisted": true,
+    "behavior_cloning_assisted": true,
+    "behavior_cloning_updates": 2000,
+    "native_training_updates": 4089
+  },
+  "result": {
+    "episode": 0,
+    "seed": 0,
+    "environment_seed": 0,
+    "policy_seed": 0,
+    "policy_action_counter_start": 0,
+    "policy_action_counter_end": 1658,
+    "track_id": "oval_train_001",
+    "steps": 1657,
+    "return": 494.55735044181347,
+    "lap_count": 1,
+    "valid_lap": true,
+    "simulation_time_s": 66.28,
+    "terminated": true,
+    "final_info": {
+      "environment_version": 1,
+      "track_id": "oval_train_001",
+      "track_split": "train",
+      "seed": 0,
+      "initial_speed_mps": 5,
+      "random_start": false,
+      "max_steps": 3000,
+      "track_glb_path": "oval_train_001/track.glb",
+      "track_glb_url": "/assets/tracks/oval_train_001/track.glb",
+      "track_length_m": 494.32,
+      "source_hash": "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+      "mode": "agent",
+      "controller_kind": "external_agent",
+      "vehicle": "liana",
+      "assist_preset": "semi_pro",
+      "auto_gearbox": true,
+      "auto_clutch": true,
+      "action_dt": 0.04,
+      "physics_dt": 0.002,
+      "action_clipped": false,
+      "valid_progress_m": 494.55735055687865,
+      "route_progress_m": 494.55735055687865,
+      "lap_count": 1,
+      "lap_valid": true,
+      "completed_checkpoints": 16,
+      "off_track_time_s": 0,
+      "wall_contact_time_s": 0,
+      "termination_reason": "lap_complete",
+      "off_track": false,
+      "lateral_offset_m": -0.2786715578969952,
+      "track_s_m": 0.24248158400172315,
+      "observed_controls": [
+        -0.06544604152441025,
+        0.08194886147975922
+      ],
+      "backend": "sim",
+      "reset_index": 0,
+      "reset_seed": 0,
+      "reset_seed_method": "fixed_start_sequential_v1",
+      "adapter_time_limit": false
+    },
+    "policy_latency_ms_median": 1.7820409848354757,
+    "policy_latency_ms_p95": 3.2266745925880946,
+    "fixed_start": true,
+    "action_readout": "mean",
+    "behavior_cloning_assisted": true
+  },
+  "video_validation": {
+    "frames_decoded": 1658,
+    "fps": "25",
+    "width": 512,
+    "height": 560
+  },
+  "executed_command": "PYTHONPATH=python .venv-learning/bin/python -m corsa_learning.evaluate --backend sim --platform cpu --checkpoint work/portable-reproduction/checkpoint-recovery-bc-2000/ckpt --tracks oval_train_001 --episodes 1 --seed 0 --action-readout mean --logdir work/portable-reproduction/train-mean-cpu",
+  "portable_command_after_documented_setup": "PYTHONPATH=python .venv/bin/python -m corsa_learning.evaluate --backend sim --platform cpu --checkpoint work/portable-reproduction/checkpoint-recovery-bc-2000/ckpt --tracks oval_train_001 --episodes 1 --seed 0 --action-readout mean --logdir work/portable-reproduction/train-mean-cpu",
+  "checkpoint_extract_command": "mkdir -p work/portable-reproduction && tar -xzf checkpoint-recovery-bc-2000.tar.gz -C work/portable-reproduction",
+  "dataset_archives": [
+    {
+      "dataset_id": "demo-01",
+      "archive_file": "dataset-demo-01.tar.gz",
+      "archive_bytes": 7010895,
+      "archive_sha256": "288b9773c037ca4e57a6d6366fc3c7c4c027245aaf6ce1998357af09fac2be7c",
+      "episodes": 10,
+      "total_action_transitions": 15170,
+      "total_bc_excluded_forced_actions": 0,
+      "all_original_npz_and_states_hashes_preserved": true,
+      "private_runtime_paths_removed": 0,
+      "learned_driver": false,
+      "privileged": true,
+      "split": "train",
+      "policy_source": "privileged_reference_controller"
+    },
+    {
+      "dataset_id": "recovery-bc-01",
+      "archive_file": "dataset-recovery-bc-01.tar.gz",
+      "archive_bytes": 8052028,
+      "archive_sha256": "481642c325f12a6354c34e853568bf63a7074dc816e8262d7c2acee42cf8eccd",
+      "episodes": 10,
+      "total_action_transitions": 15211,
+      "total_bc_excluded_forced_actions": 1440,
+      "all_original_npz_and_states_hashes_preserved": true,
+      "private_runtime_paths_removed": 0,
+      "learned_driver": false,
+      "privileged": true,
+      "split": "train",
+      "policy_source": "privileged_reference_controller_with_perturbations"
+    }
+  ],
+  "public_artifacts": {
+    "checkpoint-recovery-bc-2000.tar.gz": {
+      "bytes": 8198589,
+      "sha256": "974ffbb6e72809bc7f3ac7a6c29b2a6196ab8c98c108c160249706a30091a00a"
+    },
+    "dataset-demo-01.tar.gz": {
+      "bytes": 7010895,
+      "sha256": "288b9773c037ca4e57a6d6366fc3c7c4c027245aaf6ce1998357af09fac2be7c"
+    },
+    "dataset-recovery-bc-01.tar.gz": {
+      "bytes": 8052028,
+      "sha256": "481642c325f12a6354c34e853568bf63a7074dc816e8262d7c2acee42cf8eccd"
+    },
+    "dataset-archives-manifest.json": {
+      "bytes": 10994,
+      "sha256": "a5d4798e4aed5f5f88b51272db30ea2daa5e7c5b72a8dea78697469d63baac65"
+    },
+    "cpu-reproduction-actual.mp4": {
+      "bytes": 848138,
+      "sha256": "b1bd0e99833852021a8866a1ba99fc565cebdef3611bc1d0551a6a39296ad643"
+    },
+    "cpu-reproduction-result.json": {
+      "bytes": 1802,
+      "sha256": "1ea8dbf97989b6a7791afa0a787bb5020dc17acde2a8b365d6e44cac46d59f4d"
+    }
+  }
+}
