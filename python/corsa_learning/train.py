@@ -7,6 +7,7 @@ import numpy as np
 import elements
 import embodied
 import portal
+from corsa_env.reset import EnvResetState, recover_legacy_next_reset, RESET_SEED_METHOD
 from .common import (parser, configuration, environment, agent_for, replay_for,
                      stream_for, scalar_metrics, write_json, UPSTREAM_SHA, source_provenance)
 
@@ -37,7 +38,7 @@ def main(argv=None):
                    if (key in protected or key.startswith('agent.'))
                    and value != config.flat.get(key)]
         previous_run = json.loads((logdir / 'run.json').read_text())
-        changed += [key for key in ('backend', 'size', 'tracks', 'random_start', 'initial_speed_mps')
+        changed += [key for key in ('backend', 'size', 'tracks', 'random_start', 'initial_speed_mps', 'envs')
                     if previous_run.get(key) != vars(args).get(key)]
         if changed:
             p.error('Resume would change the saved run contract: ' + ', '.join(changed[:12]))
@@ -51,14 +52,27 @@ def main(argv=None):
     agent = agent_for(config, shape_env)
     shape_env.close()
     replay = replay_for(config)
+    driver = embodied.Driver([partial(environment, args, i) for i in range(args.envs)],
+                             parallel=False)
+    reset_state = EnvResetState(driver.envs)
     step = elements.Counter()
     checkpoint = elements.Checkpoint(logdir / 'ckpt', keep=2, step=step)
     checkpoint.agent, checkpoint.replay, checkpoint.step = agent, replay, step
+    checkpoint.env_resets = reset_state
+    reset_restore_method = 'fresh'
     if args.resume:
-        checkpoint.load()
+        loaded_path = checkpoint.latest()
+        checkpoint.load(loaded_path, keys=['agent', 'replay', 'step'])
         if int(step) > 0 and len(replay) == 0:
             raise RuntimeError('Resume found no readable replay sequences. Copy the complete '
                 'learner directory, including replay/*.npz, rather than only its checkpoint.')
+        if (loaded_path / 'env_resets.pkl').exists():
+            checkpoint.load(loaded_path, keys=['env_resets'])
+            reset_restore_method = 'checkpoint'
+        else:
+            next_index = recover_legacy_next_reset(logdir / 'metrics.jsonl', int(step), previous_run)
+            driver.envs[0].episode = next_index - 1
+            reset_restore_method = 'legacy_episode_log'
     else:
         initial = elements.Checkpoint(logdir / 'initial-ckpt', keep=1)
         initial.agent = agent
@@ -72,14 +86,20 @@ def main(argv=None):
             'requested_stop_step': previous_run['steps'],
             'train_ratio': previous_run['train_ratio'], 'resumed': False,
             'environment': {key: previous_run.get(key) for key in environment_keys}}])
+        for segment in history:
+            if 'reset_seed_method' not in segment:
+                was_random = segment.get('environment', {}).get('random_start', previous_run['random_start'])
+                segment['reset_seed_method'] = ('legacy_adjacent_episode_seed_v0'
+                    if was_random else 'fixed_start_sequential_v1')
     history.append({'start_step': int(step), 'source': run_metadata['source'],
                     'requested_stop_step': args.steps,
                     'train_ratio': args.train_ratio, 'resumed': args.resume,
+                    'reset_seed_method': RESET_SEED_METHOD if args.random_start else 'fixed_start_sequential_v1',
+                    'reset_counter_restore': reset_restore_method,
+                    'next_reset_indices_at_start': reset_state.save()['next_episode_indices'],
                     'environment': {key: vars(args)[key] for key in environment_keys}})
     run_metadata['training_source_segments'] = history
     write_json(logdir / 'run.json', run_metadata)
-    driver = embodied.Driver([partial(environment, args, i) for i in range(args.envs)],
-                             parallel=False)
     train_stream = iter(agent.stream(stream_for(config, replay)))
     carry = agent.init_train(config.batch_size)
     batch_steps = config.batch_size * config.batch_length
@@ -131,6 +151,11 @@ def main(argv=None):
                 (int(step) - steps_at_start) / duration,
             'backend': args.backend, 'model': args.model, 'last_metrics': last_metrics,
             'checkpoint': str(checkpoint.latest()), 'driving_success_claim': False}
+        device_memory = agent.train_devices[0].memory_stats()
+        summary['jax_device_memory_bytes'] = (None if device_memory is None else {
+            key: int(value) for key, value in device_memory.items()
+            if isinstance(value, (int, np.integer))})
+        summary['jax_memory_scope'] = 'JAX allocator only; excludes Chromium and other GPU users'
         write_json(logdir / 'summary.json', summary)
         print(json.dumps(summary, allow_nan=False), flush=True)
     finally:

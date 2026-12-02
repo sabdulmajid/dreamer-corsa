@@ -35,6 +35,8 @@ The mock check only tests the training software. The debug model has very few pa
 
 To continue in a new directory, copy the complete learner directory first. Replay data is stored in `replay/*.npz`, separate from the checkpoint files. A checkpoint-only copy supports evaluation but cannot restore the training replay.
 
+Random-start training mixes the base seed and episode index with NumPy `SeedSequence`. This prevents adjacent simulator seeds from selecting almost identical track positions. Checkpoints preserve the next reset index; a resumed run starts a new physics episode with the next seed. The early10k pilot used adjacent raw seeds and had narrow start coverage. Its recorded transitions remain valid replay data, but they do not show broad track exploration. Legacy single-environment checkpoints recover the next index from episode and resume records. Source-history segments identify the old method and the corrected method. Fixed-start evaluation keeps its original seed schedule.
+
 After the small checks, profile a real pilot:
 
 ```sh

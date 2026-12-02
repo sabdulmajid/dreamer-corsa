@@ -5,6 +5,7 @@ import elements
 import embodied
 from . import ROOT
 from .transport import JsonProcess, Renderer, node_binary
+from .reset import mixed_episode_seed, RESET_SEED_METHOD
 
 
 class CorsaEnv(embodied.Env):
@@ -20,7 +21,6 @@ class CorsaEnv(embodied.Env):
             raise ValueError(mode)
         self.seed, self.tracks, self.size = seed, tuple(tracks), size
         self.max_steps, self.backend, self.mode = max_steps, backend, mode
-        self.rng = np.random.default_rng(seed)
         self.env_id = str(uuid.uuid4())
         self.episode, self.elapsed, self.done = -1, 0, True
         self.bridge, self.renderer = bridge, renderer
@@ -62,7 +62,10 @@ class CorsaEnv(embodied.Env):
         if reset:
             self.episode += 1
             self.elapsed = 0
-            self.track_id = self.tracks[int(self.rng.integers(len(self.tracks)))]
+            track_rng = np.random.default_rng(mixed_episode_seed(self.seed, self.episode, 1))
+            self.track_id = self.tracks[int(track_rng.integers(len(self.tracks)))]
+            self.reset_seed = (mixed_episode_seed(self.seed, self.episode)
+                               if self.random_start else self.seed + self.episode)
         else:
             self.elapsed += 1
         if self.backend == 'mock':
@@ -70,7 +73,7 @@ class CorsaEnv(embodied.Env):
         else:
             self._connect()
             if reset:
-                result = self.bridge.request('reset', seed=self.seed + self.episode,
+                result = self.bridge.request('reset', seed=self.reset_seed,
                     track_id=self.track_id, mode=self.mode, max_steps=self.max_steps,
                     random_start=self.random_start, initial_speed_mps=self.initial_speed_mps)
                 self.renderer.request('/reset', {
@@ -85,6 +88,8 @@ class CorsaEnv(embodied.Env):
         truncated = bool(result['truncated']) or self.elapsed >= self.max_steps
         self.done = terminated or truncated
         self.info = {**self.info, 'backend': self.backend, 'mode': self.mode,
+                     'reset_index': self.episode, 'reset_seed': self.reset_seed,
+                     'reset_seed_method': RESET_SEED_METHOD if self.random_start else 'fixed_start_sequential_v1',
                      'adapter_time_limit': truncated and not result['truncated']}
         obs = {
             'image': image,
