@@ -1,0 +1,169 @@
+{
+  "passed": true,
+  "reset": {
+    "episode_id": 1,
+    "step_id": 0,
+    "tick": 0,
+    "sim_time": 0,
+    "position": [
+      665.598938442372,
+      38.066272936233915,
+      35.35237463776879
+    ],
+    "quaternion": [
+      -0.006990842571040002,
+      -0.7812045956279299,
+      -0.02496817241834731,
+      0.6237364012594082
+    ],
+    "speed_mps": 4.999926821633974,
+    "yaw_rate": 0,
+    "requested_action": [
+      0,
+      0
+    ]
+  },
+  "fidelity": {
+    "original_car_mesh_loaded": true,
+    "original_track_mesh_loaded": true,
+    "procedural_fallback_visible": false,
+    "authored_track_children": 1,
+    "canvas_width": 1280,
+    "canvas_height": 720,
+    "pixel_ratio": 1,
+    "configured_graphics": {
+      "quality": "high",
+      "renderScale": 1,
+      "driverBody": false,
+      "autoQuality": false,
+      "autoQualityMinScale": 0.6,
+      "fpsCap": 0,
+      "sharpLow": false,
+      "sharpen": false
+    },
+    "effective_graphics_plan": {
+      "quality": "high",
+      "renderScale": 1,
+      "reflections": true,
+      "msaa": true,
+      "bloom": true,
+      "shadows": "full",
+      "sharpLow": false,
+      "sharpen": false
+    },
+    "actual_car_id": "lc26",
+    "actual_track_id": "rwanda_official_short",
+    "actual_main_thread": true,
+    "driving_setup": {
+      "assistPreset": "semi_pro",
+      "gamepadAssistEnabled": false,
+      "autoGearbox": true,
+      "autoClutch": true,
+      "autoOvertake": false,
+      "realism": "full",
+      "tireCompound": "soft",
+      "tyreSetup": {
+        "coldPressurePsi": {
+          "fl": 15.3,
+          "fr": 15.3,
+          "rl": 14,
+          "rr": 14
+        },
+        "camberDeg": {
+          "front": -2.6,
+          "rear": -1
+        }
+      },
+      "chassisSetup": {
+        "frontWingClicks": 0,
+        "rearWingClicks": 0,
+        "rideHeightFrontMm": 0,
+        "rideHeightRearMm": 0,
+        "springFrontPct": 0,
+        "springRearPct": 0,
+        "arbFrontPct": 0,
+        "arbRearPct": 0,
+        "bumpFrontPct": 0,
+        "bumpRearPct": 0,
+        "fastBumpFrontPct": 0,
+        "fastBumpRearPct": 0,
+        "reboundFrontPct": 0,
+        "reboundRearPct": 0,
+        "fastReboundFrontPct": 0,
+        "fastReboundRearPct": 0,
+        "toeFrontDeg": 0,
+        "toeRearDeg": 0,
+        "brakePowerPct": 0,
+        "engineBrakingPct": 0,
+        "steerRatioDelta": 0,
+        "bumpStopRateFrontPct": 0,
+        "bumpStopRateRearPct": 0,
+        "bumpStopRangeFrontMm": 0,
+        "bumpStopRangeRearMm": 0,
+        "diffPreloadNm": 0,
+        "brakeDuctFront": 0,
+        "brakeDuctRear": 0,
+        "fuelDeltaKg": 0,
+        "heaveSpringFrontPct": 0,
+        "heaveSpringRearPct": 0,
+        "heavePackerFrontMm": 0,
+        "heavePackerRearMm": 0,
+        "cornerPackerFrontMm": 0,
+        "cornerPackerRearMm": 0,
+        "heaveBumpFrontPct": 0,
+        "heaveBumpRearPct": 0,
+        "heaveFastBumpFrontPct": 0,
+        "heaveFastBumpRearPct": 0,
+        "heaveReboundFrontPct": 0,
+        "heaveReboundRearPct": 0,
+        "heaveFastReboundFrontPct": 0,
+        "heaveFastReboundRearPct": 0,
+        "radiatorTapeSteps": 0,
+        "gearRatioSet": 0,
+        "tyreBlankets": 0
+      },
+      "fuelKg": 35,
+      "inputDevice": "keyboard"
+    },
+    "racing_line_visible": false,
+    "webgl_renderer": "Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version"
+  },
+  "idle_ms": 600,
+  "repeat_actions": 10,
+  "teacher_action": {
+    "action": [
+      0.004257390672053215,
+      0.1
+    ],
+    "tick": 0,
+    "advances_physics": false,
+    "privileged": true,
+    "source": "native_autopilot_recommendation_held_40ms"
+  },
+  "teacher_same_action_identical": true,
+  "final": {
+    "episode_id": 1,
+    "step_id": 10,
+    "tick": 200,
+    "sim_time": 0.4,
+    "position": [
+      663.7054483759338,
+      38.16805250643533,
+      34.91630826497325
+    ],
+    "quaternion": [
+      -0.006730847281939174,
+      -0.7818617321124921,
+      -0.023998421383785017,
+      0.6229534519721415
+    ],
+    "speed_mps": 4.735749980192534,
+    "yaw_rate": -0.01247078999465765,
+    "requested_action": [
+      -0.02,
+      0.25
+    ]
+  },
+  "online_requests": [],
+  "page_errors": []
+}

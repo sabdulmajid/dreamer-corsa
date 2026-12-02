@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "audited_at_utc": "2026-12-02T22:09:21.513145+00:00",
+  "upstream_sha": "db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580",
+  "primary": {
+    "car_id": "lc26",
+    "track_id": "rwanda_official_short",
+    "track_length_m": 5340
+  },
+  "independent_test_candidate": {
+    "car_id": "lc26",
+    "track_id": "spielberg_inner",
+    "track_length_m": 931.91,
+    "render_gate_status": "not_yet_executed",
+    "learner_exposure": "asset_availability_audit_only; no training in this audit"
+  },
+  "assets": [
+    {
+      "relative_public_path": "cars/f12026/model/f12026.glb",
+      "source": "pinned_upstream_repository",
+      "role": "primary_car",
+      "bytes": 6393876,
+      "sha256": "573d77d7f511e5c32bf55d82c1f8b98a2d1f197349c7f4f2fecce5b78328d553",
+      "upstream_declared_terms": "CC BY 4.0; Qvist Designs body, DeX steering wheel",
+      "glb_validation": {
+        "magic_valid": true,
+        "version": 2,
+        "declared_bytes_matches": true,
+        "mesh_count": 48,
+        "external_uris": [],
+        "required_extensions": []
+      }
+    },
+    {
+      "relative_public_path": "cars/lc25/model/lc25.glb",
+      "source": "pinned_upstream_repository",
+      "role": "optional_transfer_car",
+      "bytes": 1850524,
+      "sha256": "577ebf2370a56f76632c3a184e83ad3c0caa58be6e6c1d09eaf6b6952b7e4f20",
+      "upstream_declared_terms": "CC BY 4.0; shunqi body, DeX steering wheel",
+      "glb_validation": {
+        "magic_valid": true,
+        "version": 2,
+        "declared_bytes_matches": true,
+        "mesh_count": 23,
+        "external_uris": [],
+        "required_extensions": [
+          "EXT_meshopt_compression"
+        ]
+      }
+    },
+    {
+      "relative_public_path": "tracks/rwanda_official/rwanda_official.glb",
+      "source": "pinned_upstream_repository",
+      "role": "primary_track_scene",
+      "bytes": 17171884,
+      "sha256": "afdb3df31ce06556395d7863c6fac27b97681f8c49de2ad1136fc1c3145a7ec5",
+      "upstream_declared_terms": "CC BY-NC-SA 4.0; Alp Yalay; see upstream track LICENSE.md",
+      "glb_validation": {
+        "magic_valid": true,
+        "version": 2,
+        "declared_bytes_matches": true,
+        "mesh_count": 166,
+        "external_uris": [],
+        "required_extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization",
+          "KHR_texture_transform"
+        ]
+      }
+    },
+    {
+      "relative_public_path": "tracks/rwanda_official/scenery/foliage.glb",
+      "source": "pinned_upstream_repository",
+      "role": "primary_track_foliage",
+      "bytes": 2448276,
+      "sha256": "6ef5fc0193b12936d519f0faf9e3873f1027d0c218e530dfe4b50edc08fac6aa",
+      "upstream_declared_terms": "CC BY 4.0; evolveduk and Natural_Disbuster; see upstream scenery/credits.json",
+      "glb_validation": {
+        "magic_valid": true,
+        "version": 2,
+        "declared_bytes_matches": true,
+        "mesh_count": 6,
+        "external_uris": [],
+        "required_extensions": [
+          "EXT_mesh_gpu_instancing",
+          "EXT_texture_webp"
+        ]
+      }
+    },
+    {
+      "relative_public_path": "tracks/rwanda_official_short/track_data.json",
+      "source": "pinned_upstream_repository",
+      "role": "primary_track_data",
+      "bytes": 445216,
+      "sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+      "upstream_declared_terms": "CC BY-NC-SA 4.0; Alp Yalay"
+    },
+    {
+      "relative_public_path": "tracks/rwanda_official/track_data.json",
+      "source": "pinned_upstream_repository",
+      "role": "same_venue_layout_data",
+      "bytes": 492583,
+      "sha256": "6897e83de4d298125903d0a941c4e6eb8c7dbb9489bbb01cf2251bb1051bae5a",
+      "upstream_declared_terms": "CC BY-NC-SA 4.0; Alp Yalay"
+    },
+    {
+      "relative_public_path": "cars/shared/tyres/pirelli-2025-ps-art.webp",
+      "source": "official_host_download",
+      "source_url": "https://librecorsa.org/cars/shared/tyres/pirelli-2025-ps-art.webp",
+      "role": "optional_live_site_tyre_art",
+      "bytes": 150974,
+      "sha256": "88eaca96745ab33b0e4a46bfcbe117d6a5d6304c639be66f071a3e114f0e9a7f",
+      "upstream_declared_terms": "Used with permission by upstream; no general redistribution grant established",
+      "public_redistribution_planned": false
+    },
+    {
+      "relative_public_path": "cars/shared/tyres/pirelli-2025-ps-intermediate.webp",
+      "source": "official_host_download",
+      "source_url": "https://librecorsa.org/cars/shared/tyres/pirelli-2025-ps-intermediate.webp",
+      "role": "optional_live_site_tyre_art",
+      "bytes": 223698,
+      "sha256": "1208484e50d79214db192ad30fc0bf01c8a3608a7b64b443cb911d597e6b1e6c",
+      "upstream_declared_terms": "Used with permission by upstream; no general redistribution grant established",
+      "public_redistribution_planned": false
+    },
+    {
+      "relative_public_path": "cars/shared/tyres/pirelli-2025-ps-slick.webp",
+      "source": "official_host_download",
+      "source_url": "https://librecorsa.org/cars/shared/tyres/pirelli-2025-ps-slick.webp",
+      "role": "optional_live_site_tyre_art",
+      "bytes": 198112,
+      "sha256": "db79235033b643e564b86fcc4b3d0b77a8dcba2084ec13ee0b0b581a83f436fa",
+      "upstream_declared_terms": "Used with permission by upstream; no general redistribution grant established",
+      "public_redistribution_planned": false
+    },
+    {
+      "relative_public_path": "cars/shared/tyres/pirelli-2025-wet-nuzzi.webp",
+      "source": "official_host_download",
+      "source_url": "https://librecorsa.org/cars/shared/tyres/pirelli-2025-wet-nuzzi.webp",
+      "role": "optional_live_site_tyre_art",
+      "bytes": 249820,
+      "sha256": "f3db1bafde3ae1723b9af768c07e3c8fce03be719fd7f18e49a7c8cf18830eb6",
+      "upstream_declared_terms": "Used with permission by upstream; no general redistribution grant established",
+      "public_redistribution_planned": false
+    },
+    {
+      "relative_public_path": "cars/shared/tyres/pirelli-2026-sidewall-cx.webp",
+      "source": "official_host_download",
+      "source_url": "https://librecorsa.org/cars/shared/tyres/pirelli-2026-sidewall-cx.webp",
+      "role": "optional_live_site_tyre_art",
+      "bytes": 451316,
+      "sha256": "454c2ca1b69a450019528313aa47efbb4632691b0d0d086d8d5c7712732b9f66",
+      "upstream_declared_terms": "CC BY-NC-SA 4.0; Cxjovich",
+      "public_redistribution_planned": false
+    },
+    {
+      "relative_public_path": "tracks/spielberg/spielberg.shared.1502e47b.glb",
+      "source": "official_host_download",
+      "source_url": "https://librecorsa.org/tracks/spielberg/spielberg.shared.1502e47b.glb",
+      "role": "held_out_venue",
+      "bytes": 27079444,
+      "sha256": "9fbd960f93d449698da11cb5762529cdfe722e9c12cab5cefa78ccf83f4b3065",
+      "upstream_declared_terms": "Used with permission by upstream; no general redistribution grant established",
+      "public_redistribution_planned": false,
+      "glb_validation": {
+        "magic_valid": true,
+        "version": 2,
+        "declared_bytes_matches": true,
+        "mesh_count": 340,
+        "external_uris": [],
+        "required_extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      }
+    },
+    {
+      "relative_public_path": "tracks/spielberg_inner/spielberg_inner.layout.1502e47b.glb",
+      "source": "official_host_download",
+      "source_url": "https://librecorsa.org/tracks/spielberg_inner/spielberg_inner.layout.1502e47b.glb",
+      "role": "held_out_venue",
+      "bytes": 1877256,
+      "sha256": "d7fcb32c72a8c6f7b7431755a509eafbf541a5128f8d2449da3bee0375338395",
+      "upstream_declared_terms": "Used with permission by upstream; no general redistribution grant established",
+      "public_redistribution_planned": false,
+      "glb_validation": {
+        "magic_valid": true,
+        "version": 2,
+        "declared_bytes_matches": true,
+        "mesh_count": 39,
+        "external_uris": [],
+        "required_extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization",
+          "LC_venue_shared"
+        ]
+      }
+    },
+    {
+      "relative_public_path": "tracks/spielberg_inner/track_data.json",
+      "source": "official_host_download",
+      "source_url": "https://librecorsa.org/tracks/spielberg_inner/track_data.json",
+      "role": "held_out_venue",
+      "bytes": 85856,
+      "sha256": "ceef64e2f4e431223e5827453b3f6bc4e02a39983f0836500e15c62b8c947b76",
+      "upstream_declared_terms": "Used with permission by upstream; no general redistribution grant established",
+      "public_redistribution_planned": false
+    }
+  ],
+  "scope_note": "Asset existence, exact bytes and local GLB structure are verified. This does not establish full app runtime fidelity or a learned lap. Synthetic v0.1 results do not satisfy this goal."
+}

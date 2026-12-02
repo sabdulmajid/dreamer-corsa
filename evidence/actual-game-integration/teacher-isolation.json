@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "audit": "independent_actual_car_teacher_isolation",
+  "generated_at_utc": "2026-12-02T22:19:47.618Z",
+  "source_sha256": {
+    "src/lib/research/bridge.ts": "1006b615c850c9bcc156bf3e775ea2147e165005d7abe0dba913636748646bfe",
+    "src/lib/drive-session.ts": "df2af1c389bac9fa94b57ec22c1dbfd48053d1dd890d42ba1542370e7670e873",
+    "src/lib/sim/f12026-car/F12026CarSim.ts": "fb3ca214c112a8947fc472a817e0240cbeadcf03c413d7c8a7a7111817436b14"
+  },
+  "car": "lc26",
+  "track": "rwanda_official_short",
+  "authored_colliders": true,
+  "action_hz": 25,
+  "car_tick_s": 0.002,
+  "comparison": "A alone requests teacher recommendation. A and B then execute the same normal player inputs for20car ticks. Planner-only state is intentionally excluded.",
+  "tolerance_absolute": 1e-12,
+  "scenarios": [
+    {
+      "name": "rolling_throttle",
+      "speed": 5,
+      "warm": [
+        0.25,
+        0.8
+      ],
+      "ticks": 120,
+      "assisted": false,
+      "action": [
+        -0.13474327807907568,
+        0.1
+      ],
+      "baseline_difference_count": 0,
+      "recommendation_difference_count": 0,
+      "recommendation_first": [],
+      "execution_mismatched_ticks": 0,
+      "execution_first": [],
+      "final_native_ticks": 140,
+      "final_native_time_ms": 280,
+      "final_auto_pilot": false,
+      "passed": true
+    },
+    {
+      "name": "rolling_brake",
+      "speed": 25,
+      "warm": [
+        -0.2,
+        -0.9
+      ],
+      "ticks": 80,
+      "assisted": false,
+      "action": [
+        0.09102573610338277,
+        0.1
+      ],
+      "baseline_difference_count": 0,
+      "recommendation_difference_count": 0,
+      "recommendation_first": [],
+      "execution_mismatched_ticks": 0,
+      "execution_first": [],
+      "final_native_ticks": 100,
+      "final_native_time_ms": 200,
+      "final_auto_pilot": false,
+      "passed": true
+    },
+    {
+      "name": "steering_assist_state",
+      "speed": 15,
+      "warm": [
+        0.4,
+        0.5
+      ],
+      "ticks": 150,
+      "assisted": true,
+      "action": [
+        -0.06122473891458977,
+        0.1
+      ],
+      "baseline_difference_count": 0,
+      "recommendation_difference_count": 0,
+      "recommendation_first": [],
+      "execution_mismatched_ticks": 0,
+      "execution_first": [],
+      "final_native_ticks": 170,
+      "final_native_time_ms": 340,
+      "final_auto_pilot": false,
+      "passed": true
+    }
+  ],
+  "negative_control": {
+    "direct_ordinary_autopilot_detected": true,
+    "difference_count": 4,
+    "first": [
+      {
+        "path": "prev_wheel_omega.0",
+        "a": 46.28465914265466,
+        "b": 46.31066563943279
+      },
+      {
+        "path": "prev_wheel_omega.1",
+        "a": 43.46198702936542,
+        "b": 43.47604809685002
+      },
+      {
+        "path": "prev_wheel_omega.2",
+        "a": 46.10052148197638,
+        "b": 46.12253110602416
+      },
+      {
+        "path": "prev_wheel_omega.3",
+        "a": 45.15373587963941,
+        "b": 45.1752348107748
+      }
+    ]
+  },
+  "passed": true,
+  "limitations": [
+    "Headless physics test; it does not verify browser capture or frame timing.",
+    "Bridge-level repeated teacher-call cache is reviewed separately.",
+    "This is reference control isolation evidence, not learned driving."
+  ]
+}

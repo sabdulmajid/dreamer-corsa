@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "audit": "independent_saved_actual_app_reference_trace",
+  "passed": true,
+  "checks": 453345,
+  "actions": 5812,
+  "physics_ticks": 116240,
+  "episode_sim_time_s": 232.48,
+  "native_timed_lap_s": 222.992,
+  "native_sector_s": [
+    58.932,
+    88.692,
+    75.368
+  ],
+  "out_lap_time_s": 9.458,
+  "first_timed_action": 237,
+  "after_finish_within_final_action_s": 0.03,
+  "recorded_route_progress_m": 5540.7479865723935,
+  "position_trace_length_m": 5524.888163702335,
+  "maximum_40ms_pose_displacement_m": 1.0360577530233648,
+  "camera_during_this_reference": "cockpit",
+  "owner_reported_wall_time_s": 125.069,
+  "owner_reported_online_requests": [],
+  "owner_reported_page_errors": [],
+  "evidence_sha256": {
+    "reference-report.json": "f41866c6d3a8bfc5eff56e49e3bf870316cd7abfe9f32bd62d90fa96e4b0b79a",
+    "native-reference-transitions.jsonl": "5ffa2cc5cbea5349f8f194938eb10ffb68224283034642eeab5342863c968c54"
+  },
+  "claim": "Privileged native-planner reference integration lap through external actions in actual LibreCorsa. Not a learned Dreamer lap.",
+  "limits": [
+    "Saved trace audit; no second full simulator run.",
+    "The complete reference used cockpit. The later T-cam-only change needs its own image/metadata check, not another physics-isolation test."
+  ]
+}

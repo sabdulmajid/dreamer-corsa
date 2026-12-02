@@ -33,4 +33,12 @@ Freeze the model before each declared evaluation. A full-lap claim requires ever
 
 ## Current evidence
 
-Implementation is in progress. No actual-game learned full lap has been verified. The `v0.1.0` videos remain available as clearly labeled earlier experiments.
+The original-game bridge is implemented and pinned to fork commit `01b8062a8b6348764b4994b88f5424a0497c1728`. The actual LC26 body and RISE scene load through the normal game renderer. The controlled browser smoke verified High graphics at 1280 × 720, no fallback geometry, no physics advance during 600 ms of idle time, exact 20 × 2 ms steps per action, and repeatable physical state after reset.
+
+The model camera is the game's original `tv_pod` T-cam. The learner receives a declared whole-frame bilinear resize to 64 × 64; the full-resolution recording keeps the original aspect ratio. The racing line is off. React HUD and map overlays do not enter the canvas image.
+
+An independent A/B test verified that asking the teacher for a suggestion does not change player physics or steering/TC/ABS state. The same held action then produces the same physical result with and without that query. A negative control detected the old hidden-state mutation.
+
+A native reference controller completed a valid 222.992-second game lap, plus its out-lap. Independent review checked all 5,812 actions and 116,240 physics ticks. This reference check used the original cockpit camera; the final T-cam profile separately passed the control/reset smoke. Neither result is learned driving evidence.
+
+See the [integration evidence](../evidence/actual-game-integration/README.md). Fresh actual-game learning is in progress. **No actual-game learned full lap has been verified yet.** The `v0.1.0` videos remain clearly labeled earlier experiments.
