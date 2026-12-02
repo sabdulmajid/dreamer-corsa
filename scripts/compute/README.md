@@ -59,3 +59,43 @@ the full private logs for diagnosis. Inspect all required artifacts and the
 scheduler exit status before calling the pilot complete. Count failed jobs
 against the aggregate GPU budget. Continue useful CPU work while a job queues;
 do not submit duplicate work to another provider.
+
+## Bounded actor-only imitation trial
+
+`jobs/behavior_clone.sbatch` runs one trial with a 20-minute limit. It requests
+an RTX 3090 shard with 6,144 MiB, two CPU cores, 16 GiB RAM, and 50 GiB temporary
+disk. The JAX memory fraction is 0.18. The isolated environment must already
+pass the GPU and browser pilot.
+
+Use a stopped source learner and an existing, validated TRAIN demonstration
+dataset. Set these environment variables before submission:
+
+```bash
+export DC_PROJECT_ROOT=/path/to/persistent/project
+export DC_RUN_ID=bc-01
+export DC_SOURCE_LEARNER=/path/to/stopped/source/learner
+export DC_SOURCE_CHECKPOINT_SHA256=VERIFIED_SOURCE_CHECKPOINT_DIGEST
+export DC_DEMONSTRATIONS=/path/to/validated/train/demonstrations
+export DC_DATASET_MANIFEST_SHA256=VERIFIED_DATASET_MANIFEST_DIGEST
+export DC_NATIVE_UPDATES=4089
+export DC_BC_UPDATES=1000
+```
+
+The script measures the source actor with mean actions on the train and
+validation tracks. It then copies the complete learner to a new directory and
+runs behavior cloning on frozen Dreamer features. Only actor weights change.
+The gate checks that the native update count and frozen state stay unchanged.
+The cloned actor is tested with sampled and mean actions in separate outputs.
+Each setting has three fixed-start train episodes and three validation episodes.
+The held-out test track is not used.
+
+The script hashes every original learner file before the trial and verifies
+those hashes after each phase. It also checks the demonstration manifest digest.
+The existing source evaluation with sampled actions remains the paired baseline
+for that readout. Do not compare one readout against the other without naming
+that difference. Fitting loss on demonstrations is not driving performance.
+
+Use the same `sbatch --test-only` and `--parsable` procedure shown above, with
+`jobs/behavior_clone.sbatch` and all required variables exported. A timeout keeps
+the saved artifacts for review. The script does not extend the allocation or
+submit another job.
