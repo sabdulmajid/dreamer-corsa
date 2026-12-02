@@ -1,0 +1,22 @@
+{
+  "name": "dreamer-corsa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build:renderer": "node packages/sensor-renderer/build.mjs",
+    "renderer": "node packages/sensor-renderer/server.mjs"
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.28.2",
+    "node": "^24.0.0",
+    "playwright-core": "^1.65.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

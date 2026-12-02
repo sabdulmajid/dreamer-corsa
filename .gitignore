@@ -1,0 +1,12 @@
+node_modules/
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+work/
+data/replay/
+packages/sensor-renderer/dist/
+*.log
+.DS_Store
+.env

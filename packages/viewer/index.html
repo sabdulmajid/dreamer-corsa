@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dreamer Corsa · Recorded evidence</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#0a101c;color:#eef3fb}*{box-sizing:border-box}body{margin:0}main{max-width:1360px;margin:auto;padding:32px 24px 64px}a{color:#8bc4ff}header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:28px;border-bottom:1px solid #27344a}h1{font-size:32px;letter-spacing:-1px;margin:5px 0}p{color:#aab8cf;line-height:1.55;margin:10px 0}.eyebrow{text-transform:uppercase;letter-spacing:2px;color:#76d6be;font-size:12px;font-weight:700}.badge{border:1px solid #31516c;padding:7px 11px;border-radius:999px;white-space:nowrap;font-size:13px}.toolbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:24px 0}select{background:#172338;border:1px solid #3b4e6b;color:#fff;padding:11px;border-radius:8px;font:inherit;max-width:100%}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.stat,.panel{background:#111b2b;border:1px solid #27344a;border-radius:12px;overflow:hidden}.stat{padding:17px}.stat small{display:block;color:#aab8cf;margin-bottom:6px}.stat strong{font-size:23px}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}.panel h2{font-size:16px;margin:0;padding:17px 20px;border-bottom:1px solid #27344a}.panel .content{padding:16px 20px}.panel p{font-size:14px}video{display:block;width:100%;background:#000;max-height:620px}.links{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:14px}.notice{border-left:3px solid #76d6be;background:#132538;padding:16px 20px;margin:24px 0}.hidden{display:none}.caption{font-size:13px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14px}td,th{text-align:left;padding:12px;border-bottom:1px solid #27344a}th{color:#aab8cf}footer{margin-top:30px;color:#8698b4;font-size:13px}@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}main{padding:22px 14px}table{font-size:12px}td,th{padding:8px}}
+</style>
+<main>
+<header><div><div class="eyebrow">World models · Visual control</div><h1>Dreamer Corsa</h1><p>A learned driver. An unseen road. A future it must predict.</p></div><span class="badge">Recorded evaluation · no GPU needed</span></header>
+<div id="loading" class="notice" role="status">Loading the published evidence manifest…</div>
+<section id="viewer" class="hidden">
+<div class="toolbar"><label for="episode">Evaluation episode</label><select id="episode"></select><span id="split" class="badge"></span></div>
+<div class="stats"><div class="stat"><small>Valid completion</small><strong id="completion">—</strong></div><div class="stat"><small>Simulation time</small><strong id="lap">—</strong></div><div class="stat"><small>Route completed</small><strong id="progress">—</strong></div><div class="stat"><small>Off-track time</small><strong id="offtrack">—</strong></div></div>
+<div class="layout"><section class="panel"><h2 id="drive-title">Recorded drive</h2><video id="drive" controls playsinline preload="metadata"></video><div class="content"><p id="drive-caption"></p><p class="caption" id="checkpoint"></p><div class="links"><a id="result-link">Episode record</a><a id="states-link">Saved simulator states</a><a id="video-link">Download drive</a></div></div></section><section class="panel"><h2>Predicted versus actual future</h2><video id="prediction" controls playsinline preload="metadata" loop></video><div class="content"><p id="prediction-caption"></p><p>The left image is the actual policy camera. The right image is decoded by Dreamer. The future uses the same recorded actions. It is not an online search over candidate videos.</p><div class="links"><a id="prediction-link">Prediction metadata</a></div></div></section></div>
+<div id="interpretation" class="notice"></div>
+<table><thead><tr><th>Episode</th><th>Track / split</th><th>Valid lap</th><th>Time</th><th>End reason</th></tr></thead><tbody id="results"></tbody></table>
+<footer>Source and method: <a href="https://github.com/sabdulmajid/dreamer-corsa">GitHub repository</a> · <a href="manifest.json">Artifact manifest and hashes</a></footer>
+</section>
+</main>
+<script type="module">
+const el=id=>document.getElementById(id);
+let manifest;
+function url(path){return new URL(path,location.href).href}
+function setLink(id,path){el(id).href=url(path)}
+function valid(row){const info=row.result.final_info;return info.lap_valid===true&&info.termination_reason==='lap_complete'&&info.completed_checkpoints===16&&info.mode==='agent'&&info.controller_kind==='external_agent'}
+function selectEpisode(index){
+ const row=manifest.episodes[index],r=row.result,info=r.final_info;
+ el('split').textContent=`${info.track_split} geometry · ${info.track_id}`;
+ el('completion').textContent=valid(row)?'Valid lap':'Incomplete';
+ el('lap').textContent=`${(r.steps*.04).toFixed(2)} s`;
+ el('progress').textContent=`${Math.min(100,100*info.valid_progress_m/info.track_length_m).toFixed(1)}%`;
+ el('offtrack').textContent=`${info.off_track_time_s.toFixed(2)} s`;
+ const drive=row.spectator??row.actual;
+ el('drive').src=url(drive);
+ el('drive-title').textContent=row.spectator?'Recorded spectator replay + policy camera':'Recorded policy camera';
+ el('drive-caption').textContent=row.spectator?'Presentation frames use the saved authoritative car poses. The inset shows the exact saved policy observations. No controls or outcomes are changed.':'These are the exact low-resolution camera observations from this evaluation episode, enlarged for display.';
+ el('checkpoint').textContent=`Checkpoint SHA256: ${manifest.checkpoint_sha256} · ${manifest.training_updates} updates`;
+ setLink('result-link',row.result_path);setLink('states-link',row.states);setLink('video-link',drive);
+ el('prediction').classList.toggle('hidden',!row.prediction_video);
+ el('prediction-link').classList.toggle('hidden',!row.prediction_metadata);
+ if(row.prediction_video){el('prediction').src=url(row.prediction_video);setLink('prediction-link',row.prediction_metadata);const p=row.prediction;el('prediction-caption').textContent=`${p.observed_warmup_steps} observed steps, then ${p.future_steps} predicted steps (${p.future_seconds.toFixed(2)} s). This short window has its own playback control.`}else{el('prediction').removeAttribute('src');el('prediction-caption').textContent='No prediction window is available for this episode.'}
+ el('interpretation').textContent=manifest.interpretation;
+}
+try{
+ const response=await fetch('manifest.json');if(!response.ok)throw new Error(`Manifest unavailable (${response.status})`);manifest=await response.json();
+ if(!manifest.episodes?.length)throw new Error('No recorded evaluation has been published yet.');
+ manifest.episodes.forEach((row,index)=>{const opt=document.createElement('option');opt.value=index;opt.textContent=`${row.id} · ${row.result.track_id}`;el('episode').append(opt);const tr=document.createElement('tr');[row.id,`${row.result.track_id} / ${row.result.final_info.track_split}`,valid(row)?'Yes':'No',`${(row.result.steps*.04).toFixed(2)} s`,row.result.final_info.termination_reason].forEach(text=>{const td=document.createElement('td');td.textContent=text;tr.append(td)});el('results').append(tr)});
+ el('episode').addEventListener('change',event=>selectEpisode(Number(event.target.value)));
+ selectEpisode(0);el('loading').classList.add('hidden');el('viewer').classList.remove('hidden');
+}catch(error){el('loading').textContent=`Evidence is not available: ${error.message} Open this viewer through an HTTP server, with its generated manifest and episode assets.`}
+</script>
+</html>

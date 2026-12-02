@@ -1,0 +1,3 @@
+[submodule "vendor/librecorsa"]
+	path = vendor/librecorsa
+	url = https://github.com/sabdulmajid/librecorsa.git
