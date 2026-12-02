@@ -1,0 +1,248 @@
+{
+  "policy": "Dreamer native recurrent actor (sampled; eval does not use mean action)",
+  "checkpoint_sha256": "79f630811165c4e09a5aac6d6dfe9e10d1eefa0438f7f90ca1e497b632cb47ea",
+  "training_updates": 0,
+  "dreamer_sha": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+  "backend": "sim",
+  "format_version": 1,
+  "interpretation": "Untrained baseline: zero optimizer updates. All 3 fixed-start attempts failed; there are no valid laps. The checkpoint architecture and policy random-number schedule match the early 10,000-step pilot evaluation.",
+  "source_commit": "ae8c4ba57166e0b753789beba4b00382bff57174",
+  "source_has_uncommitted_changes": false,
+  "episodes": [
+    {
+      "id": "episode-000",
+      "result": {
+        "episode": 0,
+        "seed": 0,
+        "environment_seed": 0,
+        "policy_seed": 0,
+        "policy_action_counter_start": 0,
+        "policy_action_counter_end": 3001,
+        "track_id": "oval_train_001",
+        "steps": 3000,
+        "return": 25.99789888739815,
+        "lap_count": 0,
+        "valid_lap": false,
+        "simulation_time_s": 120,
+        "terminated": false,
+        "final_info": {
+          "environment_version": 1,
+          "track_id": "oval_train_001",
+          "track_split": "train",
+          "seed": 0,
+          "initial_speed_mps": 5,
+          "random_start": false,
+          "max_steps": 3000,
+          "track_glb_path": "oval_train_001/track.glb",
+          "track_glb_url": "/assets/tracks/oval_train_001/track.glb",
+          "track_length_m": 494.32,
+          "source_hash": "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+          "mode": "agent",
+          "controller_kind": "external_agent",
+          "vehicle": "liana",
+          "assist_preset": "semi_pro",
+          "auto_gearbox": true,
+          "auto_clutch": true,
+          "action_dt": 0.04,
+          "physics_dt": 0.002,
+          "action_clipped": false,
+          "valid_progress_m": 25.997898907723595,
+          "route_progress_m": 25.997898907723595,
+          "lap_count": 0,
+          "lap_valid": true,
+          "completed_checkpoints": 0,
+          "off_track_time_s": 0,
+          "wall_contact_time_s": 0,
+          "termination_reason": "time_limit",
+          "off_track": false,
+          "lateral_offset_m": 2.1065229295421317,
+          "track_s_m": 26.003029934846666,
+          "observed_controls": [
+            0.275122422973315,
+            -1
+          ],
+          "backend": "sim",
+          "adapter_time_limit": false
+        },
+        "policy_latency_ms_median": 4.662425024434924,
+        "policy_latency_ms_p95": 5.833700555376707,
+        "fixed_start": true
+      },
+      "result_path": "episode-000/result.json",
+      "states": "episode-000/states.json",
+      "actual": "episode-000/actual.mp4"
+    },
+    {
+      "id": "episode-001",
+      "result": {
+        "episode": 1,
+        "seed": 100000,
+        "environment_seed": 100000,
+        "policy_seed": 0,
+        "policy_action_counter_start": 1000000,
+        "policy_action_counter_end": 1000587,
+        "track_id": "oval_train_001",
+        "steps": 586,
+        "return": -1.70196285599377,
+        "lap_count": 0,
+        "valid_lap": false,
+        "simulation_time_s": 23.44,
+        "terminated": true,
+        "final_info": {
+          "environment_version": 1,
+          "track_id": "oval_train_001",
+          "track_split": "train",
+          "seed": 100000,
+          "initial_speed_mps": 5,
+          "random_start": false,
+          "max_steps": 3000,
+          "track_glb_path": "oval_train_001/track.glb",
+          "track_glb_url": "/assets/tracks/oval_train_001/track.glb",
+          "track_length_m": 494.32,
+          "source_hash": "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+          "mode": "agent",
+          "controller_kind": "external_agent",
+          "vehicle": "liana",
+          "assist_preset": "semi_pro",
+          "auto_gearbox": true,
+          "auto_clutch": true,
+          "action_dt": 0.04,
+          "physics_dt": 0.002,
+          "action_clipped": false,
+          "valid_progress_m": 8.29803757046784,
+          "route_progress_m": 8.29803757046784,
+          "lap_count": 0,
+          "lap_valid": false,
+          "completed_checkpoints": 0,
+          "off_track_time_s": 0,
+          "wall_contact_time_s": 0,
+          "termination_reason": "stalled",
+          "off_track": false,
+          "lateral_offset_m": -0.8475464664884795,
+          "track_s_m": 8.30660846402094,
+          "observed_controls": [
+            0.32456065018971797,
+            1
+          ],
+          "backend": "sim",
+          "adapter_time_limit": false
+        },
+        "policy_latency_ms_median": 4.6265380224213,
+        "policy_latency_ms_p95": 5.888219398912042,
+        "fixed_start": true
+      },
+      "result_path": "episode-001/result.json",
+      "states": "episode-001/states.json",
+      "actual": "episode-001/actual.mp4"
+    },
+    {
+      "id": "episode-002",
+      "result": {
+        "episode": 2,
+        "seed": 200000,
+        "environment_seed": 200000,
+        "policy_seed": 0,
+        "policy_action_counter_start": 2000000,
+        "policy_action_counter_end": 2000746,
+        "track_id": "oval_train_001",
+        "steps": 745,
+        "return": 3.117438308369856,
+        "lap_count": 0,
+        "valid_lap": false,
+        "simulation_time_s": 29.8,
+        "terminated": true,
+        "final_info": {
+          "environment_version": 1,
+          "track_id": "oval_train_001",
+          "track_split": "train",
+          "seed": 200000,
+          "initial_speed_mps": 5,
+          "random_start": false,
+          "max_steps": 3000,
+          "track_glb_path": "oval_train_001/track.glb",
+          "track_glb_url": "/assets/tracks/oval_train_001/track.glb",
+          "track_length_m": 494.32,
+          "source_hash": "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+          "mode": "agent",
+          "controller_kind": "external_agent",
+          "vehicle": "liana",
+          "assist_preset": "semi_pro",
+          "auto_gearbox": true,
+          "auto_clutch": true,
+          "action_dt": 0.04,
+          "physics_dt": 0.002,
+          "action_clipped": false,
+          "valid_progress_m": 13.117438330535435,
+          "route_progress_m": 13.117438330535435,
+          "lap_count": 0,
+          "lap_valid": false,
+          "completed_checkpoints": 0,
+          "off_track_time_s": 0,
+          "wall_contact_time_s": 0,
+          "termination_reason": "stalled",
+          "off_track": false,
+          "lateral_offset_m": -2.7742965833750777,
+          "track_s_m": 13.122822617604356,
+          "observed_controls": [
+            -0.21451568330327644,
+            -0.37762776017189026
+          ],
+          "backend": "sim",
+          "adapter_time_limit": false
+        },
+        "policy_latency_ms_median": 4.520653048530221,
+        "policy_latency_ms_p95": 5.830937996506691,
+        "fixed_start": true
+      },
+      "result_path": "episode-002/result.json",
+      "states": "episode-002/states.json",
+      "actual": "episode-002/actual.mp4"
+    }
+  ],
+  "files": {
+    "episode-000/actual.mp4": {
+      "bytes": 1137258,
+      "sha256": "2fcfe355ca808c5ef34ea2d038b3a028d9f61b1a81ba200c4edc569b415c3666"
+    },
+    "episode-000/result.json": {
+      "bytes": 1612,
+      "sha256": "fba10fb5e3b1f4b1215731ecdd3f81f826edb8a762b2947f311f11c7a1163697"
+    },
+    "episode-000/states.json": {
+      "bytes": 5389447,
+      "sha256": "11ff44edeee6c280bb57e7ead4a82f79e5d235575ae51fe8833689085ad35fd4"
+    },
+    "episode-001/actual.mp4": {
+      "bytes": 193226,
+      "sha256": "5ada875498d9128499281d68db895d60c761ec8d92e62baedada372080f32045"
+    },
+    "episode-001/result.json": {
+      "bytes": 1628,
+      "sha256": "438aa0bd2907140be07787ad9017f40cd5b0226f430ab70f1265b5d6f204641a"
+    },
+    "episode-001/states.json": {
+      "bytes": 1056049,
+      "sha256": "d100df40a257a08baf6496c03dd8ebe17a4ff93e0f59f3172476a5f41d2bb6e2"
+    },
+    "episode-002/actual.mp4": {
+      "bytes": 246259,
+      "sha256": "19ad327f0826d09b31ffeabb0282c046d2382b29b0ff1a6250e8af06bd3003c7"
+    },
+    "episode-002/result.json": {
+      "bytes": 1655,
+      "sha256": "8e5a25a6ee29c92fc27407d896bb3e217e8479167f16f017f6ae403475fedd54"
+    },
+    "episode-002/states.json": {
+      "bytes": 1341541,
+      "sha256": "03b01d32246c4f5412b3c9445f41475f74e83a188736a260e4efc66c3fcfb91c"
+    },
+    "evaluation.json": {
+      "bytes": 7688,
+      "sha256": "e05e3208fbf7096250d644406a3c6a73cd20c34d23993eb2b2565c85e487316a"
+    },
+    "index.html": {
+      "bytes": 9607,
+      "sha256": "38e0e4927c649b697d376aed655b2a6b5384529392f77c95f5accbe88d685ae5"
+    }
+  }
+}

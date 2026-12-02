@@ -1,0 +1,1154 @@
+{
+  "policy": "Dreamer native recurrent actor (sampled; eval does not use mean action)",
+  "checkpoint_sha256": "2e77bf97b58f6fc18decb7a63a2c8f770e355719e69588c0dc7fe1c121680a6e",
+  "training_updates": 589,
+  "dreamer_sha": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+  "backend": "sim",
+  "format_version": 1,
+  "interpretation": "Early failed pilot: 10,000 training observations and 589 optimizer updates. All 3 fixed-start attempts failed; there are no valid laps. A reset-seed fault placed the four completed training episodes within a 0.575 m span of the 494.32 m track. The next training stage corrects this coverage fault. This result does not establish driving ability or transfer to unseen tracks.",
+  "source_commit": "ae8c4ba57166e0b753789beba4b00382bff57174",
+  "source_has_uncommitted_changes": false,
+  "episodes": [
+    {
+      "id": "episode-000",
+      "result": {
+        "episode": 0,
+        "seed": 0,
+        "environment_seed": 0,
+        "policy_seed": 0,
+        "policy_action_counter_start": 0,
+        "policy_action_counter_end": 850,
+        "track_id": "oval_train_001",
+        "steps": 849,
+        "return": 8.614154108811135,
+        "lap_count": 0,
+        "valid_lap": false,
+        "simulation_time_s": 33.96,
+        "terminated": true,
+        "final_info": {
+          "environment_version": 1,
+          "track_id": "oval_train_001",
+          "track_split": "train",
+          "seed": 0,
+          "initial_speed_mps": 5,
+          "random_start": false,
+          "max_steps": 3000,
+          "track_glb_path": "oval_train_001/track.glb",
+          "track_glb_url": "/assets/tracks/oval_train_001/track.glb",
+          "track_length_m": 494.32,
+          "source_hash": "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+          "mode": "agent",
+          "controller_kind": "external_agent",
+          "vehicle": "liana",
+          "assist_preset": "semi_pro",
+          "auto_gearbox": true,
+          "auto_clutch": true,
+          "action_dt": 0.04,
+          "physics_dt": 0.002,
+          "action_clipped": false,
+          "valid_progress_m": 18.614154108258106,
+          "route_progress_m": 18.614154108258106,
+          "lap_count": 0,
+          "lap_valid": false,
+          "completed_checkpoints": 0,
+          "off_track_time_s": 0.4260000000000003,
+          "wall_contact_time_s": 0,
+          "termination_reason": "off_track",
+          "off_track": false,
+          "lateral_offset_m": -6.121719397094915,
+          "track_s_m": 18.80288649470907,
+          "observed_controls": [
+            -0.33023221492767363,
+            0.9436715841293335
+          ],
+          "backend": "sim",
+          "adapter_time_limit": false
+        },
+        "policy_latency_ms_median": 4.697503987699747,
+        "policy_latency_ms_p95": 5.963170900940894,
+        "fixed_start": true,
+        "predictions": {
+          "sequence_prefix_start_step": 0,
+          "required_observations": 65,
+          "available_observations": 850,
+          "context_observations": 1,
+          "observed_warmup_steps": 32,
+          "future_steps": 32,
+          "decision_seconds": 0.04,
+          "trajectory_observation_indices": [
+            1,
+            64
+          ],
+          "first_predicted_observation_index": 33,
+          "first_future_action_index": 32,
+          "future_action_indices": [
+            32,
+            63
+          ],
+          "window_start_step": 1,
+          "origin_step": 33,
+          "last_observed_step": 32,
+          "recurrent_context": {
+            "source": "Saved actor posterior state",
+            "observation_history_indices": [
+              0,
+              0
+            ],
+            "description": "The saved recurrent state includes earlier episode observations through the context prefix. It is not reconstructed from this short video alone."
+          },
+          "available": true,
+          "source": "native Dreamer Agent.report openloop/image",
+          "future_seconds": 1.28,
+          "native_image_size": [
+            64,
+            64,
+            3
+          ],
+          "future_action_source": "Recorded actions from this same evaluation episode",
+          "prediction_error": {
+            "scale": "uint8 decoded pixels (0..255)",
+            "future_mae": 15.649271965026855,
+            "future_mse": 435.5699157714844,
+            "by_horizon": [
+              {
+                "steps": 1,
+                "seconds": 0.04,
+                "mae": 13.755534172058105,
+                "mse": 359.0299377441406
+              },
+              {
+                "steps": 5,
+                "seconds": 0.2,
+                "mae": 13.853515625,
+                "mse": 355.4723205566406
+              },
+              {
+                "steps": 10,
+                "seconds": 0.4,
+                "mae": 14.778971672058105,
+                "mse": 400.72802734375
+              },
+              {
+                "steps": 20,
+                "seconds": 0.8,
+                "mae": 16.18001365661621,
+                "mse": 490.74755859375
+              },
+              {
+                "steps": 32,
+                "seconds": 1.28,
+                "mae": 16.44881248474121,
+                "mse": 449.738525390625
+              }
+            ]
+          },
+          "alignment": "action[t] drives image[t] to image[t+1]; native report shifts recorded actions once",
+          "conditioning": "Restore recorded recurrent context, observe warm-up images, then imagine using recorded future actions",
+          "online_planning": false,
+          "interpolation_or_generated_replacement_frames": false
+        },
+        "prediction_windows": [
+          {
+            "sequence_prefix_start_step": 0,
+            "available": true,
+            "window_start_step": 1,
+            "origin_step": 33,
+            "last_observed_step": 32,
+            "trajectory_observation_indices": [
+              1,
+              64
+            ],
+            "future_action_indices": [
+              32,
+              63
+            ],
+            "metadata_path": "prediction.json",
+            "video_path": "predicted-vs-actual.mp4",
+            "arrays_path": "prediction-report.npz"
+          }
+        ],
+        "prediction_index_path": "prediction-index.json"
+      },
+      "result_path": "episode-000/result.json",
+      "states": "episode-000/states.json",
+      "actual": "episode-000/actual.mp4",
+      "spectator": "episode-000/spectator.mp4",
+      "prediction": {
+        "sequence_prefix_start_step": 0,
+        "required_observations": 65,
+        "available_observations": 850,
+        "context_observations": 1,
+        "observed_warmup_steps": 32,
+        "future_steps": 32,
+        "decision_seconds": 0.04,
+        "trajectory_observation_indices": [
+          1,
+          64
+        ],
+        "first_predicted_observation_index": 33,
+        "first_future_action_index": 32,
+        "future_action_indices": [
+          32,
+          63
+        ],
+        "window_start_step": 1,
+        "origin_step": 33,
+        "last_observed_step": 32,
+        "recurrent_context": {
+          "source": "Saved actor posterior state",
+          "observation_history_indices": [
+            0,
+            0
+          ],
+          "description": "The saved recurrent state includes earlier episode observations through the context prefix. It is not reconstructed from this short video alone."
+        },
+        "available": true,
+        "source": "native Dreamer Agent.report openloop/image",
+        "future_seconds": 1.28,
+        "native_image_size": [
+          64,
+          64,
+          3
+        ],
+        "future_action_source": "Recorded actions from this same evaluation episode",
+        "prediction_error": {
+          "scale": "uint8 decoded pixels (0..255)",
+          "future_mae": 15.649271965026855,
+          "future_mse": 435.5699157714844,
+          "by_horizon": [
+            {
+              "steps": 1,
+              "seconds": 0.04,
+              "mae": 13.755534172058105,
+              "mse": 359.0299377441406
+            },
+            {
+              "steps": 5,
+              "seconds": 0.2,
+              "mae": 13.853515625,
+              "mse": 355.4723205566406
+            },
+            {
+              "steps": 10,
+              "seconds": 0.4,
+              "mae": 14.778971672058105,
+              "mse": 400.72802734375
+            },
+            {
+              "steps": 20,
+              "seconds": 0.8,
+              "mae": 16.18001365661621,
+              "mse": 490.74755859375
+            },
+            {
+              "steps": 32,
+              "seconds": 1.28,
+              "mae": 16.44881248474121,
+              "mse": 449.738525390625
+            }
+          ]
+        },
+        "alignment": "action[t] drives image[t] to image[t+1]; native report shifts recorded actions once",
+        "conditioning": "Restore recorded recurrent context, observe warm-up images, then imagine using recorded future actions",
+        "online_planning": false,
+        "interpolation_or_generated_replacement_frames": false
+      },
+      "prediction_metadata": "episode-000/prediction.json",
+      "prediction_video": "episode-000/predicted-vs-actual.mp4",
+      "prediction_windows": [
+        {
+          "sequence_prefix_start_step": 0,
+          "available": true,
+          "window_start_step": 1,
+          "origin_step": 33,
+          "last_observed_step": 32,
+          "trajectory_observation_indices": [
+            1,
+            64
+          ],
+          "future_action_indices": [
+            32,
+            63
+          ],
+          "metadata_path": "episode-000/prediction.json",
+          "video_path": "episode-000/predicted-vs-actual.mp4",
+          "arrays_path": "episode-000/prediction-report.npz",
+          "metadata": {
+            "sequence_prefix_start_step": 0,
+            "required_observations": 65,
+            "available_observations": 850,
+            "context_observations": 1,
+            "observed_warmup_steps": 32,
+            "future_steps": 32,
+            "decision_seconds": 0.04,
+            "trajectory_observation_indices": [
+              1,
+              64
+            ],
+            "first_predicted_observation_index": 33,
+            "first_future_action_index": 32,
+            "future_action_indices": [
+              32,
+              63
+            ],
+            "window_start_step": 1,
+            "origin_step": 33,
+            "last_observed_step": 32,
+            "recurrent_context": {
+              "source": "Saved actor posterior state",
+              "observation_history_indices": [
+                0,
+                0
+              ],
+              "description": "The saved recurrent state includes earlier episode observations through the context prefix. It is not reconstructed from this short video alone."
+            },
+            "available": true,
+            "source": "native Dreamer Agent.report openloop/image",
+            "future_seconds": 1.28,
+            "native_image_size": [
+              64,
+              64,
+              3
+            ],
+            "future_action_source": "Recorded actions from this same evaluation episode",
+            "prediction_error": {
+              "scale": "uint8 decoded pixels (0..255)",
+              "future_mae": 15.649271965026855,
+              "future_mse": 435.5699157714844,
+              "by_horizon": [
+                {
+                  "steps": 1,
+                  "seconds": 0.04,
+                  "mae": 13.755534172058105,
+                  "mse": 359.0299377441406
+                },
+                {
+                  "steps": 5,
+                  "seconds": 0.2,
+                  "mae": 13.853515625,
+                  "mse": 355.4723205566406
+                },
+                {
+                  "steps": 10,
+                  "seconds": 0.4,
+                  "mae": 14.778971672058105,
+                  "mse": 400.72802734375
+                },
+                {
+                  "steps": 20,
+                  "seconds": 0.8,
+                  "mae": 16.18001365661621,
+                  "mse": 490.74755859375
+                },
+                {
+                  "steps": 32,
+                  "seconds": 1.28,
+                  "mae": 16.44881248474121,
+                  "mse": 449.738525390625
+                }
+              ]
+            },
+            "alignment": "action[t] drives image[t] to image[t+1]; native report shifts recorded actions once",
+            "conditioning": "Restore recorded recurrent context, observe warm-up images, then imagine using recorded future actions",
+            "online_planning": false,
+            "interpolation_or_generated_replacement_frames": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "episode-001",
+      "result": {
+        "episode": 1,
+        "seed": 100000,
+        "environment_seed": 100000,
+        "policy_seed": 0,
+        "policy_action_counter_start": 1000000,
+        "policy_action_counter_end": 1001147,
+        "track_id": "oval_train_001",
+        "steps": 1146,
+        "return": 7.532729857851336,
+        "lap_count": 0,
+        "valid_lap": false,
+        "simulation_time_s": 45.84,
+        "terminated": true,
+        "final_info": {
+          "environment_version": 1,
+          "track_id": "oval_train_001",
+          "track_split": "train",
+          "seed": 100000,
+          "initial_speed_mps": 5,
+          "random_start": false,
+          "max_steps": 3000,
+          "track_glb_path": "oval_train_001/track.glb",
+          "track_glb_url": "/assets/tracks/oval_train_001/track.glb",
+          "track_length_m": 494.32,
+          "source_hash": "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+          "mode": "agent",
+          "controller_kind": "external_agent",
+          "vehicle": "liana",
+          "assist_preset": "semi_pro",
+          "auto_gearbox": true,
+          "auto_clutch": true,
+          "action_dt": 0.04,
+          "physics_dt": 0.002,
+          "action_clipped": false,
+          "valid_progress_m": 17.532729813851063,
+          "route_progress_m": 17.532729813851063,
+          "lap_count": 0,
+          "lap_valid": false,
+          "completed_checkpoints": 0,
+          "off_track_time_s": 0.43800000000000033,
+          "wall_contact_time_s": 0,
+          "termination_reason": "off_track",
+          "off_track": false,
+          "lateral_offset_m": -6.07084087311767,
+          "track_s_m": 17.650235433588193,
+          "observed_controls": [
+            -0.15597548683484408,
+            0.5407302379608154
+          ],
+          "backend": "sim",
+          "adapter_time_limit": false
+        },
+        "policy_latency_ms_median": 4.5450994512066245,
+        "policy_latency_ms_p95": 5.71702653542161,
+        "fixed_start": true,
+        "predictions": {
+          "sequence_prefix_start_step": 0,
+          "required_observations": 65,
+          "available_observations": 1147,
+          "context_observations": 1,
+          "observed_warmup_steps": 32,
+          "future_steps": 32,
+          "decision_seconds": 0.04,
+          "trajectory_observation_indices": [
+            1,
+            64
+          ],
+          "first_predicted_observation_index": 33,
+          "first_future_action_index": 32,
+          "future_action_indices": [
+            32,
+            63
+          ],
+          "window_start_step": 1,
+          "origin_step": 33,
+          "last_observed_step": 32,
+          "recurrent_context": {
+            "source": "Saved actor posterior state",
+            "observation_history_indices": [
+              0,
+              0
+            ],
+            "description": "The saved recurrent state includes earlier episode observations through the context prefix. It is not reconstructed from this short video alone."
+          },
+          "available": true,
+          "source": "native Dreamer Agent.report openloop/image",
+          "future_seconds": 1.28,
+          "native_image_size": [
+            64,
+            64,
+            3
+          ],
+          "future_action_source": "Recorded actions from this same evaluation episode",
+          "prediction_error": {
+            "scale": "uint8 decoded pixels (0..255)",
+            "future_mae": 15.555302619934082,
+            "future_mse": 432.4540100097656,
+            "by_horizon": [
+              {
+                "steps": 1,
+                "seconds": 0.04,
+                "mae": 13.995930671691895,
+                "mse": 370.5133361816406
+              },
+              {
+                "steps": 5,
+                "seconds": 0.2,
+                "mae": 14.06982421875,
+                "mse": 371.2472229003906
+              },
+              {
+                "steps": 10,
+                "seconds": 0.4,
+                "mae": 14.847086906433105,
+                "mse": 381.884033203125
+              },
+              {
+                "steps": 20,
+                "seconds": 0.8,
+                "mae": 16.41495704650879,
+                "mse": 470.496826171875
+              },
+              {
+                "steps": 32,
+                "seconds": 1.28,
+                "mae": 15.605061531066895,
+                "mse": 445.8421936035156
+              }
+            ]
+          },
+          "alignment": "action[t] drives image[t] to image[t+1]; native report shifts recorded actions once",
+          "conditioning": "Restore recorded recurrent context, observe warm-up images, then imagine using recorded future actions",
+          "online_planning": false,
+          "interpolation_or_generated_replacement_frames": false
+        },
+        "prediction_windows": [
+          {
+            "sequence_prefix_start_step": 0,
+            "available": true,
+            "window_start_step": 1,
+            "origin_step": 33,
+            "last_observed_step": 32,
+            "trajectory_observation_indices": [
+              1,
+              64
+            ],
+            "future_action_indices": [
+              32,
+              63
+            ],
+            "metadata_path": "prediction.json",
+            "video_path": "predicted-vs-actual.mp4",
+            "arrays_path": "prediction-report.npz"
+          }
+        ],
+        "prediction_index_path": "prediction-index.json"
+      },
+      "result_path": "episode-001/result.json",
+      "states": "episode-001/states.json",
+      "actual": "episode-001/actual.mp4",
+      "prediction": {
+        "sequence_prefix_start_step": 0,
+        "required_observations": 65,
+        "available_observations": 1147,
+        "context_observations": 1,
+        "observed_warmup_steps": 32,
+        "future_steps": 32,
+        "decision_seconds": 0.04,
+        "trajectory_observation_indices": [
+          1,
+          64
+        ],
+        "first_predicted_observation_index": 33,
+        "first_future_action_index": 32,
+        "future_action_indices": [
+          32,
+          63
+        ],
+        "window_start_step": 1,
+        "origin_step": 33,
+        "last_observed_step": 32,
+        "recurrent_context": {
+          "source": "Saved actor posterior state",
+          "observation_history_indices": [
+            0,
+            0
+          ],
+          "description": "The saved recurrent state includes earlier episode observations through the context prefix. It is not reconstructed from this short video alone."
+        },
+        "available": true,
+        "source": "native Dreamer Agent.report openloop/image",
+        "future_seconds": 1.28,
+        "native_image_size": [
+          64,
+          64,
+          3
+        ],
+        "future_action_source": "Recorded actions from this same evaluation episode",
+        "prediction_error": {
+          "scale": "uint8 decoded pixels (0..255)",
+          "future_mae": 15.555302619934082,
+          "future_mse": 432.4540100097656,
+          "by_horizon": [
+            {
+              "steps": 1,
+              "seconds": 0.04,
+              "mae": 13.995930671691895,
+              "mse": 370.5133361816406
+            },
+            {
+              "steps": 5,
+              "seconds": 0.2,
+              "mae": 14.06982421875,
+              "mse": 371.2472229003906
+            },
+            {
+              "steps": 10,
+              "seconds": 0.4,
+              "mae": 14.847086906433105,
+              "mse": 381.884033203125
+            },
+            {
+              "steps": 20,
+              "seconds": 0.8,
+              "mae": 16.41495704650879,
+              "mse": 470.496826171875
+            },
+            {
+              "steps": 32,
+              "seconds": 1.28,
+              "mae": 15.605061531066895,
+              "mse": 445.8421936035156
+            }
+          ]
+        },
+        "alignment": "action[t] drives image[t] to image[t+1]; native report shifts recorded actions once",
+        "conditioning": "Restore recorded recurrent context, observe warm-up images, then imagine using recorded future actions",
+        "online_planning": false,
+        "interpolation_or_generated_replacement_frames": false
+      },
+      "prediction_metadata": "episode-001/prediction.json",
+      "prediction_video": "episode-001/predicted-vs-actual.mp4",
+      "prediction_windows": [
+        {
+          "sequence_prefix_start_step": 0,
+          "available": true,
+          "window_start_step": 1,
+          "origin_step": 33,
+          "last_observed_step": 32,
+          "trajectory_observation_indices": [
+            1,
+            64
+          ],
+          "future_action_indices": [
+            32,
+            63
+          ],
+          "metadata_path": "episode-001/prediction.json",
+          "video_path": "episode-001/predicted-vs-actual.mp4",
+          "arrays_path": "episode-001/prediction-report.npz",
+          "metadata": {
+            "sequence_prefix_start_step": 0,
+            "required_observations": 65,
+            "available_observations": 1147,
+            "context_observations": 1,
+            "observed_warmup_steps": 32,
+            "future_steps": 32,
+            "decision_seconds": 0.04,
+            "trajectory_observation_indices": [
+              1,
+              64
+            ],
+            "first_predicted_observation_index": 33,
+            "first_future_action_index": 32,
+            "future_action_indices": [
+              32,
+              63
+            ],
+            "window_start_step": 1,
+            "origin_step": 33,
+            "last_observed_step": 32,
+            "recurrent_context": {
+              "source": "Saved actor posterior state",
+              "observation_history_indices": [
+                0,
+                0
+              ],
+              "description": "The saved recurrent state includes earlier episode observations through the context prefix. It is not reconstructed from this short video alone."
+            },
+            "available": true,
+            "source": "native Dreamer Agent.report openloop/image",
+            "future_seconds": 1.28,
+            "native_image_size": [
+              64,
+              64,
+              3
+            ],
+            "future_action_source": "Recorded actions from this same evaluation episode",
+            "prediction_error": {
+              "scale": "uint8 decoded pixels (0..255)",
+              "future_mae": 15.555302619934082,
+              "future_mse": 432.4540100097656,
+              "by_horizon": [
+                {
+                  "steps": 1,
+                  "seconds": 0.04,
+                  "mae": 13.995930671691895,
+                  "mse": 370.5133361816406
+                },
+                {
+                  "steps": 5,
+                  "seconds": 0.2,
+                  "mae": 14.06982421875,
+                  "mse": 371.2472229003906
+                },
+                {
+                  "steps": 10,
+                  "seconds": 0.4,
+                  "mae": 14.847086906433105,
+                  "mse": 381.884033203125
+                },
+                {
+                  "steps": 20,
+                  "seconds": 0.8,
+                  "mae": 16.41495704650879,
+                  "mse": 470.496826171875
+                },
+                {
+                  "steps": 32,
+                  "seconds": 1.28,
+                  "mae": 15.605061531066895,
+                  "mse": 445.8421936035156
+                }
+              ]
+            },
+            "alignment": "action[t] drives image[t] to image[t+1]; native report shifts recorded actions once",
+            "conditioning": "Restore recorded recurrent context, observe warm-up images, then imagine using recorded future actions",
+            "online_planning": false,
+            "interpolation_or_generated_replacement_frames": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "episode-002",
+      "result": {
+        "episode": 2,
+        "seed": 200000,
+        "environment_seed": 200000,
+        "policy_seed": 0,
+        "policy_action_counter_start": 2000000,
+        "policy_action_counter_end": 2000443,
+        "track_id": "oval_train_001",
+        "steps": 442,
+        "return": 3.757718715187366,
+        "lap_count": 0,
+        "valid_lap": false,
+        "simulation_time_s": 17.68,
+        "terminated": true,
+        "final_info": {
+          "environment_version": 1,
+          "track_id": "oval_train_001",
+          "track_split": "train",
+          "seed": 200000,
+          "initial_speed_mps": 5,
+          "random_start": false,
+          "max_steps": 3000,
+          "track_glb_path": "oval_train_001/track.glb",
+          "track_glb_url": "/assets/tracks/oval_train_001/track.glb",
+          "track_length_m": 494.32,
+          "source_hash": "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+          "mode": "agent",
+          "controller_kind": "external_agent",
+          "vehicle": "liana",
+          "assist_preset": "semi_pro",
+          "auto_gearbox": true,
+          "auto_clutch": true,
+          "action_dt": 0.04,
+          "physics_dt": 0.002,
+          "action_clipped": false,
+          "valid_progress_m": 13.75771869955696,
+          "route_progress_m": 13.75771869955696,
+          "lap_count": 0,
+          "lap_valid": false,
+          "completed_checkpoints": 0,
+          "off_track_time_s": 0.43800000000000033,
+          "wall_contact_time_s": 0,
+          "termination_reason": "off_track",
+          "off_track": false,
+          "lateral_offset_m": -6.204072091239516,
+          "track_s_m": 13.871179161051202,
+          "observed_controls": [
+            -0.37305885553359985,
+            1
+          ],
+          "backend": "sim",
+          "adapter_time_limit": false
+        },
+        "policy_latency_ms_median": 4.596294951625168,
+        "policy_latency_ms_p95": 6.037033488973975,
+        "fixed_start": true,
+        "predictions": {
+          "sequence_prefix_start_step": 0,
+          "required_observations": 65,
+          "available_observations": 443,
+          "context_observations": 1,
+          "observed_warmup_steps": 32,
+          "future_steps": 32,
+          "decision_seconds": 0.04,
+          "trajectory_observation_indices": [
+            1,
+            64
+          ],
+          "first_predicted_observation_index": 33,
+          "first_future_action_index": 32,
+          "future_action_indices": [
+            32,
+            63
+          ],
+          "window_start_step": 1,
+          "origin_step": 33,
+          "last_observed_step": 32,
+          "recurrent_context": {
+            "source": "Saved actor posterior state",
+            "observation_history_indices": [
+              0,
+              0
+            ],
+            "description": "The saved recurrent state includes earlier episode observations through the context prefix. It is not reconstructed from this short video alone."
+          },
+          "available": true,
+          "source": "native Dreamer Agent.report openloop/image",
+          "future_seconds": 1.28,
+          "native_image_size": [
+            64,
+            64,
+            3
+          ],
+          "future_action_source": "Recorded actions from this same evaluation episode",
+          "prediction_error": {
+            "scale": "uint8 decoded pixels (0..255)",
+            "future_mae": 15.518994331359863,
+            "future_mse": 441.991943359375,
+            "by_horizon": [
+              {
+                "steps": 1,
+                "seconds": 0.04,
+                "mae": 13.743245124816895,
+                "mse": 383.104736328125
+              },
+              {
+                "steps": 5,
+                "seconds": 0.2,
+                "mae": 16.216064453125,
+                "mse": 469.8353576660156
+              },
+              {
+                "steps": 10,
+                "seconds": 0.4,
+                "mae": 14.130452156066895,
+                "mse": 382.819580078125
+              },
+              {
+                "steps": 20,
+                "seconds": 0.8,
+                "mae": 14.355631828308105,
+                "mse": 376.5887145996094
+              },
+              {
+                "steps": 32,
+                "seconds": 1.28,
+                "mae": 15.558512687683105,
+                "mse": 429.6156311035156
+              }
+            ]
+          },
+          "alignment": "action[t] drives image[t] to image[t+1]; native report shifts recorded actions once",
+          "conditioning": "Restore recorded recurrent context, observe warm-up images, then imagine using recorded future actions",
+          "online_planning": false,
+          "interpolation_or_generated_replacement_frames": false
+        },
+        "prediction_windows": [
+          {
+            "sequence_prefix_start_step": 0,
+            "available": true,
+            "window_start_step": 1,
+            "origin_step": 33,
+            "last_observed_step": 32,
+            "trajectory_observation_indices": [
+              1,
+              64
+            ],
+            "future_action_indices": [
+              32,
+              63
+            ],
+            "metadata_path": "prediction.json",
+            "video_path": "predicted-vs-actual.mp4",
+            "arrays_path": "prediction-report.npz"
+          }
+        ],
+        "prediction_index_path": "prediction-index.json"
+      },
+      "result_path": "episode-002/result.json",
+      "states": "episode-002/states.json",
+      "actual": "episode-002/actual.mp4",
+      "prediction": {
+        "sequence_prefix_start_step": 0,
+        "required_observations": 65,
+        "available_observations": 443,
+        "context_observations": 1,
+        "observed_warmup_steps": 32,
+        "future_steps": 32,
+        "decision_seconds": 0.04,
+        "trajectory_observation_indices": [
+          1,
+          64
+        ],
+        "first_predicted_observation_index": 33,
+        "first_future_action_index": 32,
+        "future_action_indices": [
+          32,
+          63
+        ],
+        "window_start_step": 1,
+        "origin_step": 33,
+        "last_observed_step": 32,
+        "recurrent_context": {
+          "source": "Saved actor posterior state",
+          "observation_history_indices": [
+            0,
+            0
+          ],
+          "description": "The saved recurrent state includes earlier episode observations through the context prefix. It is not reconstructed from this short video alone."
+        },
+        "available": true,
+        "source": "native Dreamer Agent.report openloop/image",
+        "future_seconds": 1.28,
+        "native_image_size": [
+          64,
+          64,
+          3
+        ],
+        "future_action_source": "Recorded actions from this same evaluation episode",
+        "prediction_error": {
+          "scale": "uint8 decoded pixels (0..255)",
+          "future_mae": 15.518994331359863,
+          "future_mse": 441.991943359375,
+          "by_horizon": [
+            {
+              "steps": 1,
+              "seconds": 0.04,
+              "mae": 13.743245124816895,
+              "mse": 383.104736328125
+            },
+            {
+              "steps": 5,
+              "seconds": 0.2,
+              "mae": 16.216064453125,
+              "mse": 469.8353576660156
+            },
+            {
+              "steps": 10,
+              "seconds": 0.4,
+              "mae": 14.130452156066895,
+              "mse": 382.819580078125
+            },
+            {
+              "steps": 20,
+              "seconds": 0.8,
+              "mae": 14.355631828308105,
+              "mse": 376.5887145996094
+            },
+            {
+              "steps": 32,
+              "seconds": 1.28,
+              "mae": 15.558512687683105,
+              "mse": 429.6156311035156
+            }
+          ]
+        },
+        "alignment": "action[t] drives image[t] to image[t+1]; native report shifts recorded actions once",
+        "conditioning": "Restore recorded recurrent context, observe warm-up images, then imagine using recorded future actions",
+        "online_planning": false,
+        "interpolation_or_generated_replacement_frames": false
+      },
+      "prediction_metadata": "episode-002/prediction.json",
+      "prediction_video": "episode-002/predicted-vs-actual.mp4",
+      "prediction_windows": [
+        {
+          "sequence_prefix_start_step": 0,
+          "available": true,
+          "window_start_step": 1,
+          "origin_step": 33,
+          "last_observed_step": 32,
+          "trajectory_observation_indices": [
+            1,
+            64
+          ],
+          "future_action_indices": [
+            32,
+            63
+          ],
+          "metadata_path": "episode-002/prediction.json",
+          "video_path": "episode-002/predicted-vs-actual.mp4",
+          "arrays_path": "episode-002/prediction-report.npz",
+          "metadata": {
+            "sequence_prefix_start_step": 0,
+            "required_observations": 65,
+            "available_observations": 443,
+            "context_observations": 1,
+            "observed_warmup_steps": 32,
+            "future_steps": 32,
+            "decision_seconds": 0.04,
+            "trajectory_observation_indices": [
+              1,
+              64
+            ],
+            "first_predicted_observation_index": 33,
+            "first_future_action_index": 32,
+            "future_action_indices": [
+              32,
+              63
+            ],
+            "window_start_step": 1,
+            "origin_step": 33,
+            "last_observed_step": 32,
+            "recurrent_context": {
+              "source": "Saved actor posterior state",
+              "observation_history_indices": [
+                0,
+                0
+              ],
+              "description": "The saved recurrent state includes earlier episode observations through the context prefix. It is not reconstructed from this short video alone."
+            },
+            "available": true,
+            "source": "native Dreamer Agent.report openloop/image",
+            "future_seconds": 1.28,
+            "native_image_size": [
+              64,
+              64,
+              3
+            ],
+            "future_action_source": "Recorded actions from this same evaluation episode",
+            "prediction_error": {
+              "scale": "uint8 decoded pixels (0..255)",
+              "future_mae": 15.518994331359863,
+              "future_mse": 441.991943359375,
+              "by_horizon": [
+                {
+                  "steps": 1,
+                  "seconds": 0.04,
+                  "mae": 13.743245124816895,
+                  "mse": 383.104736328125
+                },
+                {
+                  "steps": 5,
+                  "seconds": 0.2,
+                  "mae": 16.216064453125,
+                  "mse": 469.8353576660156
+                },
+                {
+                  "steps": 10,
+                  "seconds": 0.4,
+                  "mae": 14.130452156066895,
+                  "mse": 382.819580078125
+                },
+                {
+                  "steps": 20,
+                  "seconds": 0.8,
+                  "mae": 14.355631828308105,
+                  "mse": 376.5887145996094
+                },
+                {
+                  "steps": 32,
+                  "seconds": 1.28,
+                  "mae": 15.558512687683105,
+                  "mse": 429.6156311035156
+                }
+              ]
+            },
+            "alignment": "action[t] drives image[t] to image[t+1]; native report shifts recorded actions once",
+            "conditioning": "Restore recorded recurrent context, observe warm-up images, then imagine using recorded future actions",
+            "online_planning": false,
+            "interpolation_or_generated_replacement_frames": false
+          }
+        }
+      ]
+    }
+  ],
+  "files": {
+    "episode-000/actual.mp4": {
+      "bytes": 310903,
+      "sha256": "0ff9a41a63fa9c5acc81e8827b00ce4bf3c63a728690e33825b79841e573268b"
+    },
+    "episode-000/predicted-vs-actual.mp4": {
+      "bytes": 414842,
+      "sha256": "b1a26ad7d5f71db1c221019b02b11e729036e20dcb20801a7e90f8dc85b8834d"
+    },
+    "episode-000/prediction-index.json": {
+      "bytes": 542,
+      "sha256": "deed362ef820e79af79ba052cac042cc943f8fd3d0a29f664453717f77ae9092"
+    },
+    "episode-000/prediction-report.npz": {
+      "bytes": 6156126,
+      "sha256": "f81a197d544362057989ca183a39986b63f05cc867ded2e5d926345785076913"
+    },
+    "episode-000/prediction.json": {
+      "bytes": 2134,
+      "sha256": "3102d343a5762a7a0af668af909b241ba925219652076f49f4304362ef4f89b2"
+    },
+    "episode-000/result.json": {
+      "bytes": 4474,
+      "sha256": "02d20b55effc06519fa42cef0f8ba402b366686c72adaa2889750551cf93a615"
+    },
+    "episode-000/spectator.json": {
+      "bytes": 5471,
+      "sha256": "90bf865532fe995026023af6df3a175a65ced107572c5610b672575bccfaacad"
+    },
+    "episode-000/spectator.mp4": {
+      "bytes": 2781979,
+      "sha256": "0f7a534910939af314ccf9b9659d725f159951e498bd3870f070ecf0a2818cc3"
+    },
+    "episode-000/states.json": {
+      "bytes": 1523760,
+      "sha256": "f30d9accec2217572004f126efb5154b6840d1d86b0d92d3e62ed87abba71411"
+    },
+    "episode-001/actual.mp4": {
+      "bytes": 414402,
+      "sha256": "59a6b3c7a60c7442f6324e4febb8313e972b242d4711ab02b97d8b87af8f245c"
+    },
+    "episode-001/predicted-vs-actual.mp4": {
+      "bytes": 416597,
+      "sha256": "06f3c27e85f4cc31f8dec0e70f87981184b45e100d89745f10afa0120e3b7d9f"
+    },
+    "episode-001/prediction-index.json": {
+      "bytes": 542,
+      "sha256": "deed362ef820e79af79ba052cac042cc943f8fd3d0a29f664453717f77ae9092"
+    },
+    "episode-001/prediction-report.npz": {
+      "bytes": 6138954,
+      "sha256": "24ed47453fe29b1151c99514537406c6bb33e9380b062cc0b4d03a80f76fde8e"
+    },
+    "episode-001/prediction.json": {
+      "bytes": 2141,
+      "sha256": "9e4bb52c9b2423ea952dfa60c639725fd717be2397da16194ee2fc572872c499"
+    },
+    "episode-001/result.json": {
+      "bytes": 4508,
+      "sha256": "33c4b23d2e5367b8138ea6dc50072e28de01a022c94d38cdb3b92b72367e80a1"
+    },
+    "episode-001/states.json": {
+      "bytes": 2063046,
+      "sha256": "5f052c304c3dee3fc0a52b02e235854b5cbb4d418922ca5b124f651a3513bb0e"
+    },
+    "episode-002/actual.mp4": {
+      "bytes": 172174,
+      "sha256": "2f8475bff3bd935a5147e743880606e9297ef04fff4520ecad74187e422d51ef"
+    },
+    "episode-002/predicted-vs-actual.mp4": {
+      "bytes": 417823,
+      "sha256": "28aba74e5d234911aae4b9483d6d96db6f9acb5ede433d660abdf9cff83a8ab1"
+    },
+    "episode-002/prediction-index.json": {
+      "bytes": 542,
+      "sha256": "deed362ef820e79af79ba052cac042cc943f8fd3d0a29f664453717f77ae9092"
+    },
+    "episode-002/prediction-report.npz": {
+      "bytes": 6155005,
+      "sha256": "f9d13ab2496d4beae01deeb476d9c2c3bb9436f34f5e5465ab9016134c262ec2"
+    },
+    "episode-002/prediction.json": {
+      "bytes": 2141,
+      "sha256": "5d61b65f983f4b5cfc90a7ea6ecf09078b7180e9dde4618896a1c61907f4da94"
+    },
+    "episode-002/result.json": {
+      "bytes": 4489,
+      "sha256": "f1c166d4f8c0a41fe3bf12ca10cd22796868c8b0f0c8259b15f59bdac4f06aaf"
+    },
+    "episode-002/states.json": {
+      "bytes": 795744,
+      "sha256": "20b01f7b99ede694d009c38b7d48cf17de94f92bfe04084e6c8c86492e4cf47b"
+    },
+    "evaluation.json": {
+      "bytes": 17491,
+      "sha256": "ca18aa80d87e945511bafefdecfa4820aab691ffd48f5cc023bbb47da2857db9"
+    },
+    "index.html": {
+      "bytes": 9607,
+      "sha256": "38e0e4927c649b697d376aed655b2a6b5384529392f77c95f5accbe88d685ae5"
+    }
+  }
+}

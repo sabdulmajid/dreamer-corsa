@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "decision_seconds": 0.04,
+  "requested_start_steps": [
+    0
+  ],
+  "windows": [
+    {
+      "sequence_prefix_start_step": 0,
+      "available": true,
+      "window_start_step": 1,
+      "origin_step": 33,
+      "last_observed_step": 32,
+      "trajectory_observation_indices": [
+        1,
+        64
+      ],
+      "future_action_indices": [
+        32,
+        63
+      ],
+      "metadata_path": "prediction.json",
+      "video_path": "predicted-vs-actual.mp4",
+      "arrays_path": "prediction-report.npz"
+    }
+  ]
+}

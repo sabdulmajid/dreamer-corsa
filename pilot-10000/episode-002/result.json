@@ -1,0 +1,158 @@
+{
+  "episode": 2,
+  "seed": 200000,
+  "environment_seed": 200000,
+  "policy_seed": 0,
+  "policy_action_counter_start": 2000000,
+  "policy_action_counter_end": 2000443,
+  "track_id": "oval_train_001",
+  "steps": 442,
+  "return": 3.757718715187366,
+  "lap_count": 0,
+  "valid_lap": false,
+  "simulation_time_s": 17.68,
+  "terminated": true,
+  "final_info": {
+    "environment_version": 1,
+    "track_id": "oval_train_001",
+    "track_split": "train",
+    "seed": 200000,
+    "initial_speed_mps": 5,
+    "random_start": false,
+    "max_steps": 3000,
+    "track_glb_path": "oval_train_001/track.glb",
+    "track_glb_url": "/assets/tracks/oval_train_001/track.glb",
+    "track_length_m": 494.32,
+    "source_hash": "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+    "mode": "agent",
+    "controller_kind": "external_agent",
+    "vehicle": "liana",
+    "assist_preset": "semi_pro",
+    "auto_gearbox": true,
+    "auto_clutch": true,
+    "action_dt": 0.04,
+    "physics_dt": 0.002,
+    "action_clipped": false,
+    "valid_progress_m": 13.75771869955696,
+    "route_progress_m": 13.75771869955696,
+    "lap_count": 0,
+    "lap_valid": false,
+    "completed_checkpoints": 0,
+    "off_track_time_s": 0.43800000000000033,
+    "wall_contact_time_s": 0,
+    "termination_reason": "off_track",
+    "off_track": false,
+    "lateral_offset_m": -6.204072091239516,
+    "track_s_m": 13.871179161051202,
+    "observed_controls": [
+      -0.37305885553359985,
+      1
+    ],
+    "backend": "sim",
+    "adapter_time_limit": false
+  },
+  "policy_latency_ms_median": 4.596294951625168,
+  "policy_latency_ms_p95": 6.037033488973975,
+  "fixed_start": true,
+  "predictions": {
+    "sequence_prefix_start_step": 0,
+    "required_observations": 65,
+    "available_observations": 443,
+    "context_observations": 1,
+    "observed_warmup_steps": 32,
+    "future_steps": 32,
+    "decision_seconds": 0.04,
+    "trajectory_observation_indices": [
+      1,
+      64
+    ],
+    "first_predicted_observation_index": 33,
+    "first_future_action_index": 32,
+    "future_action_indices": [
+      32,
+      63
+    ],
+    "window_start_step": 1,
+    "origin_step": 33,
+    "last_observed_step": 32,
+    "recurrent_context": {
+      "source": "Saved actor posterior state",
+      "observation_history_indices": [
+        0,
+        0
+      ],
+      "description": "The saved recurrent state includes earlier episode observations through the context prefix. It is not reconstructed from this short video alone."
+    },
+    "available": true,
+    "source": "native Dreamer Agent.report openloop/image",
+    "future_seconds": 1.28,
+    "native_image_size": [
+      64,
+      64,
+      3
+    ],
+    "future_action_source": "Recorded actions from this same evaluation episode",
+    "prediction_error": {
+      "scale": "uint8 decoded pixels (0..255)",
+      "future_mae": 15.518994331359863,
+      "future_mse": 441.991943359375,
+      "by_horizon": [
+        {
+          "steps": 1,
+          "seconds": 0.04,
+          "mae": 13.743245124816895,
+          "mse": 383.104736328125
+        },
+        {
+          "steps": 5,
+          "seconds": 0.2,
+          "mae": 16.216064453125,
+          "mse": 469.8353576660156
+        },
+        {
+          "steps": 10,
+          "seconds": 0.4,
+          "mae": 14.130452156066895,
+          "mse": 382.819580078125
+        },
+        {
+          "steps": 20,
+          "seconds": 0.8,
+          "mae": 14.355631828308105,
+          "mse": 376.5887145996094
+        },
+        {
+          "steps": 32,
+          "seconds": 1.28,
+          "mae": 15.558512687683105,
+          "mse": 429.6156311035156
+        }
+      ]
+    },
+    "alignment": "action[t] drives image[t] to image[t+1]; native report shifts recorded actions once",
+    "conditioning": "Restore recorded recurrent context, observe warm-up images, then imagine using recorded future actions",
+    "online_planning": false,
+    "interpolation_or_generated_replacement_frames": false
+  },
+  "prediction_windows": [
+    {
+      "sequence_prefix_start_step": 0,
+      "available": true,
+      "window_start_step": 1,
+      "origin_step": 33,
+      "last_observed_step": 32,
+      "trajectory_observation_indices": [
+        1,
+        64
+      ],
+      "future_action_indices": [
+        32,
+        63
+      ],
+      "metadata_path": "prediction.json",
+      "video_path": "predicted-vs-actual.mp4",
+      "arrays_path": "prediction-report.npz"
+    }
+  ],
+  "prediction_index_path": "prediction-index.json"
+}

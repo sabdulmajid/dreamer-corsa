@@ -1,0 +1,70 @@
+{
+  "kind": "native_dreamer_10000_step_pilot",
+  "source_commit": "0df127b4806cb0b0ad2e7c88998db274b6013c3e",
+  "training": {
+    "steps": 10000,
+    "updates": 589,
+    "wall_seconds": 246.70411681593396,
+    "environment_steps_per_second": 40.53438641018303,
+    "model": "size1m",
+    "backend": "sim"
+  },
+  "steady_environment_steps_per_second": 59.647699162879384,
+  "steady_measurement_steps": [
+    1024,
+    9984
+  ],
+  "paired_evaluation": {
+    "baseline-evaluation": {
+      "checkpoint_sha256": "79f630811165c4e09a5aac6d6dfe9e10d1eefa0438f7f90ca1e497b632cb47ea",
+      "training_updates": 0,
+      "lap_successes": 0,
+      "episodes": 3,
+      "progress_m": [
+        25.997898907723595,
+        8.29803757046784,
+        13.117438330535435
+      ],
+      "termination_reasons": [
+        "time_limit",
+        "stalled",
+        "stalled"
+      ],
+      "policy_latency_ms_p95": [
+        5.833700555376707,
+        5.888219398912042,
+        5.830937996506691
+      ]
+    },
+    "evaluation": {
+      "checkpoint_sha256": "2e77bf97b58f6fc18decb7a63a2c8f770e355719e69588c0dc7fe1c121680a6e",
+      "training_updates": 589,
+      "lap_successes": 0,
+      "episodes": 3,
+      "progress_m": [
+        18.614154108258106,
+        17.532729813851063,
+        13.75771869955696
+      ],
+      "termination_reasons": [
+        "off_track",
+        "off_track",
+        "off_track"
+      ],
+      "policy_latency_ms_p95": [
+        5.963170900940894,
+        5.71702653542161,
+        6.037033488973975
+      ]
+    }
+  },
+  "sampled_peak_gpu_memory_mib": 884,
+  "gpu_memory_sampling_interval_seconds": 2,
+  "driving_success_claim": false,
+  "decision": "Resume the same checkpoint and replay to 50,000 total steps after correcting correlated reset seeds. Keep the model, batch, and training ratio fixed. Record the reset correction as a new source-history segment.",
+  "limitations": [
+    "Training reset seeds were correlated: adjacent seeds changed initial track position by only about 0.19 m. The next stage will mix reset seeds and test broad, repeatable track coverage.",
+    "The paired fixed-start evaluation remains valid preliminary failure evidence. Neither checkpoint completed a valid lap.",
+    "The 589 optimizer updates are below the 1,000-step optimizer warm-up. This run does not establish driving improvement."
+  ]
+}

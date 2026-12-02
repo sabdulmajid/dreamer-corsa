@@ -1,0 +1,80 @@
+{
+  "sequence_prefix_start_step": 0,
+  "required_observations": 65,
+  "available_observations": 1147,
+  "context_observations": 1,
+  "observed_warmup_steps": 32,
+  "future_steps": 32,
+  "decision_seconds": 0.04,
+  "trajectory_observation_indices": [
+    1,
+    64
+  ],
+  "first_predicted_observation_index": 33,
+  "first_future_action_index": 32,
+  "future_action_indices": [
+    32,
+    63
+  ],
+  "window_start_step": 1,
+  "origin_step": 33,
+  "last_observed_step": 32,
+  "recurrent_context": {
+    "source": "Saved actor posterior state",
+    "observation_history_indices": [
+      0,
+      0
+    ],
+    "description": "The saved recurrent state includes earlier episode observations through the context prefix. It is not reconstructed from this short video alone."
+  },
+  "available": true,
+  "source": "native Dreamer Agent.report openloop/image",
+  "future_seconds": 1.28,
+  "native_image_size": [
+    64,
+    64,
+    3
+  ],
+  "future_action_source": "Recorded actions from this same evaluation episode",
+  "prediction_error": {
+    "scale": "uint8 decoded pixels (0..255)",
+    "future_mae": 15.555302619934082,
+    "future_mse": 432.4540100097656,
+    "by_horizon": [
+      {
+        "steps": 1,
+        "seconds": 0.04,
+        "mae": 13.995930671691895,
+        "mse": 370.5133361816406
+      },
+      {
+        "steps": 5,
+        "seconds": 0.2,
+        "mae": 14.06982421875,
+        "mse": 371.2472229003906
+      },
+      {
+        "steps": 10,
+        "seconds": 0.4,
+        "mae": 14.847086906433105,
+        "mse": 381.884033203125
+      },
+      {
+        "steps": 20,
+        "seconds": 0.8,
+        "mae": 16.41495704650879,
+        "mse": 470.496826171875
+      },
+      {
+        "steps": 32,
+        "seconds": 1.28,
+        "mae": 15.605061531066895,
+        "mse": 445.8421936035156
+      }
+    ]
+  },
+  "alignment": "action[t] drives image[t] to image[t+1]; native report shifts recorded actions once",
+  "conditioning": "Restore recorded recurrent context, observe warm-up images, then imagine using recorded future actions",
+  "online_planning": false,
+  "interpolation_or_generated_replacement_frames": false
+}
