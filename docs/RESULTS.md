@@ -38,7 +38,14 @@ The portable checkpoint contains model state, configuration, source history, and
 
 ## Final test protocol
 
-Before any final test outcome, checkpoint `29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445` was frozen. Mean actions were selected as primary from validation; sampled actions are secondary. Each readout gets three fixed-start episodes on `rect_test_1001`, with seeds 0, 100000, and 200000, a 5 m/s rolling start, and a 3,000-action limit. There is no training, test-based tuning, or selection of retries. All six outcomes will be retained.
+Before any final test outcome, checkpoint `29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445` was frozen. Mean actions were selected as primary from validation; sampled actions are secondary. Each readout received three fixed-start episodes on `rect_test_1001`, with seeds 0, 100000, and 200000, a 5 m/s rolling start, and a 3,000-action limit. There was no training, test-based tuning, or selection of retries. All six outcomes are retained in the [final test record](../evidence/release-v1/final-test-rectangle.json).
+
+| Final rectangle readout | Valid laps | Outcome |
+| --- | --- | --- |
+| Mean, primary | 3/3 | 81.00, 81.52, 81.16 s; all 16 checkpoints |
+| Sampled, secondary | 0/3 | All timed out at 120 s; 598.50, 616.02, 593.15 m progress |
+
+All six attempts had zero recorded off-track time and wall contact. The sampled policy was too slow to finish within the fixed horizon. These failures remain failures; the horizon was not extended. Independent review checked 15,092 executed controls, 15,098 video frames, and all 30 final-test prediction windows. The source learner's 280 files remained unchanged.
 
 The validation oval was used during development and is not a final unbiased test. All tracks are flat, dry, simple left-turn circuits with the same visual style. Results do not establish transfer to public-road driving, weather, traffic, right turns, other vehicles, or real cars.
 
@@ -48,9 +55,11 @@ Each prediction window first observes 32 frames, then predicts 32 future frames 
 
 On the twelve successful oval runs, all 48 windows had worse mean absolute pixel error than repeating the last observed image. Mean errors were 3.923 for Dreamer and 0.837 for persistence on a 0–255 pixel scale. These simple scenes and short windows make persistence strong. The videos are useful model diagnostics, not a demonstrated forecasting advantage. The deployed actor does not perform an online search over rendered futures.
 
+The final rectangle test had the same limitation: none of its 30 windows beat persistence on mean absolute pixel error. Mean errors across those windows were 3.958 for Dreamer and 0.972 for persistence.
+
 ## Reproduce a drive
 
-Use the setup in [the learner guide](../python/README.md), including Git submodules, the locked Python environment, npm dependencies, Chrome/Chromium, and the renderer build. Download the release checkpoint, then extract it into `runs/` without changing its internal files. The archive's packaging manifest specifies its directory and SHA256 hashes. Point `--checkpoint` at its `ckpt` directory:
+Use the setup in [the learner guide](../python/README.md), including Git submodules, the locked Python environment, npm dependencies, Chrome/Chromium, and the renderer build. Download the [release checkpoint](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.1.0/checkpoint-recovery-bc-2000.tar.gz), then extract it into `runs/` without changing its internal files. The archive's packaging manifest specifies its directory and SHA256 hashes. Point `--checkpoint` at its `ckpt` directory:
 
 ```sh
 PYTHONPATH=python python -m corsa_learning.evaluate \
@@ -72,3 +81,9 @@ Training and remote evaluation ran through WATcloud SLURM on an RTX 3090. Later 
 Before the final rectangle test, conservative aggregate GPU allocation was 1.0533 hours, including failed setup jobs. This is allocated elapsed time, not a claim about full-GPU utilization. Engineering and review time were longer.
 
 Independent review checked all twelve successful oval laps, 23,256 executed-action/state pairs, continuous video timing, 48 prediction windows, checkpoint bytes, and recovery masks. The project also passed a fresh public-checkout integration test. Exact records and limits accompany the release artifacts.
+
+## What this enables next
+
+This result provides a working experiment, not proof that a world model is necessary for this driving task. A useful next comparison would train a direct image-based BC policy and a Dreamer-feature BC policy on the same reference/recovery data. Use the same control interface, compute accounting, multiple training seeds, and track families excluded from selection. Measure full-lap success and recovery after controlled errors. This separates the value of learned recurrent features from the value of demonstration coverage.
+
+Prediction research needs more demanding data than these short, visually simple windows. Add turns, appearance changes, and longer prediction horizons. Keep persistence and simple motion baselines. Evaluate action-conditioned predictions separately from driving success; the present results show why those two scores must not be combined into one claim.

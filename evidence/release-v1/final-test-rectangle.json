@@ -1,0 +1,395 @@
+{
+  "kind": "frozen_held_out_rectangle_evaluation",
+  "status": "complete",
+  "source": {
+    "schema_version": 1,
+    "project_commit": "bd73e735be68641595812622ac2006457ea3dab8",
+    "project_has_uncommitted_changes": false,
+    "simulator_commit": "db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580",
+    "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c"
+  },
+  "protocol": {
+    "primary_readout": "mean",
+    "secondary_readout": "sample",
+    "selection_source": "Earlier train/validation evaluations; selected before test outcomes",
+    "track_id": "rect_test_1001",
+    "track_split": "test",
+    "track_manifest_sha256": "64677255cd07de51f44cc6129ba04ef774687e8e9e5f809b55d95bf1160d3e64",
+    "checkpoint_sha256": "29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445",
+    "native_updates": 4089,
+    "behavior_cloning_updates": 2000,
+    "episodes_per_readout": 3,
+    "environment_seeds": [
+      0,
+      100000,
+      200000
+    ],
+    "policy_seed": 0,
+    "policy_action_counter_starts": [
+      0,
+      1000000,
+      2000000
+    ],
+    "max_episode_steps": 3000,
+    "initial_speed_mps": 5.0,
+    "policy_hz": 25,
+    "prediction_start_steps": [
+      0,
+      200,
+      400,
+      600,
+      1000
+    ],
+    "training_enabled": false,
+    "tuning_enabled": false,
+    "retry_policy": "One attempt per planned episode; no outcome-selected retries"
+  },
+  "protocol_sha256": "b9cc32ec38ce2148625c053590add93aa3a5389489d3119a699405e1f37ab1f8",
+  "started_utc": "2026-12-02T17:00:05Z",
+  "completed_utc": "2026-12-02T17:10:13Z",
+  "allocation_elapsed_seconds": 610,
+  "allocation_cap_seconds": 1200,
+  "source_preservation": {
+    "checkpoint_sha256": "29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445",
+    "original_learner_files_verified": 280,
+    "after_mean_evaluation": true,
+    "after_sample_evaluation": true,
+    "training_updates_unchanged": 4089,
+    "behavior_cloning_updates_unchanged": 2000
+  },
+  "evaluations": {
+    "mean": {
+      "role": "primary",
+      "checkpoint_sha256": "29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445",
+      "evaluation_sha256": "a6e1ef343edf78705fc0f873d002ba3941d22968b469ba9618b8707c463f0460",
+      "lap_successes": 3,
+      "episodes": 3,
+      "lap_success_rate": 1.0,
+      "lap_success_wilson_95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "attempts": [
+        {
+          "episode": 0,
+          "environment_seed": 0,
+          "policy_seed": 0,
+          "policy_action_counter_start": 0,
+          "valid_lap": true,
+          "steps": 2025,
+          "simulation_time_s": 81,
+          "progress_m": 618.035661124865,
+          "track_length_m": 617.74,
+          "completed_checkpoints": 16,
+          "off_track_time_s": 0,
+          "wall_contact_time_s": 0,
+          "termination_reason": "lap_complete",
+          "prediction_windows_available": 5,
+          "artifacts": {
+            "actual.mp4": {
+              "relative_path": "mean-test-evaluation/episode-000/actual.mp4",
+              "bytes": 724164,
+              "sha256": "375ae933df46d1fe11cddb6fab80385016198dce0a451d83ec623124f6335b22"
+            },
+            "trajectory.npz": {
+              "relative_path": "mean-test-evaluation/episode-000/trajectory.npz",
+              "bytes": 2629228,
+              "sha256": "16f9a96cbcabfe3b6ac275aa92da53d88102dda37bfd9da56cb238676ed2688e"
+            },
+            "states.json": {
+              "relative_path": "mean-test-evaluation/episode-000/states.json",
+              "bytes": 3819478,
+              "sha256": "4deebdbacfc778d915fd997d2cad04ca5841b4061052ec91ffea5d89b2467bcb"
+            },
+            "result.json": {
+              "relative_path": "mean-test-evaluation/episode-000/result.json",
+              "bytes": 7994,
+              "sha256": "e9f4f1791e14f0599f0208dbda6b8f9745b3007c6b3840f44a3a24b75c487184"
+            },
+            "prediction-index.json": {
+              "relative_path": "mean-test-evaluation/episode-000/prediction-index.json",
+              "bytes": 2663,
+              "sha256": "53d4b45af404d8ddab7c2c2072872f6b9845beb4a405722abf3a7d945bffde2b"
+            }
+          }
+        },
+        {
+          "episode": 1,
+          "environment_seed": 100000,
+          "policy_seed": 0,
+          "policy_action_counter_start": 1000000,
+          "valid_lap": true,
+          "steps": 2038,
+          "simulation_time_s": 81.52,
+          "progress_m": 617.870718424019,
+          "track_length_m": 617.74,
+          "completed_checkpoints": 16,
+          "off_track_time_s": 0,
+          "wall_contact_time_s": 0,
+          "termination_reason": "lap_complete",
+          "prediction_windows_available": 5,
+          "artifacts": {
+            "actual.mp4": {
+              "relative_path": "mean-test-evaluation/episode-001/actual.mp4",
+              "bytes": 722406,
+              "sha256": "e6a6fcd13fb94d9dd67668b539c677f7c178b1327627aa4ca3eb560dc5dd7d67"
+            },
+            "trajectory.npz": {
+              "relative_path": "mean-test-evaluation/episode-001/trajectory.npz",
+              "bytes": 2634008,
+              "sha256": "200d472bad8b52edae4678c371c69ce1e48fd38da58d01048d7baac5e680cfff"
+            },
+            "states.json": {
+              "relative_path": "mean-test-evaluation/episode-001/states.json",
+              "bytes": 3865764,
+              "sha256": "04c008bff83fd78745033eb7bc6a62070dca5e3110b21b3ea18b776f16ea501b"
+            },
+            "result.json": {
+              "relative_path": "mean-test-evaluation/episode-001/result.json",
+              "bytes": 8031,
+              "sha256": "c96c4c61062c96b6a46263e878150d0aa47693e954156cc39581228f57fce173"
+            },
+            "prediction-index.json": {
+              "relative_path": "mean-test-evaluation/episode-001/prediction-index.json",
+              "bytes": 2663,
+              "sha256": "53d4b45af404d8ddab7c2c2072872f6b9845beb4a405722abf3a7d945bffde2b"
+            }
+          }
+        },
+        {
+          "episode": 2,
+          "environment_seed": 200000,
+          "policy_seed": 0,
+          "policy_action_counter_start": 2000000,
+          "valid_lap": true,
+          "steps": 2029,
+          "simulation_time_s": 81.16,
+          "progress_m": 617.9254875083378,
+          "track_length_m": 617.74,
+          "completed_checkpoints": 16,
+          "off_track_time_s": 0,
+          "wall_contact_time_s": 0,
+          "termination_reason": "lap_complete",
+          "prediction_windows_available": 5,
+          "artifacts": {
+            "actual.mp4": {
+              "relative_path": "mean-test-evaluation/episode-002/actual.mp4",
+              "bytes": 718558,
+              "sha256": "8e11853aab0cd2e49909fe4b2b1bbb7d695b21a1f87497cda2cfe963b8cacafd"
+            },
+            "trajectory.npz": {
+              "relative_path": "mean-test-evaluation/episode-002/trajectory.npz",
+              "bytes": 2622657,
+              "sha256": "d78082e2a40aabe689dcd02e8889fcb17e9dafaae8294aadf5696b7834da2ea9"
+            },
+            "states.json": {
+              "relative_path": "mean-test-evaluation/episode-002/states.json",
+              "bytes": 3848331,
+              "sha256": "01b11bd5544184f670ce0eca7436d1c26d349df77773230bfa95d2881c2bcc58"
+            },
+            "result.json": {
+              "relative_path": "mean-test-evaluation/episode-002/result.json",
+              "bytes": 8018,
+              "sha256": "bb4d0aa1f3fd3c1f884ef04594d727a924c9609f57e3e0013a8b0e74cae2572b"
+            },
+            "prediction-index.json": {
+              "relative_path": "mean-test-evaluation/episode-002/prediction-index.json",
+              "bytes": 2663,
+              "sha256": "53d4b45af404d8ddab7c2c2072872f6b9845beb4a405722abf3a7d945bffde2b"
+            }
+          }
+        }
+      ],
+      "prediction_diagnostics": {
+        "windows": 15,
+        "model_mae_mean": 3.9011483351389566,
+        "persistence_mae_mean": 0.7206171651681265,
+        "model_beats_persistence_windows": 0
+      }
+    },
+    "sample": {
+      "role": "secondary",
+      "checkpoint_sha256": "29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445",
+      "evaluation_sha256": "a77233aafaf81f55b4a18fdec4fab4778bbdeff319dd164796969b7d8ff78e0c",
+      "lap_successes": 0,
+      "episodes": 3,
+      "lap_success_rate": 0.0,
+      "lap_success_wilson_95": [
+        0.0,
+        0.5615060804490177
+      ],
+      "attempts": [
+        {
+          "episode": 0,
+          "environment_seed": 0,
+          "policy_seed": 0,
+          "policy_action_counter_start": 0,
+          "valid_lap": false,
+          "steps": 3000,
+          "simulation_time_s": 120,
+          "progress_m": 598.4997857249784,
+          "track_length_m": 617.74,
+          "completed_checkpoints": 15,
+          "off_track_time_s": 0,
+          "wall_contact_time_s": 0,
+          "termination_reason": "time_limit",
+          "prediction_windows_available": 5,
+          "artifacts": {
+            "actual.mp4": {
+              "relative_path": "sample-test-evaluation/episode-000/actual.mp4",
+              "bytes": 1202616,
+              "sha256": "a4e8be18abcce841f1726c5bda861a56ec05706f573c96fa7778d8bbbe540173"
+            },
+            "trajectory.npz": {
+              "relative_path": "sample-test-evaluation/episode-000/trajectory.npz",
+              "bytes": 3978777,
+              "sha256": "658ffaf795eb4b6c1d5b9cdd05be165b9f4c2a417605356f0432dd5b07637b16"
+            },
+            "states.json": {
+              "relative_path": "sample-test-evaluation/episode-000/states.json",
+              "bytes": 5737282,
+              "sha256": "05dec3ea2f378ed05af0cbedf6251067785c83633ef12c9f2dd0ca99b5c82cca"
+            },
+            "result.json": {
+              "relative_path": "sample-test-evaluation/episode-000/result.json",
+              "bytes": 8019,
+              "sha256": "aab8e2aab1e4e6297c80b316698ec2017acc43b168bec25d6060cc2d41435b5c"
+            },
+            "prediction-index.json": {
+              "relative_path": "sample-test-evaluation/episode-000/prediction-index.json",
+              "bytes": 2663,
+              "sha256": "53d4b45af404d8ddab7c2c2072872f6b9845beb4a405722abf3a7d945bffde2b"
+            }
+          }
+        },
+        {
+          "episode": 1,
+          "environment_seed": 100000,
+          "policy_seed": 0,
+          "policy_action_counter_start": 1000000,
+          "valid_lap": false,
+          "steps": 3000,
+          "simulation_time_s": 120,
+          "progress_m": 616.0178002939558,
+          "track_length_m": 617.74,
+          "completed_checkpoints": 15,
+          "off_track_time_s": 0,
+          "wall_contact_time_s": 0,
+          "termination_reason": "time_limit",
+          "prediction_windows_available": 5,
+          "artifacts": {
+            "actual.mp4": {
+              "relative_path": "sample-test-evaluation/episode-001/actual.mp4",
+              "bytes": 1208407,
+              "sha256": "d3094a4dc56d92178e90896fddd0d6a6bcd1e0dfa1d2c7d843847b6d4d691d81"
+            },
+            "trajectory.npz": {
+              "relative_path": "sample-test-evaluation/episode-001/trajectory.npz",
+              "bytes": 3985852,
+              "sha256": "7905861b15598b4d8bed01fb2472b00cdaf8f392790d838566ed634afff66f12"
+            },
+            "states.json": {
+              "relative_path": "sample-test-evaluation/episode-001/states.json",
+              "bytes": 5767069,
+              "sha256": "272c9c5f1345de03d96be69dc994c804735a3d7f99ea0b2fcb651b57fec6c024"
+            },
+            "result.json": {
+              "relative_path": "sample-test-evaluation/episode-001/result.json",
+              "bytes": 8045,
+              "sha256": "53ec74a6f20b18700282eb9a510fde79ffe7d16489412683f6a4a3d2d0a71bb7"
+            },
+            "prediction-index.json": {
+              "relative_path": "sample-test-evaluation/episode-001/prediction-index.json",
+              "bytes": 2663,
+              "sha256": "53d4b45af404d8ddab7c2c2072872f6b9845beb4a405722abf3a7d945bffde2b"
+            }
+          }
+        },
+        {
+          "episode": 2,
+          "environment_seed": 200000,
+          "policy_seed": 0,
+          "policy_action_counter_start": 2000000,
+          "valid_lap": false,
+          "steps": 3000,
+          "simulation_time_s": 120,
+          "progress_m": 593.1503731147102,
+          "track_length_m": 617.74,
+          "completed_checkpoints": 15,
+          "off_track_time_s": 0,
+          "wall_contact_time_s": 0,
+          "termination_reason": "time_limit",
+          "prediction_windows_available": 5,
+          "artifacts": {
+            "actual.mp4": {
+              "relative_path": "sample-test-evaluation/episode-002/actual.mp4",
+              "bytes": 1198597,
+              "sha256": "ff2bafc9b0a618f5e0dd7ea7268a50edcbb54be60afef21161fb479bb0876bae"
+            },
+            "trajectory.npz": {
+              "relative_path": "sample-test-evaluation/episode-002/trajectory.npz",
+              "bytes": 3972507,
+              "sha256": "f0e5f8664bfb653dbbf48ab242739381e1edb0022302d7ada14aa0c0648bb3c7"
+            },
+            "states.json": {
+              "relative_path": "sample-test-evaluation/episode-002/states.json",
+              "bytes": 5768071,
+              "sha256": "b826ee1b3e67bdb6a57429ee26534e228311cc287523ae59388e512d9d6efe90"
+            },
+            "result.json": {
+              "relative_path": "sample-test-evaluation/episode-002/result.json",
+              "bytes": 8016,
+              "sha256": "a67cf0bf6a9e92dc2d61ec13408bf51ed865b450754cba71b9357d05502f446b"
+            },
+            "prediction-index.json": {
+              "relative_path": "sample-test-evaluation/episode-002/prediction-index.json",
+              "bytes": 2663,
+              "sha256": "53d4b45af404d8ddab7c2c2072872f6b9845beb4a405722abf3a7d945bffde2b"
+            }
+          }
+        }
+      ],
+      "prediction_diagnostics": {
+        "windows": 15,
+        "model_mae_mean": 4.01402161916097,
+        "persistence_mae_mean": 1.2224921425183615,
+        "model_beats_persistence_windows": 0
+      }
+    }
+  },
+  "attempts_preserved": 6,
+  "training_enabled": false,
+  "test_tuning_enabled": false,
+  "outcome_selected_retries": 0,
+  "primary_result": "Mean actions completed 3 of 3 strict valid laps.",
+  "secondary_result": "Sampled actions completed 0 of 3 laps within the fixed 120-second horizon; all three timeouts are retained.",
+  "scope": "One previously unused 617.74 m synthetic rounded-rectangle test track, three fixed-start episodes per readout, initial speed 5 m/s.",
+  "gpu": {
+    "device_type": "NVIDIA GeForce RTX 3090",
+    "reserved_memory_mib": 6144,
+    "jax_allocator_fraction": 0.18,
+    "hardware_browser_and_device_assignment_verified": true
+  },
+  "conservative_aggregate_gpu_hours_used": 1.2227777777777777,
+  "no_additional_jobs": true,
+  "prediction_diagnostics": {
+    "available_windows": 30,
+    "future_steps": 32,
+    "future_seconds": 1.28,
+    "scale": "Mean absolute pixel error on decoded uint8 images (0..255)",
+    "model_mae_mean": 3.9575849771499634,
+    "persistence_mae_mean": 0.9715546538432439,
+    "model_beats_persistence_windows": 0,
+    "persistence_definition": "Repeat the last observed actual frame for every future step",
+    "interpretation": "Genuine action-conditioned model outputs; no forecast advantage is established by these measurements.",
+    "online_planning": false
+  },
+  "evaluation_checkpoint_archive": {
+    "file": "checkpoint-recovery-bc-2000.tar.gz",
+    "bytes": 8198589,
+    "sha256": "974ffbb6e72809bc7f3ac7a6c29b2a6196ab8c98c108c160249706a30091a00a",
+    "agent_checkpoint_sha256": "29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445",
+    "agent_bytes_preserved": true,
+    "contains_replay": false
+  }
+}

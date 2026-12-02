@@ -1,0 +1,36 @@
+{
+  "primary_readout": "mean",
+  "secondary_readout": "sample",
+  "selection_source": "Earlier train/validation evaluations; selected before test outcomes",
+  "track_id": "rect_test_1001",
+  "track_split": "test",
+  "track_manifest_sha256": "64677255cd07de51f44cc6129ba04ef774687e8e9e5f809b55d95bf1160d3e64",
+  "checkpoint_sha256": "29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445",
+  "native_updates": 4089,
+  "behavior_cloning_updates": 2000,
+  "episodes_per_readout": 3,
+  "environment_seeds": [
+    0,
+    100000,
+    200000
+  ],
+  "policy_seed": 0,
+  "policy_action_counter_starts": [
+    0,
+    1000000,
+    2000000
+  ],
+  "max_episode_steps": 3000,
+  "initial_speed_mps": 5.0,
+  "policy_hz": 25,
+  "prediction_start_steps": [
+    0,
+    200,
+    400,
+    600,
+    1000
+  ],
+  "training_enabled": false,
+  "tuning_enabled": false,
+  "retry_policy": "One attempt per planned episode; no outcome-selected retries"
+}

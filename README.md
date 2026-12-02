@@ -4,18 +4,20 @@ A camera-based driver built on LibreCorsa and DreamerV3, with reproducible track
 
 The driver learns a recurrent world model from simulated driving. Its actor then learns reference and recovery actions through behavior cloning (BC). At evaluation, it receives a front-camera image, speed, and yaw rate. It receives no map, racing line, or reference-controller input.
 
-**Measured result: 12/12 valid learned laps on the training and validation ovals.** The final checkpoint has 4,089 native Dreamer updates and 2,000 actor-only BC updates. This is a demonstration-assisted driver, not a pure reinforcement-learning result.
+**Measured result: 3/3 valid laps on an unseen test track with the preselected mean-action policy.** Test laps took **81.00, 81.52, and 81.16 seconds**. The final checkpoint has 4,089 native Dreamer updates and 2,000 actor-only BC updates. This is a demonstration-assisted driver, not a pure reinforcement-learning result.
 
-![Continuous 59.84-second validation lap from the Dreamer plus BC mean-action policy](evidence/release-v1/validation-lap.gif)
+[![Continuous 81-second unseen-track lap from the Dreamer plus BC mean-action policy](evidence/release-v1/unseen-track-lap.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.1.0/unseen-track-lap.mp4)
 
-The preview shows the complete validation lap at simulation speed, reduced to 5 frames per second. The full MP4 has 25 frames per second. The large view replays saved car poses; the inset contains the exact recorded camera input.
+The preview shows the complete test lap at simulation speed, reduced to 5 frames per second. The [full MP4](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.1.0/unseen-track-lap.mp4) has 25 frames per second. The large view replays saved car poses; the inset contains the exact recorded camera input. [Download the model, datasets, videos, and portable viewer](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.1.0).
 
 | Action readout | Training oval | Validation oval |
 | --- | --- | --- |
 | Mean | 3/3 laps, 65.52–65.68 s | 3/3 laps, 59.84–60.20 s |
 | Sampled | 3/3 laps, 95.52–96.88 s | 3/3 laps, 87.68–89.36 s |
 
-All twelve laps passed 16 ordered checkpoints with zero off-track time and wall contact. The separate validation geometry was excluded from training. Mean actions were selected from these validation results before the final rectangle test. Three episodes per condition and one training seed do not establish broad driving reliability.
+On the final rectangle, the secondary sampled policy completed **0/3** laps within the fixed 120-second limit. It reached 598.50, 616.02, and 593.15 m of 617.74 m without leaving the track. No limit was extended and no attempt was retried. The [final test record](evidence/release-v1/final-test-rectangle.json) and [independent audit](evidence/release-v1/final-rectangle-independent-audit.json) retain all six outcomes.
+
+All twelve oval laps passed 16 ordered checkpoints with zero off-track time and wall contact. The separate validation geometry was excluded from training. Mean actions were selected from these validation results before the final rectangle test. The three primary rectangle laps also passed all strict checks. Three episodes per condition and one training seed do not establish broad driving reliability.
 
 The world-model videos contain genuine decoded predictions. They did **not** beat repeating the last observed image: mean pixel error was 3.923 versus 0.837 across 48 windows. Good driving here does not establish useful video forecasting.
 
