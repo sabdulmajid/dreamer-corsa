@@ -1,5 +1,7 @@
 import argparse
 import json
+import os
+import re
 import subprocess
 from pathlib import Path
 import numpy as np
@@ -98,11 +100,31 @@ def write_json(path, value):
 
 
 def source_provenance():
+    manifest_path = os.environ.get('DC_SOURCE_STATE_FILE')
+    if manifest_path:
+        manifest = json.loads(Path(manifest_path).read_text())
+        if manifest.get('schema_version') != 1:
+            raise ValueError('Unsupported source snapshot manifest version')
+        for key in ('project_commit', 'simulator_commit', 'dreamer_commit'):
+            if not re.fullmatch(r'[0-9a-f]{40}', str(manifest.get(key, ''))):
+                raise ValueError(f'Invalid source snapshot {key}')
+        if manifest.get('project_has_uncommitted_changes') is not False:
+            raise ValueError('Staged source snapshot must identify a clean commit')
+        if manifest['dreamer_commit'] != UPSTREAM_SHA:
+            raise ValueError('Source snapshot does not match the pinned Dreamer commit')
+        result = {key: manifest[key] for key in (
+            'schema_version', 'project_commit', 'project_has_uncommitted_changes',
+            'simulator_commit', 'dreamer_commit')}
+        if 'snapshot_sha256' in manifest:
+            if not re.fullmatch(r'[0-9a-f]{64}', str(manifest['snapshot_sha256'])):
+                raise ValueError('Invalid source snapshot archive hash')
+            result['snapshot_sha256'] = manifest['snapshot_sha256']
+        return {**result, 'source_kind': 'staged_snapshot'}
     def git(path, *args):
         result = subprocess.run(['git', '-C', str(path), *args], capture_output=True,
                                 text=True, timeout=10)
         return result.stdout.strip() if result.returncode == 0 else None
-    return {'project_commit': git(ROOT, 'rev-parse', 'HEAD'),
+    return {'source_kind': 'git_worktree', 'project_commit': git(ROOT, 'rev-parse', 'HEAD'),
         'project_has_uncommitted_changes': bool(git(ROOT, 'status', '--porcelain')),
         'simulator_commit': git(ROOT / 'vendor/librecorsa', 'rev-parse', 'HEAD'),
         'dreamer_commit': UPSTREAM_SHA}

@@ -69,3 +69,21 @@ def test_checkpoint_digest_rejects_missing_model(tmp_path):
     with pytest.raises(FileNotFoundError):
         checkpoint_digest(tmp_path)
 
+
+def test_remote_source_manifest_rejects_dirty_or_unpinned_source(tmp_path, monkeypatch):
+    import json
+    from corsa_learning.common import source_provenance, UPSTREAM_SHA
+    path = tmp_path / 'source.json'
+    manifest = {'schema_version': 1, 'project_commit': 'a' * 40,
+        'simulator_commit': 'b' * 40, 'dreamer_commit': UPSTREAM_SHA,
+        'project_has_uncommitted_changes': False}
+    path.write_text(json.dumps(manifest))
+    monkeypatch.setenv('DC_SOURCE_STATE_FILE', str(path))
+    assert source_provenance()['source_kind'] == 'staged_snapshot'
+    path.write_text(json.dumps({**manifest, 'project_has_uncommitted_changes': True}))
+    with pytest.raises(ValueError, match='clean commit'):
+        source_provenance()
+    path.write_text(json.dumps({**manifest, 'dreamer_commit': 'c' * 40}))
+    with pytest.raises(ValueError, match='pinned Dreamer'):
+        source_provenance()
+
