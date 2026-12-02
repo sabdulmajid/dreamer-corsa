@@ -28,6 +28,19 @@ def main(argv=None):
     logdir.mkdir(parents=True, exist_ok=True)
     if (logdir / 'ckpt/latest').exists() and not args.resume:
         p.error('Existing checkpoint: choose another logdir or use --resume')
+    if args.resume:
+        if not (logdir / 'ckpt/latest').exists():
+            p.error('Cannot resume: no saved checkpoint in this logdir')
+        previous = elements.Config.load(logdir / 'config.yaml')
+        protected = {'seed', 'batch_size', 'batch_length', 'report_length', 'replay_context'}
+        changed = [key for key, value in previous.flat.items()
+                   if (key in protected or key.startswith('agent.'))
+                   and value != config.flat.get(key)]
+        previous_run = json.loads((logdir / 'run.json').read_text())
+        changed += [key for key in ('backend', 'size', 'tracks', 'random_start', 'initial_speed_mps')
+                    if previous_run.get(key) != vars(args).get(key)]
+        if changed:
+            p.error('Resume would change the saved run contract: ' + ', '.join(changed[:12]))
     config.save(logdir / 'config.yaml')
     write_json(logdir / 'run.json', {**vars(args), 'dreamer_sha': UPSTREAM_SHA,
         'source': source_provenance(),
