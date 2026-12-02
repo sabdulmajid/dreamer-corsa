@@ -12,9 +12,10 @@
 <section id="viewer" class="hidden">
 <div id="interpretation" class="notice"></div>
 <div class="toolbar"><label for="episode">Evaluation episode</label><select id="episode"></select><span id="split" class="badge"></span></div>
-<div class="stats"><div class="stat"><small>Valid completion</small><strong id="completion">—</strong></div><div class="stat"><small>Simulation time</small><strong id="lap">—</strong></div><div class="stat"><small>Route completed</small><strong id="progress">—</strong></div><div class="stat"><small>Off-track time</small><strong id="offtrack">—</strong></div></div>
+<div class="stats"><div class="stat"><small>Valid completion</small><strong id="completion">—</strong></div><div class="stat"><small id="lap-label">Simulation time</small><strong id="lap">—</strong></div><div class="stat"><small>Route completed</small><strong id="progress">—</strong></div><div class="stat"><small>Off-track time</small><strong id="offtrack">—</strong></div></div>
 <div class="layout"><section class="panel"><h2 id="drive-title">Recorded drive</h2><video id="drive" controls playsinline preload="metadata"></video><div class="content"><p id="drive-caption"></p><p class="caption" id="checkpoint"></p><div class="links"><a id="result-link">Episode record</a><a id="states-link">Saved simulator states</a><a id="video-link">Download drive</a></div></div></section><section class="panel"><h2>Predicted versus actual future</h2><div class="content window-picker"><label for="window">Prediction window</label><select id="window"></select></div><video id="prediction" controls playsinline preload="metadata" loop></video><div class="content"><p id="prediction-caption"></p><p>The left image is the actual policy camera. The right image is decoded by Dreamer. The future uses the same recorded actions. It is not an online search over candidate videos.</p><div class="links"><a id="prediction-link">Prediction metadata</a></div></div></section></div>
-<div class="table-scroll"><table><thead><tr><th>Episode</th><th>Track / split</th><th>Valid lap</th><th>Time</th><th>End reason</th></tr></thead><tbody id="results"></tbody></table></div>
+<div class="links"><a id="native-link" class="hidden">Original canvas video</a><a id="capture-link" class="hidden">Native frame index</a></div>
+<div class="table-scroll"><table><thead><tr><th>Episode</th><th>Track / split</th><th>Valid lap</th><th id="time-column">Time</th><th>End reason</th></tr></thead><tbody id="results"></tbody></table></div>
 <footer>Source and method: <a href="https://github.com/sabdulmajid/dreamer-corsa">GitHub repository</a> · <a href="manifest.json">Artifact manifest and hashes</a></footer>
 </section>
 </main>
@@ -24,21 +25,35 @@ let manifest;
 let predictionWindows=[];
 function url(path){return new URL(path,location.href).href}
 function setLink(id,path){el(id).href=url(path)}
-function valid(row){const info=row.result.final_info;return row.result.valid_lap===true&&info.lap_valid===true&&info.lap_count===1&&info.termination_reason==='lap_complete'&&info.completed_checkpoints===16&&info.mode==='agent'&&info.controller_kind==='external_agent'}
+function valid(row){
+ const info=row.result.final_info;
+ const common=row.result.valid_lap===true&&info.lap_valid===true&&info.termination_reason==='lap_complete'&&info.mode==='agent'&&info.controller_kind==='external_agent';
+ if(manifest.backend==='game')return common&&info.teacher_enabled===false&&info.ai_autopilot===false&&info.native_ai_execution_enabled===false&&info.native_last_lap_valid===true&&info.native_lap_summary?.valid===true&&info.native_lap_summary?.autopilot===false&&info.native_lap_count>info.native_lap_count_at_reset&&info.native_lap_summary?.lapTimeMs>0;
+ return common&&info.lap_count===1&&info.completed_checkpoints===16;
+}
+function timeText(row){
+ if(manifest.backend==='game')return valid(row)?`${(row.result.native_lap_time_ms/1000).toFixed(3)} s`:'No valid lap';
+ return `${(row.result.steps*.04).toFixed(2)} s`;
+}
 function selectEpisode(index){
  const row=manifest.episodes[index],r=row.result,info=r.final_info;
- el('split').textContent=`${info.track_split} geometry · ${info.track_id}`;
+ const game=manifest.backend==='game';
+ el('split').textContent=`${info.track_split} circuit · ${info.track_id}`;
  el('completion').textContent=valid(row)?'Valid lap':'Incomplete';
- el('lap').textContent=`${(r.steps*.04).toFixed(2)} s`;
+ el('lap-label').textContent=game?'Native game lap time':'Simulation time';
+ el('lap').textContent=timeText(row);
  el('progress').textContent=`${Math.min(100,100*info.valid_progress_m/info.track_length_m).toFixed(1)}%`;
  el('offtrack').textContent=`${info.off_track_time_s.toFixed(2)} s`;
- const drive=row.spectator??row.actual;
+ const drive=game?row.annotated_native_video:(row.spectator??row.actual);
+ if(!drive)throw new Error('Original game recording is missing');
  el('drive').src=url(drive);
- el('drive-title').textContent=row.spectator?'Recorded spectator replay + policy camera':'Recorded policy camera';
- el('drive-caption').textContent=row.spectator?'Presentation frames use the saved authoritative car poses. The inset shows the exact saved policy observations. No controls or outcomes are changed.':'These are the exact low-resolution camera observations from this evaluation episode, enlarged for display.';
+ el('drive-title').textContent=game?'Original LibreCorsa game + policy input':row.spectator?'Historical simplified replay + policy camera':'Recorded policy camera';
+ el('drive-caption').textContent=game?`Continuous original game canvas, with the exact saved policy input beside it. No replacement geometry or interpolated frames. Episode time: ${r.simulation_time_s.toFixed(2)} s, including the out lap. The car is the built-in ${info.vehicle}.`:row.spectator?'Historical simplified renderer. Presentation frames use saved car poses. The inset shows the exact saved policy observations.':'These are the exact low-resolution camera observations from this evaluation episode, enlarged for display.';
  const method=manifest.behavior_cloning_assisted?'Dreamer + behavior cloning':'Dreamer';
- el('checkpoint').textContent=`${method} · ${manifest.action_readout??'sample'} actions · ${manifest.training_updates} RL updates · ${manifest.behavior_cloning_updates??0} BC updates. Checkpoint SHA256: ${manifest.checkpoint_sha256}`;
+ el('checkpoint').textContent=`${method} · ${manifest.action_readout??'sample'} actions · ${manifest.training_updates} native Dreamer updates · ${manifest.behavior_cloning_updates??0} imitation updates. Checkpoint SHA256: ${manifest.checkpoint_sha256}`;
  setLink('result-link',row.result_path);setLink('states-link',row.states);setLink('video-link',drive);
+ el('native-link').classList.toggle('hidden',!game);el('capture-link').classList.toggle('hidden',!game);
+ if(game){setLink('native-link',row.native_video);setLink('capture-link',row.native_capture_index)}
  predictionWindows=row.prediction_windows??(row.prediction_video?[{available:true,metadata:row.prediction,metadata_path:row.prediction_metadata,video_path:row.prediction_video,window_start_step:row.prediction.window_start_step??0}]:[]);
  el('window').replaceChildren();
  predictionWindows.forEach((window,index)=>{const option=document.createElement('option');option.value=index;option.textContent=`From ${(window.window_start_step*.04).toFixed(2)} s${window.available?'':' · unavailable'}`;el('window').append(option)});
@@ -68,7 +83,8 @@ function selectWindow(index,seekDrive=true){
 try{
  const response=await fetch('manifest.json');if(!response.ok)throw new Error(`Manifest unavailable (${response.status})`);manifest=await response.json();
  if(!manifest.episodes?.length)throw new Error('No recorded evaluation has been published yet.');
- manifest.episodes.forEach((row,index)=>{const opt=document.createElement('option');opt.value=index;opt.textContent=`${row.id} · ${row.result.track_id}`;el('episode').append(opt);const tr=document.createElement('tr');[row.id,`${row.result.track_id} / ${row.result.final_info.track_split}`,valid(row)?'Yes':'No',`${(row.result.steps*.04).toFixed(2)} s`,row.result.final_info.termination_reason].forEach(text=>{const td=document.createElement('td');td.textContent=text;tr.append(td)});el('results').append(tr)});
+ el('time-column').textContent=manifest.backend==='game'?'Native lap time':'Episode time';
+ manifest.episodes.forEach((row,index)=>{const opt=document.createElement('option');opt.value=index;opt.textContent=`${row.id} · ${row.result.track_id}`;el('episode').append(opt);const tr=document.createElement('tr');[row.id,`${row.result.track_id} / ${row.result.final_info.track_split}`,valid(row)?'Yes':'No',timeText(row),row.result.final_info.termination_reason].forEach(text=>{const td=document.createElement('td');td.textContent=text;tr.append(td)});el('results').append(tr)});
  el('episode').addEventListener('change',event=>selectEpisode(Number(event.target.value)));
  selectEpisode(0);el('loading').classList.add('hidden');el('viewer').classList.remove('hidden');
 }catch(error){el('loading').textContent=`Evidence is not available: ${error.message} Open this viewer through an HTTP server, with its generated manifest and episode assets.`}
