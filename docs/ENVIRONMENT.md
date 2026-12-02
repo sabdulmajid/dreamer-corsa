@@ -4,6 +4,25 @@ The simulator supplies a physical world. Dreamer learns a model of that world fr
 
 The browser and desktop application use the same TypeScript simulator. The desktop launcher does not provide a different native physics engine. This project calls the physics core in Node and uses headless Chromium for camera images. Training runs independently in Python on a GPU.
 
+```mermaid
+flowchart LR
+  subgraph Worker[Remote GPU allocation]
+    Physics[Node physics on CPU] -->|Exact car pose| Camera[Chromium camera on GPU]
+    Camera -->|RGB image| Env[Python environment adapter]
+    Physics -->|Speed and yaw rate| Env
+    Env -->|Current observation| Actor[Dreamer recurrent model and actor]
+    Actor -->|Steering and pedal| Physics
+    Env -->|Transition| Replay[Replay buffer]
+    Actor -->|Action| Replay
+    Replay --> Learner[Dreamer optimizer on GPU]
+    Learner -->|Updated parameters| Actor
+  end
+  Env -->|Saved episode| Evidence[Evaluation files and videos]
+  Evidence --> Viewer[Recorded browser viewer]
+```
+
+The simulator, camera, and learner stay on the same worker for the first runs. This avoids sending every training frame across the internet. GPU availability does not make the TypeScript physics run on the GPU. The browser renderer and JAX learner are the GPU workloads. Public playback uses saved files and does not require an active worker.
+
 ## Timing and control
 
 - Physics step: 0.002 seconds, or 500 Hz.

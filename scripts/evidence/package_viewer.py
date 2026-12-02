@@ -56,6 +56,27 @@ def main():
             row.update(prediction=json.loads((dest / 'prediction.json').read_text()),
                 prediction_metadata=f'{folder.name}/prediction.json',
                 prediction_video=f'{folder.name}/predicted-vs-actual.mp4')
+        index_file = folder / 'prediction-index.json'
+        if index_file.is_file():
+            index = json.loads(index_file.read_text())
+            shutil.copyfile(index_file, dest / index_file.name)
+            row['prediction_windows'] = []
+            for window in index['windows']:
+                item = dict(window)
+                for key in ['metadata_path', 'video_path', 'arrays_path']:
+                    relative = window.get(key)
+                    if relative is None:
+                        continue
+                    file = (folder / relative).resolve()
+                    if folder.resolve() not in file.parents or not file.is_file():
+                        raise ValueError(f'Invalid prediction artifact: {relative}')
+                    copied = dest / file.relative_to(folder.resolve())
+                    copied.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(file, copied)
+                    item[key] = copied.relative_to(target).as_posix()
+                    if key == 'metadata_path':
+                        item['metadata'] = json.loads(file.read_text())
+                row['prediction_windows'].append(item)
         manifest['episodes'].append(row)
     if not manifest['episodes']:
         raise ValueError('No complete episode artifacts found')
