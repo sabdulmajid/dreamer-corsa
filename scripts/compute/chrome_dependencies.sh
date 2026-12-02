@@ -15,7 +15,7 @@ if grep -q 'not found' "$library_root/ldd-before.txt"; then
               'libwayland-server.so.0:libwayland-server0' 'libxcb-randr.so.0:libxcb-randr0'; do
     library="${pair%%:*}"; package="${pair##*:}"
     if ! ldconfig -p | grep -F "$library " >/dev/null && ! test -e "$library_root/usr/lib/x86_64-linux-gnu/$library"; then
-      version="$(apt-cache policy "$package" | awk '/Candidate:/ {print $2; exit}')"
+      version="$(apt-cache policy "$package" | awk '/Candidate:/ {print $2}')"
       [[ -n "$version" && "$version" != '(none)' ]] || { echo "No package candidate: $package" >&2; exit 1; }
       packages+=("$package=$version")
     fi

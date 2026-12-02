@@ -43,6 +43,10 @@ PYTHONPATH=python "$env_dir/venv/bin/python" -m corsa_learning.train \
   --steps "${DC_STEPS:-10000}" --tracks "${DC_TRACKS:-oval_train_001}" \
   --seed "${DC_SEED:-0}" --save-every 180 --logdir "$run_dir/learner"
 PYTHONPATH=python "$env_dir/venv/bin/python" -m corsa_learning.evaluate \
+  --backend sim --platform cuda --checkpoint "$run_dir/learner/initial-ckpt" \
+  --logdir "$run_dir/baseline-evaluation" --tracks "${DC_TRACKS:-oval_train_001}" \
+  --episodes 3 --max-episode-steps 3000
+PYTHONPATH=python "$env_dir/venv/bin/python" -m corsa_learning.evaluate \
   --backend sim --platform cuda --checkpoint "$run_dir/learner/ckpt" \
   --logdir "$run_dir/evaluation" --tracks "${DC_TRACKS:-oval_train_001}" \
   --episodes 3 --max-episode-steps 3000 --predictions
