@@ -31,6 +31,8 @@ def main():
         ['policy', 'checkpoint_sha256', 'training_updates', 'dreamer_sha', 'backend']}
     manifest.update(format_version=1, interpretation=args.interpretation,
         source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+        source_has_uncommitted_changes=bool(subprocess.check_output(
+            ['git','status','--porcelain'],cwd=ROOT,text=True).strip()),
         episodes=[], files={})
     for folder in sorted(source.glob('episode-*')):
         if not folder.is_dir():
