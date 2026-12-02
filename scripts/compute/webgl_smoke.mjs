@@ -1,6 +1,7 @@
 // Validate headless Linux WebGL on the assigned GPU. Software renderers fail.
 import { chromium } from 'playwright-core';
 import { writeFile } from 'node:fs/promises';
+import { verifyGpuAssignment } from './verify_gpu_assignment.mjs';
 const outputIndex = process.argv.indexOf('--out');
 if (outputIndex < 0 || !process.argv[outputIndex + 1] || process.argv[outputIndex + 1].startsWith('--')) {
   throw new Error('--out requires an output path');
@@ -44,8 +45,10 @@ for (const args of variants) {
     const hardware = /NVIDIA/i.test(result.renderer) && !/swiftshader|llvmpipe|software/i.test(result.renderer);
     attempts.push({ args, ...result, hardware });
     if (!hardware) throw new Error(`Software or unverified renderer: ${result.renderer}`);
+    attempts.at(-1).deviceAssignmentVerified = await verifyGpuAssignment(browser, output + '.device-private.json');
     // The sensor uses raw pixels. Headless Vulkan need not expose a compositor surface.
-    await writeFile(output.replace(/\.json$/, '.ppm'), Buffer.concat([Buffer.from('P6\n64 64\n255\n'), frame]));
+    const imageOutput = output.endsWith('.json') ? output.slice(0, -5) + '.ppm' : output + '.ppm';
+    await writeFile(imageOutput, Buffer.concat([Buffer.from('P6\n64 64\n255\n'), frame]));
     accepted = true;
     process.stdout.write(JSON.stringify(attempts.at(-1)) + '\n');
     break;
