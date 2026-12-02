@@ -6,7 +6,7 @@ The target experiment trains a driver on original generated circuits, evaluates 
 
 **Status: implementation and validation in progress. There is no learned full-lap result yet.**
 
-Verified so far: original track generation; exact 500 Hz physics with 25 Hz actions; camera capture from authoritative car state; identical images for identical state; and a native Dreamer optimizer smoke test. The optimizer test used synthetic input. These checks do not establish driving performance.
+Verified so far: two original track shapes; exact 500 Hz physics with 25 Hz actions; camera capture from authoritative car state; identical images for identical state; and three native Dreamer optimizer updates using actual simulator observations. Checkpoint reload, action-aligned prediction export, and recorded video playback also passed. The short checkpoint test completes no lap. These checks do not establish driving performance.
 
 ## Project structure
 
