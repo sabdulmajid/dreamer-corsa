@@ -11,7 +11,9 @@ import urllib.request
 class GameExportHandler(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         file = Path(super().translate_path(path))
-        if not file.exists() and not file.suffix and file.with_suffix('.html').is_file():
+        # Next can export both play.html and a play/ route-data directory.
+        # The authored page must win over the directory listing in that case.
+        if not file.suffix and file.with_suffix('.html').is_file():
             return str(file.with_suffix('.html'))
         return str(file)
 
@@ -41,6 +43,8 @@ def main():
                         raise RuntimeError(f'Original exported route or asset failed: {path}')
                     if path.startswith('/play') and 'text/html' not in response.headers['Content-Type']:
                         raise RuntimeError('The /play route did not resolve to exported HTML')
+                    if path.startswith('/play') and body != (root / 'play.html').read_bytes():
+                        raise RuntimeError('The /play route did not serve the exact authored page')
                     checked.append({'path': path, 'status': response.status,
                         'content_length': int(response.headers['Content-Length'])})
             print(json.dumps({'status': 'passed', 'kind': 'static_export_http_routes', 'checks': checked}))
