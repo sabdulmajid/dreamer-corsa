@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/danijar/dreamerv3",
+  "commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+  "source_url": "https://github.com/danijar/dreamerv3/tree/e01491fad6434b2245a3b8ca201dd7faedcc458c",
+  "license": "MIT (see LICENSE)",
+  "snapshot": "Unmodified upstream source. Git metadata and historical score CSVs omitted.",
+  "omitted": [
+    ".git",
+    "scores"
+  ],
+  "local_source_patches": []
+}
