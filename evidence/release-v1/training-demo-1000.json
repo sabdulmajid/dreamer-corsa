@@ -1,0 +1,164 @@
+{
+  "kind": "demonstration_assisted_dreamer_trial",
+  "source_commit": "832106337f7d713c49230420c63d79248b44f878",
+  "status": "complete",
+  "started_utc": "2026-12-02T12:01:00Z",
+  "completed_utc": "2026-12-02T12:06:23Z",
+  "allocation_elapsed_seconds": 325,
+  "allocation_cap_seconds": 1200,
+  "demonstrations": {
+    "policy_source": "privileged_reference_controller",
+    "learned_driver": false,
+    "track_split": "train",
+    "episodes": 10,
+    "valid_reference_laps": 10,
+    "action_transitions": 15170,
+    "observations": 15180,
+    "dataset_manifest_sha256": "8b0e81c51df0deeb45da287ee2add1890b0a9f5aa586ddccfad6c6550e75cca9",
+    "wall_seconds": 122.46295551513322
+  },
+  "training": {
+    "steps": 50000,
+    "updates": 4089,
+    "new_updates": 1000,
+    "new_online_environment_observations": 0,
+    "wall_seconds": 125.98532642796636,
+    "final_metrics_update": 4089,
+    "checkpoint_sha256": "db81c37eb6719a713de69723b4279d53d30d9ad1e9913dd40b0ed7ce1a88d541",
+    "source_checkpoint_sha256": "b31333fb3f0835cf60fcde90acaf6207bc6c225652d8a64f30bbc949edee944a",
+    "last_metrics": {
+      "adv": 0.2854926884174347,
+      "adv_mag": 0.28631120920181274,
+      "adv_std": 0.2946700155735016,
+      "con": 0.9945221543312073,
+      "dyn_ent": 36.02684020996094,
+      "ent/action": 2.7328503131866455,
+      "loss/con": 0.021013310179114342,
+      "loss/dyn": 2.7003774642944336,
+      "loss/image": 51.09546661376953,
+      "loss/policy": 0.7584468126296997,
+      "loss/proprio": 0.2808420658111572,
+      "loss/rep": 2.7003774642944336,
+      "loss/repval": 4.248556137084961,
+      "loss/rew": 0.8144885897636414,
+      "loss/value": 2.8800101280212402,
+      "opt/grad_norm": 325.50921630859375,
+      "opt/grad_rms": 0.3762330412864685,
+      "opt/loss": 60.095245361328125,
+      "opt/param_count": 748536.0,
+      "opt/param_rms": 0.08101476728916168,
+      "opt/update_rms": 1.3792357094644103e-05,
+      "opt/updates": 4089.0,
+      "rep_ent": 33.803497314453125,
+      "ret": 0.4354112148284912,
+      "ret_max": 1.5622724294662476,
+      "ret_min": -0.08043903112411499,
+      "ret_rate": 0.0976562574505806,
+      "rew": 0.0707409679889679,
+      "slowval": 1.5118954181671143,
+      "tar": 1.9732556343078613,
+      "val": 1.5818496942520142,
+      "weight": 0.9569200873374939
+    }
+  },
+  "objective": "Unchanged native Dreamer world model, actor, and critic losses; no behavior cloning",
+  "source_preservation": {
+    "original_learner_files_verified": 217,
+    "after_training": true,
+    "after_evaluation": true,
+    "original_checkpoint_unchanged": true
+  },
+  "gpu": {
+    "device_type": "NVIDIA GeForce RTX 3090",
+    "reserved_memory_mib": 6144,
+    "jax_allocator_fraction": 0.18,
+    "jax_device_memory_bytes": {
+      "num_allocs": 752232,
+      "bytes_in_use": 23508480,
+      "peak_bytes_in_use": 309464832,
+      "largest_alloc_size": 268435456,
+      "bytes_limit": 4553288106,
+      "bytes_reserved": 0,
+      "peak_bytes_reserved": 0,
+      "largest_free_block_bytes": 0,
+      "pool_bytes": 534773760,
+      "peak_pool_bytes": 534773760
+    },
+    "memory_scope": "JAX allocator only; excludes Chromium and other GPU users",
+    "hardware_browser_and_device_assignment_verified": true
+  },
+  "evaluations": {
+    "train-evaluation": {
+      "checkpoint_sha256": "db81c37eb6719a713de69723b4279d53d30d9ad1e9913dd40b0ed7ce1a88d541",
+      "training_updates": 4089,
+      "teacher_enabled": false,
+      "lap_successes": 0,
+      "episodes": 3,
+      "progress_m": [
+        10.599618050135632,
+        6.584660529676512,
+        8.770060764990603
+      ],
+      "prior_50000_progress_m": [
+        21.061756686783326,
+        24.894490630828784,
+        14.089929478041427
+      ],
+      "steps": [
+        58,
+        55,
+        60
+      ],
+      "termination_reasons": [
+        "off_track",
+        "off_track",
+        "off_track"
+      ],
+      "prediction_windows_requested": 12,
+      "prediction_windows_available": 0,
+      "prediction_unavailability_reason": "All episodes ended before the 65 observations required by the earliest prediction window."
+    },
+    "validation-evaluation": {
+      "checkpoint_sha256": "db81c37eb6719a713de69723b4279d53d30d9ad1e9913dd40b0ed7ce1a88d541",
+      "training_updates": 4089,
+      "teacher_enabled": false,
+      "lap_successes": 0,
+      "episodes": 3,
+      "progress_m": [
+        10.496682548686238,
+        6.49218373631885,
+        8.689397820523368
+      ],
+      "prior_50000_progress_m": [
+        20.529348484910827,
+        24.60724929972332,
+        13.977028410149728
+      ],
+      "steps": [
+        58,
+        55,
+        60
+      ],
+      "termination_reasons": [
+        "off_track",
+        "off_track",
+        "off_track"
+      ],
+      "prediction_windows_requested": 12,
+      "prediction_windows_available": 0,
+      "prediction_unavailability_reason": "All episodes ended before the 65 observations required by the earliest prediction window."
+    }
+  },
+  "driving_success_claim": false,
+  "test_rectangle_used": false,
+  "automatic_continuation": false,
+  "conservative_aggregate_gpu_hours_used": 0.7347222222222223,
+  "decision": "Stop this bounded trial. All six learned-actor evaluations failed off track earlier than the paired 50k checkpoint. Review the control and model behavior before another training stage.",
+  "evaluation_checkpoint_archive": {
+    "file": "checkpoint-demo-1000.tar.gz",
+    "bytes": 8190160,
+    "sha256": "2b6a39d60a528b2b3ae4e027040339e56eaee79a8714df22fd038f100960847a",
+    "contains_replay": false,
+    "agent_bytes_preserved": true
+  }
+}

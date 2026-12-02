@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "schema_version": 1,
+      "dataset_id": "demo-01",
+      "label": "Privileged centerline reference demonstrations",
+      "policy_source": "privileged_reference_controller",
+      "learned_driver": false,
+      "privileged": true,
+      "split": "train",
+      "track_ids": [
+        "oval_train_001"
+      ],
+      "collection_source": {
+        "schema_version": 1,
+        "project_commit": "832106337f7d713c49230420c63d79248b44f878",
+        "project_has_uncommitted_changes": false,
+        "simulator_commit": "db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580",
+        "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+        "source_kind": "staged_snapshot"
+      },
+      "original_dataset_manifest_sha256": "8b0e81c51df0deeb45da287ee2add1890b0a9f5aa586ddccfad6c6550e75cca9",
+      "original_files_sha256": {
+        "dataset.json": "8b0e81c51df0deeb45da287ee2add1890b0a9f5aa586ddccfad6c6550e75cca9",
+        "episodes/episode-000.npz": "a821757a6db5991b985722c14fe0f696c97be1b3f7bf25128e00395404d1adcb",
+        "states/episode-000.json": "6b6901310f68b833f02d47bc652b91542fd71c3ebfbba551610ed11f3dd5d28b",
+        "episodes/episode-001.npz": "31384963320d9f7e3abf9e9973eeb0eda305d1afc19ed0b26b2aa60d9dba81d4",
+        "states/episode-001.json": "6622f75a0ceb709291757bd53a654b8367ee056a764f244c2ea07bcf51edc302",
+        "episodes/episode-002.npz": "29dbccf0cd220c1ff15f7843aa7ceff6ea2378724d76fc97d872213a9ac88c4b",
+        "states/episode-002.json": "4c77929598436a5b88c6d77775e0d672a07569951ac8e31def7737588ab70a2f",
+        "episodes/episode-003.npz": "49868feff74f0b48aa64a802fada2b05f02fb8996a998b99c11b0cb9b449d48d",
+        "states/episode-003.json": "21e81aa6560583cb95eba54659e728d19e2e807b3d1fedef498470289d4b3f28",
+        "episodes/episode-004.npz": "4232e424df0099a2c92a9fb83f2df3eb7532ad885964dbc52347643c1ad9e8c3",
+        "states/episode-004.json": "1fd816411e4630ac9527c1a069eecfee351c0ec7466da304397e18a6edea2b62",
+        "episodes/episode-005.npz": "f63dfaef913eb18c478cec6ad580630e9ef2bb121cefc38f47c68c8b72717a63",
+        "states/episode-005.json": "7f763d6839d80b27830abae460d17d46f4a849931e8f5a12fdf03992173f4aed",
+        "episodes/episode-006.npz": "420acd2d52bf5fa6fe75d1885d3cb45d074d705cc88f68d9e04074303e19275b",
+        "states/episode-006.json": "7bf7241c5992d57ee0d58b077e86a2ed968feb3f4d8231bf88d8530eea8befd4",
+        "episodes/episode-007.npz": "8e6f202e0dcbba38d6aa69db10f6775b8c19bd674c93e48b98721589258ac08a",
+        "states/episode-007.json": "ebb7e55da015d2c1d5f9d39ae894594f3497dbb6291ff36a40efc4be2bf013fb",
+        "episodes/episode-008.npz": "e7c1927b33a00166f3abc2b233e56e013aae0911fa4821761a0deee08d1e2986",
+        "states/episode-008.json": "bcf0f6a345fcf17ade4a9641bbf5692993cd4026c215f241383fe5771e1ba972",
+        "episodes/episode-009.npz": "f4cdcce97e20411c69fbe267d674430dbbe8ff0239c7a80df25e46ffd3c62342",
+        "states/episode-009.json": "2b81947f3a6a12fdb828f140cc144af6b23b771a00d871df737da98c13a4fb3e"
+      },
+      "original_files_byte_identical": true,
+      "private_runtime_paths_removed": 0,
+      "excluded_content": [
+        "learner checkpoint",
+        "replay buffer",
+        "optimizer state",
+        "evaluation runs",
+        "private host logs"
+      ],
+      "episodes": [
+        {
+          "episode": "episodes/episode-000.npz",
+          "steps": 1517,
+          "observations": 1518,
+          "bc_excluded_action_count": 0
+        },
+        {
+          "episode": "episodes/episode-001.npz",
+          "steps": 1517,
+          "observations": 1518,
+          "bc_excluded_action_count": 0
+        },
+        {
+          "episode": "episodes/episode-002.npz",
+          "steps": 1517,
+          "observations": 1518,
+          "bc_excluded_action_count": 0
+        },
+        {
+          "episode": "episodes/episode-003.npz",
+          "steps": 1517,
+          "observations": 1518,
+          "bc_excluded_action_count": 0
+        },
+        {
+          "episode": "episodes/episode-004.npz",
+          "steps": 1517,
+          "observations": 1518,
+          "bc_excluded_action_count": 0
+        },
+        {
+          "episode": "episodes/episode-005.npz",
+          "steps": 1517,
+          "observations": 1518,
+          "bc_excluded_action_count": 0
+        },
+        {
+          "episode": "episodes/episode-006.npz",
+          "steps": 1517,
+          "observations": 1518,
+          "bc_excluded_action_count": 0
+        },
+        {
+          "episode": "episodes/episode-007.npz",
+          "steps": 1517,
+          "observations": 1518,
+          "bc_excluded_action_count": 0
+        },
+        {
+          "episode": "episodes/episode-008.npz",
+          "steps": 1517,
+          "observations": 1518,
+          "bc_excluded_action_count": 0
+        },
+        {
+          "episode": "episodes/episode-009.npz",
+          "steps": 1517,
+          "observations": 1518,
+          "bc_excluded_action_count": 0
+        }
+      ],
+      "total_action_transitions": 15170,
+      "total_bc_excluded_forced_actions": 0,
+      "valid_reference_laps": 10,
+      "validation": "Passed current dataset_episodes validation: TRAIN identity, file hashes, shapes, action alignment, episode flags, and recovery BC exclusion masks.",
+      "archive_file": "dataset-demo-01.tar.gz",
+      "archive_bytes": 7010895,
+      "archive_sha256": "288b9773c037ca4e57a6d6366fc3c7c4c027245aaf6ce1998357af09fac2be7c"
+    },
+    {
+      "schema_version": 1,
+      "dataset_id": "recovery-bc-01",
+      "label": "Privileged reference recovery demonstrations with forced steering pulses",
+      "policy_source": "privileged_reference_controller_with_perturbations",
+      "learned_driver": false,
+      "privileged": true,
+      "split": "train",
+      "track_ids": [
+        "oval_train_001"
+      ],
+      "collection_source": {
+        "schema_version": 1,
+        "project_commit": "eb86d2cbe717d3392004f1e6c5747cd157b3b7d4",
+        "project_has_uncommitted_changes": false,
+        "simulator_commit": "db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580",
+        "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+        "source_kind": "staged_snapshot"
+      },
+      "original_dataset_manifest_sha256": "1ae806157f19c9fadf6109ae31af32b151d4607c8782baa6ac9cb9fad945cbcf",
+      "original_files_sha256": {
+        "dataset.json": "1ae806157f19c9fadf6109ae31af32b151d4607c8782baa6ac9cb9fad945cbcf",
+        "episodes/episode-000.npz": "d6a204eb11cd0dbc35df88979c3e7ea3f854d3f7c6bcdb48c89b1d7ad74d53e2",
+        "states/episode-000.json": "bc001242528d2d2b0847fe60868d156a4783c5a321cc8f69e58b285204737f9d",
+        "episodes/episode-001.npz": "cab7057c3d1bfa08e9faa720b1c465e7a49fcd4cbde18c724433e1e7ab343d10",
+        "states/episode-001.json": "a996ebf8636dae441771dbe691a0b97917f55b46e78b235ea1b948d1836641ab",
+        "episodes/episode-002.npz": "6144d3436b744fef5ff87a17ecf05652bd1a566758c44ed65c43def4c8443d97",
+        "states/episode-002.json": "36a6754a91e14446cae0ecc5d518626fa0cde16ea1a04bdd88d1a1cbf2182751",
+        "episodes/episode-003.npz": "f49130acbef57c63a7aa78bd92e278a19aaf73c480b6c3d11c5ac14d6092fd3b",
+        "states/episode-003.json": "174db6bc5fc8a69ccfeefa3f07981fb54bff63678c1b540fd2b4c23ed818fa4a",
+        "episodes/episode-004.npz": "7381715553b58039cb47d1b4aefa0efe11fc0bf13549a012945302402d202f81",
+        "states/episode-004.json": "7e248400a7938abcb4fc3e804ac16d0cd23137d56455162c343572466188ef3b",
+        "episodes/episode-005.npz": "149ac899a6c46f478d5dba1392dfb74a9e331dea46abb052581ead33223e3584",
+        "states/episode-005.json": "cb991c6bae36c37a08641222754fc72afc30354c7df9cbd03bd0e62ab19e98c5",
+        "episodes/episode-006.npz": "024a28a3ad1301640d6af78d42c07dd9471020560eb61de5587eba6b86c1e82a",
+        "states/episode-006.json": "29dfe9d3d92120688d1c0d6d4e7f60a12552a433e8e9c34d49a714d9e0b88c71",
+        "episodes/episode-007.npz": "36cfe251ca0a5e900869f2d69acf9d6e9e3c57961f1e243e51e6cca0bfe3e43d",
+        "states/episode-007.json": "688f0243e7f6d0ff2d0c285d89427d2ec4f560dd2008aa799407c2caa48ee132",
+        "episodes/episode-008.npz": "dd46fcd0b1e1d4bbb38014273e5efb25e7b3c3d02a5f3f10eec74a6cde3dafc5",
+        "states/episode-008.json": "48699056875d64390aaec8fb0acca23f6b3b888282db3685e7016537c4244401",
+        "episodes/episode-009.npz": "9a5f8895403bf3d05f7b18f0c061e60ba1df4d4bb4bb3a019457696ebc3ae89a",
+        "states/episode-009.json": "154939f8cd221bd06c5801351a582bc3b285b433751dbbb9927b722baa1aaba3"
+      },
+      "original_files_byte_identical": true,
+      "private_runtime_paths_removed": 0,
+      "excluded_content": [
+        "learner checkpoint",
+        "replay buffer",
+        "optimizer state",
+        "evaluation runs",
+        "private host logs"
+      ],
+      "episodes": [
+        {
+          "episode": "episodes/episode-000.npz",
+          "steps": 1522,
+          "observations": 1523,
+          "bc_excluded_action_count": 144
+        },
+        {
+          "episode": "episodes/episode-001.npz",
+          "steps": 1524,
+          "observations": 1525,
+          "bc_excluded_action_count": 144
+        },
+        {
+          "episode": "episodes/episode-002.npz",
+          "steps": 1519,
+          "observations": 1520,
+          "bc_excluded_action_count": 144
+        },
+        {
+          "episode": "episodes/episode-003.npz",
+          "steps": 1520,
+          "observations": 1521,
+          "bc_excluded_action_count": 144
+        },
+        {
+          "episode": "episodes/episode-004.npz",
+          "steps": 1520,
+          "observations": 1521,
+          "bc_excluded_action_count": 144
+        },
+        {
+          "episode": "episodes/episode-005.npz",
+          "steps": 1523,
+          "observations": 1524,
+          "bc_excluded_action_count": 144
+        },
+        {
+          "episode": "episodes/episode-006.npz",
+          "steps": 1519,
+          "observations": 1520,
+          "bc_excluded_action_count": 144
+        },
+        {
+          "episode": "episodes/episode-007.npz",
+          "steps": 1520,
+          "observations": 1521,
+          "bc_excluded_action_count": 144
+        },
+        {
+          "episode": "episodes/episode-008.npz",
+          "steps": 1520,
+          "observations": 1521,
+          "bc_excluded_action_count": 144
+        },
+        {
+          "episode": "episodes/episode-009.npz",
+          "steps": 1524,
+          "observations": 1525,
+          "bc_excluded_action_count": 144
+        }
+      ],
+      "total_action_transitions": 15211,
+      "total_bc_excluded_forced_actions": 1440,
+      "valid_reference_laps": 10,
+      "validation": "Passed current dataset_episodes validation: TRAIN identity, file hashes, shapes, action alignment, episode flags, and recovery BC exclusion masks.",
+      "archive_file": "dataset-recovery-bc-01.tar.gz",
+      "archive_bytes": 8052028,
+      "archive_sha256": "481642c325f12a6354c34e853568bf63a7074dc816e8262d7c2acee42cf8eccd"
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "kind": "actor_behavior_cloning_assisted_dreamer_trial",
+  "source_commit": "48191c08cc0462d60f517140cb1dbb40cdada25d",
+  "status": "complete",
+  "started_utc": "2026-12-02T12:20:42Z",
+  "completed_utc": "2026-12-02T12:25:36Z",
+  "allocation_elapsed_seconds": 296,
+  "allocation_cap_seconds": 1200,
+  "training": {
+    "stage_type": "actor_behavior_cloning",
+    "steps": 50000,
+    "updates": 4089,
+    "new_updates": 0,
+    "bc_updates": 1000,
+    "wall_seconds": 70.54809343907982,
+    "new_online_environment_observations": 0,
+    "source_checkpoint_sha256": "db81c37eb6719a713de69723b4279d53d30d9ad1e9913dd40b0ed7ce1a88d541",
+    "checkpoint_sha256": "90e873d5ef752e66eb03a0cedb32508c42e2ee1fabb01fcda69ad0a5a9ac149d",
+    "objective": "Native Gaussian negative log likelihood of executed TRAIN-reference actions",
+    "trainable_parameters": "pol/* only",
+    "native_optimizer_policy": "All native optimizer moments retained unchanged; later online RL is a separate reviewed stage",
+    "native_counters_preserved": {
+      "updates": 4089,
+      "batches": 4090,
+      "actions": 50000
+    },
+    "fitting_metrics_before": {
+      "mean_action_mae": 0.7605896592140198,
+      "mean_stddev": 0.9480341672897339,
+      "nll": 2.383817195892334
+    },
+    "fitting_metrics_after": {
+      "mean_action_mae": 0.009411189705133438,
+      "mean_stddev": 0.10231123864650726,
+      "nll": -2.7055296897888184
+    },
+    "fitting_metrics_scope": "First 2048 cached TRAIN observations; not held-out performance"
+  },
+  "dataset": {
+    "policy_source": "privileged_reference_controller",
+    "profile": {
+      "controller": "privileged_centerline_pure_pursuit_v1",
+      "learned_driver": false,
+      "privileged": true,
+      "target_speed_mps": 8,
+      "lookahead_base_m": 4,
+      "lookahead_time_s": 0.8,
+      "speed_proportional_gain": 0.3,
+      "pedal_feedforward": 0.14,
+      "wheelbase_m": 2.46,
+      "max_road_wheel_rad": 0.6283185307179586
+    },
+    "controller_source_path": "tools/baselines/centerline.ts",
+    "controller_sha256": "06627f2c5196dc537c257e70f443c4632709dff15db5c33215813a3781ef041a",
+    "controller_helper_sha256": "992664ecb368a5e1f1da1693316d596b9c5f01c91abc9b206fc80be5a34db529",
+    "provenance": {
+      "schema_version": 1,
+      "project_commit": "832106337f7d713c49230420c63d79248b44f878",
+      "project_has_uncommitted_changes": false,
+      "simulator_commit": "db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580",
+      "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+      "source_kind": "staged_snapshot"
+    },
+    "tracks": {
+      "oval_train_001": {
+        "track_id": "oval_train_001",
+        "track_split": "train",
+        "source_hash": "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+        "manifest_sha256": "f38f9ca357449164c6f75767bc09f29502e1edc7da45d32fdf636997bd0b32c9",
+        "files": {
+          "track_data.json": "105798b74f00e6b504faeea8fbb928280a020db8b850f93b860cbc413606e4e6",
+          "track.glb": "2f73c4a486beecec7ca47ef5c13655fd8a3c0339e0d0fdd2182a9eea61381ced"
+        }
+      }
+    },
+    "dataset_manifest_sha256": "8b0e81c51df0deeb45da287ee2add1890b0a9f5aa586ddccfad6c6550e75cca9",
+    "episodes": [
+      {
+        "file": "episodes/episode-000.npz",
+        "sha256": "a821757a6db5991b985722c14fe0f696c97be1b3f7bf25128e00395404d1adcb",
+        "track_id": "oval_train_001",
+        "track_split": "train",
+        "steps": 1517,
+        "valid_reference_lap": true
+      },
+      {
+        "file": "episodes/episode-001.npz",
+        "sha256": "31384963320d9f7e3abf9e9973eeb0eda305d1afc19ed0b26b2aa60d9dba81d4",
+        "track_id": "oval_train_001",
+        "track_split": "train",
+        "steps": 1517,
+        "valid_reference_lap": true
+      },
+      {
+        "file": "episodes/episode-002.npz",
+        "sha256": "29dbccf0cd220c1ff15f7843aa7ceff6ea2378724d76fc97d872213a9ac88c4b",
+        "track_id": "oval_train_001",
+        "track_split": "train",
+        "steps": 1517,
+        "valid_reference_lap": true
+      },
+      {
+        "file": "episodes/episode-003.npz",
+        "sha256": "49868feff74f0b48aa64a802fada2b05f02fb8996a998b99c11b0cb9b449d48d",
+        "track_id": "oval_train_001",
+        "track_split": "train",
+        "steps": 1517,
+        "valid_reference_lap": true
+      },
+      {
+        "file": "episodes/episode-004.npz",
+        "sha256": "4232e424df0099a2c92a9fb83f2df3eb7532ad885964dbc52347643c1ad9e8c3",
+        "track_id": "oval_train_001",
+        "track_split": "train",
+        "steps": 1517,
+        "valid_reference_lap": true
+      },
+      {
+        "file": "episodes/episode-005.npz",
+        "sha256": "f63dfaef913eb18c478cec6ad580630e9ef2bb121cefc38f47c68c8b72717a63",
+        "track_id": "oval_train_001",
+        "track_split": "train",
+        "steps": 1517,
+        "valid_reference_lap": true
+      },
+      {
+        "file": "episodes/episode-006.npz",
+        "sha256": "420acd2d52bf5fa6fe75d1885d3cb45d074d705cc88f68d9e04074303e19275b",
+        "track_id": "oval_train_001",
+        "track_split": "train",
+        "steps": 1517,
+        "valid_reference_lap": true
+      },
+      {
+        "file": "episodes/episode-007.npz",
+        "sha256": "8e6f202e0dcbba38d6aa69db10f6775b8c19bd674c93e48b98721589258ac08a",
+        "track_id": "oval_train_001",
+        "track_split": "train",
+        "steps": 1517,
+        "valid_reference_lap": true
+      },
+      {
+        "file": "episodes/episode-008.npz",
+        "sha256": "e7c1927b33a00166f3abc2b233e56e013aae0911fa4821761a0deee08d1e2986",
+        "track_id": "oval_train_001",
+        "track_split": "train",
+        "steps": 1517,
+        "valid_reference_lap": true
+      },
+      {
+        "file": "episodes/episode-009.npz",
+        "sha256": "f4cdcce97e20411c69fbe267d674430dbbe8ff0239c7a80df25e46ffd3c62342",
+        "track_id": "oval_train_001",
+        "track_split": "train",
+        "steps": 1517,
+        "valid_reference_lap": true
+      }
+    ],
+    "action_transitions": 15170,
+    "supervised_rows": 15170,
+    "terminal_rows_excluded": true,
+    "preceding_executed_actions_used": true,
+    "feature_policy_seed": 0,
+    "feature_counter_base": 3000000000000,
+    "native_policy_counter_preserved": true,
+    "privileged_state_in_model_inputs": false
+  },
+  "preservation": {
+    "original_learner_files_verified": 277,
+    "after_baseline": true,
+    "after_training": true,
+    "after_evaluation": true,
+    "frozen_parameters_sha256_before": "ac4ba68a352cab68ce6a3cf821ebe5a1be8392fb4fc74b9990311d8a15236cbd",
+    "frozen_parameters_sha256_after": "ac4ba68a352cab68ce6a3cf821ebe5a1be8392fb4fc74b9990311d8a15236cbd",
+    "actor_sha256_before": "90b6c0aa58a41d42272a4f63f0abf02d32119655b0cebb5930e43d1dc07ba46e",
+    "actor_sha256_after": "2faf0d73038ef312bc89ca26e81d0942dc2021b700221ad4e3c50636f58b7cd6",
+    "native_counters_unchanged": true,
+    "replay_and_reset_cursor_unchanged": true
+  },
+  "gpu": {
+    "device_type": "NVIDIA GeForce RTX 3090",
+    "reserved_memory_mib": 6144,
+    "jax_allocator_fraction": 0.18,
+    "hardware_browser_and_device_assignment_verified": true
+  },
+  "evaluations": {
+    "baseline-mean-train-evaluation": {
+      "action_readout": "mean",
+      "checkpoint_sha256": "db81c37eb6719a713de69723b4279d53d30d9ad1e9913dd40b0ed7ce1a88d541",
+      "training_updates": 4089,
+      "behavior_cloning_updates": 0,
+      "teacher_enabled": false,
+      "lap_successes": 0,
+      "episodes": 3,
+      "progress_m": [
+        6.704884611004616,
+        6.702979435834152,
+        6.702399557049716
+      ],
+      "steps": [
+        50,
+        50,
+        50
+      ],
+      "termination_reasons": [
+        "off_track",
+        "off_track",
+        "off_track"
+      ],
+      "prediction_windows_requested": 12,
+      "prediction_windows_available": 0
+    },
+    "baseline-mean-validation-evaluation": {
+      "action_readout": "mean",
+      "checkpoint_sha256": "db81c37eb6719a713de69723b4279d53d30d9ad1e9913dd40b0ed7ce1a88d541",
+      "training_updates": 4089,
+      "behavior_cloning_updates": 0,
+      "teacher_enabled": false,
+      "lap_successes": 0,
+      "episodes": 3,
+      "progress_m": [
+        6.634984365904813,
+        6.631723399485509,
+        6.6316715138299855
+      ],
+      "steps": [
+        50,
+        50,
+        50
+      ],
+      "termination_reasons": [
+        "off_track",
+        "off_track",
+        "off_track"
+      ],
+      "prediction_windows_requested": 12,
+      "prediction_windows_available": 0
+    },
+    "bc-sample-train-evaluation": {
+      "action_readout": "sample",
+      "checkpoint_sha256": "90e873d5ef752e66eb03a0cedb32508c42e2ee1fabb01fcda69ad0a5a9ac149d",
+      "training_updates": 4089,
+      "behavior_cloning_updates": 1000,
+      "teacher_enabled": false,
+      "lap_successes": 0,
+      "episodes": 3,
+      "progress_m": [
+        36.94663133636385,
+        50.76053864203601,
+        32.99309386178487
+      ],
+      "steps": [
+        149,
+        196,
+        128
+      ],
+      "termination_reasons": [
+        "off_track",
+        "off_track",
+        "off_track"
+      ],
+      "prediction_windows_requested": 12,
+      "prediction_windows_available": 3,
+      "paired_source_sample_progress_m": [
+        10.599618050135632,
+        6.584660529676512,
+        8.770060764990603
+      ]
+    },
+    "bc-sample-validation-evaluation": {
+      "action_readout": "sample",
+      "checkpoint_sha256": "90e873d5ef752e66eb03a0cedb32508c42e2ee1fabb01fcda69ad0a5a9ac149d",
+      "training_updates": 4089,
+      "behavior_cloning_updates": 1000,
+      "teacher_enabled": false,
+      "lap_successes": 0,
+      "episodes": 3,
+      "progress_m": [
+        37.25629131107962,
+        50.55485877879045,
+        32.30736655134126
+      ],
+      "steps": [
+        150,
+        194,
+        125
+      ],
+      "termination_reasons": [
+        "off_track",
+        "off_track",
+        "off_track"
+      ],
+      "prediction_windows_requested": 12,
+      "prediction_windows_available": 3,
+      "paired_source_sample_progress_m": [
+        10.496682548686238,
+        6.49218373631885,
+        8.689397820523368
+      ]
+    },
+    "bc-mean-train-evaluation": {
+      "action_readout": "mean",
+      "checkpoint_sha256": "90e873d5ef752e66eb03a0cedb32508c42e2ee1fabb01fcda69ad0a5a9ac149d",
+      "training_updates": 4089,
+      "behavior_cloning_updates": 1000,
+      "teacher_enabled": false,
+      "lap_successes": 0,
+      "episodes": 3,
+      "progress_m": [
+        68.09691137068324,
+        69.27509909830968,
+        67.22139834595072
+      ],
+      "steps": [
+        236,
+        243,
+        234
+      ],
+      "termination_reasons": [
+        "off_track",
+        "off_track",
+        "off_track"
+      ],
+      "prediction_windows_requested": 12,
+      "prediction_windows_available": 3
+    },
+    "bc-mean-validation-evaluation": {
+      "action_readout": "mean",
+      "checkpoint_sha256": "90e873d5ef752e66eb03a0cedb32508c42e2ee1fabb01fcda69ad0a5a9ac149d",
+      "training_updates": 4089,
+      "behavior_cloning_updates": 1000,
+      "teacher_enabled": false,
+      "lap_successes": 0,
+      "episodes": 3,
+      "progress_m": [
+        68.68822146166758,
+        70.15515872865387,
+        67.8007660837037
+      ],
+      "steps": [
+        243,
+        239,
+        237
+      ],
+      "termination_reasons": [
+        "off_track",
+        "off_track",
+        "off_track"
+      ],
+      "prediction_windows_requested": 12,
+      "prediction_windows_available": 3
+    }
+  },
+  "driving_success_claim": false,
+  "test_rectangle_used": false,
+  "automatic_continuation": false,
+  "conservative_aggregate_gpu_hours_used": 0.8169444444444445,
+  "decision": "Stop this bounded trial. Actor imitation improved progress under both readouts, but all twelve new evaluations ended off track. Review failure trajectories before another training intervention.",
+  "evaluation_checkpoint_archive": {
+    "file": "checkpoint-bc-1000.tar.gz",
+    "bytes": 8191366,
+    "sha256": "a8c326a897f12c68b02f14cb48ae1e22b835e7fe57b1156bb8dffb567b317af9",
+    "contains_replay": false,
+    "agent_bytes_preserved": true
+  }
+}

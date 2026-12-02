@@ -1,0 +1,92 @@
+{
+  "kind": "native_dreamer_50000_step_stage",
+  "source_commit": "7bba99a29d04a86cd347e4991352b12c62e1a289",
+  "training": {
+    "steps": 50000,
+    "updates": 3089,
+    "new_updates": 2500,
+    "wall_seconds": 721.7028591721319,
+    "environment_steps_per_second": 55.42447212400427,
+    "model": "size1m",
+    "backend": "sim"
+  },
+  "changes": [
+    "Corrected correlated training reset seeds.",
+    "Restored the original checkpoint and replay, starting at reset index 5.",
+    "Kept model, batch, training ratio, physics, and reward unchanged."
+  ],
+  "gpu": {
+    "device_type": "NVIDIA GeForce RTX 3090",
+    "reserved_memory_mib": 6144,
+    "jax_allocator_fraction": 0.18,
+    "jax_device_memory_bytes": {
+      "num_allocs": 1920501,
+      "bytes_in_use": 27958784,
+      "peak_bytes_in_use": 307683328,
+      "largest_alloc_size": 268435456,
+      "bytes_limit": 4553288106,
+      "bytes_reserved": 0,
+      "peak_bytes_reserved": 0,
+      "largest_free_block_bytes": 0,
+      "pool_bytes": 534773760,
+      "peak_pool_bytes": 534773760
+    },
+    "memory_scope": "JAX allocator only; excludes Chromium and other GPU users"
+  },
+  "evaluations": {
+    "evaluation": {
+      "checkpoint_sha256": "b31333fb3f0835cf60fcde90acaf6207bc6c225652d8a64f30bbc949edee944a",
+      "training_updates": 3089,
+      "lap_successes": 0,
+      "episodes": 3,
+      "track_ids": [
+        "oval_train_001",
+        "oval_train_001",
+        "oval_train_001"
+      ],
+      "progress_m": [
+        21.061756686783326,
+        24.894490630828784,
+        14.089929478041427
+      ],
+      "termination_reasons": [
+        "off_track",
+        "off_track",
+        "off_track"
+      ],
+      "policy_latency_ms_p95": [
+        6.16834204411134,
+        6.091246986761689,
+        6.241830822546035
+      ]
+    },
+    "validation-evaluation": {
+      "checkpoint_sha256": "b31333fb3f0835cf60fcde90acaf6207bc6c225652d8a64f30bbc949edee944a",
+      "training_updates": 3089,
+      "lap_successes": 0,
+      "episodes": 3,
+      "track_ids": [
+        "oval_validation_101",
+        "oval_validation_101",
+        "oval_validation_101"
+      ],
+      "progress_m": [
+        20.529348484910827,
+        24.60724929972332,
+        13.977028410149728
+      ],
+      "termination_reasons": [
+        "off_track",
+        "off_track",
+        "off_track"
+      ],
+      "policy_latency_ms_p95": [
+        6.203952711075544,
+        6.14051385782659,
+        5.61012402176857
+      ]
+    }
+  },
+  "driving_success_claim": false,
+  "decision": "Review the failure trajectories before selecting the next training intervention. All six fixed-start evaluations ended off track; this checkpoint does not satisfy the full-lap goal."
+}

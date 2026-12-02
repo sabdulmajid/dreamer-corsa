@@ -1,12 +1,25 @@
 # Dreamer Corsa
 
-A visual driving research project built on LibreCorsa and DreamerV3.
+A camera-based driver built on LibreCorsa and DreamerV3, with reproducible tracks, model predictions, and continuous lap videos.
 
-The target experiment trains a driver on original generated circuits, evaluates it on excluded circuit geometries, and shows the world model's predicted images beside the actual future images. The camera sees the road. It does not receive a map or racing line.
+The driver learns a recurrent world model from simulated driving. Its actor then learns reference and recovery actions through behavior cloning (BC). At evaluation, it receives a front-camera image, speed, and yaw rate. It receives no map, racing line, or reference-controller input.
 
-**Status: implementation and validation in progress. There is no learned full-lap result yet.**
+**Measured result: 12/12 valid learned laps on the training and validation ovals.** The final checkpoint has 4,089 native Dreamer updates and 2,000 actor-only BC updates. This is a demonstration-assisted driver, not a pure reinforcement-learning result.
 
-Verified so far: original training, validation, and test tracks; exact 500 Hz physics with 25 Hz actions; synchronized camera capture; and native Dreamer optimizer updates using actual simulator observations on an RTX 3090. Checkpoint reload, action-aligned prediction export, recorded video playback, and a fresh public checkout also passed. See the [measured integration records](evidence/integrity-v1/README.md). The short checkpoint test completes no lap. These checks do not establish driving performance.
+![Continuous 59.84-second validation lap from the Dreamer plus BC mean-action policy](evidence/release-v1/validation-lap.gif)
+
+The preview shows the complete validation lap at simulation speed, reduced to 5 frames per second. The full MP4 has 25 frames per second. The large view replays saved car poses; the inset contains the exact recorded camera input.
+
+| Action readout | Training oval | Validation oval |
+| --- | --- | --- |
+| Mean | 3/3 laps, 65.52–65.68 s | 3/3 laps, 59.84–60.20 s |
+| Sampled | 3/3 laps, 95.52–96.88 s | 3/3 laps, 87.68–89.36 s |
+
+All twelve laps passed 16 ordered checkpoints with zero off-track time and wall contact. The separate validation geometry was excluded from training. Mean actions were selected from these validation results before the final rectangle test. Three episodes per condition and one training seed do not establish broad driving reliability.
+
+The world-model videos contain genuine decoded predictions. They did **not** beat repeating the last observed image: mean pixel error was 3.923 versus 0.837 across 48 windows. Good driving here does not establish useful video forecasting.
+
+Read the [results and reproduction guide](docs/RESULTS.md) for training stages, failures, data sources, and the fixed final-test protocol. The [integration records](evidence/integrity-v1/README.md) cover timing, rendering, and a fresh public checkout.
 
 ## Project structure
 

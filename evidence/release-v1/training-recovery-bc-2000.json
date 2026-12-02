@@ -1,0 +1,299 @@
+{
+  "kind": "recovery_behavior_cloning_assisted_dreamer_trial",
+  "source_commit": "eb86d2cbe717d3392004f1e6c5747cd157b3b7d4",
+  "status": "complete",
+  "started_utc": "2026-12-02T12:40:23Z",
+  "completed_utc": "2026-12-02T12:54:32Z",
+  "allocation_elapsed_seconds": 851,
+  "allocation_cap_seconds": 1200,
+  "training": {
+    "stage_type": "actor_behavior_cloning",
+    "steps": 50000,
+    "updates": 4089,
+    "new_updates": 0,
+    "bc_updates": 1000,
+    "wall_seconds": 69.9885593119543,
+    "new_online_environment_observations": 0,
+    "source_checkpoint_sha256": "90e873d5ef752e66eb03a0cedb32508c42e2ee1fabb01fcda69ad0a5a9ac149d",
+    "checkpoint_sha256": "29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445",
+    "objective": "Native Gaussian negative log likelihood of executed TRAIN-reference actions",
+    "trainable_parameters": "pol/* only",
+    "native_optimizer_policy": "All native optimizer moments retained unchanged; later online RL is a separate reviewed stage",
+    "native_counters_preserved": {
+      "updates": 4089,
+      "batches": 4090,
+      "actions": 50000
+    },
+    "fitting_metrics_before": {
+      "mean_action_mae": 0.024145642295479774,
+      "mean_stddev": 0.102315254509449,
+      "nll": -2.5419507026672363
+    },
+    "fitting_metrics_after": {
+      "mean_action_mae": 0.010049819946289062,
+      "mean_stddev": 0.10014907270669937,
+      "nll": -2.7418415546417236
+    },
+    "fitting_metrics_scope": "First 2048 cached TRAIN observations; not held-out performance",
+    "cumulative_behavior_cloning_updates": 2000
+  },
+  "dataset": {
+    "policy_source": "privileged_reference_controller_with_perturbations",
+    "learned_driver": false,
+    "episodes": 10,
+    "valid_reference_laps": 10,
+    "track_split": "train",
+    "action_transitions": 15211,
+    "supervised_rows": 13771,
+    "excluded_forced_action_rows": 1440,
+    "dataset_manifest_sha256": "1ae806157f19c9fadf6109ae31af32b151d4607c8782baa6ac9cb9fad945cbcf",
+    "steering_perturbation": {
+      "enabled": true,
+      "amplitude": 0.25,
+      "steps": 12,
+      "interval": 125,
+      "warmup": 25,
+      "schedule": "alternating_pulses_v1",
+      "starting_sign_rule": "positive_when_seed_plus_episode_index_is_even",
+      "seed": 1000
+    },
+    "forced_controls_in_recurrent_history": true,
+    "forced_controls_used_as_imitation_targets": false,
+    "privileged_state_in_model_inputs": false
+  },
+  "preservation": {
+    "original_learner_files_verified": 280,
+    "after_collection": true,
+    "after_training": true,
+    "after_evaluation": true,
+    "frozen_parameters_sha256_before": "ac4ba68a352cab68ce6a3cf821ebe5a1be8392fb4fc74b9990311d8a15236cbd",
+    "frozen_parameters_sha256_after": "ac4ba68a352cab68ce6a3cf821ebe5a1be8392fb4fc74b9990311d8a15236cbd",
+    "actor_sha256_before": "2faf0d73038ef312bc89ca26e81d0942dc2021b700221ad4e3c50636f58b7cd6",
+    "actor_sha256_after": "f7b04e9cc77adc03dc0ffa5be9d0c9a54c8f0b28db58e06e1245acaf59a5ecea",
+    "native_counters_unchanged": true,
+    "replay_and_reset_cursor_unchanged": true
+  },
+  "gpu": {
+    "device_type": "NVIDIA GeForce RTX 3090",
+    "reserved_memory_mib": 6144,
+    "jax_allocator_fraction": 0.18,
+    "hardware_browser_and_device_assignment_verified": true
+  },
+  "reused_baselines": {
+    "sample-train": {
+      "run_id": "bc-01",
+      "relative_path": "bc-sample-train-evaluation/evaluation.json",
+      "sha256": "35c09a0f61acf4d90f45b228dd8608e3f10255249091fccfd4d651610e764494",
+      "checkpoint_sha256": "90e873d5ef752e66eb03a0cedb32508c42e2ee1fabb01fcda69ad0a5a9ac149d",
+      "action_readout": "sample",
+      "progress_m": [
+        36.94663133636385,
+        50.76053864203601,
+        32.99309386178487
+      ]
+    },
+    "sample-validation": {
+      "run_id": "bc-01",
+      "relative_path": "bc-sample-validation-evaluation/evaluation.json",
+      "sha256": "23edd780f4fb7ec32419c54ef34e03b893fca57722a44b4e6035caddf8a2dbac",
+      "checkpoint_sha256": "90e873d5ef752e66eb03a0cedb32508c42e2ee1fabb01fcda69ad0a5a9ac149d",
+      "action_readout": "sample",
+      "progress_m": [
+        37.25629131107962,
+        50.55485877879045,
+        32.30736655134126
+      ]
+    },
+    "mean-train": {
+      "run_id": "bc-01",
+      "relative_path": "bc-mean-train-evaluation/evaluation.json",
+      "sha256": "3fa304903b1843d627dcb281eb76bf7b003be81eb9786b041c839a1bed476c8b",
+      "checkpoint_sha256": "90e873d5ef752e66eb03a0cedb32508c42e2ee1fabb01fcda69ad0a5a9ac149d",
+      "action_readout": "mean",
+      "progress_m": [
+        68.09691137068324,
+        69.27509909830968,
+        67.22139834595072
+      ]
+    },
+    "mean-validation": {
+      "run_id": "bc-01",
+      "relative_path": "bc-mean-validation-evaluation/evaluation.json",
+      "sha256": "ca50aa29cfd814b53625b1e3e6a8dc31a440f0d5dd13e5c8df693f2dbefbc160",
+      "checkpoint_sha256": "90e873d5ef752e66eb03a0cedb32508c42e2ee1fabb01fcda69ad0a5a9ac149d",
+      "action_readout": "mean",
+      "progress_m": [
+        68.68822146166758,
+        70.15515872865387,
+        67.8007660837037
+      ]
+    }
+  },
+  "evaluations": {
+    "bc-sample-train-evaluation": {
+      "action_readout": "sample",
+      "checkpoint_sha256": "29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445",
+      "native_updates": 4089,
+      "behavior_cloning_updates": 2000,
+      "teacher_enabled": false,
+      "lap_successes": 3,
+      "episodes": 3,
+      "lap_success_wilson_95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "simulation_time_s": [
+        96.04,
+        95.52,
+        96.88
+      ],
+      "steps": [
+        2401,
+        2388,
+        2422
+      ],
+      "progress_m": [
+        494.49156205647773,
+        494.47192326116794,
+        494.3455940688419
+      ],
+      "track_ids": [
+        "oval_train_001",
+        "oval_train_001",
+        "oval_train_001"
+      ],
+      "strict_lap_checks_passed": true,
+      "prediction_windows_available": 12
+    },
+    "bc-sample-validation-evaluation": {
+      "action_readout": "sample",
+      "checkpoint_sha256": "29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445",
+      "native_updates": 4089,
+      "behavior_cloning_updates": 2000,
+      "teacher_enabled": false,
+      "lap_successes": 3,
+      "episodes": 3,
+      "lap_success_wilson_95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "simulation_time_s": [
+        87.68,
+        88,
+        89.36
+      ],
+      "steps": [
+        2192,
+        2200,
+        2234
+      ],
+      "progress_m": [
+        457.91378478248515,
+        457.8191053219621,
+        457.80181180908073
+      ],
+      "track_ids": [
+        "oval_validation_101",
+        "oval_validation_101",
+        "oval_validation_101"
+      ],
+      "strict_lap_checks_passed": true,
+      "prediction_windows_available": 12
+    },
+    "bc-mean-train-evaluation": {
+      "action_readout": "mean",
+      "checkpoint_sha256": "29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445",
+      "native_updates": 4089,
+      "behavior_cloning_updates": 2000,
+      "teacher_enabled": false,
+      "lap_successes": 3,
+      "episodes": 3,
+      "lap_success_wilson_95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "simulation_time_s": [
+        65.68,
+        65.56,
+        65.52
+      ],
+      "steps": [
+        1642,
+        1639,
+        1638
+      ],
+      "progress_m": [
+        494.5686453458989,
+        494.5915058326542,
+        494.5677900174737
+      ],
+      "track_ids": [
+        "oval_train_001",
+        "oval_train_001",
+        "oval_train_001"
+      ],
+      "strict_lap_checks_passed": true,
+      "prediction_windows_available": 12
+    },
+    "bc-mean-validation-evaluation": {
+      "action_readout": "mean",
+      "checkpoint_sha256": "29a834e245abcbd85dde6af23bda4fc3ceb75689f2f408148c836cdad0f0e445",
+      "native_updates": 4089,
+      "behavior_cloning_updates": 2000,
+      "teacher_enabled": false,
+      "lap_successes": 3,
+      "episodes": 3,
+      "lap_success_wilson_95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "simulation_time_s": [
+        59.84,
+        59.96,
+        60.2
+      ],
+      "steps": [
+        1496,
+        1499,
+        1505
+      ],
+      "progress_m": [
+        457.9616148042207,
+        457.94647650897025,
+        457.8884832098439
+      ],
+      "track_ids": [
+        "oval_validation_101",
+        "oval_validation_101",
+        "oval_validation_101"
+      ],
+      "strict_lap_checks_passed": true,
+      "prediction_windows_available": 12
+    }
+  },
+  "driving_success_claim": true,
+  "driving_success_scope": "Twelve fixed-start laps on one training oval and one separate validation oval; this is a demonstration-assisted Dreamer actor, not a pure reinforcement-learning result.",
+  "test_rectangle_used": false,
+  "automatic_continuation": false,
+  "conservative_aggregate_gpu_hours_used": 1.0533333333333335,
+  "decision": "Preserve this checkpoint and assess a fixed final readout on held-out tracks before a broader generalization claim. No additional job was submitted by this trial.",
+  "prediction_diagnostics": {
+    "available_windows": 48,
+    "future_steps": 32,
+    "future_seconds": 1.28,
+    "scale": "Mean absolute pixel error on decoded uint8 images (0..255)",
+    "model_mae_mean_across_windows": 3.922998165090879,
+    "persistence_mae_mean_across_windows": 0.8365532048046589,
+    "model_beats_persistence_windows": 0,
+    "persistence_definition": "Repeat the last observed actual frame for every future step",
+    "interpretation": "Genuine action-conditioned model diagnostics. These measurements do not show a forecast advantage over the unchanged-image baseline.",
+    "online_planning": false
+  },
+  "evaluation_checkpoint_archive": {
+    "file": "checkpoint-recovery-bc-2000.tar.gz",
+    "bytes": 8198589,
+    "sha256": "974ffbb6e72809bc7f3ac7a6c29b2a6196ab8c98c108c160249706a30091a00a",
+    "contains_replay": false,
+    "agent_bytes_preserved": true
+  }
+}
