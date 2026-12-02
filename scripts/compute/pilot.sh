@@ -19,6 +19,10 @@ export PLAYWRIGHT_BROWSERS_PATH="$env_dir/browsers"
 export PIP_CACHE_DIR="$DC_PROJECT_ROOT/cache/pip"
 export npm_config_cache="$DC_PROJECT_ROOT/cache/npm"
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
+export JAX_COMPILATION_CACHE_DIR="$DC_PROJECT_ROOT/cache/jax"
+export JAX_COMPILATION_CACHE_MAX_SIZE=4294967296
+mkdir -p "$JAX_COMPILATION_CACHE_DIR"
+chmod 700 "$JAX_COMPILATION_CACHE_DIR"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-2}"
 export DC_RUN_DIR="$run_dir"
 date -u +'%Y-%m-%dT%H:%M:%SZ' > "$run_dir/start-time.txt"
