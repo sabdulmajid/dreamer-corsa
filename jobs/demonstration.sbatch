@@ -5,7 +5,7 @@
 #SBATCH --gres=shard:rtx_3090:6144,tmpdisk:51200
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=16G
-#SBATCH --time=00:30:00
+#SBATCH --time=00:20:00
 #SBATCH --signal=B:TERM@90
 set -euo pipefail
 : "${DC_PROJECT_ROOT:?Set the persistent project directory}"
