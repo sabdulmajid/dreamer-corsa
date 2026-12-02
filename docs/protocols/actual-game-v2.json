@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "status": "declared_before_actual_game_test",
+  "purpose": "Measure a frozen Dreamer driver on a built-in venue absent from its training data, with native lap proof and predicted-versus-actual futures.",
+  "environment": "actual_librecorsa_drive_session_v1",
+  "training": {
+    "track_id": "rwanda_official_short",
+    "venue_id": "rise_motordrome",
+    "app_commit": "01b8062a8b6348764b4994b88f5424a0497c1728",
+    "data": "Fresh original-game episodes only; no earlier synthetic data or checkpoint weights.",
+    "selection": "Use RISE development results only. Record every candidate stage and test attempt. Freeze the selected checkpoint before evaluating Spielberg."
+  },
+  "test": {
+    "track_id": "spielberg_inner",
+    "venue_id": "spielberg",
+    "app_commit": "43c71201c9ba6c8f95012bb642b43c03614d50a5",
+    "vehicle": "lc26",
+    "camera": "tv_pod",
+    "graphics": "high",
+    "canvas_size": [1280, 720],
+    "observation_size": [64, 64, 3],
+    "image_resize": "whole_native_canvas_bilinear",
+    "episodes": 3,
+    "action_readout": "mean",
+    "policy_seed": 271828,
+    "policy_action_counter_schedule": "episode_index * 1000000 + observation_index",
+    "posterior_sampling": "Native stochastic posterior; actor outputs its bounded mean.",
+    "initial_speed_mps": 5.0,
+    "max_episode_steps": 9000,
+    "action_seconds": 0.04,
+    "native_physics_seconds": 0.002,
+    "start_state": "Native fixed reset. Different seeds do not imply different physical start states.",
+    "teacher_enabled": false,
+    "training_writes": false,
+    "manual_recovery": false,
+    "automatic_recovery": false,
+    "human_control": false
+  },
+  "freeze_record_required_before_test": [
+    "checkpoint_sha256",
+    "checkpoint_id",
+    "training_project_commit",
+    "evaluation_project_commit",
+    "training_dataset_manifest_sha256",
+    "native_dreamer_update_count",
+    "imitation_update_count",
+    "selected_rise_development_result"
+  ],
+  "metrics": {
+    "primary": "Valid native full laps out of three attempts.",
+    "lap_time": "Native timed lap only, with matching ordered sectors and a terminal finish event; report episode/out-lap time separately.",
+    "failures": "Report every attempt, termination reason, progress, track departure time, and wall-contact time.",
+    "uncertainty": "Report the three-attempt count and Wilson interval. This is a small benchmark, not a population-level transfer guarantee."
+  },
+  "prediction": {
+    "sequence_prefix_start_steps": [0, 400, 800, 1200, 1600, 2000],
+    "conditioning": "Saved recurrent state and observed warm-up images, followed by the same recorded future actions.",
+    "targets": "Actual observations from that evaluation episode.",
+    "baseline": "Repeat the final observed frame across all future targets.",
+    "metrics": ["future_pixel_MAE", "future_pixel_MSE", "error_by_horizon"],
+    "short_episodes": "Mark windows beyond termination unavailable. Do not replace them with easier windows.",
+    "online_video_search": false
+  },
+  "evidence": {
+    "native_video": "Every original canvas frame at the 25 Hz action clock, including the out lap and failure.",
+    "frame_records": "Step, physics tick, simulation time, raw native RGB hash, and exact policy-image hash.",
+    "controls": "Every requested actor action and all 20 native physics-tick control records.",
+    "publication": "Publish source, checkpoint identity, dataset identities, method, all attempts, native videos, prediction windows, and reproduction commands."
+  },
+  "test_result_policy": "A failed unseen-venue test remains a failed test. Any later adaptation uses a new experiment and must not claim this venue was unseen."
+}
