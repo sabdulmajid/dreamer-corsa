@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<params name="dreamer-corsa original circuit" type="param" mode="mw">
+  <section name="Header">
+    <attstr name="name" val="Dreamer Corsa oval 101" />
+    <attstr name="category" val="road" />
+    <attstr name="author" val="dreamer-corsa contributors" />
+    <attstr name="description" val="Original analytic circuit generated from declared parameters" />
+    <attnum name="version" val="4" />
+  </section>
+  <section name="Surfaces">
+    <section name="asphalt">
+      <attnum name="friction" val="1.0" />
+      <attnum name="color R1" val="0.18" />
+      <attnum name="color G1" val="0.19" />
+      <attnum name="color B1" val="0.2" />
+    </section>
+    <section name="grass">
+      <attnum name="friction" val="0.4" />
+      <attnum name="color R1" val="0.15" />
+      <attnum name="color G1" val="0.4" />
+      <attnum name="color B1" val="0.12" />
+    </section>
+    <section name="barrier">
+      <attnum name="friction" val="1.0" />
+      <attnum name="color R1" val="0.75" />
+      <attnum name="color G1" val="0.75" />
+      <attnum name="color B1" val="0.75" />
+    </section>
+  </section>
+  <section name="Main Track">
+    <attnum name="width" val="12.0" unit="m" />
+    <attnum name="profil steps length" val="2" unit="m" />
+    <attstr name="surface" val="asphalt" />
+    <section name="Left Side">
+      <attnum name="width" val="5" unit="m" />
+      <attstr name="surface" val="grass" />
+    </section>
+    <section name="Left Barrier">
+      <attnum name="width" val="0.4" unit="m" />
+      <attnum name="height" val="1.0" unit="m" />
+      <attstr name="style" val="wall" />
+      <attstr name="surface" val="barrier" />
+    </section>
+    <section name="Right Side">
+      <attnum name="width" val="5" unit="m" />
+      <attstr name="surface" val="grass" />
+    </section>
+    <section name="Right Barrier">
+      <attnum name="width" val="0.4" unit="m" />
+      <attnum name="height" val="1.0" unit="m" />
+      <attstr name="style" val="wall" />
+      <attstr name="surface" val="barrier" />
+    </section>
+    <section name="Track Segments">
+      <section name="segment_000">
+        <attstr name="type" val="str" />
+        <attnum name="lg" val="91.69" unit="m" />
+        <attnum name="z start" val="0" unit="m" />
+        <attnum name="z end" val="0" unit="m" />
+        <attnum name="banking start" val="0" unit="deg" />
+        <attnum name="banking end" val="0" unit="deg" />
+      </section>
+      <section name="segment_001">
+        <attstr name="type" val="lft" />
+        <attnum name="radius" val="43.72" unit="m" />
+        <attnum name="arc" val="180" unit="deg" />
+        <attnum name="z start" val="0" unit="m" />
+        <attnum name="z end" val="0" unit="m" />
+        <attnum name="banking start" val="0" unit="deg" />
+        <attnum name="banking end" val="0" unit="deg" />
+      </section>
+      <section name="segment_002">
+        <attstr name="type" val="str" />
+        <attnum name="lg" val="91.69" unit="m" />
+        <attnum name="z start" val="0" unit="m" />
+        <attnum name="z end" val="0" unit="m" />
+        <attnum name="banking start" val="0" unit="deg" />
+        <attnum name="banking end" val="0" unit="deg" />
+      </section>
+      <section name="segment_003">
+        <attstr name="type" val="lft" />
+        <attnum name="radius" val="43.72" unit="m" />
+        <attnum name="arc" val="180" unit="deg" />
+        <attnum name="z start" val="0" unit="m" />
+        <attnum name="z end" val="0" unit="m" />
+        <attnum name="banking start" val="0" unit="deg" />
+        <attnum name="banking end" val="0" unit="deg" />
+      </section>
+    </section>
+  </section>
+</params>

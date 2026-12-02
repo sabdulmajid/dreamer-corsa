@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "track_id": "oval_validation_101",
+  "family": "oval",
+  "parent_id": "a190b798c5afc19505a10eda650ec14379f623e036de905beffe182603a27939",
+  "seed": 101,
+  "split": "validation",
+  "generator_version": 1,
+  "source_hash": "a190b798c5afc19505a10eda650ec14379f623e036de905beffe182603a27939",
+  "librecorsa_commit": "db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580",
+  "python": "3.13.7",
+  "length_m": 457.8,
+  "asset_license": "CC0-1.0",
+  "files": {
+    "track.glb": "97b6fe6a716e07b9188f043837f813d7cec486c64a2f4c650d3119165a932fc2",
+    "track_data.json": "6cb4cd0e82f7f2823f2b92b9e8b59406b52e875b48c81dea6cd8ecea7bac343e",
+    "source/track.xml": "722115a1111bef2b07e78cb3013b36d071ce6dc37804b65c88922a071358340d",
+    "source/layout.json": "85bf3f73337bfccf16341215a2cddebfe7e9bb7428acaf5c7ef6c3414d7785fe",
+    "source/settings.json": "26c432b28a1413e11bca7a85976723f03ba0f9a4b1e2679b7cd406b4acebded6"
+  }
+}

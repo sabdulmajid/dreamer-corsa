@@ -2,11 +2,12 @@
 
 `generate.py` writes original circuit source and converts it with the pinned LibreCorsa tools. It needs no Blender, hosted track, downloaded texture, or imported scenery. The XML uses the Speed Dreams track format. All dimensions, surface colours, and barriers are defined in the new source file.
 
-The initial pack has two geometries:
+The initial pack has three geometries:
 
 | Track ID | Family | Split | Length |
 | --- | --- | --- | --- |
 | `oval_train_001` | Oval | Train | 494.32 m |
+| `oval_validation_101` | Oval | Validation | 457.80 m |
 | `rect_test_1001` | Rounded rectangle | Test | 617.74 m |
 
 These are pipeline assets and an initial transfer test. One excluded track is insufficient for a general claim about driving on unseen tracks. The test shape must not enter training replay or checkpoint selection. Reference-controller checks only validate track mechanics. Expand training with new seeds and use separate validation seeds before a final test campaign. Geometry, parent source hash, and split must stay together in each manifest. Appearance variants of one layout must keep that layout's split.
@@ -29,6 +30,15 @@ python3.13 -m venv .venv-tracks
 ```
 
 New IDs can use other seeds and `train`, `validation`, or `test` splits. Existing IDs are immutable: the script reuses matching, checksum-verified files and rejects changed source, split, or files. Keep training and final test generation separate. Do not add a test seed to a training list to obtain a successful result.
+
+Validate a new generated track before use:
+
+```sh
+TSX_TSCONFIG_PATH=packages/sim-runner/tsconfig.json \
+  ./node_modules/node/bin/node --import tsx tools/tracks/validate.ts TRACK_ID
+```
+
+This checks collider coverage and a complete privileged reference-controller lap. It writes that explicitly labelled result into the track validation file. It does not train Dreamer. `oval_validation_101` is reserved for checkpoint selection; `rect_test_1001` is reserved for final transfer evaluation.
 
 The script runs these existing upstream converters internally:
 
