@@ -9,14 +9,17 @@ source_dir="$DC_PROJECT_ROOT/source"
 env_dir="$DC_PROJECT_ROOT/env"
 run_dir="$DC_PROJECT_ROOT/runs/$DC_RUN_ID"
 mkdir -p "$run_dir"
-exec 9>"$DC_PROJECT_ROOT/.pilot.lock"
-flock -n 9 || { echo 'Another project GPU job holds the lock.' >&2; exit 73; }
+if [[ "${DC_LOCK_HELD:-0}" != 1 ]]; then
+  exec 9>"$DC_PROJECT_ROOT/.pilot.lock"
+  flock -n 9 || { echo 'Another project GPU job holds the lock.' >&2; exit 73; }
+fi
 exec > >(tee -a "$run_dir/train.log") 2>&1
 test -f "$DC_VALIDATED_PILOT/completed-time.txt"
 export XDG_CACHE_HOME="$DC_PROJECT_ROOT/cache"
 export PLAYWRIGHT_BROWSERS_PATH="$env_dir/browsers"
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-2}"
+export LD_LIBRARY_PATH="$env_dir/browser-libs/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export DC_SOURCE_STATE_FILE="$DC_PROJECT_ROOT/source-state.json"
 test -f "$DC_SOURCE_STATE_FILE"
 cp "$DC_SOURCE_STATE_FILE" "$run_dir/source-state.json"
@@ -39,4 +42,15 @@ PYTHONPATH=python "$env_dir/venv/bin/python" -m corsa_learning.train \
   --train-ratio "${DC_TRAIN_RATIO:-32}" --random-start \
   --steps "${DC_STEPS:-10000}" --tracks "${DC_TRACKS:-oval_train_001}" \
   --seed "${DC_SEED:-0}" --save-every 180 --logdir "$run_dir/learner"
+PYTHONPATH=python "$env_dir/venv/bin/python" -m corsa_learning.evaluate \
+  --backend sim --platform cuda --checkpoint "$run_dir/learner/ckpt" \
+  --logdir "$run_dir/evaluation" --tracks "${DC_TRACKS:-oval_train_001}" \
+  --episodes 3 --max-episode-steps 3000 --predictions
+"$env_dir/venv/bin/python" - "$run_dir/learner/ckpt" "$run_dir/checkpoint-sha256.json" <<'PY'
+import hashlib, json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+files = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+         for p in sorted(root.rglob('*')) if p.is_file()}
+pathlib.Path(sys.argv[2]).write_text(json.dumps(files, indent=2) + '\n')
+PY
 date -u +'%Y-%m-%dT%H:%M:%SZ' > "$run_dir/completed-time.txt"

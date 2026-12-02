@@ -46,6 +46,8 @@ node_bin="$source_dir/node_modules/node/bin/node"
 "$node_bin" node_modules/playwright-core/cli.js install chromium
 "$node_bin" -e 'import("playwright-core").then(({chromium})=>console.log(chromium.executablePath()))' > "$run_dir/chrome-path.txt"
 export CORSA_CHROME_PATH="$(cat "$run_dir/chrome-path.txt")"
+export LD_LIBRARY_PATH="$env_dir/browser-libs/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+bash scripts/compute/chrome_dependencies.sh
 "$node_bin" scripts/compute/webgl_smoke.mjs --out "$run_dir/webgl.json"
 export CORSA_CHROME_ARGS="$("$node_bin" --input-type=module -e 'import fs from "node:fs"; const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); console.log(JSON.stringify(d.attempts.find(a=>a.hardware).args));' "$run_dir/webgl.json")"
 "$node_bin" packages/sensor-renderer/build.mjs
@@ -58,3 +60,11 @@ if [[ -f python/corsa_learning/train.py ]]; then
     --steps 128 --max-updates 3 --logdir "$run_dir/dreamer-sim-smoke"
 fi
 date -u +'%Y-%m-%dT%H:%M:%SZ' > "$run_dir/completed-time.txt"
+if [[ "${DC_TRAIN_AFTER_PILOT:-0}" == 1 ]]; then
+  cleanup
+  wait "$monitor_pid" 2>/dev/null || true
+  export DC_VALIDATED_PILOT="$run_dir"
+  export DC_RUN_ID="${DC_TRAIN_RUN_ID:-train-01}"
+  export DC_LOCK_HELD=1
+  exec bash scripts/compute/train.sh
+fi
