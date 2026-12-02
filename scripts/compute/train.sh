@@ -66,6 +66,12 @@ PYTHONPATH=python "$env_dir/venv/bin/python" -m corsa_learning.evaluate \
   --backend sim --platform cuda --checkpoint "$learner_dir/ckpt" \
   --logdir "$run_dir/evaluation" --tracks "${DC_TRACKS:-oval_train_001}" \
   --episodes 3 --max-episode-steps 3000 --predictions
+if [[ -n "${DC_VALIDATION_TRACKS:-}" ]]; then
+  PYTHONPATH=python "$env_dir/venv/bin/python" -m corsa_learning.evaluate \
+    --backend sim --platform cuda --checkpoint "$learner_dir/ckpt" \
+    --logdir "$run_dir/validation-evaluation" --tracks "$DC_VALIDATION_TRACKS" \
+    --episodes 3 --max-episode-steps 3000 --predictions
+fi
 "$env_dir/venv/bin/python" - "$learner_dir/ckpt" "$run_dir/checkpoint-sha256.json" <<'PY'
 import hashlib, json, pathlib, sys
 root = pathlib.Path(sys.argv[1])
