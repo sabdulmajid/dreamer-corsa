@@ -9,8 +9,17 @@ from corsa_learning import evaluate, video
 
 class RecordedReport:
     """Report fixture that exposes precisely which sequence the adapter supplies."""
+    config = SimpleNamespace(seed=7)
+    train_sharded = 'test-train-sharding'
+    train_mirrored = 'test-seed-sharding'
+
     def stream(self, source):
-        return source
+        raise AssertionError('One-shot prediction exports must not start prefetch')
+
+    def _seeds(self, counter, sharding):
+        self.report_counter = counter
+        assert sharding == self.train_mirrored
+        return np.array([counter % (2**32), self.config.seed], np.uint32)
 
     def init_report(self, batch):
         return None
@@ -24,6 +33,11 @@ class RecordedReport:
         return carry, {'openloop/image': grid}
 
 
+@pytest.fixture(autouse=True)
+def report_device_fixture(monkeypatch):
+    monkeypatch.setattr(evaluate.dreamer_internal, 'device_put', lambda data, _: data)
+
+
 def episode(length=12):
     return [{'image': np.full((64, 64, 3), t, np.uint8),
              'action': np.array([t / 20, -t / 20], np.float32),
@@ -34,7 +48,7 @@ def episode(length=12):
 def test_later_window_preserves_action_and_observation_indices(tmp_path, monkeypatch):
     monkeypatch.setattr(evaluate, 'encode_video', lambda *a: None)
     agent = RecordedReport()
-    cfg = SimpleNamespace(report_length=4, replay_context=1, batch_size=2)
+    cfg = SimpleNamespace(report_length=4, replay_context=1, batch_size=2, seed=7)
     rows = episode()
     result = evaluate.export_predictions(agent, cfg, rows, tmp_path, start_step=3)
     arrays = np.load(tmp_path / 'prediction-report.npz')
@@ -49,11 +63,14 @@ def test_later_window_preserves_action_and_observation_indices(tmp_path, monkeyp
     assert result['origin_step'] == 6
     assert result['last_observed_step'] == 5
     assert result['recurrent_context']['observation_history_indices'] == [0, 3]
+    assert result['report_rng']['seed'] == 7
+    assert result['report_rng']['counter'] == 1000000000003
+    assert agent.report_counter == 1000000000003
 
 
 def test_index_keeps_legacy_path_and_reports_unavailable_windows(tmp_path, monkeypatch):
     monkeypatch.setattr(evaluate, 'encode_video', lambda *a: None)
-    cfg = SimpleNamespace(report_length=4, replay_context=1, batch_size=2)
+    cfg = SimpleNamespace(report_length=4, replay_context=1, batch_size=2, seed=7)
     legacy, index = evaluate.export_prediction_windows(RecordedReport(), cfg, episode(), tmp_path, [0, 3, 200])
     assert legacy['available']
     assert (tmp_path / 'prediction.json').exists()
@@ -70,12 +87,32 @@ def test_index_keeps_legacy_path_and_reports_unavailable_windows(tmp_path, monke
 
 
 def test_window_never_crosses_episode_reset(tmp_path):
-    cfg = SimpleNamespace(report_length=4, replay_context=1, batch_size=2)
+    cfg = SimpleNamespace(report_length=4, replay_context=1, batch_size=2, seed=7)
     rows = episode()
     rows[5]['is_first'] = np.bool_(True)
     result = evaluate.export_predictions(None, cfg, rows, tmp_path, start_step=3)
     assert not result['available']
     assert result['reason'] == 'Window crosses an episode boundary'
+
+
+def test_report_counter_uses_episode_and_window_without_consuming_training_counter(tmp_path, monkeypatch):
+    monkeypatch.setattr(evaluate, 'encode_video', lambda *a: None)
+    cfg = SimpleNamespace(report_length=4, replay_context=1, batch_size=2, seed=7)
+    agent = RecordedReport()
+    agent.n_batches = SimpleNamespace(value=12345)
+    agent.n_actions = SimpleNamespace(value=67890)
+    result = evaluate.export_predictions(agent, cfg, episode(), tmp_path, 3, episode_index=2)
+    assert result['report_rng']['counter'] == 1000002000003
+    assert agent.report_counter == 1000002000003
+    assert agent.n_batches.value == 12345
+    assert agent.n_actions.value == 67890
+
+
+@pytest.mark.parametrize('value', [np.nan, np.inf, -np.inf])
+def test_report_rejects_nonfinite_inputs(value):
+    with pytest.raises(FloatingPointError, match='proprio'):
+        evaluate.prediction_report_batch(RecordedReport(),
+            {'proprio': np.array([value], np.float32)}, 0)
 
 
 @pytest.mark.parametrize('text', ['', '-1', '1,,2', '0,1.2', 'one'])

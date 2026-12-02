@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 import numpy as np
 import elements
-import embodied
+import embodied.jax.internal as dreamer_internal
 import portal
 from .common import parser, environment, agent_for, write_json, UPSTREAM_SHA, source_provenance
 from .video import encode_video, observed_frames, prediction_frames
@@ -41,14 +41,27 @@ def prediction_start_steps(value):
     return list(dict.fromkeys(starts))
 
 
-def export_predictions(agent, config, transitions, outdir, start_step=0):
+def prediction_report_batch(agent, data, counter):
+    for key, value in data.items():
+        if not np.isfinite(value).all():
+            raise FloatingPointError(f'Non-finite prediction input: {key}')
+    # Agent.stream prefetch advances n_batches in a background worker. A single
+    # deterministic report uses this pinned synchronous transform instead.
+    batch = dreamer_internal.device_put(data, agent.train_sharded)
+    return {**batch, 'seed': agent._seeds(counter, agent.train_mirrored)}
+
+
+def export_predictions(agent, config, transitions, outdir, start_step=0, episode_index=0):
     if not isinstance(start_step, int) or isinstance(start_step, bool) or start_step < 0:
         raise ValueError('Prediction start_step must be a non-negative integer')
+    if not isinstance(episode_index, int) or isinstance(episode_index, bool) or episode_index < 0:
+        raise ValueError('Prediction episode_index must be a non-negative integer')
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     length, context = config.report_length, config.replay_context
     count = length + context
     available = max(0, len(transitions) - start_step)
+    report_counter = 1000000000000 + episode_index * 1000000 + start_step
     metadata = {
         'sequence_prefix_start_step': start_step,
         'required_observations': count,
@@ -57,6 +70,11 @@ def export_predictions(agent, config, transitions, outdir, start_step=0):
         'observed_warmup_steps': length // 2,
         'future_steps': length - length // 2,
         'decision_seconds': .04,
+        'report_rng': {'seed': int(config.seed), 'counter': report_counter,
+            'episode_index': episode_index,
+            'schedule': 'counter=1000000000000+episode_index*1000000+sequence_prefix_start_step',
+            'seed_source': 'Evaluation config.seed; independent of restored training counters',
+            'policy_counters_changed': False},
         'trajectory_observation_indices': [start_step + context, start_step + count - 1],
         'first_predicted_observation_index': start_step + context + length // 2,
         'first_future_action_index': start_step + context + length // 2 - 1,
@@ -89,9 +107,10 @@ def export_predictions(agent, config, transitions, outdir, start_step=0):
             for key, value in sequence.items()}
     data['stepid'] = np.zeros((config.batch_size, count, 20), np.uint8)
     data['consec'] = np.zeros((config.batch_size, count), np.int32)
-    source = embodied.streams.Stateless(lambda: {k: v.copy() for k, v in data.items()})
-    stream = iter(agent.stream(source))
-    _, metrics = agent.report(agent.init_report(config.batch_size), next(stream))
+    if int(agent.config.seed) != int(config.seed):
+        raise ValueError('Prediction config.seed must match the loaded agent seed')
+    batch = prediction_report_batch(agent, data, report_counter)
+    _, metrics = agent.report(agent.init_report(config.batch_size), batch)
     grid = metrics['openloop/image']
     encode_video(outdir / 'predicted-vs-actual.mp4',
                  prediction_frames(grid, sequence['image'].shape[1], length,
@@ -124,13 +143,13 @@ def export_predictions(agent, config, transitions, outdir, start_step=0):
     return metadata
 
 
-def export_prediction_windows(agent, config, transitions, outdir, start_steps):
+def export_prediction_windows(agent, config, transitions, outdir, start_steps, episode_index=0):
     outdir = Path(outdir)
     windows = []
     legacy = {'available': False, 'reason': 'The initial prediction window was not requested'}
     for start in start_steps:
         relative = Path('.') if start == 0 else Path('predictions') / f'step-{start:06d}'
-        metadata = export_predictions(agent, config, transitions, outdir / relative, start)
+        metadata = export_predictions(agent, config, transitions, outdir / relative, start, episode_index)
         if start == 0:
             legacy = metadata
         entry = {key: metadata[key] for key in (
@@ -230,7 +249,7 @@ def main(argv=None):
                 'fixed_start': True}
             if args.predictions:
                 result['predictions'], prediction_index = export_prediction_windows(
-                    agent, config, transitions, folder, args.prediction_start_steps)
+                    agent, config, transitions, folder, args.prediction_start_steps, episode)
                 result['prediction_windows'] = prediction_index['windows']
                 result['prediction_index_path'] = 'prediction-index.json'
             results.append(result)
