@@ -59,6 +59,8 @@ def export_predictions(agent, config, transitions, outdir, start_step=0, episode
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     length, context = config.report_length, config.replay_context
+    if length < 2:
+        raise ValueError('Prediction reports need at least one observed and one future frame')
     count = length + context
     available = max(0, len(transitions) - start_step)
     report_counter = 1000000000000 + episode_index * 1000000 + start_step
@@ -124,6 +126,10 @@ def export_predictions(agent, config, transitions, outdir, start_step=0, episode
     actual = future[:, 2:2 + size, 2:2 + size].astype(np.float32)
     predicted = future[:, 2 + size:2 + size * 2, 2:2 + size].astype(np.float32)
     difference = predicted - actual
+    # Hold the final actual warm-up frame fixed. This baseline sees no future
+    # pixels and uses exactly the same future targets as the learned decoder.
+    last_observed = grid[length // 2 - 1, 2:2 + size, 2:2 + size].astype(np.float32)
+    persistence_difference = last_observed[None] - actual
     horizons = sorted({1, min(5, len(future)), min(10, len(future)),
                        min(20, len(future)), len(future)})
     metadata.update({'available': True, 'source': 'native Dreamer Agent.report openloop/image',
@@ -133,6 +139,13 @@ def export_predictions(agent, config, transitions, outdir, start_step=0, episode
         'prediction_error': {'scale': 'uint8 decoded pixels (0..255)',
             'future_mae': float(np.abs(difference).mean()),
             'future_mse': float(np.square(difference).mean()),
+            'persistence_definition': 'Repeat the last observed actual frame for every future step',
+            'persistence_reference_observation_index': metadata['last_observed_step'],
+            'persistence_mae': float(np.abs(persistence_difference).mean()),
+            'persistence_mse': float(np.square(persistence_difference).mean()),
+            'persistence_by_horizon': [{'steps': h, 'seconds': h * .04,
+                'mae': float(np.abs(persistence_difference[h - 1]).mean()),
+                'mse': float(np.square(persistence_difference[h - 1]).mean())} for h in horizons],
             'by_horizon': [{'steps': h, 'seconds': h * .04,
                 'mae': float(np.abs(difference[h - 1]).mean()),
                 'mse': float(np.square(difference[h - 1]).mean())} for h in horizons]},

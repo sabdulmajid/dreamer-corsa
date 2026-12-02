@@ -66,6 +66,45 @@ def test_later_window_preserves_action_and_observation_indices(tmp_path, monkeyp
     assert result['report_rng']['seed'] == 7
     assert result['report_rng']['counter'] == 1000000000003
     assert agent.report_counter == 1000000000003
+    error = result['prediction_error']
+    assert error['persistence_reference_observation_index'] == 5
+    assert error['persistence_mae'] == 1.5
+    assert error['persistence_mse'] == 2.5
+    assert error['persistence_by_horizon'] == [
+        {'steps': 1, 'seconds': .04, 'mae': 1., 'mse': 1.},
+        {'steps': 2, 'seconds': .08, 'mae': 2., 'mse': 4.}]
+    assert [row['steps'] for row in error['persistence_by_horizon']] == [
+        row['steps'] for row in error['by_horizon']]
+
+
+def test_persistence_is_exact_on_static_sequence(tmp_path, monkeypatch):
+    monkeypatch.setattr(evaluate, 'encode_video', lambda *a: None)
+    cfg = SimpleNamespace(report_length=4, replay_context=1, batch_size=2, seed=7)
+    rows = episode()
+    for row in rows:
+        row['image'].fill(37)
+    result = evaluate.export_predictions(RecordedReport(), cfg, rows, tmp_path, start_step=3)
+    error = result['prediction_error']
+    assert error['persistence_mae'] == error['persistence_mse'] == 0
+    assert all(row['mae'] == row['mse'] == 0 for row in error['persistence_by_horizon'])
+
+
+def test_persistence_uses_signed_pixel_difference(tmp_path, monkeypatch):
+    monkeypatch.setattr(evaluate, 'encode_video', lambda *a: None)
+    cfg = SimpleNamespace(report_length=4, replay_context=1, batch_size=2, seed=7)
+    rows = episode()
+    rows[5]['image'].fill(250)
+    rows[6]['image'].fill(10)
+    rows[7]['image'].fill(10)
+    result = evaluate.export_predictions(RecordedReport(), cfg, rows, tmp_path, start_step=3)
+    assert result['prediction_error']['persistence_mae'] == 240
+    assert result['prediction_error']['persistence_mse'] == 57600
+
+
+def test_prediction_requires_observed_frame(tmp_path):
+    cfg = SimpleNamespace(report_length=1, replay_context=1, batch_size=2, seed=7)
+    with pytest.raises(ValueError, match='observed'):
+        evaluate.export_predictions(None, cfg, episode(), tmp_path)
 
 
 def test_index_keeps_legacy_path_and_reports_unavailable_windows(tmp_path, monkeypatch):
