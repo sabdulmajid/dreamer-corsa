@@ -39,7 +39,12 @@ if [[ ! -x "$env_dir/venv/bin/python" ]]; then "$uv" venv --python 3.11.14 "$env
 "$uv" pip install --python "$env_dir/venv/bin/python" -r python/requirements.txt
 "$uv" pip freeze --python "$env_dir/venv/bin/python" > "$run_dir/python-freeze.txt"
 "$env_dir/venv/bin/python" scripts/compute/jax_smoke.py --out "$run_dir/jax.json"
-npm ci --no-audit --no-fund
+node_lock_hash="$(sha256sum package-lock.json | cut -d' ' -f1)"
+if [[ ! -x node_modules/node/bin/node || ! -f "$env_dir/node-lock.sha256" ]] || \
+   [[ "$(cat "$env_dir/node-lock.sha256" 2>/dev/null)" != "$node_lock_hash" ]]; then
+  npm ci --no-audit --no-fund
+  printf '%s\n' "$node_lock_hash" > "$env_dir/node-lock.sha256"
+fi
 node_bin="$source_dir/node_modules/node/bin/node"
 [[ -x "$node_bin" ]] || node_bin="$(command -v node)"
 "$node_bin" --version > "$run_dir/node-version.txt"

@@ -35,12 +35,17 @@ for (const args of variants) {
         if (Math.abs(pixels[0] - Math.round(frame / 99 * 255)) > 1) throw new Error('Incorrect rendered pixel');
         checksums.push(pixels.reduce((sum, value) => sum + value, 0));
       }
-      return { renderer, vendor, checksums, frames: 100, milliseconds: performance.now() - started, webglVersion: gl.getParameter(gl.VERSION) };
+      const rgb = new Uint8Array(64 * 64 * 3);
+      for (let pixel = 0; pixel < 64 * 64; pixel++) rgb.set(pixels.subarray(pixel * 4, pixel * 4 + 3), pixel * 3);
+      return { renderer, vendor, checksums, frames: 100, milliseconds: performance.now() - started, webglVersion: gl.getParameter(gl.VERSION), finalRgb: Array.from(rgb) };
     });
+    const frame = Buffer.from(result.finalRgb);
+    delete result.finalRgb;
     const hardware = /NVIDIA/i.test(result.renderer) && !/swiftshader|llvmpipe|software/i.test(result.renderer);
     attempts.push({ args, ...result, hardware });
     if (!hardware) throw new Error(`Software or unverified renderer: ${result.renderer}`);
-    await page.screenshot({ path: output.replace(/\.json$/, '.png') });
+    // The sensor uses raw pixels. Headless Vulkan need not expose a compositor surface.
+    await writeFile(output.replace(/\.json$/, '.ppm'), Buffer.concat([Buffer.from('P6\n64 64\n255\n'), frame]));
     accepted = true;
     process.stdout.write(JSON.stringify(attempts.at(-1)) + '\n');
     break;
