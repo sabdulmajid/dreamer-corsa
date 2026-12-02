@@ -66,8 +66,10 @@ def main():
     parser.add_argument('--port', type=int, default=8788)
     args = parser.parse_args()
     directory = args.directory.resolve()
-    if not (directory / 'manifest.json').is_file():
-        parser.error('Directory must contain a generated viewer manifest.json')
+    has_manifest = (directory / 'manifest.json').is_file()
+    has_catalog = (directory / 'index.html').is_file() and any(directory.glob('*/manifest.json'))
+    if not (has_manifest or has_catalog):
+        parser.error('Directory must contain a viewer manifest or an index with packaged viewers')
     server = ThreadingHTTPServer(('127.0.0.1', args.port), partial(EvidenceHandler, directory=str(directory)))
     print(f'Recorded evidence: http://127.0.0.1:{server.server_port}/', flush=True)
     try:
