@@ -26,6 +26,9 @@ def checkpoint_digest(path):
 
 
 def valid_lap(info):
+    if info.get('environment') == 'actual_librecorsa_drive_session_v1':
+        from corsa_env.game_lap import valid_native_lap
+        return valid_native_lap(info)
     return (info.get('lap_count', 0) >= 1 and info.get('lap_valid') is True
         and info.get('termination_reason') == 'lap_complete'
         and info.get('completed_checkpoints') == 16
@@ -198,6 +201,9 @@ def main(argv=None):
         p.error('episodes must be positive')
     checkpoint_root = Path(args.checkpoint).resolve()
     training_run = json.loads((checkpoint_root.parent / 'run.json').read_text())
+    if ('game' in (args.backend, training_run.get('backend'))
+            and args.backend != training_run.get('backend')):
+        raise ValueError('Actual-game evaluation requires a checkpoint trained on the actual game')
     args.size = training_run['size']
     config = elements.Config.load(checkpoint_root.parent / 'config.yaml')
     config = config.update({'logdir': str(Path(args.logdir).resolve()),
@@ -231,9 +237,19 @@ def main(argv=None):
         action = {'action': np.zeros(2, np.float32), 'reset': True}
         transitions, states, latencies = [], [], []
         score = 0.
+        native_recorder = None
+        if args.backend == 'game' and not args.no_video:
+            from .native_video import NativeCanvasRecorder
+            native_recorder = NativeCanvasRecorder(folder)
         try:
             while True:
                 obs = env.step(action)
+                if args.backend == 'game':
+                    expected_profile = training_run.get('actual_game_profile')
+                    if not expected_profile or env.profile != expected_profile:
+                        raise RuntimeError('Actual-game evaluation profile differs from its checkpoint')
+                if native_recorder:
+                    native_recorder.add(env.capture_native(), env.state, env.info, obs['image'])
                 started = time.perf_counter()
                 carry, acts, outputs = policy(carry,
                     {key: value[None] for key, value in obs.items()})
@@ -246,6 +262,8 @@ def main(argv=None):
                 action = {'action': acts['action'][0], 'reset': False}
                 if obs['is_last']:
                     break
+            if native_recorder:
+                native_recorder.close()
             images = np.stack([row['image'] for row in transitions])
             np.savez_compressed(folder / 'trajectory.npz',
                 **{key: np.stack([row[key] for row in transitions]) for key in transitions[0]})
@@ -268,6 +286,10 @@ def main(argv=None):
                 'policy_latency_ms_p95': float(np.percentile(latencies[1:] or latencies, 95) * 1000),
                 'fixed_start': True, 'action_readout': args.action_readout,
                 'behavior_cloning_assisted': training_run.get('behavior_cloning_assisted', False)}
+            if args.backend == 'game':
+                result.update(native_lap_time_ms=(env.info.get('native_lap_summary') or {}).get('lapTimeMs'),
+                    actual_game_profile=env.profile, native_canvas_video='native-canvas.mp4' if native_recorder else None,
+                    native_canvas_frame_index='native-canvas-frames.jsonl' if native_recorder else None)
             if args.predictions:
                 result['predictions'], prediction_index = export_prediction_windows(
                     agent, config, transitions, folder, args.prediction_start_steps, episode)
@@ -276,6 +298,8 @@ def main(argv=None):
             results.append(result)
             write_json(folder / 'result.json', result)
         finally:
+            if native_recorder:
+                native_recorder.close()
             env.close()
     completed = sum(row['valid_lap'] for row in results)
     n = len(results)

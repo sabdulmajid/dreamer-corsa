@@ -47,6 +47,10 @@ def main(argv=None):
         'source': source_provenance(),
         'policy_hz': 25, 'observation': ['image', 'speed_mps', 'yaw_rate'],
         'evidence_kind': 'synthetic_update_test' if args.backend == 'mock' else 'online_dreamer'}
+    if args.resume and args.backend == 'game':
+        if not previous_run.get('actual_game_profile'):
+            p.error('Actual-game resume requires the saved original observation/control profile')
+        run_metadata['actual_game_profile'] = previous_run['actual_game_profile']
     if args.resume and previous_run.get('demonstration_assisted'):
         run_metadata.update(demonstration_assisted=True,
             demonstration_policy_source=previous_run['demonstration_policy_source'],
@@ -103,7 +107,8 @@ def main(argv=None):
     history.append({'start_step': int(step), 'source': run_metadata['source'],
                     'requested_stop_step': args.steps,
                     'train_ratio': args.train_ratio, 'resumed': args.resume,
-                    'reset_seed_method': RESET_SEED_METHOD if args.random_start else 'fixed_start_sequential_v1',
+                    'reset_seed_method': ('native_full_reset_v1' if args.backend == 'game' else
+                        RESET_SEED_METHOD if args.random_start else 'fixed_start_sequential_v1'),
                     'reset_counter_restore': reset_restore_method,
                     'next_reset_indices_at_start': reset_state.save()['next_episode_indices'],
                     'environment': {key: vars(args)[key] for key in environment_keys}})
@@ -123,6 +128,13 @@ def main(argv=None):
         metrics_file.write(json.dumps(data, allow_nan=False) + '\n')
     def callback(transition, worker):
         nonlocal carry, credit, last_metrics
+        if args.backend == 'game':
+            profile = driver.envs[worker].profile
+            if 'actual_game_profile' not in run_metadata:
+                run_metadata['actual_game_profile'] = profile
+                write_json(logdir / 'run.json', run_metadata)
+            elif run_metadata['actual_game_profile'] != profile:
+                raise RuntimeError('Actual-game profile changed during training')
         step.increment()
         replay.add(transition, worker)
         if int(step) % 256 == 0:

@@ -17,7 +17,7 @@ UPSTREAM_SHA = 'e01491fad6434b2245a3b8ca201dd7faedcc458c'
 def parser(description):
     p = argparse.ArgumentParser(description=description)
     p.add_argument('--logdir', required=True)
-    p.add_argument('--backend', choices=['sim', 'mock'], default='sim')
+    p.add_argument('--backend', choices=['sim', 'mock', 'game'], default='sim')
     p.add_argument('--tracks', default='oval_train_001', help='Comma-separated track IDs')
     p.add_argument('--seed', type=int, default=0)
     p.add_argument('--model', choices=['debug', 'size1m', 'size12m', 'size25m'], default='size12m')
@@ -28,6 +28,7 @@ def parser(description):
     p.add_argument('--max-episode-steps', type=int, default=3000)
     p.add_argument('--initial-speed-mps', type=float, default=5.)
     p.add_argument('--renderer-url')
+    p.add_argument('--game-url', help='Actual local LibreCorsa app research URL')
     return p
 
 
@@ -51,11 +52,15 @@ def configuration(args):
 
 
 def environment(args, index=0, mode='agent'):
-    return CorsaEnv(seed=args.seed + index * 100000, tracks=args.tracks.split(','),
-        size=args.size, max_steps=args.max_episode_steps, backend=args.backend,
+    kwargs = dict(seed=args.seed + index * 100000, tracks=args.tracks.split(','),
+        size=args.size, max_steps=args.max_episode_steps,
         renderer_url=args.renderer_url, mode=mode,
         random_start=getattr(args, 'random_start', False),
         initial_speed_mps=args.initial_speed_mps)
+    if args.backend == 'game':
+        from corsa_env.game import GameEnv
+        return GameEnv(**kwargs, game_url=getattr(args, 'game_url', None))
+    return CorsaEnv(**kwargs, backend=args.backend)
 
 
 def agent_for(config, env):
