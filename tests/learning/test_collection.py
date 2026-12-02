@@ -3,7 +3,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 from corsa_learning.collect import (OBSERVATION_KEYS, collect_episode, sha256,
-                                    train_manifests, valid_reference_lap)
+                                    train_manifests, valid_reference_lap,
+                                    SteeringPerturbation, PERTURBED_POLICY_SOURCE)
 from corsa_learning.reference import POLICY_SOURCE, bounded_float32
 
 
@@ -79,6 +80,53 @@ def test_wall_limit_does_not_invent_terminal_flag_or_controller_action():
     assert result['termination_reason'] == 'wall_time_cap'
     assert not result['episode_complete'] and not arrays['is_terminal'][-1]
     np.testing.assert_array_equal(arrays['action'][-1], [0, 0])
+
+
+def test_alternating_steering_schedule_clips_steering_and_preserves_pedal():
+    pulse = SteeringPerturbation(amplitude=.25, steps=2, interval=5, warmup=3, seed=1000)
+    reference = np.array([.9, .123456789], np.float32)
+    expected = {0: 0., 2: 0., 3: .25, 4: .25, 5: 0., 7: 0., 8: -.25,
+                9: -.25, 10: 0., 13: .25}
+    for index, delta in expected.items():
+        action, actual_delta = pulse.apply(reference, index, 0)
+        assert actual_delta == delta
+        assert action.dtype == np.float32 and action[1] == reference[1]
+        assert action[0] == np.float32(np.clip(reference[0] + np.float32(delta), -1, 1))
+        assert pulse.apply(reference, index, 1)[1] == -delta
+    assert pulse.policy_source == PERTURBED_POLICY_SOURCE
+    assert SteeringPerturbation().policy_source == POLICY_SOURCE
+    np.testing.assert_array_equal(SteeringPerturbation().apply(reference, 500, 0)[0], reference)
+
+
+def test_collection_labels_forced_actions_and_keeps_actual_alignment():
+    env = Environment()
+    pulse = SteeringPerturbation(amplitude=.25, steps=1, interval=2, warmup=0, seed=0)
+    arrays, states, result = collect_episode(env, Reference(), perturbation=pulse)
+    np.testing.assert_array_equal(arrays['action'][:-1], arrays['proprio'][1:])
+    assert [row['action_perturbed'] for row in states] == [True, False, True, False]
+    assert [row['bc_target_valid'] for row in states] == [False, True, False, False]
+    assert result['bc_excluded_action_indices'] == [0, 2]
+    assert result['bc_excluded_action_count'] == 2
+    assert all(row['policy_source'] == PERTURBED_POLICY_SOURCE for row in states)
+    assert states[-1]['reference_action'] is None
+    np.testing.assert_array_equal(states[1]['reference_action'], arrays['action'][1])
+    assert result['valid_reference_lap']
+
+
+def test_unexecuted_perturbed_action_is_not_a_target_or_exclusion():
+    pulse = SteeringPerturbation(amplitude=.25, steps=1, interval=1, warmup=0)
+    arrays, states, result = collect_episode(Environment(fail_at=2), Reference(), perturbation=pulse)
+    assert result['bc_excluded_action_indices'] == [0]
+    assert states[-1]['reference_action'] is None
+    assert not states[-1]['action_perturbed'] and not states[-1]['bc_target_valid']
+    np.testing.assert_array_equal(arrays['action'][-1], [0, 0])
+
+
+@pytest.mark.parametrize('settings', [{'amplitude': np.nan}, {'amplitude': 1.1},
+    {'amplitude': -.1}, {'steps': 0}, {'interval': 0}, {'steps': 13, 'interval': 12}, {'warmup': -1}])
+def test_invalid_perturbation_settings_fail(settings):
+    with pytest.raises(ValueError):
+        SteeringPerturbation(**settings)
 
 
 def manifest(root, track_id, split):

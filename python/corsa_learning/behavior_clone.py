@@ -45,22 +45,26 @@ def frozen_features(agent, directory, max_steps):
     """Replay full histories once; target a[t] follows posterior observation t."""
     counter_before = int(agent.n_actions)
     features, actions, episode_ids, observation_ids, imported = [], [], [], [], []
-    steps = 0
+    steps, excluded_count, observed = 0, 0, 0
     try:
         for episode_index, (metadata, data) in enumerate(dataset_episodes(directory, agent.obs_space)):
             count = len(data['image']) - 1
             if steps + count > max_steps:
                 break
+            excluded = set(metadata.get('bc_excluded_action_indices', []))
             with agent.n_actions.lock:
                 agent.n_actions.value = FEATURE_COUNTER_BASE + episode_index * 1_000_000
             carry = agent.init_policy(1)
             for index in range(len(data['image'])):
                 obs = {key: data[key][index][None] for key in agent.obs_space}
                 carry, _, _ = agent.policy(carry, obs, mode='eval')
+                observed += 1
                 # The native wrapper returns a tree of per-batch lists. Read
                 # the current posterior before replacing its sampled action.
                 posterior = jax.device_get(carry[1])
-                if not data['is_last'][index]:
+                # Forced perturbation controls remain in the recurrent history
+                # below, but are never targets for the learned actor.
+                if not data['is_last'][index] and index not in excluded:
                     feature = np.concatenate([np.asarray(posterior['deter'][0]).reshape(-1),
                                               np.asarray(posterior['stoch'][0]).reshape(-1)])
                     features.append(feature.astype(np.float32))
@@ -69,8 +73,12 @@ def frozen_features(agent, directory, max_steps):
                     observation_ids.append(index)
                 carry = executed_action_carry(carry, data['action'][index][None])
             steps += count
-            imported.append({key: metadata[key] for key in (
-                'file', 'sha256', 'track_id', 'track_split', 'steps', 'valid_reference_lap')})
+            excluded_count += len(excluded)
+            imported.append({**{key: metadata[key] for key in (
+                'file', 'sha256', 'track_id', 'track_split', 'steps', 'valid_reference_lap')},
+                'bc_excluded_action_indices': sorted(excluded),
+                'bc_excluded_action_count': len(excluded),
+                'collection_episode_index': metadata.get('collection_episode_index', episode_index)})
     finally:
         with agent.n_actions.lock:
             agent.n_actions.value = counter_before
@@ -84,8 +92,12 @@ def frozen_features(agent, directory, max_steps):
     manifest = json.loads((Path(directory) / 'dataset.json').read_text())
     provenance = {key: manifest[key] for key in ('policy_source', 'profile',
         'controller_source_path', 'controller_sha256', 'controller_helper_sha256', 'provenance', 'tracks')}
+    provenance.update({key: manifest.get(key) for key in (
+        'collection', 'collector_source_path', 'collector_sha256')})
     provenance.update(dataset_manifest_sha256=sha256(Path(directory) / 'dataset.json'),
         episodes=imported, action_transitions=steps, supervised_rows=len(features),
+        observed_observations=observed,
+        excluded_forced_action_rows=excluded_count,
         terminal_rows_excluded=True, preceding_executed_actions_used=True,
         feature_policy_seed=agent.config.seed, feature_counter_base=FEATURE_COUNTER_BASE,
         native_policy_counter_preserved=True, privileged_state_in_model_inputs=False)

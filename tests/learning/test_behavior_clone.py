@@ -11,12 +11,14 @@ from corsa_learning import behavior_clone as bc
 from embodied.jax import outs
 
 
-def test_feature_history_uses_executed_action_and_masks_terminal(tmp_path, monkeypatch):
+@pytest.mark.parametrize('excluded', [[], [1]])
+def test_feature_history_uses_executed_action_and_masks_terminal(tmp_path, monkeypatch, excluded):
     actions = np.array([[.1, .2], [-.4, .3], [.2, -.5], [0, 0]], np.float32)
     data = {'image': np.zeros((4, 64, 64, 3), np.uint8),
             'is_last': np.array([False, False, False, True]), 'action': actions}
     metadata = {'file': 'episode.npz', 'sha256': 'fixture', 'track_id': 'train_fixture',
-                'track_split': 'train', 'steps': 3, 'valid_reference_lap': False}
+                'track_split': 'train', 'steps': 3, 'valid_reference_lap': False,
+                'bc_excluded_action_indices': excluded}
     monkeypatch.setattr(bc, 'dataset_episodes', lambda *_: iter([(metadata, data)]))
     manifest = {k: {} for k in ('profile', 'provenance', 'tracks')}
     manifest.update({k: 'fixture' for k in ('policy_source', 'controller_source_path',
@@ -39,11 +41,16 @@ def test_feature_history_uses_executed_action_and_masks_terminal(tmp_path, monke
     agent = Agent()
     cache, metadata = bc.frozen_features(agent, tmp_path, 3)
     np.testing.assert_array_equal(agent.previous[1:], actions[:-1])
-    np.testing.assert_array_equal(cache['action'], actions[:-1])
-    np.testing.assert_array_equal(cache['observation_index'], [0, 1, 2])
-    np.testing.assert_array_equal(cache['features'][1:, :2], actions[:2])
+    included = [i for i in range(3) if i not in excluded]
+    np.testing.assert_array_equal(cache['action'], actions[included])
+    np.testing.assert_array_equal(cache['observation_index'], included)
+    for feature, observation in zip(cache['features'], included):
+        np.testing.assert_array_equal(feature[:2], actions[observation-1] if observation else [0, 0])
     assert int(agent.n_actions) == 123
-    assert metadata['terminal_rows_excluded'] and metadata['supervised_rows'] == 3
+    assert metadata['terminal_rows_excluded'] and metadata['supervised_rows'] == len(included)
+    assert metadata['excluded_forced_action_rows'] == len(excluded)
+    assert metadata['observed_observations'] == 4 and metadata['action_transitions'] == 3
+    assert metadata['episodes'][0]['bc_excluded_action_indices'] == excluded
     with pytest.raises(ValueError, match='No whole'):
         bc.frozen_features(agent, tmp_path, 2)
     assert int(agent.n_actions) == 123
