@@ -2,11 +2,18 @@
 
 A project to train a DreamerV3 driver inside the actual LibreCorsa game, using its built-in vehicles, circuits, and graphics.
 
-**Current status: the actual-game integration is in development. No learned full lap in the original game has been verified yet.**
+**Current status: the original-game integration is verified. Fresh Dreamer training is in progress. No learned full lap in the original game has been verified yet.**
+
+![Original LibreCorsa LC26 and RISE circuit through the controlled game renderer](evidence/actual-game-integration/actual-lc26-tcam.png)
+
+This is an integration-test image from the original game, not a learned lap. The built-in LC26 car and RISE circuit load through the normal game renderer with High graphics. [Control, reset, asset, and reference-lap checks](evidence/actual-game-integration/README.md) passed. The reference lap took 222.992 seconds; its controller is not Dreamer.
 
 The `v0.1.0` release below is an earlier physics-core experiment. It uses LibreCorsa's Liana physics with original generated tracks, a separate simplified renderer, and a box-shaped spectator car. It does **not** use the game's normal scene, built-in vehicle models, or built-in circuits. Its measured laps apply only to that simplified environment. They do not establish the requested result inside the game.
 
 The correction keeps the original game scene and vehicle. It adds an explicit research control interface, then collects new observations, trains the model, and verifies complete game laps. See [the actual-game integration contract](docs/ACTUAL_GAME.md).
+
+<details>
+<summary>Earlier physics-core experiment (v0.1.0): simplified graphics and generated tracks</summary>
 
 ## Earlier physics-core experiment (`v0.1.0`)
 
@@ -30,6 +37,8 @@ All twelve oval laps passed 16 ordered checkpoints with zero off-track time and 
 The world-model videos contain genuine decoded predictions. They did **not** beat repeating the last observed image: mean pixel error was 3.923 versus 0.837 across 48 windows. Good driving here does not establish useful video forecasting.
 
 Read the [results and reproduction guide](docs/RESULTS.md) for training stages, failures, data sources, and the fixed final-test protocol. The [integration records](evidence/integrity-v1/README.md) cover timing, rendering, and a fresh public checkout.
+
+</details>
 
 ## Project structure
 
