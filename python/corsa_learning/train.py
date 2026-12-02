@@ -42,10 +42,10 @@ def main(argv=None):
         if changed:
             p.error('Resume would change the saved run contract: ' + ', '.join(changed[:12]))
     config.save(logdir / 'config.yaml')
-    write_json(logdir / 'run.json', {**vars(args), 'dreamer_sha': UPSTREAM_SHA,
+    run_metadata = {**vars(args), 'dreamer_sha': UPSTREAM_SHA,
         'source': source_provenance(),
         'policy_hz': 25, 'observation': ['image', 'speed_mps', 'yaw_rate'],
-        'evidence_kind': 'synthetic_update_test' if args.backend == 'mock' else 'online_dreamer'})
+        'evidence_kind': 'synthetic_update_test' if args.backend == 'mock' else 'online_dreamer'}
     portal.setup(ipv6=False)
     shape_env = environment(args)
     agent = agent_for(config, shape_env)
@@ -60,6 +60,17 @@ def main(argv=None):
         initial = elements.Checkpoint(logdir / 'initial-ckpt', keep=1)
         initial.agent = agent
         initial.save()
+    history = []
+    if args.resume:
+        history = previous_run.get('training_source_segments', [{
+            'start_step': 0, 'source': previous_run.get('source'),
+            'requested_stop_step': previous_run['steps'],
+            'train_ratio': previous_run['train_ratio'], 'resumed': False}])
+    history.append({'start_step': int(step), 'source': run_metadata['source'],
+                    'requested_stop_step': args.steps,
+                    'train_ratio': args.train_ratio, 'resumed': args.resume})
+    run_metadata['training_source_segments'] = history
+    write_json(logdir / 'run.json', run_metadata)
     driver = embodied.Driver([partial(environment, args, i) for i in range(args.envs)],
                              parallel=False)
     train_stream = iter(agent.stream(stream_for(config, replay)))
