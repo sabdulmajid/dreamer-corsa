@@ -121,3 +121,23 @@ This job reuses the source checkpoint's existing sampled-action and mean-action
 train/validation results as baselines. It does not rerun those baselines. Both
 readouts are evaluated again after fitting, with three episodes per split.
 The test track remains unused. No further job is submitted automatically.
+
+## Frozen held-out test
+
+`jobs/evaluate_test.sbatch` evaluates one fixed checkpoint without training. It
+uses the same 20-minute, 6,144 MiB RTX 3090 shard allocation. Set the project,
+new run ID, stopped source learner, and verified source checkpoint digest.
+The source checkpoint for this protocol has 4,089 native updates and 2,000
+cumulative actor imitation updates.
+
+The script records the protocol before the first test episode. Mean actions
+are primary, selected from validation. Sampled actions are secondary. Each
+readout receives three fixed-start episodes on `rect_test_1001`, with environment
+seeds 0, 100000, and 200000 and the established policy random-number schedule.
+The horizon is 3,000 actions. Prediction windows start at actions 0, 200, 400,
+600, and 1000; windows beyond the recorded episode are marked unavailable.
+
+All six attempts are retained. The source learner is hashed before evaluation
+and verified after each readout. The final gate checks the exact checkpoint,
+readout, update counts, seeds, track split, and absence of training writes.
+No training, test tuning, or outcome-selected retry is part of this job.
