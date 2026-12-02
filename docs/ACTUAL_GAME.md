@@ -31,6 +31,41 @@ Keep demonstration learning, world-model learning, and actor learning separately
 
 Freeze the model before each declared evaluation. A full-lap claim requires every control, an uninterrupted video, the game's lap result, route progress, departure/contact records, and a declared time limit. Keep all attempts. A completed trained-circuit lap and an unseen-circuit result are separate claims. RISE short and Grand Prix layouts share most of their geometry; they cannot establish transfer to a completely unseen venue.
 
+## What the model learns
+
+LibreCorsa remains the physical simulator. Dreamer's world model is a separate learned model. It compresses the camera image and recent motion into a recurrent state. From that state and an action, it learns to predict the next state, reward, and whether the episode will continue. Its decoder turns a predicted state into an image for inspection.
+
+The actor chooses steering and a signed pedal command from the recurrent state. A positive pedal value applies throttle; a negative value applies the brake. During normal Dreamer updates, the actor and critic learn from short futures inside the learned model. The actor does not ask the native route planner for controls during evaluation.
+
+The initial practical baseline uses demonstrations to reduce the amount of blind exploration. First, normal Dreamer updates learn from recorded native-game transitions. Then a separate behavior-cloning stage fits only the actor to the recorded reference actions, using frozen world-model features. This is **Dreamer with demonstration and imitation assistance**. Native Dreamer updates and imitation updates have separate counters. Later online reinforcement learning would be another declared stage, not an implied property of this baseline.
+
+```mermaid
+flowchart LR
+    G[Original LibreCorsa game] -->|RGB, motion, reward| D[TRAIN episode dataset]
+    P[Native reference planner] -->|Collection controls only| G
+    D --> W[Dreamer world model and actor training]
+    W --> F[Frozen checkpoint]
+    F -->|Steering and pedal| E[Original game evaluation]
+    E --> V[Continuous native video and lap proof]
+    E --> A[Saved actual observations and actions]
+    F --> Q[Predicted future images]
+    A --> Q
+```
+
+The first full training candidate uses the upstream `size1m` configuration, 64 × 64 images, batches of eight 64-step sequences, and a 15-step imagination horizon. These are starting settings, not a claim that the model is optimal. Two clean RISE laps first check complete data coverage. Repeating the same native reset does not produce new start positions, even if the seed changes. Declared steering disturbances then supply recovery examples when needed. Their forced actions stay in world-model history but are excluded from imitation targets.
+
+For unseen-venue evaluation, reserve the built-in Spielberg Inner course. Its official assets are fetched with the hash-checking [asset helper](../scripts/assets/README.md). Its isolated app branch permits evaluation and blocks reference collection. Freeze the checkpoint before this test. A failed test remains a result; it must not be relabeled as successful transfer or silently used to choose another checkpoint.
+
+The prediction display observes an initial part of a recorded episode, then predicts later images using the actions recorded in that same episode. Compare its pixel error with a simple baseline that repeats the last observed image. A plausible video alone does not show accurate prediction. This display is a diagnostic of the learned model; the driver does not search over these video clips at run time.
+
+## Compute and recording
+
+Use a CPU job to install and build the static game export. Serve the exported `out/` directory with the loopback server in `scripts/compute/game_static_server.py`; `next start` does not serve this export. Check the actual `/play` HTML and car/track assets before allocating a GPU.
+
+The GPU job runs Chromium for the original WebGL renderer and JAX for Dreamer. Each Python action advances exactly 40 ms of simulation time, regardless of inference latency. Collection saves 64 × 64 observations. Evaluation additionally records every original 1280 × 720 canvas frame at 25 frames per simulated second. Hardware rendering, CUDA, original asset loading, and a small train/reload/control cycle must pass before a longer run.
+
+Native video is recorded during actor execution. The evidence viewer accepts an annotation only when its source video, state trace, frame index, checkpoint, and episode record agree. It keeps the original recording available. The native lap time excludes the out lap; episode time includes it.
+
 ## Current evidence
 
 The original-game bridge is implemented and pinned to fork commit `01b8062a8b6348764b4994b88f5424a0497c1728`. The actual LC26 body and RISE scene load through the normal game renderer. The controlled browser smoke verified High graphics at 1280 × 720, no fallback geometry, no physics advance during 600 ms of idle time, exact 20 × 2 ms steps per action, and repeatable physical state after reset.
