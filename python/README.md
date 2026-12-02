@@ -2,11 +2,32 @@
 
 This adapter trains the pinned native DreamerV3 model from pixels and two car measurements. It is not a pretrained racer. Dreamer learns a recurrent world model and trains its actor on imagined futures. At execution, the actor samples an action from the observed history. It does not run an online action search.
 
-Use Python 3.11 in an isolated environment. Install `python/requirements.txt`. Linux selects the CUDA 12 JAX wheel. Set `PYTHONPATH=python` for commands from the repository root. Build the renderer and generate track assets first. The source pin and MIT license are in `vendor/dreamerv3`.
+Use Python 3.11 in an isolated environment. Run these commands from the repository root after cloning with `--recurse-submodules`. The committed track pack is ready to use. Generate and validate additional tracks only when you need them. The source pin and MIT license are in `vendor/dreamerv3`.
+
+```sh
+npm ci
+npm run build:renderer
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r python/requirements.txt
+```
+
+The requirements select CUDA 12 JAX on Linux and CPU JAX on macOS. Fully resolved Python3.11 snapshots are available as `python/requirements-macos-arm64.lock` (Apple Silicon, CPU JAX) and `python/requirements-linux-cuda12.lock` (Linux x86_64, CUDA JAX). Use the matching lock in place of `requirements.txt` to reproduce its package versions. The Linux snapshot passed native Dreamer and real camera checks on an RTX3090 with NVIDIA driver580.178.04. It still requires a compatible host driver and Chromium system libraries. Set `PYTHONPATH=python` for the module commands below. On macOS, use `--platform cpu` for JAX. The camera can still render on the Apple GPU.
 
 ```sh
 PYTHONPATH=python python -m pytest tests/learning -q
 PYTHONPATH=python python -m corsa_learning.train --backend mock --model debug --platform cpu --steps 128 --max-updates 3 --logdir runs/mock-smoke
+```
+
+Check the real simulator on macOS or another CPU JAX host:
+
+```sh
+PYTHONPATH=python python -m corsa_learning.train --backend sim --model debug --platform cpu --tracks oval_train_001 --random-start --steps 128 --max-updates 3 --logdir runs/sim-cpu-smoke
+```
+
+Use the CUDA platform on a configured Linux GPU host:
+
+```sh
 PYTHONPATH=python python -m corsa_learning.train --backend sim --model debug --platform cuda --tracks oval_train_001 --random-start --steps 128 --max-updates 3 --logdir runs/sim-smoke
 ```
 
