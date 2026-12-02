@@ -1,5 +1,6 @@
 # Verified Linux x86_64, CPython3.11, RTX3090, driver580.178.04.
-# Resolved from python/requirements.txt; native Dreamer and real camera smoke passed.
+# Native Dreamer/real-camera tests passed; bounded JAX cache was verified
+# after adding filelock3.16.1. This is the complete installed package freeze.
 absl-py==2.5.1
 av==13.1.0
 certifi==2026.11.20
@@ -12,6 +13,7 @@ cryptography==51.0.0
 einops==0.8.0
 elements==3.19.1
 etils==1.15.0
+filelock==3.16.1
 google-api-core==2.44.0
 google-auth==2.63.1
 google-cloud-core==2.8.0
@@ -63,6 +65,3 @@ scipy==1.17.1
 toolz==1.2.0
 typing-extensions==4.16.0
 urllib3==2.8.0
-
-# Bounded JAX cache dependency; validated with JAX0.4.33 on macOS.
-filelock==3.16.1
