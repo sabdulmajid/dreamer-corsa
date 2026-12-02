@@ -14,7 +14,7 @@ export PATH="$DC_PROJECT_ROOT/source/node_modules/node/bin:$PATH"
 export npm_config_cache="$DC_PROJECT_ROOT/cache/npm"
 export NEXT_TELEMETRY_DISABLED=1
 export NEXT_PUBLIC_ONLINE_API=''
-export HOSTED_CONTENT=0
+export NEXT_PUBLIC_HOSTED_CONTENT=0
 export NODE_OPTIONS='--max-old-space-size=12288'
 date -u +'%Y-%m-%dT%H:%M:%SZ' > "$run_dir/start-time.txt"
 printf '%s\n' "$SLURM_JOB_ID" > "$run_dir/job-id.txt"
@@ -33,7 +33,7 @@ const run = process.argv[2];
 fs.writeFileSync(path.join(run, 'summary.json'), JSON.stringify({
   kind: 'actual_app_cpu_setup', status: 'complete', training_enabled: false,
   data_collection_enabled: false, rendering_verified: false,
-  next_public_online_api: '', hosted_content: 0,
+  next_public_online_api: '', next_public_hosted_content: 0,
   source_kind: 'clean_upstream_base_before_research_patch',
   app_upstream_commit: 'db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580'
 }, null, 2) + '\n');

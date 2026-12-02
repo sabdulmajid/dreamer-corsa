@@ -27,6 +27,9 @@ class GameEnv(CorsaEnv):
         self.game_url = game_url or os.environ.get('CORSA_GAME_URL')
         self.episode_id = None
         self.profile = None
+        self.track_id = GAME_TRACK
+        self.last_transition = None
+        self.last_teacher_response = None
 
     def _connect(self):
         if self.bridge is None:
@@ -133,12 +136,15 @@ class GameEnv(CorsaEnv):
         if reset:
             self.episode += 1
             self.elapsed = 0
+            self.last_teacher_response = None
             self.reset_seed = self.seed + self.episode
             result = self.bridge.request('reset', seed=self.reset_seed,
                 initial_speed_mps=self.initial_speed_mps, max_steps=self.max_steps, mode=self.mode)
         else:
             self.elapsed += 1
             result = self.bridge.request('step', action=control.tolist())
+        self.last_transition = {**result, 'image': {
+            key: value for key, value in result.get('image', {}).items() if key != 'rgb_base64'}}
         image = self._validate(result, reset, control)
         self.state, self.info = result['state'], result['info']
         terminated = bool(result['terminated']) and not reset
@@ -161,6 +167,7 @@ class GameEnv(CorsaEnv):
         if self.mode != 'native_reference' or self.done:
             raise RuntimeError('Teacher suggestion is only available during reference collection')
         result = self.bridge.request('teacher_action')
+        self.last_teacher_response = result
         action = np.asarray(result['action'], np.float32)
         if (result.get('tick') != self.state['tick'] or result.get('advances_physics') is not False
                 or result.get('privileged') is not True

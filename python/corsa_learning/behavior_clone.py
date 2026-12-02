@@ -20,7 +20,8 @@ import optax
 import portal
 
 from corsa_env.reset import EnvResetState, recover_legacy_next_reset
-from .common import agent_for, environment, replay_for, source_provenance, write_json
+from .common import (agent_for, environment, replay_for, source_provenance,
+                     write_json, validate_training_dataset)
 from .demonstrations import dataset_episodes, executed_action_carry, sha256
 from .evaluate import checkpoint_digest
 from .offline import copy_run
@@ -153,6 +154,7 @@ def main(argv=None):
         parser.error('Learning rate must be positive and finite')
     source, outdir = Path(args.source_run).resolve(), Path(args.logdir).resolve()
     source_run = json.loads((source / 'run.json').read_text())
+    validate_training_dataset(source_run, args.dataset)
     shape_env = environment(SimpleNamespace(**source_run))
     checked = [metadata['steps'] for metadata, _ in dataset_episodes(args.dataset, shape_env.obs_space)]
     if checked[0] > args.max_demonstration_steps:

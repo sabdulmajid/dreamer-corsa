@@ -23,7 +23,7 @@ export JAX_COMPILATION_CACHE_MAX_SIZE=4294967296
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-2}"
 export LD_LIBRARY_PATH="$env_dir/browser-libs/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export PYTHONPATH="$source_dir/python" DC_SOURCE_STATE_FILE="$DC_PROJECT_ROOT/source-state.json"
-export NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_ONLINE_API='' HOSTED_CONTENT=0
+export NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_ONLINE_API='' NEXT_PUBLIC_HOSTED_CONTENT=0
 export DC_GAME_VERIFY_GPU=1 DC_RUN_DIR="$run_dir"
 export CORSA_GAME_URL='http://127.0.0.1:3015/play?sim=main&lc26engine=rigid&track=rwanda_official_short&research=1'
 python="$env_dir/venv/bin/python"
@@ -34,7 +34,7 @@ import json, os, sys
 build, source = [json.load(open(file)) for file in sys.argv[1:]]
 if (build['status'] != 'complete' or build['app_commit'] != os.environ['DC_GAME_COMMIT']
         or build['app_commit'] != source['simulator_commit']
-        or build['next_public_online_api'] != '' or build['hosted_content'] != 0):
+        or build['next_public_online_api'] != '' or build['next_public_hosted_content'] != 0):
     raise RuntimeError('App build does not match the frozen source and offline RISE profile')
 PYCODE
 cp "$DC_SOURCE_STATE_FILE" "$run_dir/source-state.json"
@@ -51,7 +51,7 @@ trap cleanup EXIT
 export CORSA_CHROME_PATH="$("$node_bin" -e 'import("playwright-core").then(({chromium})=>console.log(chromium.executablePath()))')"
 "$node_bin" scripts/compute/webgl_smoke.mjs --out "$run_dir/webgl.json"
 export CORSA_CHROME_ARGS="$("$node_bin" --input-type=module -e 'import fs from "node:fs"; const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(!d.accepted) process.exit(1); console.log(JSON.stringify(d.attempts.find(a=>a.hardware).args));' "$run_dir/webgl.json")"
-(cd "$app_dir" && exec "$node_bin" node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3015) > "$run_dir/app.log" 2>&1 &
+"$python" scripts/compute/game_static_server.py "$app_dir/out" --port 3015 > "$run_dir/app.log" 2>&1 &
 app_pid=$!
 "$python" - <<'PYCODE'
 import time, urllib.request

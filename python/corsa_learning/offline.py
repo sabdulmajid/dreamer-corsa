@@ -14,7 +14,7 @@ import elements
 import portal
 from corsa_env.reset import EnvResetState, recover_legacy_next_reset
 from .common import (agent_for, environment, replay_for, stream_for,
-                     scalar_metrics, source_provenance, write_json)
+                     scalar_metrics, source_provenance, write_json, validate_training_dataset)
 from .demonstrations import dataset_episodes, import_replay
 from .evaluate import checkpoint_digest
 
@@ -48,6 +48,7 @@ def main(argv=None):
         p.error('At least two updates, positive demonstration limit, and save interval are required')
     source, outdir = Path(args.source_run).resolve(), Path(args.logdir).resolve()
     source_run = json.loads((source / 'run.json').read_text())
+    validate_training_dataset(source_run, args.dataset)
     shape_env = environment(SimpleNamespace(**source_run))
     # Validate every file before copying a large learner or starting JAX.
     checked_steps = [metadata['steps'] for metadata, _ in

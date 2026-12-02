@@ -104,6 +104,30 @@ def write_json(path, value):
     Path(path).write_text(json.dumps(value, indent=2, allow_nan=False) + '\n')
 
 
+def validate_training_dataset(source_run, directory):
+    """Reject original-game/synthetic data mixing before copying or fitting a run."""
+    manifest = json.loads((Path(directory) / 'dataset.json').read_text())
+    native = manifest.get('environment') == 'actual_librecorsa_drive_session_v1'
+    game_run = source_run.get('backend') == 'game'
+    if native != game_run:
+        raise ValueError('Actual-game datasets and checkpoints must stay separate from synthetic runs')
+    if game_run:
+        expected = source_run.get('actual_game_profile')
+        if (manifest.get('schema_version') != 2 or not expected
+                or manifest.get('actual_game_profile') != expected):
+            raise ValueError('Actual-game dataset observation/control profile differs from the checkpoint')
+        source = source_run.get('source') or {}
+        provenance = manifest.get('provenance') or {}
+        if (not source.get('simulator_commit')
+                or source['simulator_commit'] != provenance.get('simulator_commit')):
+            raise ValueError('Actual-game dataset and checkpoint use different native app source')
+        for segment in source_run.get('training_source_segments', []):
+            backend = segment.get('environment', {}).get('backend')
+            if backend is not None and backend != 'game':
+                raise ValueError('Actual-game checkpoint contains synthetic training history')
+    return manifest
+
+
 def source_provenance():
     manifest_path = os.environ.get('DC_SOURCE_STATE_FILE')
     if manifest_path:
