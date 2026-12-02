@@ -1,8 +1,11 @@
 // Validate headless Linux WebGL on the assigned GPU. Software renderers fail.
 import { chromium } from 'playwright-core';
 import { writeFile } from 'node:fs/promises';
-const output = process.argv[process.argv.indexOf('--out') + 1];
-if (!output) throw new Error('--out is required');
+const outputIndex = process.argv.indexOf('--out');
+if (outputIndex < 0 || !process.argv[outputIndex + 1] || process.argv[outputIndex + 1].startsWith('--')) {
+  throw new Error('--out requires an output path');
+}
+const output = process.argv[outputIndex + 1];
 const attempts = [];
 const variants = [
   ['--enable-gpu', '--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface'],
