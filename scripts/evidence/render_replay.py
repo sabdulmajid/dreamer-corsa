@@ -24,6 +24,8 @@ def main():
     evaluation = json.loads((episode.parent / 'evaluation.json').read_text())
     if evaluation['backend'] != 'sim':
         raise ValueError('Spectator evidence requires the real simulator')
+    if evaluation.get('teacher_enabled') is not False:
+        raise ValueError('Learned-policy evidence requires an explicitly disabled teacher')
     for index, record in enumerate(states):
         state, info = record['state'], record['info']
         if info.get('mode') != 'agent' or info.get('controller_kind') != 'external_agent':
@@ -40,6 +42,11 @@ def main():
     font = ImageFont.load_default(size=18)
     title_font = ImageFont.load_default(size=26)
     checkpoint = evaluation['checkpoint_sha256']
+    method = 'Dreamer + BC' if evaluation.get('behavior_cloning_assisted') else 'Dreamer'
+    readout = evaluation.get('action_readout', 'sample')
+    bc_updates = evaluation.get('behavior_cloning_updates', 0)
+    run_label = f'{method} | {readout} actions | recorded replay'
+    update_label = f'RL updates: {evaluation["training_updates"]:,} | BC updates: {bc_updates:,}'
     track = states[0]['info']['track_id']
     renderer.request('/reset', {'env_id': env_id,
         'track_glb_path': states[0]['info']['track_glb_path'],
@@ -60,7 +67,7 @@ def main():
             out.paste(sensor, (1004, 112))
             draw = ImageDraw.Draw(out)
             draw.text((20, 19), 'Dreamer Corsa', font=title_font, fill='#f3f6ff')
-            draw.text((245, 25), 'RECORDED CHECKPOINT EVALUATION', font=font, fill='#8eb8ef')
+            draw.text((245, 25), run_label, font=font, fill='#8eb8ef')
             draw.text((1004, 78), f'Policy camera: {images.shape[2]} x {images.shape[1]}', font=font, fill='white')
             draw.text((1004, 395), f'Time: {state["sim_time"]:.2f} s', font=title_font, fill='white')
             draw.text((1004, 438), f'Speed: {state["speed_mps"] * 3.6:.1f} km/h', font=font, fill='white')
@@ -71,7 +78,7 @@ def main():
             draw.text((1004, 580), f'Pedal: {control[1]:+.2f}', font=font, fill='#8eb8ef')
             draw.text((20, 632), f'Track: {track}   |   Checkpoint: {checkpoint[:16]}', font=font, fill='white')
             status = info.get('termination_reason') or 'Driving'
-            draw.text((20, 666), f'{status}   |   {evaluation["training_updates"]} training updates   |   Exact simulation time', font=font, fill='#a4b1c7')
+            draw.text((20, 666), f'{status}   |   {update_label}   |   25 actions / second', font=font, fill='#a4b1c7')
             yield np.asarray(out)
             if index and index % 250 == 0:
                 print(f'Rendered {index}/{len(states)} frames', flush=True)
@@ -82,6 +89,9 @@ def main():
         renderer.request('/close', {'env_id': env_id})
         renderer.close()
     metadata = {'kind': 'recorded_pose_replay', 'policy': evaluation['policy'],
+        'method_label': method, 'action_readout': readout,
+        'native_training_updates': evaluation['training_updates'],
+        'behavior_cloning_updates': bc_updates,
         'checkpoint_sha256': checkpoint, 'track_id': track, 'frames': len(states),
         'fps': 25, 'physics_reexecuted': False, 'pose_interpolation': False,
         'sensor_source': 'Saved policy observations from this exact episode',

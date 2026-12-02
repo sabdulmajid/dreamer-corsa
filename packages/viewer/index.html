@@ -36,7 +36,8 @@ function selectEpisode(index){
  el('drive').src=url(drive);
  el('drive-title').textContent=row.spectator?'Recorded spectator replay + policy camera':'Recorded policy camera';
  el('drive-caption').textContent=row.spectator?'Presentation frames use the saved authoritative car poses. The inset shows the exact saved policy observations. No controls or outcomes are changed.':'These are the exact low-resolution camera observations from this evaluation episode, enlarged for display.';
- el('checkpoint').textContent=`Checkpoint SHA256: ${manifest.checkpoint_sha256} · ${manifest.training_updates} updates`;
+ const method=manifest.behavior_cloning_assisted?'Dreamer + behavior cloning':'Dreamer';
+ el('checkpoint').textContent=`${method} · ${manifest.action_readout??'sample'} actions · ${manifest.training_updates} RL updates · ${manifest.behavior_cloning_updates??0} BC updates. Checkpoint SHA256: ${manifest.checkpoint_sha256}`;
  setLink('result-link',row.result_path);setLink('states-link',row.states);setLink('video-link',drive);
  predictionWindows=row.prediction_windows??(row.prediction_video?[{available:true,metadata:row.prediction,metadata_path:row.prediction_metadata,video_path:row.prediction_video,window_start_step:row.prediction.window_start_step??0}]:[]);
  el('window').replaceChildren();
@@ -59,6 +60,8 @@ function selectWindow(index,seekDrive=true){
  const origin=p.origin_step??first+p.observed_warmup_steps;
  const last=p.trajectory_observation_indices?.[1]??first+p.observed_warmup_steps+p.future_steps-1;
  el('prediction-caption').textContent=`Observed ${(first*.04).toFixed(2)}–${((origin-1)*.04).toFixed(2)} s; predicted ${(origin*.04).toFixed(2)}–${(last*.04).toFixed(2)} s. ${p.future_seconds.toFixed(2)} s of future, using recorded actions. This clip has its own playback control.`;
+ const error=p.prediction_error;
+ if(Number.isFinite(error?.persistence_mae))el('prediction-caption').textContent+=` Future pixel error: Dreamer ${error.future_mae.toFixed(2)}; repeating the last frame ${error.persistence_mae.toFixed(2)}. Lower is better (0–255 pixel scale).`;
  if(seekDrive&&el('drive').readyState>0){el('drive').pause();el('drive').currentTime=first*.04}
 }
  el('window').addEventListener('change',event=>selectWindow(Number(event.target.value)));

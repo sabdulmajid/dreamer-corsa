@@ -29,6 +29,10 @@ def main():
     shutil.copyfile(source / 'evaluation.json', target / 'evaluation.json')
     manifest = {key: evaluation[key] for key in
         ['policy', 'checkpoint_sha256', 'training_updates', 'dreamer_sha', 'backend']}
+    manifest.update(action_readout=evaluation.get('action_readout', 'sample'),
+        behavior_cloning_assisted=evaluation.get('behavior_cloning_assisted', False),
+        behavior_cloning_updates=evaluation.get('behavior_cloning_updates', 0),
+        demonstration_assisted=evaluation.get('demonstration_assisted', False))
     manifest.update(format_version=1, interpretation=args.interpretation,
         source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         source_has_uncommitted_changes=bool(subprocess.check_output(
