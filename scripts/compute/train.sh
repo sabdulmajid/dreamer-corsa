@@ -8,6 +8,7 @@ set -euo pipefail
 source_dir="$DC_PROJECT_ROOT/source"
 env_dir="$DC_PROJECT_ROOT/env"
 run_dir="$DC_PROJECT_ROOT/runs/$DC_RUN_ID"
+learner_dir="${DC_LEARNER_DIR:-$run_dir/learner}"
 mkdir -p "$run_dir"
 if [[ "${DC_LOCK_HELD:-0}" != 1 ]]; then
   exec 9>"$DC_PROJECT_ROOT/.pilot.lock"
@@ -36,21 +37,32 @@ monitor_pid=$!
 cleanup() { kill "$monitor_pid" 2>/dev/null || true; }
 trap cleanup EXIT
 "$node_bin" packages/sensor-renderer/build.mjs
+resume_args=()
+if [[ "${DC_RESUME:-0}" == 1 ]]; then
+  test -f "$learner_dir/summary.json"
+  test -d "$learner_dir/ckpt"
+  cp "$learner_dir/summary.json" "$run_dir/prior-training-summary.json"
+  cp -a "$learner_dir/ckpt" "$run_dir/resume-input-checkpoint"
+  resume_args+=(--resume)
+fi
 PYTHONPATH=python "$env_dir/venv/bin/python" -m corsa_learning.train \
   --backend sim --model "${DC_MODEL:-size1m}" --platform cuda \
   --batch-size "${DC_BATCH_SIZE:-8}" --batch-length "${DC_BATCH_LENGTH:-64}" \
   --train-ratio "${DC_TRAIN_RATIO:-32}" --random-start \
   --steps "${DC_STEPS:-10000}" --tracks "${DC_TRACKS:-oval_train_001}" \
-  --seed "${DC_SEED:-0}" --save-every 180 --logdir "$run_dir/learner"
+  --seed "${DC_SEED:-0}" --save-every 180 --logdir "$learner_dir" "${resume_args[@]}"
+cp "$learner_dir/summary.json" "$run_dir/training-summary.json"
+if [[ "${DC_RESUME:-0}" != 1 ]]; then
+  PYTHONPATH=python "$env_dir/venv/bin/python" -m corsa_learning.evaluate \
+    --backend sim --platform cuda --checkpoint "$learner_dir/initial-ckpt" \
+    --logdir "$run_dir/baseline-evaluation" --tracks "${DC_TRACKS:-oval_train_001}" \
+    --episodes 3 --max-episode-steps 3000
+fi
 PYTHONPATH=python "$env_dir/venv/bin/python" -m corsa_learning.evaluate \
-  --backend sim --platform cuda --checkpoint "$run_dir/learner/initial-ckpt" \
-  --logdir "$run_dir/baseline-evaluation" --tracks "${DC_TRACKS:-oval_train_001}" \
-  --episodes 3 --max-episode-steps 3000
-PYTHONPATH=python "$env_dir/venv/bin/python" -m corsa_learning.evaluate \
-  --backend sim --platform cuda --checkpoint "$run_dir/learner/ckpt" \
+  --backend sim --platform cuda --checkpoint "$learner_dir/ckpt" \
   --logdir "$run_dir/evaluation" --tracks "${DC_TRACKS:-oval_train_001}" \
   --episodes 3 --max-episode-steps 3000 --predictions
-"$env_dir/venv/bin/python" - "$run_dir/learner/ckpt" "$run_dir/checkpoint-sha256.json" <<'PY'
+"$env_dir/venv/bin/python" - "$learner_dir/ckpt" "$run_dir/checkpoint-sha256.json" <<'PY'
 import hashlib, json, pathlib, sys
 root = pathlib.Path(sys.argv[1])
 files = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
