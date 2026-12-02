@@ -25,10 +25,11 @@ def checkpoint_digest(path):
     return digest.hexdigest()
 
 
-def valid_lap(info):
+def valid_lap(info, observation=None):
     if info.get('environment') == 'actual_librecorsa_drive_session_v1':
         from corsa_env.game_lap import valid_native_lap
-        return valid_native_lap(info)
+        return bool(observation is not None and observation.get('is_last')
+            and observation.get('is_terminal') and valid_native_lap(info))
     return (info.get('lap_count', 0) >= 1 and info.get('lap_valid') is True
         and info.get('termination_reason') == 'lap_complete'
         and info.get('completed_checkpoints') == 16
@@ -280,7 +281,7 @@ def main(argv=None):
                 'policy_action_counter_end': int(agent.n_actions),
                 'track_id': env.info['track_id'], 'steps': len(transitions) - 1,
                 'return': score, 'lap_count': env.info.get('lap_count', 0),
-                'valid_lap': valid_lap(env.info), 'simulation_time_s': env.state['sim_time'],
+                'valid_lap': valid_lap(env.info, obs), 'simulation_time_s': env.state['sim_time'],
                 'terminated': bool(obs['is_terminal']), 'final_info': env.info,
                 'policy_latency_ms_median': float(np.median(latencies[1:] or latencies) * 1000),
                 'policy_latency_ms_p95': float(np.percentile(latencies[1:] or latencies, 95) * 1000),

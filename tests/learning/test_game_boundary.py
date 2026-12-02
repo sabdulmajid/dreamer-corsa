@@ -44,6 +44,8 @@ def native_lap_info():
         'controller_kind': 'external_agent', 'teacher_enabled': False,
         'ai_autopilot': False, 'native_ai_execution_enabled': False,
         'termination_reason': 'lap_complete', 'lap_valid': True,
+        'lap_count': 1, 'off_track_time_s': 0, 'wall_contact_time_s': 0,
+        'native_last_lap_ms': 60000,
         'native_last_lap_valid': True, 'native_lap_count': 1, 'native_lap_count_at_reset': 0,
         'native_sector_times_ms': [10000, 20000, 30000],
         'native_lap_summary': {'valid': True, 'autopilot': False, 'lapTimeMs': 60000,
