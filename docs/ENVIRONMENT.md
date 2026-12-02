@@ -1,5 +1,7 @@
 # Environment contract
 
+**Historical scope:** this document describes the simplified `sim` backend from `v0.1.0`. The original-game `game` backend uses the [actual-game contract](ACTUAL_GAME.md) and the fork's [research interface](../vendor/librecorsa/docs/research-bridge.md). It does not use the separate sensor renderer below.
+
 The simulator supplies a physical world. Dreamer learns a model of that world from camera observations and actions. Its learned model is separate from the simulator's physics engine.
 
 The browser and desktop application use the same TypeScript simulator. The desktop launcher does not provide a different native physics engine. This project calls the physics core in Node and uses headless Chromium for camera images. Training runs independently in Python on a GPU.
