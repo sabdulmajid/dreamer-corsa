@@ -1,6 +1,6 @@
 # Environment contract
 
-**Historical scope:** this document describes the simplified `sim` backend from `v0.1.0`. The original-game `game` backend uses the [actual-game contract](ACTUAL_GAME.md) and the fork's [research interface](../vendor/librecorsa/docs/research-bridge.md). It does not use the separate sensor renderer below.
+**Historical scope:** this document describes the simplified `sim` backend from `v0.1.0`. The original-game `game` backend uses the [actual-game contract](ACTUAL_GAME.md) and the fork's [research interface](https://github.com/sabdulmajid/librecorsa/blob/01b8062a8b6348764b4994b88f5424a0497c1728/docs/research-bridge.md). It does not use the separate sensor renderer below.
 
 The simulator supplies a physical world. Dreamer learns a model of that world from camera observations and actions. Its learned model is separate from the simulator's physics engine.
 
