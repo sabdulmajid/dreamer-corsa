@@ -1,6 +1,14 @@
 # Dreamer Corsa
 
-A camera-based driver built on LibreCorsa and DreamerV3, with reproducible tracks, model predictions, and continuous lap videos.
+A project to train a DreamerV3 driver inside the actual LibreCorsa game, using its built-in vehicles, circuits, and graphics.
+
+**Current status: the actual-game integration is in development. No learned full lap in the original game has been verified yet.**
+
+The `v0.1.0` release below is an earlier physics-core experiment. It uses LibreCorsa's Liana physics with original generated tracks, a separate simplified renderer, and a box-shaped spectator car. It does **not** use the game's normal scene, built-in vehicle models, or built-in circuits. Its measured laps apply only to that simplified environment. They do not establish the requested result inside the game.
+
+The correction keeps the original game scene and vehicle. It adds an explicit research control interface, then collects new observations, trains the model, and verifies complete game laps. See [the actual-game integration contract](docs/ACTUAL_GAME.md).
+
+## Earlier physics-core experiment (`v0.1.0`)
 
 The driver learns a recurrent world model from simulated driving. Its actor then learns reference and recovery actions through behavior cloning (BC). At evaluation, it receives a front-camera image, speed, and yaw rate. It receives no map, racing line, or reference-controller input.
 

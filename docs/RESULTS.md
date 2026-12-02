@@ -1,5 +1,7 @@
 # Results and reproduction
 
+**Scope: these are the `v0.1.0` simplified physics-core results.** They use LibreCorsa vehicle dynamics, generated circuits, and a separate renderer with a box-shaped spectator car. They are not results from the normal LibreCorsa game or its built-in vehicle meshes and circuits. The [actual-game integration](ACTUAL_GAME.md) requires new training and evaluation. No actual-game learned lap is verified yet.
+
 Dreamer Corsa is a small visual-control experiment. It asks whether a learned recurrent model can support driving on circuit geometry excluded from training. The successful driver uses a DreamerV3 world model and an actor fitted to reference actions. The simulator remains the authoritative environment; Dreamer's model predicts inside a learned latent state.
 
 ## What worked
