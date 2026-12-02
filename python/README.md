@@ -10,7 +10,7 @@ PYTHONPATH=python python -m corsa_learning.train --backend mock --model debug --
 PYTHONPATH=python python -m corsa_learning.train --backend sim --model debug --platform cuda --tracks oval_train_001 --random-start --steps 128 --max-updates 3 --logdir runs/sim-smoke
 ```
 
-The mock check only tests the training software. The debug model has very few parameters. Neither check establishes driving skill. Both save a real Dreamer checkpoint and a JSON summary. `--resume` restores model, optimizer, replay, and step count from the same run. A resumed simulator starts a new episode; it does not restore a half-complete physics episode. `--steps` and `--max-updates` are total run limits, including restored counts.
+The mock check only tests the training software. The debug model has very few parameters. Neither check establishes driving skill. Both save a real Dreamer checkpoint and a JSON summary. A fresh run also saves `initial-ckpt` for an untrained baseline with the same initialization. `--resume` restores model, optimizer, replay, and step count from the same run. A resumed simulator starts a new episode; it does not restore a half-complete physics episode. `--steps` and `--max-updates` are total run limits, including restored counts. Resume requires matching model and environment arguments. Metrics include elapsed loop time and the run's starting step for throughput checks.
 
 After the small checks, profile a real pilot:
 
@@ -23,7 +23,7 @@ The policy receives `image: uint8[64,64,3]` and `proprio: float32[2]` (speed in 
 
 The renderer can start automatically or use `--renderer-url`. An observation must have the same physics `tick` and `step_id` as its image. Camera and transport failures stop the run. `is_terminal` is false at a time limit and true at a genuine terminal event. Privileged diagnostics stay outside the policy observation.
 
-Evaluation writes each actual trajectory, requested actions, simulator states, return, lap count, latency, and checkpoint hash. Video frames are the real sensor pixels, enlarged with nearest-neighbor scaling. The policy still samples in upstream `mode='eval'`; the manifest states this. Physics waits for each action, so latency does not silently change simulator time.
+Evaluation writes each actual trajectory, requested actions, simulator states, return, lap count, latency, and checkpoint hash. It resolves one checkpoint path and loads and hashes that exact checkpoint. Video frames are the real sensor pixels, enlarged with nearest-neighbor scaling. The policy still samples in upstream `mode='eval'`; the manifest states this. Each episode uses an explicit policy random-number counter schedule, independent of the training counter. The policy seed and counter are recorded, so paired checkpoint comparisons use the same random inputs. Physics waits for each action, so latency does not silently change simulator time.
 
 The prediction video comes from native `Agent.report`. It first observes half of one contiguous recorded sequence, then predicts the second half using the **same recorded future actions**. It does not see future images. It compares actual pixels with decoded model predictions at their native resolution. The report gives the exact observation and action indices. A 64-step report has 32 observed steps and 32 predicted steps (1.28 seconds at 25 Hz). The visualization is a diagnostic, not proof of control skill.
 

@@ -56,6 +56,10 @@ def main(argv=None):
     checkpoint.agent, checkpoint.replay, checkpoint.step = agent, replay, step
     if args.resume:
         checkpoint.load()
+    else:
+        initial = elements.Checkpoint(logdir / 'initial-ckpt', keep=1)
+        initial.agent = agent
+        initial.save()
     driver = embodied.Driver([partial(environment, args, i) for i in range(args.envs)],
                              parallel=False)
     train_stream = iter(agent.stream(stream_for(config, replay)))
@@ -67,11 +71,15 @@ def main(argv=None):
     scores, lengths = [0.] * args.envs, [0] * args.envs
     metrics_file = (logdir / 'metrics.jsonl').open('a', buffering=1)
     def record(data):
+        data['wall_seconds_since_loop_start'] = time.monotonic() - started
+        data['run_start_step'] = steps_at_start
         metrics_file.write(json.dumps(data, allow_nan=False) + '\n')
     def callback(transition, worker):
         nonlocal carry, credit, last_metrics
         step.increment()
         replay.add(transition, worker)
+        if int(step) % 256 == 0:
+            record({'step': int(step), 'type': 'progress', 'updates': int(agent.n_updates)})
         scores[worker] += float(transition['reward'])
         lengths[worker] += not bool(transition['is_first'])
         if transition['is_last']:

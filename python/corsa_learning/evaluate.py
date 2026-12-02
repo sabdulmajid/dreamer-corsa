@@ -107,8 +107,10 @@ def main(argv=None):
     shape_env.close()
     checkpoint = elements.Checkpoint(checkpoint_root, write=False)
     checkpoint.agent = agent
-    checkpoint.load(keys=['agent'])
     checkpoint_path = checkpoint.latest()
+    if checkpoint_path is None:
+        raise FileNotFoundError(f'No checkpoint in {checkpoint_root}')
+    checkpoint.load(checkpoint_path, keys=['agent'])
     digest = checkpoint_digest(checkpoint_path)
     results = []
     for episode in range(args.episodes):
@@ -116,6 +118,9 @@ def main(argv=None):
         folder.mkdir(exist_ok=True)
         env = environment(args, episode)
         env.tracks = (args.tracks.split(',')[episode % len(args.tracks.split(','))],)
+        policy_action_start = episode * 1000000
+        with agent.n_actions.lock:
+            agent.n_actions.value = policy_action_start
         carry = agent.init_policy(1)
         action = {'action': np.zeros(2, np.float32), 'reset': True}
         transitions, states, latencies = [], [], []
@@ -143,6 +148,9 @@ def main(argv=None):
                 caption = f'Dreamer checkpoint | {int(agent.n_updates)} updates | {args.backend}'
                 encode_video(folder / 'actual.mp4', observed_frames(images, caption))
             result = {'episode': episode, 'seed': args.seed + episode * 100000,
+                'environment_seed': args.seed + episode * 100000,
+                'policy_seed': config.seed, 'policy_action_counter_start': policy_action_start,
+                'policy_action_counter_end': int(agent.n_actions),
                 'track_id': env.info['track_id'], 'steps': len(transitions) - 1,
                 'return': score, 'lap_count': env.info.get('lap_count', 0),
                 'valid_lap': valid_lap(env.info), 'simulation_time_s': env.state['sim_time'],
@@ -163,6 +171,8 @@ def main(argv=None):
     half = z * np.sqrt(proportion * (1-proportion)/n + z*z/(4*n*n)) / (1+z*z/n)
     summary = {'policy': 'Dreamer native recurrent actor (sampled; eval does not use mean action)',
         'checkpoint_sha256': digest, 'training_updates': int(agent.n_updates),
+        'checkpoint_id': checkpoint_path.name,
+        'policy_rng_schedule': 'seed=policy_seed; action counter=episode_index*1000000+step_index',
         'dreamer_sha': UPSTREAM_SHA, 'backend': args.backend,
         'evaluation_source': source_provenance(), 'training_source': training_run.get('source'),
         'lap_successes': completed, 'episodes': n, 'lap_success_rate': proportion,
