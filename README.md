@@ -25,6 +25,8 @@ Verified so far: two original track shapes; exact 500 Hz physics with 25 Hz acti
 
 Read the [research and execution plan](docs/RESEARCH_PLAN.md), [environment contract](docs/ENVIRONMENT.md), and [evidence rules](docs/EVIDENCE.md).
 
+Implementation guides: [track generation](tools/tracks/README.md), [physics protocol](packages/sim-runner/README.md), [training and evaluation](python/README.md), [remote GPU jobs](scripts/compute/README.md), and [recorded video viewer](packages/viewer/README.md).
+
 ## Local camera check
 
 Requires Git, npm, and Chrome. The npm lock file installs a project-local Node 24 binary.
