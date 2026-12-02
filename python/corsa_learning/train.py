@@ -64,14 +64,18 @@ def main(argv=None):
         initial.agent = agent
         initial.save()
     history = []
+    environment_keys = ('backend', 'tracks', 'size', 'max_episode_steps',
+                        'random_start', 'initial_speed_mps')
     if args.resume:
         history = previous_run.get('training_source_segments', [{
             'start_step': 0, 'source': previous_run.get('source'),
             'requested_stop_step': previous_run['steps'],
-            'train_ratio': previous_run['train_ratio'], 'resumed': False}])
+            'train_ratio': previous_run['train_ratio'], 'resumed': False,
+            'environment': {key: previous_run.get(key) for key in environment_keys}}])
     history.append({'start_step': int(step), 'source': run_metadata['source'],
                     'requested_stop_step': args.steps,
-                    'train_ratio': args.train_ratio, 'resumed': args.resume})
+                    'train_ratio': args.train_ratio, 'resumed': args.resume,
+                    'environment': {key: vars(args)[key] for key in environment_keys}})
     run_metadata['training_source_segments'] = history
     write_json(logdir / 'run.json', run_metadata)
     driver = embodied.Driver([partial(environment, args, i) for i in range(args.envs)],
