@@ -2,7 +2,7 @@ import json
 import numpy as np
 import pytest
 import elements
-import jax.numpy as jnp
+import jax
 from corsa_env.env import CorsaEnv
 from corsa_learning.demonstrations import (dataset_episodes, executed_action_carry,
     import_replay, sha256, validate_episode, RECOVERY_SOURCE)
@@ -96,12 +96,13 @@ def test_recovery_mask_is_verified_without_changing_actual_actions(dataset):
 
 
 def test_executed_carry_changes_only_previous_action():
-    original = ({'enc': 1}, {'latent': 2}, {'dec': 3}, {'action': [jnp.zeros(2)]})
+    original = ({'enc': 1}, {'latent': 2}, {'dec': 3},
+                {'action': [jax.device_put(np.zeros(2, np.float32))]})
     actual = np.array([[.1, .2]], np.float32)
     result = executed_action_carry(original, actual)
     assert all(a is b for a, b in zip(original[:3], result[:3]))
-    np.testing.assert_array_equal(result[3]['action'][0], actual[0])
-    np.testing.assert_array_equal(original[3]['action'][0], np.zeros(2))
+    np.testing.assert_array_equal(jax.device_get(result[3]['action'][0]), actual[0])
+    np.testing.assert_array_equal(jax.device_get(original[3]['action'][0]), np.zeros(2))
 
 
 def test_import_posterior_uses_executed_actions_and_preserves_rng(dataset):
@@ -111,12 +112,12 @@ def test_import_posterior_uses_executed_actions_and_preserves_rng(dataset):
         n_actions = elements.Counter(123)
         previous = []
         def init_policy(self, batch):
-            return ({}, {}, {}, {'action': [jnp.zeros(2)]})
+            return ({}, {}, {}, {'action': [jax.device_put(np.zeros(2, np.float32))]})
         def policy(self, carry, obs, mode):
             self.n_actions.increment()
-            self.previous.append(np.asarray(carry[3]['action'][0]))
+            self.previous.append(np.asarray(jax.device_get(carry[3]['action'][0])))
             # Deliberately differs from the executed reference action.
-            carry = (*carry[:3], {'action': [jnp.full(2, .75)]})
+            carry = (*carry[:3], {'action': [jax.device_put(np.full(2, .75, np.float32))]})
             return carry, {'action': np.full((1, 2), .75)}, {'context': obs['proprio']}
     class Replay:
         rows = []

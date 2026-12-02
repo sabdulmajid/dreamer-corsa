@@ -252,7 +252,9 @@ def main(argv=None):
             write_json(folder / 'states.json', states)
             if not args.no_video:
                 method = 'Dreamer + BC' if training_run.get('behavior_cloning_assisted') else 'Dreamer'
-                caption = f'{method} | {args.action_readout} actions | {int(agent.n_updates)} RL updates'
+                caption = f'{method} | {args.action_readout} | RL {int(agent.n_updates)}'
+                if training_run.get('behavior_cloning_assisted'):
+                    caption += f" | BC {training_run['behavior_cloning_updates']}"
                 encode_video(folder / 'actual.mp4', observed_frames(images, caption))
             result = {'episode': episode, 'seed': args.seed + episode * 100000,
                 'environment_seed': args.seed + episode * 100000,
@@ -285,6 +287,9 @@ def main(argv=None):
     summary = {'policy': policy_label, 'action_readout': args.action_readout,
         'posterior_latent_sampling': 'Native stochastic posterior with recorded PRNG counter',
         'previous_action_feedback': 'Actual selected action readout; environment applies documented clipping',
+        'trajectory_action_semantics': ('Raw Gaussian proposals; each component is clipped to [-1,1] by both the environment and RSSM'
+            if args.action_readout == 'sample' else 'Bounded actor means selected for execution'),
+        'executed_action_sidecar': 'states.json state.requested_action at observation t+1 records the bounded control selected at t',
         'checkpoint_sha256': digest, 'training_updates': int(agent.n_updates),
         'checkpoint_id': checkpoint_path.name,
         'policy_rng_schedule': 'seed=policy_seed; action counter=episode_index*1000000+step_index',

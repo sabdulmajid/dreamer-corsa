@@ -75,7 +75,7 @@ def test_actor_nll_update_keeps_nonactor_values_unchanged():
     targets = jax.device_put(np.full((4, 2), .2, np.float32))
     seed = jax.device_put(np.array([0, 7], np.uint32))
     initialize = nj.pure(lambda x: model.pol(x, 1)['action'].pred())
-    params, _ = initialize({}, features, seed=seed, create=True)
+    params, _ = jax.jit(lambda x, key: initialize({}, x, seed=key, create=True))(features, seed)
     native = {**params, 'dyn/frozen': jax.device_put(np.ones(3, np.float32)),
               'opt/native_state': jax.device_put(np.ones(2, np.float32))}
     frozen = bc.parameter_digest(native)
