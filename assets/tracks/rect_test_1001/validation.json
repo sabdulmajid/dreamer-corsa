@@ -1,0 +1,16 @@
+{
+  "closure_m": 1.1813955794721353e-12,
+  "length_m": 618.0555501720802,
+  "external_textures": [],
+  "analytic_nonintersecting_family": "rounded_rectangle",
+  "physics_validation": {
+    "controller": "librecorsa_builtin_reference",
+    "learned_driver": false,
+    "complete_laps": 1,
+    "lap_valid": true,
+    "checkpoint_count": 16,
+    "simulated_seconds": 46.4,
+    "off_track_time_s": 0,
+    "wall_contact_time_s": 0
+  }
+}

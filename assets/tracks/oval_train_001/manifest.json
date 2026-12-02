@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "track_id": "oval_train_001",
+  "family": "oval",
+  "parent_id": "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+  "seed": 1,
+  "split": "train",
+  "generator_version": 1,
+  "source_hash": "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+  "librecorsa_commit": "db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580",
+  "python": "3.13.7",
+  "length_m": 494.32,
+  "asset_license": "CC0-1.0",
+  "files": {
+    "track.glb": "2f73c4a486beecec7ca47ef5c13655fd8a3c0339e0d0fdd2182a9eea61381ced",
+    "track_data.json": "105798b74f00e6b504faeea8fbb928280a020db8b850f93b860cbc413606e4e6",
+    "source/track.xml": "553973fecb6145c4fee9254faf7b0f41434e992f43aabd9a8bfb295fab3b558b",
+    "source/layout.json": "db1afee3eaa4e040d07b22d052e5af6d39e85c81efdeb206115bca7132c694d5",
+    "source/settings.json": "6711712cdd4a766a04acf1ea2c3be1e963e73c981ddb96931da2a6ebd91df202"
+  }
+}

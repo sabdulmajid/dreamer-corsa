@@ -1,0 +1,19 @@
+{
+  "name": "Dreamer Corsa rounded_rectangle 1001",
+  "layout": "Original",
+  "country": "",
+  "city": "",
+  "description": "Original generated research circuit. No imported track or scenery assets.",
+  "baseAltitudeM": 0,
+  "pitboxes": 1,
+  "profileSmoothSamples": 0.6,
+  "crestMinRadiusM": 40,
+  "credit": {
+    "title": "Original generated rounded_rectangle",
+    "author": "dreamer-corsa contributors",
+    "url": null,
+    "short": "Original procedural geometry",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

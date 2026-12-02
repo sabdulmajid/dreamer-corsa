@@ -1,0 +1,46 @@
+{
+  "generator_version": 1,
+  "family": "rounded_rectangle",
+  "seed": 1001,
+  "width_m": 12.0,
+  "segments": [
+    [
+      "str",
+      83.52
+    ],
+    [
+      "lft",
+      46.95,
+      90
+    ],
+    [
+      "str",
+      78.01
+    ],
+    [
+      "lft",
+      46.95,
+      90
+    ],
+    [
+      "str",
+      83.52
+    ],
+    [
+      "lft",
+      46.95,
+      90
+    ],
+    [
+      "str",
+      78.01
+    ],
+    [
+      "lft",
+      46.95,
+      90
+    ]
+  ],
+  "flat": true,
+  "banking_deg": 0
+}

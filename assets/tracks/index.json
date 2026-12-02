@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "purpose": "initial_pipeline_and_transfer_test",
+  "tracks": [
+    {"track_id": "oval_train_001", "family": "oval", "split": "train", "seed": 1},
+    {"track_id": "rect_test_1001", "family": "rounded_rectangle", "split": "test", "seed": 1001}
+  ],
+  "note": "No validation geometry is included yet. Never select a training checkpoint on the final test track."
+}

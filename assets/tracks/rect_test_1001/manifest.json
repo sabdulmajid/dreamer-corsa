@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "track_id": "rect_test_1001",
+  "family": "rounded_rectangle",
+  "parent_id": "cfde120b0f4c6a9b14463d04c7d48ff590ca7add2ce0d9aeca1d4a7fb5f996f3",
+  "seed": 1001,
+  "split": "test",
+  "generator_version": 1,
+  "source_hash": "cfde120b0f4c6a9b14463d04c7d48ff590ca7add2ce0d9aeca1d4a7fb5f996f3",
+  "librecorsa_commit": "db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580",
+  "python": "3.13.7",
+  "length_m": 617.74,
+  "asset_license": "CC0-1.0",
+  "files": {
+    "track.glb": "e4c11229b4979c37b6e1a59309ec67fd608920dacd2642d9cfef790d786ec34a",
+    "track_data.json": "6ffe6932c72a7ab6d08dabfcc9518db9eb32283dde6bcc6fe189d81cf5a43f08",
+    "source/track.xml": "38246dfaec7c970122902e35cce77440adf564ebc538e945f471191153614839",
+    "source/layout.json": "eed78cbfd5384994dd7e91f35fc567d96d72adc61cc2f6be47127ce871a94f28",
+    "source/settings.json": "d17bee59be1eefbe0e0305d2fff7398239498e54fcb88386b001cf1bea1cc90e"
+  }
+}
