@@ -10,10 +10,10 @@
 <header><div><div class="eyebrow">World models · Visual control</div><h1>Dreamer Corsa</h1><p>Watch a camera-based policy and inspect its world model.</p></div><span class="badge">Recorded evaluation · no GPU needed</span></header>
 <div id="loading" class="notice" role="status">Loading the published evidence manifest…</div>
 <section id="viewer" class="hidden">
+<div id="interpretation" class="notice"></div>
 <div class="toolbar"><label for="episode">Evaluation episode</label><select id="episode"></select><span id="split" class="badge"></span></div>
 <div class="stats"><div class="stat"><small>Valid completion</small><strong id="completion">—</strong></div><div class="stat"><small>Simulation time</small><strong id="lap">—</strong></div><div class="stat"><small>Route completed</small><strong id="progress">—</strong></div><div class="stat"><small>Off-track time</small><strong id="offtrack">—</strong></div></div>
 <div class="layout"><section class="panel"><h2 id="drive-title">Recorded drive</h2><video id="drive" controls playsinline preload="metadata"></video><div class="content"><p id="drive-caption"></p><p class="caption" id="checkpoint"></p><div class="links"><a id="result-link">Episode record</a><a id="states-link">Saved simulator states</a><a id="video-link">Download drive</a></div></div></section><section class="panel"><h2>Predicted versus actual future</h2><div class="content window-picker"><label for="window">Prediction window</label><select id="window"></select></div><video id="prediction" controls playsinline preload="metadata" loop></video><div class="content"><p id="prediction-caption"></p><p>The left image is the actual policy camera. The right image is decoded by Dreamer. The future uses the same recorded actions. It is not an online search over candidate videos.</p><div class="links"><a id="prediction-link">Prediction metadata</a></div></div></section></div>
-<div id="interpretation" class="notice"></div>
 <div class="table-scroll"><table><thead><tr><th>Episode</th><th>Track / split</th><th>Valid lap</th><th>Time</th><th>End reason</th></tr></thead><tbody id="results"></tbody></table></div>
 <footer>Source and method: <a href="https://github.com/sabdulmajid/dreamer-corsa">GitHub repository</a> · <a href="manifest.json">Artifact manifest and hashes</a></footer>
 </section>
@@ -24,7 +24,7 @@ let manifest;
 let predictionWindows=[];
 function url(path){return new URL(path,location.href).href}
 function setLink(id,path){el(id).href=url(path)}
-function valid(row){const info=row.result.final_info;return info.lap_valid===true&&info.termination_reason==='lap_complete'&&info.completed_checkpoints===16&&info.mode==='agent'&&info.controller_kind==='external_agent'}
+function valid(row){const info=row.result.final_info;return row.result.valid_lap===true&&info.lap_valid===true&&info.lap_count===1&&info.termination_reason==='lap_complete'&&info.completed_checkpoints===16&&info.mode==='agent'&&info.controller_kind==='external_agent'}
 function selectEpisode(index){
  const row=manifest.episodes[index],r=row.result,info=r.final_info;
  el('split').textContent=`${info.track_split} geometry · ${info.track_id}`;
