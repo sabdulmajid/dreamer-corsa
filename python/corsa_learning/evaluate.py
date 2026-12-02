@@ -10,6 +10,7 @@ import embodied.jax.internal as dreamer_internal
 import portal
 from .common import parser, environment, agent_for, write_json, UPSTREAM_SHA, source_provenance
 from .video import encode_video, observed_frames, prediction_frames
+from .policy import PolicyReadout
 
 
 def checkpoint_digest(path):
@@ -190,6 +191,8 @@ def main(argv=None):
     p.add_argument('--prediction-start-steps', type=prediction_start_steps, default=[0],
                    help='Comma-separated prediction prefix starts in the recorded episode (default: 0)')
     p.add_argument('--no-video', action='store_true')
+    p.add_argument('--action-readout', choices=['sample', 'mean'], default='sample',
+                   help='Mean is a separate actor readout; latent posterior remains stochastic')
     args = p.parse_args(argv)
     if args.episodes <= 0:
         p.error('episodes must be positive')
@@ -214,6 +217,7 @@ def main(argv=None):
         raise FileNotFoundError(f'No checkpoint in {checkpoint_root}')
     checkpoint.load(checkpoint_path, keys=['agent'])
     digest = checkpoint_digest(checkpoint_path)
+    policy = PolicyReadout(agent, args.action_readout)
     results = []
     for episode in range(args.episodes):
         folder = outdir / f'episode-{episode:03d}'
@@ -231,8 +235,8 @@ def main(argv=None):
             while True:
                 obs = env.step(action)
                 started = time.perf_counter()
-                carry, acts, outputs = agent.policy(carry,
-                    {key: value[None] for key, value in obs.items()}, mode='eval')
+                carry, acts, outputs = policy(carry,
+                    {key: value[None] for key, value in obs.items()})
                 latencies.append(time.perf_counter() - started)
                 transition = {**obs, **{k: v[0] for k, v in acts.items()},
                               **{k: v[0] for k, v in outputs.items()}}
@@ -247,7 +251,8 @@ def main(argv=None):
                 **{key: np.stack([row[key] for row in transitions]) for key in transitions[0]})
             write_json(folder / 'states.json', states)
             if not args.no_video:
-                caption = f'Dreamer checkpoint | {int(agent.n_updates)} updates | {args.backend}'
+                method = 'Dreamer + BC' if training_run.get('behavior_cloning_assisted') else 'Dreamer'
+                caption = f'{method} | {args.action_readout} actions | {int(agent.n_updates)} RL updates'
                 encode_video(folder / 'actual.mp4', observed_frames(images, caption))
             result = {'episode': episode, 'seed': args.seed + episode * 100000,
                 'environment_seed': args.seed + episode * 100000,
@@ -259,7 +264,8 @@ def main(argv=None):
                 'terminated': bool(obs['is_terminal']), 'final_info': env.info,
                 'policy_latency_ms_median': float(np.median(latencies[1:] or latencies) * 1000),
                 'policy_latency_ms_p95': float(np.percentile(latencies[1:] or latencies, 95) * 1000),
-                'fixed_start': True}
+                'fixed_start': True, 'action_readout': args.action_readout,
+                'behavior_cloning_assisted': training_run.get('behavior_cloning_assisted', False)}
             if args.predictions:
                 result['predictions'], prediction_index = export_prediction_windows(
                     agent, config, transitions, folder, args.prediction_start_steps, episode)
@@ -274,13 +280,19 @@ def main(argv=None):
     proportion, z = completed / n, 1.96
     center = (proportion + z*z / (2*n)) / (1 + z*z/n)
     half = z * np.sqrt(proportion * (1-proportion)/n + z*z/(4*n*n)) / (1+z*z/n)
-    summary = {'policy': 'Dreamer native recurrent actor (sampled; eval does not use mean action)',
+    policy_label = ('Dreamer native recurrent actor (sampled)' if args.action_readout == 'sample'
+                    else 'Dreamer recurrent actor with action-mean readout')
+    summary = {'policy': policy_label, 'action_readout': args.action_readout,
+        'posterior_latent_sampling': 'Native stochastic posterior with recorded PRNG counter',
+        'previous_action_feedback': 'Actual selected action readout; environment applies documented clipping',
         'checkpoint_sha256': digest, 'training_updates': int(agent.n_updates),
         'checkpoint_id': checkpoint_path.name,
         'policy_rng_schedule': 'seed=policy_seed; action counter=episode_index*1000000+step_index',
         'dreamer_sha': UPSTREAM_SHA, 'backend': args.backend,
         'demonstration_assisted': training_run.get('demonstration_assisted', False),
         'demonstration_policy_source': training_run.get('demonstration_policy_source'),
+        'behavior_cloning_assisted': training_run.get('behavior_cloning_assisted', False),
+        'behavior_cloning_updates': training_run.get('behavior_cloning_updates', 0),
         'evaluation_source': source_provenance(), 'training_source': training_run.get('source'),
         'training_source_segments': training_run.get('training_source_segments',
             [{'start_step': 0, 'source': training_run.get('source')}]),

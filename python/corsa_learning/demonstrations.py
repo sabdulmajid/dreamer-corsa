@@ -2,9 +2,9 @@
 import hashlib
 import json
 from pathlib import Path
-import jax
 import numpy as np
 from .collect import train_manifests
+from .policy import executed_action_carry
 
 OBSERVATION_KEYS = {'image', 'proprio', 'reward', 'is_first', 'is_last', 'is_terminal'}
 IMPORT_COUNTER_BASE = 2_000_000_000_000
@@ -43,22 +43,6 @@ def validate_episode(data, obs_space):
     if data['reward'][0] != 0 or np.any(actions[-1] != 0):
         raise ValueError('Reset reward and unused final action must be zero')
     return count
-
-
-def executed_action_carry(carry, action):
-    """Replace only prevact in the pinned wrapper's tree of per-batch lists.
-
-    Agent.policy sampled an action while computing posterior entries. That
-    sample is discarded for demonstration encoding. The NEXT posterior must
-    condition on the demonstrated action that actually produced its image.
-    """
-    action = np.asarray(action, np.float32)
-    previous = carry[3]
-    if set(previous) != {'action'} or action.shape != (len(previous['action']), 2):
-        raise ValueError('Unexpected native policy carry/action shape')
-    replacement = [jax.device_put(value, template.sharding)
-                   for value, template in zip(action, previous['action'])]
-    return (*carry[:3], {'action': replacement})
 
 
 def dataset_episodes(directory, obs_space):

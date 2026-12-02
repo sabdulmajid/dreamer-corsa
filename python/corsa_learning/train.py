@@ -51,6 +51,11 @@ def main(argv=None):
         run_metadata.update(demonstration_assisted=True,
             demonstration_policy_source=previous_run['demonstration_policy_source'],
             evidence_kind='demonstration_assisted_dreamer')
+    if args.resume and previous_run.get('behavior_cloning_assisted'):
+        run_metadata.update(behavior_cloning_assisted=True,
+            behavior_cloning_updates=previous_run['behavior_cloning_updates'],
+            evidence_kind='behavior_cloning_assisted_dreamer',
+            behavior_cloning_resume_optimizer_policy='Retain saved native Dreamer optimizer moments')
     portal.setup(ipv6=False)
     shape_env = environment(args)
     agent = agent_for(config, shape_env)
