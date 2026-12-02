@@ -99,3 +99,25 @@ Use the same `sbatch --test-only` and `--parsable` procedure shown above, with
 `jobs/behavior_clone.sbatch` and all required variables exported. A timeout keeps
 the saved artifacts for review. The script does not extend the allocation or
 submit another job.
+
+## Recovery-data imitation trial
+
+`jobs/recovery_bc.sbatch` uses the same 20-minute allocation and actor-only
+checks. It first collects ten new TRAIN episodes. The reference controller
+receives alternating steering disturbances of 0.25 for 12 actions every 125
+actions, after a 25-action warm-up. The collector has an eight-minute cap.
+At least five strict reference laps and all ten completed attempts are required
+before fitting starts. Every forced action has an explicit exclusion mask.
+Forced actions remain in the recorded recurrent history but are not imitation
+targets. The learner validates the masks against the recorded state sidecars.
+
+Set `DC_PRIOR_BC_UPDATES=1000` for the reviewed source and `DC_BC_UPDATES=1000`
+for this stage. The resulting cumulative BC count must be 2,000; native Dreamer
+updates must remain 4,089. The source learner must be stopped. The new data and
+copied learner are stored under the new run directory. A new, separate Adam
+optimizer is used for this fitting stage, as recorded in its provenance.
+
+This job reuses the source checkpoint's existing sampled-action and mean-action
+train/validation results as baselines. It does not rerun those baselines. Both
+readouts are evaluated again after fitting, with three episodes per split.
+The test track remains unused. No further job is submitted automatically.

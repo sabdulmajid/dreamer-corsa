@@ -7,12 +7,18 @@ set -euo pipefail
 : "${DC_SOURCE_LEARNER:?Set the stopped source learner directory}"
 : "${DC_SOURCE_CHECKPOINT_SHA256:?Set the exact source checkpoint digest}"
 : "${DC_BC_UPDATES:?Set the bounded behavior-cloning update count}"
-: "${DC_DEMONSTRATIONS:?Set the completed TRAIN dataset directory}"
-: "${DC_DATASET_MANIFEST_SHA256:?Set the verified dataset manifest digest}"
 : "${DC_NATIVE_UPDATES:?Set the source native update count}"
 source_dir="$DC_PROJECT_ROOT/source"
 env_dir="$DC_PROJECT_ROOT/env"
 run_dir="$DC_PROJECT_ROOT/runs/$DC_RUN_ID"
+prior_bc_updates="${DC_PRIOR_BC_UPDATES:-0}"
+if [[ "${DC_COLLECT_RECOVERY:-0}" == 1 ]]; then
+  export DC_DEMONSTRATIONS="$run_dir/demonstrations"
+  test ! -e "$DC_DEMONSTRATIONS"
+else
+  : "${DC_DEMONSTRATIONS:?Set the completed TRAIN dataset directory}"
+  : "${DC_DATASET_MANIFEST_SHA256:?Set the verified dataset manifest digest}"
+fi
 mkdir -p "$run_dir"
 exec 9>"$DC_PROJECT_ROOT/.pilot.lock"
 flock -n 9 || { echo 'Another project GPU job holds the lock.' >&2; exit 73; }
@@ -49,6 +55,39 @@ export CORSA_CHROME_PATH="$("$node_bin" -e 'import("playwright-core").then(({chr
 "$node_bin" scripts/compute/webgl_smoke.mjs --out "$run_dir/webgl.json"
 export CORSA_CHROME_ARGS="$("$node_bin" --input-type=module -e 'import fs from "node:fs"; const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(!d.accepted) process.exit(1); console.log(JSON.stringify(d.attempts.find(a=>a.hardware).args));' "$run_dir/webgl.json")"
 "$node_bin" packages/sensor-renderer/build.mjs
+"$python" - "$DC_SOURCE_LEARNER/run.json" "$prior_bc_updates" <<'PYCODE'
+import json, sys
+if json.load(open(sys.argv[1])).get('behavior_cloning_updates', 0) != int(sys.argv[2]):
+    raise RuntimeError('Source behavior-cloning count differs from the reviewed stage')
+PYCODE
+if [[ "${DC_COLLECT_RECOVERY:-0}" == 1 ]]; then
+  "$python" -m corsa_learning.collect --logdir "$DC_DEMONSTRATIONS" \
+    --tracks oval_train_001 --episodes 10 --seed 1000 --steering-perturbation 0.25 \
+    --perturbation-steps 12 --perturbation-interval 125 --perturbation-warmup 25 \
+    --max-wall-seconds 480
+  "$python" - "$DC_DEMONSTRATIONS/dataset.json" <<'PYCODE'
+import json, sys
+manifest = json.load(open(sys.argv[1]))
+if (manifest['status'] != 'complete' or len(manifest['episodes']) != 10
+        or manifest['valid_reference_laps'] < 5
+        or manifest['policy_source'] != 'privileged_reference_controller_with_perturbations'):
+    raise RuntimeError('Recovery collection did not pass the ten-attempt and five-lap gate')
+profile = manifest['collection']['steering_perturbation']
+if not profile['enabled'] or any(profile[key] != expected for key, expected in
+        [('amplitude', .25), ('steps', 12), ('interval', 125), ('warmup', 25)]):
+    raise RuntimeError('Recovery collection settings differ from the reviewed stage')
+for episode in manifest['episodes']:
+    mask = episode.get('bc_excluded_action_indices', [])
+    if (not mask or len(mask) != episode.get('bc_excluded_action_count')
+            or len(mask) != len(set(mask))
+            or any(type(index) is not int or not 0 <= index < episode['steps'] for index in mask)):
+        raise RuntimeError('Recovery collection lacks a valid declared supervision mask')
+print(json.dumps({'recovery_collection_gate': 'passed', 'learned_driver': False,
+    'valid_reference_laps': manifest['valid_reference_laps'],
+    'excluded_forced_action_rows': sum(ep['bc_excluded_action_count'] for ep in manifest['episodes'])}))
+PYCODE
+  export DC_DATASET_MANIFEST_SHA256="$("$python" -c 'import hashlib, pathlib, sys; print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest())' "$DC_DEMONSTRATIONS/dataset.json")"
+fi
 check_dataset() {
   "$python" - "$DC_DEMONSTRATIONS/dataset.json" "$DC_DATASET_MANIFEST_SHA256" <<'PYCODE'
 import hashlib, pathlib, sys
@@ -67,21 +106,23 @@ evaluate_pair() {
   done
 }
 check_dataset
-evaluate_pair "$DC_SOURCE_LEARNER/ckpt" baseline-mean mean
+if [[ "${DC_SKIP_BASELINE:-0}" != 1 ]]; then
+  evaluate_pair "$DC_SOURCE_LEARNER/ckpt" baseline-mean mean
+fi
 "$python" scripts/compute/learner_guard.py "$DC_SOURCE_LEARNER" "$run_dir/source-learner-hashes.json" \
   --checkpoint-sha256 "$DC_SOURCE_CHECKPOINT_SHA256" --verify
 "$python" -m corsa_learning.behavior_clone --source-run "$DC_SOURCE_LEARNER" \
   --dataset "$DC_DEMONSTRATIONS" --logdir "$run_dir/learner" --platform cuda \
   --updates "$DC_BC_UPDATES" --batch-size 256 --learning-rate 0.0003 \
   --max-demonstration-steps 20000
-"$python" - "$run_dir/learner" "$DC_NATIVE_UPDATES" "$DC_BC_UPDATES" <<'PYCODE'
+"$python" - "$run_dir/learner" "$DC_NATIVE_UPDATES" "$DC_BC_UPDATES" "$prior_bc_updates" <<'PYCODE'
 import json, math, pathlib, sys
 root = pathlib.Path(sys.argv[1])
 summary = json.loads((root / 'summary.json').read_text())
 run = json.loads((root / 'run.json').read_text())
 if (summary['status'] != 'complete' or summary['updates'] != int(sys.argv[2])
         or summary['new_updates'] != 0 or summary['bc_updates'] != int(sys.argv[3])
-        or run['behavior_cloning_updates'] != int(sys.argv[3])):
+        or run['behavior_cloning_updates'] != int(sys.argv[3]) + int(sys.argv[4])):
     raise RuntimeError('Unexpected native or behavior-cloning update count')
 if summary['frozen_parameters_sha256_before'] != summary['frozen_parameters_sha256_after']:
     raise RuntimeError('Behavior cloning changed frozen model state')
