@@ -47,6 +47,10 @@ def main(argv=None):
         'source': source_provenance(),
         'policy_hz': 25, 'observation': ['image', 'speed_mps', 'yaw_rate'],
         'evidence_kind': 'synthetic_update_test' if args.backend == 'mock' else 'online_dreamer'}
+    if args.resume and previous_run.get('demonstration_assisted'):
+        run_metadata.update(demonstration_assisted=True,
+            demonstration_policy_source=previous_run['demonstration_policy_source'],
+            evidence_kind='demonstration_assisted_dreamer')
     portal.setup(ipv6=False)
     shape_env = environment(args)
     agent = agent_for(config, shape_env)

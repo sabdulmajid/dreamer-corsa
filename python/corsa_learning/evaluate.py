@@ -279,6 +279,8 @@ def main(argv=None):
         'checkpoint_id': checkpoint_path.name,
         'policy_rng_schedule': 'seed=policy_seed; action counter=episode_index*1000000+step_index',
         'dreamer_sha': UPSTREAM_SHA, 'backend': args.backend,
+        'demonstration_assisted': training_run.get('demonstration_assisted', False),
+        'demonstration_policy_source': training_run.get('demonstration_policy_source'),
         'evaluation_source': source_provenance(), 'training_source': training_run.get('source'),
         'training_source_segments': training_run.get('training_source_segments',
             [{'start_step': 0, 'source': training_run.get('source')}]),

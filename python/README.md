@@ -52,4 +52,16 @@ Evaluation writes each actual trajectory, requested actions, simulator states, r
 
 The prediction video comes from native `Agent.report`. It first observes half of one contiguous recorded sequence, then predicts the second half using the **same recorded future actions**. It does not see future images. It compares actual pixels with decoded model predictions at their native resolution. The report gives the exact observation and action indices. A 64-step report has 32 observed steps and 32 predicted steps (1.28 seconds at 25 Hz). The visualization is a diagnostic, not proof of control skill.
 
+Demonstration-assisted experiments have a separate data path. The collector uses a labelled privileged centerline controller on TRAIN tracks only. It saves actual camera frames, car measurements, executed actions, rewards, and episode flags. Map data and controller diagnostics stay in hashed sidecar files. These laps demonstrate the controller and simulator; they are not learned driving results.
+
+```sh
+PYTHONPATH=python python -m corsa_learning.collect --logdir runs/reference-data --tracks oval_train_001 --episodes 5 --seed 1000
+PYTHONPATH=python python -m corsa_learning.offline --source-run runs/oval-pilot --dataset runs/reference-data --logdir runs/oval-demo-stage --platform cuda --updates 1000
+PYTHONPATH=python python -m corsa_learning.evaluate --backend sim --platform cuda --checkpoint runs/oval-demo-stage/ckpt --tracks oval_train_001 --episodes 3 --predictions --logdir runs/oval-demo-eval
+```
+
+The offline command copies the complete source learner into a new directory. It validates dataset hashes, TRAIN labels, time indices, and action alignment. It computes recurrent replay entries with the demonstrated action that produced each next image. It then performs normal Dreamer updates on the combined replay. This updates the world model, actor, and critic. It does not add a behavior-cloning loss or feed reference actions into evaluation. Native replay first consumes its queue of newly imported sequences, then samples stored sequences uniformly. This is not a fixed demonstration sampling ratio.
+
+Imported demonstrations and offline updates have separate counts. They do not increase the online environment-step counter. Source history, reset counters, and the original learner remain intact. Use `train --resume` on the new learner to continue online, with the original model/environment arguments and a larger total `--steps` limit. The demonstration label remains in later run and evaluation records. A successful software check does not establish that this procedure will improve driving.
+
 Use fixed track/seed lists for comparisons. Keep test tracks out of training and selection. Checkpoint selection uses validation tracks. Report full-lap success, return, failures, and latency on all attempts. A lap-success Wilson interval is included; a few episodes give a wide interval. A later experiment should use paired seeds and several independent training seeds before it makes a generalization claim.
