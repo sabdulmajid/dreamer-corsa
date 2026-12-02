@@ -50,6 +50,9 @@ def validate_episode(data, obs_space):
 def dataset_episodes(directory, obs_space):
     directory = Path(directory).resolve()
     manifest = json.loads((directory / 'dataset.json').read_text())
+    if manifest.get('schema_version') == 2:
+        yield from native_dataset_episodes(directory, manifest, obs_space)
+        return
     if manifest.get('schema_version') != 1 or manifest.get('policy_source') not in (REFERENCE_SOURCE, RECOVERY_SOURCE):
         raise ValueError('Expected explicitly labelled privileged reference data')
     recovery = manifest['policy_source'] == RECOVERY_SOURCE
@@ -114,6 +117,146 @@ def dataset_episodes(directory, obs_space):
                     raise ValueError('Invalid recovery reference action')
                 elif valid and not np.array_equal(reference, data['action'][index]):
                     raise ValueError('Unforced recovery target differs from the executed action')
+        yield episode, data
+
+
+def native_dataset_episodes(directory, manifest, obs_space):
+    """Validate the complete actual-game contract before using native targets."""
+    import base64
+    from corsa_env.game import GameEnv, GAME_ENVIRONMENT, GAME_TRACK
+    from .collect import SteeringPerturbation
+    from .collect_game import (APP_COMMIT, PINNED_FILES, CONTROLLER_PATH, BRIDGE_PATH,
+        REFERENCE_SOURCE as NATIVE_REFERENCE, RECOVERY_SOURCE as NATIVE_RECOVERY,
+        canonical_hash, native_train_manifest, strict_reference_lap)
+    if (manifest.get('environment') != GAME_ENVIRONMENT
+            or manifest.get('policy_source') not in (NATIVE_REFERENCE, NATIVE_RECOVERY)
+            or manifest.get('learned_driver') is not False or manifest.get('privileged') is not True
+            or manifest.get('status') != 'complete' or not manifest.get('episodes')):
+        raise ValueError('Expected complete, labelled actual-game reference data')
+    if manifest.get('provenance', {}).get('simulator_commit') != APP_COMMIT:
+        raise ValueError('Native dataset app source differs from the pinned TRAIN app')
+    if (manifest.get('action_dt_seconds') != .04 or manifest.get('physics_ticks_per_action') != 20
+            or manifest.get('physics_substeps_per_action') != 80):
+        raise ValueError('Native dataset clock declaration differs from the app')
+    track = native_train_manifest()
+    if manifest.get('tracks') != {GAME_TRACK: track}:
+        raise ValueError('Native collection permits the authoritative RISE TRAIN track only')
+    if (manifest.get('controller_sha256') != PINNED_FILES[CONTROLLER_PATH]
+            or manifest.get('controller_helper_sha256') != PINNED_FILES[BRIDGE_PATH]):
+        raise ValueError('Native reference controller hash differs from the pinned source')
+    profile = manifest.get('actual_game_profile')
+    profile_hash = canonical_hash(profile)
+    if not profile or manifest.get('actual_game_profile_sha256') != profile_hash:
+        raise ValueError('Native profile hash mismatch')
+    settings = manifest.get('collection', {})
+    if (settings.get('random_start') is not False or settings.get('image_size') != 64
+            or settings.get('initial_speed_mps') != 5
+            or settings.get('reset_seed_method') != 'native_full_reset_v1'
+            or settings.get('seed_changes_start_state') is not False
+            or settings.get('episodes_requested') != len(manifest['episodes'])):
+        raise ValueError('Undeclared native reset or collection settings')
+    pulse = settings.get('steering_perturbation', {})
+    perturbation = SteeringPerturbation(**{key: pulse[key] for key in
+        ('amplitude', 'steps', 'interval', 'warmup', 'seed')})
+    if (pulse != perturbation.profile() or perturbation.seed != settings['seed'] or (bool(perturbation.amplitude)
+            != (manifest['policy_source'] == NATIVE_RECOVERY))):
+        raise ValueError('Native recovery source and pulse schedule differ')
+    for episode_index, episode in enumerate(manifest['episodes']):
+        result, source = episode.get('result', {}), episode.get('source_metadata', {})
+        if (episode.get('track_id') != GAME_TRACK or episode.get('track_split') != 'train'
+                or episode.get('collection_episode_index') != episode_index
+                or episode.get('policy_source') != manifest['policy_source']
+                or source.get('track') != track or source.get('provenance') != manifest['provenance']
+                or source.get('actual_game_profile_sha256') != profile_hash):
+            raise ValueError('Native episode TRAIN identity or provenance mismatch')
+        if result.get('episode_complete') is not True or result.get('error') is not None:
+            raise ValueError('Incomplete native attempts cannot enter replay')
+        if (result.get('learned_driver') is not False or result.get('privileged') is not True
+                or result.get('upstream_autopilot_enabled') is not False
+                or result.get('simulation_mode') != 'native_reference'
+                or result.get('policy_source') != manifest['policy_source']):
+            raise ValueError('Native attempt must retain its reference-only label')
+        path = (directory / episode['file']).resolve()
+        states_path = (directory / episode['states_file']).resolve()
+        if (not path.is_relative_to(directory) or not states_path.is_relative_to(directory)
+                or sha256(path) != episode['sha256'] or sha256(states_path) != episode['states_sha256']):
+            raise ValueError('Native demonstration path or file hash mismatch')
+        with np.load(path, allow_pickle=False) as archive:
+            data = {key: archive[key] for key in archive.files}
+        count = validate_episode(data, obs_space)
+        states = json.loads(states_path.read_text())
+        if len(states) != count or episode['steps'] != count - 1 or result.get('steps') != count - 1:
+            raise ValueError('Native demonstration observation/action count mismatch')
+        if any(source.get(key) != states[0]['info'].get(key)
+               for key in ('reset_index', 'reset_seed', 'reset_seed_method')):
+            raise ValueError('Native reset metadata differs from its recorded reset')
+        excluded = episode.get('bc_excluded_action_indices')
+        if (not isinstance(excluded, list) or any(type(i) is not int or not 0 <= i < count - 1 for i in excluded)
+                or len(excluded) != len(set(excluded))
+                or episode.get('bc_excluded_action_count') != len(excluded)
+                or result.get('bc_excluded_action_indices') != excluded
+                or result.get('bc_excluded_action_count') != len(excluded)):
+            raise ValueError('Invalid native recovery exclusion mask')
+        checker = GameEnv(mode='native_reference')  # Pure validation; no browser is opened.
+        for index, row in enumerate(states):
+            state, info, raw = row['state'], row['info'], row['transition']
+            if (row.get('observation_index') != index or row.get('policy_source') != manifest['policy_source']
+                    or info.get('track_split') != 'train' or info.get('backend') != 'game'
+                    or raw.get('state') != state
+                    or any(info.get(key) != value for key, value in raw.get('info', {}).items())):
+                raise ValueError('Native state sidecar identity mismatch')
+            if (info.get('reset_seed_method') != 'native_full_reset_v1'
+                    or info.get('reset_seed') != settings['seed'] + episode_index
+                    or info.get('reset_index') != episode_index
+                    or info.get('initial_speed_mps') != 5
+                    or info.get('max_steps') != settings['max_episode_steps']
+                    or info.get('reference_profile') != manifest['profile']):
+                raise ValueError('Native reset or reference profile changed')
+            checker.elapsed = index
+            reconstructed = {**raw, 'image': {**raw['image'],
+                'rgb_base64': base64.b64encode(data['image'][index].tobytes()).decode()}}
+            try:
+                checker._validate(reconstructed, index == 0,
+                    data['action'][index - 1] if index else np.zeros(2, np.float32))
+            except (RuntimeError, KeyError, TypeError) as exc:
+                raise ValueError(f'Invalid native observation contract: {exc}') from exc
+            if checker.profile != profile:
+                raise ValueError('Native observed profile differs from the dataset profile')
+            if (row.get('image_sha256') != hashlib.sha256(data['image'][index].tobytes()).hexdigest()
+                    or data['reward'][index] != np.float32(0 if index == 0 else raw['reward'])
+                    or bool(data['is_terminal'][index]) != (bool(raw['terminated']) and index != 0)
+                    or bool(data['is_last'][index]) != bool(raw['terminated'] or raw['truncated'])
+                    or not np.array_equal(data['proprio'][index],
+                        np.asarray([state['speed_mps'], state['yaw_rate']], np.float32))):
+                raise ValueError('Native observation differs from its raw transition')
+            reference, teacher = row.get('reference_action'), row.get('teacher_response')
+            if index == count - 1:
+                if (reference is not None or teacher is not None or row.get('action_perturbed') is not False
+                        or row.get('bc_target_valid') is not False or row.get('steering_perturbation') != 0):
+                    raise ValueError('Final native observation must not have a target')
+                continue
+            reference = np.asarray(reference, np.float32)
+            if (reference.shape != (2,) or not np.isfinite(reference).all() or np.any(np.abs(reference) > 1)
+                    or not isinstance(teacher, dict) or teacher.get('tick') != state['tick']
+                    or teacher.get('advances_physics') is not False or teacher.get('privileged') is not True
+                    or teacher.get('source') != 'native_autopilot_recommendation_held_40ms'
+                    or not np.array_equal(np.asarray(teacher.get('action'), np.float32), reference)):
+                raise ValueError('Native teacher recommendation identity mismatch')
+            expected_action, delta = perturbation.apply(reference, index, episode_index)
+            if (not np.array_equal(data['action'][index], expected_action)
+                    or row.get('steering_perturbation') != delta
+                    or row.get('action_perturbed') is not bool(delta)
+                    or row.get('bc_target_valid') is not (not bool(delta))
+                    or (index in excluded) != bool(delta)):
+                raise ValueError('Native executed action or recovery mask differs from its schedule')
+        final_obs = {key: data[key][-1] for key in obs_space}
+        valid = strict_reference_lap(final_obs, states[-1]['info'])
+        if (episode.get('valid_reference_lap') is not valid or result.get('valid_reference_lap') is not valid
+                or result.get('final_info') != states[-1]['info']
+                or result.get('simulation_seconds') != states[-1]['state']['sim_time']
+                or result.get('termination_reason') != states[-1]['info']['termination_reason']
+                or result.get('return') != float(np.sum(data['reward'], dtype=np.float64))):
+            raise ValueError('Native result differs from its recorded game lap or transitions')
         yield episode, data
 
 
