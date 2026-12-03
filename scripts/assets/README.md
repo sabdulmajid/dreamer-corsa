@@ -2,7 +2,7 @@
 
 This command installs only the three audited official Spielberg files. It does not render the track, run a controller, or collect data.
 
-Use Node 24. The target must be an existing `public/` directory in a separate LibreCorsa checkout. For the held-out research interface, pin that checkout to [`43c71201c9ba6c8f95012bb642b43c03614d50a5`](https://github.com/sabdulmajid/librecorsa/commit/43c71201c9ba6c8f95012bb642b43c03614d50a5). This extends the RISE training pin `01b8062a8b6348764b4994b88f5424a0497c1728`; it is based on upstream `db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580`. Preserve the training checkout and its submodule pin.
+Use Node 24. The target must be an existing `public/` directory in a separate LibreCorsa checkout. For the held-out research interface, pin that checkout to [`47db3940edf4cdb6ff3582a185070c948f8a32ac`](https://github.com/sabdulmajid/librecorsa/commit/47db3940edf4cdb6ff3582a185070c948f8a32ac). This extends the RISE training pin `910669354127b71c3905c8cae0d31aefb695532a`; it is based on upstream `db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580`. Preserve the training checkout and its submodule pin.
 
 From the Dreamer Corsa repository root:
 

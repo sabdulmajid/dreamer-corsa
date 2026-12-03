@@ -6,14 +6,14 @@
   "training": {
     "track_id": "rwanda_official_short",
     "venue_id": "rise_motordrome",
-    "app_commit": "01b8062a8b6348764b4994b88f5424a0497c1728",
+    "app_commit": "910669354127b71c3905c8cae0d31aefb695532a",
     "data": "Fresh original-game episodes only; no earlier synthetic data or checkpoint weights.",
     "selection": "Use RISE development results only. Record every candidate stage and test attempt. Freeze the selected checkpoint before evaluating Spielberg."
   },
   "test": {
     "track_id": "spielberg_inner",
     "venue_id": "spielberg",
-    "app_commit": "43c71201c9ba6c8f95012bb642b43c03614d50a5",
+    "app_commit": "47db3940edf4cdb6ff3582a185070c948f8a32ac",
     "vehicle": "lc26",
     "camera": "tv_pod",
     "graphics": "high",

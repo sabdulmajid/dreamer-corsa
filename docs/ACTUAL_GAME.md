@@ -68,7 +68,7 @@ Native video is recorded during actor execution. The evidence viewer accepts an 
 
 ## Current evidence
 
-The original-game bridge is implemented and pinned to fork commit `01b8062a8b6348764b4994b88f5424a0497c1728`. The actual LC26 body and RISE scene load through the normal game renderer. The controlled browser smoke verified High graphics at 1280 × 720, no fallback geometry, no physics advance during 600 ms of idle time, exact 20 × 2 ms steps per action, and repeatable physical state after reset.
+The original-game bridge is implemented. The first integration checks used fork commit `01b8062a8b6348764b4994b88f5424a0497c1728`. The current training pin is `910669354127b71c3905c8cae0d31aefb695532a`; it additionally waits for the original physical sky and its blue-noise resource before capture and fixes the research cloud seed at zero. The actual LC26 body and RISE scene load through the normal game renderer. The controlled browser smoke verified High graphics at 1280 × 720, no fallback geometry, no physics advance during 600 ms of idle time, exact 20 × 2 ms steps per action, and repeatable physical state after reset.
 
 The model camera is the game's original `tv_pod` T-cam. The learner receives a declared whole-frame bilinear resize to 64 × 64; the full-resolution recording keeps the original aspect ratio. The racing line is off. React HUD and map overlays do not enter the canvas image.
 
