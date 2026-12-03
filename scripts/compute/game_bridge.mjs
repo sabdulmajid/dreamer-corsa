@@ -4,6 +4,7 @@ import readline from 'node:readline';
 import { chromium } from 'playwright-core';
 import { verifyGpuAssignment } from './verify_gpu_assignment.mjs';
 import path from 'node:path';
+import { writeFile } from 'node:fs/promises';
 
 const urlIndex = process.argv.indexOf('--url');
 if (urlIndex < 0 || !process.argv[urlIndex + 1]) throw new Error('--url is required');
@@ -18,7 +19,9 @@ const args = process.env.CORSA_CHROME_ARGS ? JSON.parse(process.env.CORSA_CHROME
   : process.platform === 'darwin' ? ['--enable-gpu', '--use-angle=metal'] : ['--enable-gpu'];
 const browser = await chromium.launch({ headless: true, args,
   ...(process.env.CORSA_CHROME_PATH ? { executablePath: process.env.CORSA_CHROME_PATH } : {}) });
-const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+const browserOptions = { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1,
+  serviceWorkers: 'block' };
+const page = await browser.newPage(browserOptions);
 page.setDefaultTimeout(timeout);
 page.on('pageerror', error => process.stderr.write(`Actual app error: ${error.message}\n`));
 page.on('console', message => {
@@ -35,12 +38,17 @@ try {
   await page.waitForFunction(() => window.__librecorsaResearch?.ready === true, null, { timeout });
   const version = await page.evaluate(() => window.__librecorsaResearch.version);
   if (version !== 1) throw new Error(`Unsupported actual-app bridge version ${version}`);
+  if (process.env.DC_RUN_DIR) {
+    await writeFile(path.join(process.env.DC_RUN_DIR, `game-browser-${process.pid}.runtime.json`),
+      JSON.stringify({ app_url: appUrl.href, headless: true, browser_options: browserOptions }, null, 2) + '\n');
+  }
   if (process.env.DC_GAME_VERIFY_GPU === '1') {
     if (!process.env.DC_RUN_DIR) throw new Error('GPU assignment verification needs DC_RUN_DIR');
     await verifyGpuAssignment(browser, path.join(process.env.DC_RUN_DIR,
       `game-browser-${process.pid}.device-private.json`));
   }
-  process.stdout.write(`${JSON.stringify({ type: 'ready', backend: 'actual_librecorsa_app', version })}\n`);
+  process.stdout.write(`${JSON.stringify({ type: 'ready', backend: 'actual_librecorsa_app', version,
+    browser_options: browserOptions })}\n`);
   const lines = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
   for await (const line of lines) {
     let request;
