@@ -74,6 +74,9 @@ def main():
     target.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / 'packages/viewer/index.html', target / 'index.html')
     shutil.copyfile(source / 'evaluation.json', target / 'evaluation.json')
+    for name in ('frozen-test-protocol.json', 'heldout-app-source.json', 'selected-rise-evaluation.json'):
+        if (source / name).is_file():
+            shutil.copyfile(source / name, target / name)
     manifest = {key: evaluation[key] for key in
         ['policy', 'checkpoint_sha256', 'training_updates', 'dreamer_sha', 'backend']}
     manifest.update(action_readout=evaluation.get('action_readout', 'sample'),
