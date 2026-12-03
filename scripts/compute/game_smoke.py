@@ -23,6 +23,7 @@ def main():
     recording = NativeCanvasRecorder(out)
     frames, states = [], []
     started = time.perf_counter()
+    loop_started = None
     try:
         for step in range(args.steps + 1):
             obs = env.step({'reset': step == 0, 'action': np.asarray([0., .2], np.float32)})
@@ -38,6 +39,8 @@ def main():
                 png = env.capture_native()
                 (out / f'frame-{step:05d}.png').write_bytes(png)
             recording.add(env.capture_native(), env.state, env.info, obs['image'])
+            if step == 0:
+                loop_started = time.perf_counter()
             if step < args.steps and bool(obs['is_last']):
                 raise RuntimeError('Control smoke ended before the planned action count')
         if frames[0] == frames[-1]:
@@ -45,6 +48,8 @@ def main():
         result = {'kind': 'actual_game_control_render_smoke', 'status': 'passed',
             'actions': args.steps, 'native_ticks': env.state['tick'],
             'sim_seconds': env.state['sim_time'], 'wall_seconds': time.perf_counter() - started,
+            'action_loop_wall_seconds': time.perf_counter() - loop_started,
+            'action_frames_per_second_with_native_video': args.steps / (time.perf_counter() - loop_started),
             'profile': env.profile, 'webgl_renderer': renderer, 'learned_driver': False,
             'control_source': 'Fixed external test action [0,0.2]', 'policy_image_sha256': frames,
             'teacher_enabled': False, 'strict_lap_claim': False}

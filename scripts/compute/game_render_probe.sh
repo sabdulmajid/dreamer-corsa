@@ -17,11 +17,13 @@ checked = [metadata for metadata, arrays in dataset_episodes(root / 'throughput-
 if data['status'] != 'complete' or len(checked) != 1 or checked[0]['steps'] != 128:
     raise RuntimeError('Bounded native collection-rate check did not complete')
 episode = data['episodes'][0]['result']
+capture = json.load(open(root / 'control-smoke/summary.json'))
 (root / 'summary.json').write_text(json.dumps({'kind': 'native_render_and_collection_probe',
     'software_checks': 'passed', 'app_commit': os.environ['DC_GAME_COMMIT'],
     'visual_review_required': True, 'training_enabled': False,
     'reference_steps': 128, 'reference_actions_per_second': 128 / episode['action_loop_wall_seconds'],
     'reference_loop_wall_seconds': episode['action_loop_wall_seconds'],
+    'action_frames_per_second_with_native_video': capture['action_frames_per_second_with_native_video'],
     'full_lap_claim': False, 'automatic_continuation': False}, indent=2) + '\n')
 PYCODE
 date -u +'%Y-%m-%dT%H:%M:%SZ' > "$run_dir/completed-time.txt"
