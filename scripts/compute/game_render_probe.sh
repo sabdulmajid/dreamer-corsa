@@ -3,8 +3,8 @@
 set -euo pipefail
 : "${DC_PROJECT_ROOT:?Set persistent project root}"
 source "$DC_PROJECT_ROOT/source/scripts/compute/game_runtime.sh" render_probe
-"$python" scripts/compute/game_smoke.py --out "$run_dir/control-smoke" --steps 50 --require-nvidia
-"$python" -m corsa_learning.collect_game --logdir "$run_dir/throughput-probe" \
+run_python scripts/compute/game_smoke.py --out "$run_dir/control-smoke" --steps 50 --require-nvidia
+run_python -m corsa_learning.collect_game --logdir "$run_dir/throughput-probe" \
   --game-url "$CORSA_GAME_URL" --episodes 1 --seed 1000 \
   --max-episode-steps 128 --max-wall-seconds 120
 "$python" - "$run_dir" <<'PYCODE'

@@ -59,8 +59,26 @@ nvidia-smi --query-gpu=name,uuid,driver_version,memory.total --format=csv > "$ru
 nvidia-smi --query-gpu=timestamp,uuid,memory.used,utilization.gpu --format=csv -l 2 > "$run_dir/gpu-samples.csv" &
 monitor_pid=$!
 app_pid=''
+active_python_pid=''
 cleanup() { kill "$monitor_pid" ${app_pid:+"$app_pid"} 2>/dev/null || true; }
 trap cleanup EXIT
+handle_term() {
+  trap - TERM INT
+  if [[ -n "$active_python_pid" ]]; then
+    kill -TERM "$active_python_pid" 2>/dev/null || true
+    wait "$active_python_pid" 2>/dev/null || true
+  fi
+  exit 143
+}
+trap handle_term TERM INT
+run_python() {
+  local child_status
+  "$python" "$@" <&0 &
+  active_python_pid=$!
+  if wait "$active_python_pid"; then child_status=0; else child_status=$?; fi
+  active_python_pid=''
+  return "$child_status"
+}
 export CORSA_CHROME_PATH="$("$node_bin" -e 'import("playwright-core").then(({chromium})=>console.log(chromium.executablePath()))')"
 export CORSA_CHROME_ARGS="$("$node_bin" --input-type=module -e 'import fs from "node:fs"; const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(!d.accepted) process.exit(1); console.log(JSON.stringify(d.attempts.find(a=>a.hardware).args));' "$DC_VALIDATED_PILOT/webgl.json")"
 port="$((20000 + SLURM_JOB_ID % 20000))"

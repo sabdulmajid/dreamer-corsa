@@ -5,7 +5,7 @@ set -euo pipefail
 source "$DC_PROJECT_ROOT/source/scripts/compute/game_runtime.sh"
 test ! -e "$run_dir/demonstrations"
 test ! -e "$run_dir/bootstrap"
-"$python" -m corsa_learning.collect_game --logdir "$run_dir/demonstrations" \
+run_python -m corsa_learning.collect_game --logdir "$run_dir/demonstrations" \
   --game-url "$CORSA_GAME_URL" --episodes 2 --seed 1000 \
   --max-episode-steps 9000 --max-wall-seconds 1200
 "$python" - "$run_dir/demonstrations" <<'PYCODE'
@@ -24,7 +24,7 @@ if len(checked) != 2:
 print(json.dumps({'native_collection_gate': 'passed', 'steps_per_episode': checked,
     'reference_only': True, 'fixed_reset_diversity_claim': False}))
 PYCODE
-"$python" -m corsa_learning.train --backend game --tracks rwanda_official_short \
+run_python -m corsa_learning.train --backend game --tracks rwanda_official_short \
   --model size1m --platform cuda --batch-size 8 --batch-length 64 \
   --train-ratio 32 --steps 1600 --max-updates 3 --max-episode-steps 9000 \
   --initial-speed-mps 5 --logdir "$run_dir/bootstrap"

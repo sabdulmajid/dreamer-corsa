@@ -27,10 +27,10 @@ if (run['backend'] != 'game' or run['model'] != 'size1m' or summary['updates'] !
         or run.get('behavior_cloning_updates', 0) != 0 or run.get('demonstration_assisted', False)):
     raise RuntimeError('First native candidate must start from the fresh three-update size1m bootstrap')
 PYCODE
-"$python" -m corsa_learning.offline --source-run "$DC_SOURCE_LEARNER" \
+run_python -m corsa_learning.offline --source-run "$DC_SOURCE_LEARNER" \
   --dataset "$DC_DEMONSTRATIONS" --logdir "$run_dir/worldmodel" --platform cuda \
   --updates 1000 --max-demonstration-steps 20000
-"$python" -m corsa_learning.behavior_clone --source-run "$run_dir/worldmodel" \
+run_python -m corsa_learning.behavior_clone --source-run "$run_dir/worldmodel" \
   --dataset "$DC_DEMONSTRATIONS" --logdir "$run_dir/learner" --platform cuda \
   --updates 1000 --batch-size 256 --learning-rate 0.0003 --max-demonstration-steps 20000
 "$python" - "$run_dir" <<'PYCODE'
@@ -55,7 +55,7 @@ PYCODE
 "$python" scripts/compute/learner_guard.py "$DC_SOURCE_LEARNER" "$run_dir/source-learner-hashes.json" \
   --checkpoint-sha256 "$DC_SOURCE_CHECKPOINT_SHA256" --verify
 check_dataset
-"$python" -m corsa_learning.evaluate --backend game --tracks rwanda_official_short \
+run_python -m corsa_learning.evaluate --backend game --tracks rwanda_official_short \
   --platform cuda --checkpoint "$run_dir/learner/ckpt" --logdir "$run_dir/train-evaluation" \
   --episodes 1 --seed 0 --max-episode-steps 9000 --initial-speed-mps 5 \
   --action-readout mean --predictions --prediction-start-steps 0,400,800,1200,1600,2000
