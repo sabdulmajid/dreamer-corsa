@@ -21,6 +21,11 @@ const browser = await chromium.launch({ headless: true, args,
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
 page.setDefaultTimeout(timeout);
 page.on('pageerror', error => process.stderr.write(`Actual app error: ${error.message}\n`));
+page.on('console', message => {
+  if (['warning', 'error'].includes(message.type())) {
+    process.stderr.write(`Actual app console ${message.type()}: ${message.text()}\n`);
+  }
+});
 let closed = false;
 const close = async () => { if (!closed) { closed = true; await browser.close(); } };
 process.on('SIGTERM', () => { void close().finally(() => process.exit(0)); });
