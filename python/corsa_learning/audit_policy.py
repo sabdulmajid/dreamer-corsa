@@ -28,6 +28,7 @@ from .common import agent_for, UPSTREAM_SHA
 from .policy import PolicyReadout, executed_action_carry
 
 OBSERVATIONS = ('image', 'proprio', 'reward', 'is_first', 'is_last', 'is_terminal')
+RISE, HELDOUT = 'rwanda_official_short', 'spielberg_inner'
 
 
 def sha256(path):
@@ -87,7 +88,107 @@ def load_adapter(saved, training_run, evaluation):
     return adapter
 
 
-def load_attempt(folder):
+def evaluation_record(directory, allow_heldout, training):
+    """Read existing attempts only. A running test can lack its final summary."""
+    summary = directory / 'evaluation.json'
+    if summary.exists():
+        return json.loads(summary.read_text()), sorted(directory.glob('episode-*')), [summary], False, []
+    if not allow_heldout:
+        raise ValueError('RISE audit requires the saved evaluation.json')
+    frozen_path = directory / 'frozen-test-protocol.json'
+    bundle = json.loads(frozen_path.read_text())
+    record, test = bundle['record'], bundle['declared_protocol']['test']
+    folders = sorted(directory.glob('episode-*'))
+    pending = [folder.name for folder in folders if not (folder / 'result.json').exists()]
+    folders = [folder for folder in folders if (folder / 'result.json').exists()]
+    if not folders:
+        raise ValueError('No saved held-out attempt is available for replay')
+    results = [json.loads((folder / 'result.json').read_text()) for folder in folders]
+    runtimes = [row.get('policy_runtime') for row in results]
+    runtime = runtimes[0] if all(row == runtimes[0] for row in runtimes) else None
+    # This view is labelled partial. It derives identity from the saved freeze;
+    # it is not a replacement evaluation artifact or a lap-result summary.
+    evaluation = {'backend': 'game', 'teacher_enabled': False, 'training_writes': False,
+        'checkpoint_id': record['checkpoint_id'], 'checkpoint_sha256': record['checkpoint_sha256'],
+        'training_updates': record['native_dreamer_update_count'],
+        'action_readout': test['action_readout'], 'episodes': len(results), 'evaluation': results,
+        'policy_runtime': runtime, 'game_evaluation_profile': 'spielberg_inner_test_v1',
+        'frozen_test_protocol_sha256': bundle['sha256']}
+    if training.get('visual_actor_variant'):
+        evaluation['visual_actor_variant'] = training['visual_actor_variant']
+    return evaluation, folders, [frozen_path], True, pending
+
+
+def validate_heldout_replay(directory, evaluation, training, attempts, digest):
+    """Verify frozen selection before any inference on existing TEST images."""
+    from corsa_env.game_profiles import TRAIN_APP_COMMIT, HELDOUT_APP_COMMIT
+    bundle_path = directory / 'frozen-test-protocol.json'
+    bundle = json.loads(bundle_path.read_text())
+    record = bundle.get('record', {})
+    declared_path = ROOT / 'docs/protocols/actual-game-v2.json'
+    declared = json.loads(declared_path.read_text())
+    test = declared['test']
+    if (bundle.get('declared_protocol') != declared or record.get('schema_version') != 1
+            or record.get('status') != 'frozen_before_test'
+            or record.get('protocol_sha256') != sha256(declared_path)
+            or declared['training']['app_commit'] != TRAIN_APP_COMMIT
+            or test['app_commit'] != HELDOUT_APP_COMMIT
+            or training.get('source', {}).get('simulator_commit') != TRAIN_APP_COMMIT):
+        raise ValueError('Held-out replay requires the saved, declared native freeze protocol')
+    segments = training.get('training_source_segments', [])
+    if any(s.get('source', {}).get('simulator_commit') != TRAIN_APP_COMMIT for s in segments):
+        raise ValueError('Undeclared app source in training history')
+    datasets = sorted({s['import']['dataset_manifest_sha256'] for s in segments
+        if s.get('import', {}).get('dataset_manifest_sha256')})
+    identities = {'checkpoint_sha256': digest, 'checkpoint_id': evaluation['checkpoint_id'],
+        'training_project_commit': training['source']['project_commit'],
+        'training_dataset_manifest_sha256': datasets,
+        'native_dreamer_update_count': evaluation['training_updates'],
+        'imitation_update_count': training.get('behavior_cloning_updates', 0)}
+    if any(record.get(key) != value for key, value in identities.items()):
+        raise ValueError('Held-out replay checkpoint, source, dataset or update identity differs from its freeze')
+    if evaluation.get('evaluation_source', {}).get('project_commit', record.get('evaluation_project_commit')) != record.get('evaluation_project_commit'):
+        raise ValueError('Held-out evaluation source differs from its freeze')
+    artifact = bundle.get('selected_development_artifact', {})
+    selected = record.get('selected_rise_development_result', {})
+    path = (directory / artifact.get('path', '')).resolve()
+    if (not path.is_relative_to(directory.resolve()) or not path.is_file()
+            or artifact.get('sha256') != selected.get('sha256') or sha256(path) != selected.get('sha256')
+            or selected.get('checkpoint_sha256') != digest or selected.get('track_id') != RISE):
+        raise ValueError('Missing or changed frozen RISE selection artifact')
+    development = json.loads(path.read_text())
+    if (development.get('checkpoint_sha256') != digest or development.get('backend') != 'game'
+            or development.get('action_readout') != test['action_readout']
+            or not development.get('evaluation')
+            or any(row.get('track_id') != RISE for row in development['evaluation'])):
+        raise ValueError('Frozen development result does not select this RISE actor')
+    freeze_hash = bundle.get('sha256', '')
+    if (len(freeze_hash) != 64 or any(c not in '0123456789abcdef' for c in freeze_hash)
+            or evaluation.get('frozen_test_protocol_sha256') != freeze_hash
+            or evaluation.get('game_evaluation_profile') != 'spielberg_inner_test_v1'
+            or evaluation['action_readout'] != test['action_readout']
+            or not 1 <= len(attempts) <= test['episodes']):
+        raise ValueError('Held-out replay settings differ from the frozen test')
+    seen = set()
+    for folder, result, data, _, _ in attempts:
+        index = result['episode']
+        if (type(index) is not int or not 0 <= index < test['episodes'] or index in seen
+                or folder.name != f'episode-{index:03d}'
+                or result.get('track_id') != HELDOUT
+                or result.get('game_evaluation_profile') != 'spielberg_inner_test_v1'
+                or result.get('frozen_test_protocol_sha256') != freeze_hash
+                or result['policy_seed'] != test['policy_seed']
+                or result['policy_action_counter_start'] != index * 1000000
+                or result.get('environment_seed') != test['policy_seed'] + index * 100000
+                or len(data['image']) > test['max_episode_steps'] + 1):
+            raise ValueError('Stored held-out attempt differs from its fixed episode identity')
+        seen.add(index)
+    return [bundle_path, declared_path, path], {'track_id': HELDOUT,
+        'frozen_test_protocol_sha256': freeze_hash, 'expected_attempts': test['episodes'],
+        'checkpoint_selection_changed': False, 'only_existing_observations_replayed': True}
+
+
+def load_attempt(folder, expected_track=RISE):
     result = json.loads((folder / 'result.json').read_text())
     states = json.loads((folder / 'states.json').read_text())
     with np.load(folder / 'trajectory.npz', allow_pickle=False) as archive:
@@ -95,6 +196,9 @@ def load_attempt(folder):
     count = len(data['image'])
     if not count or len(states) < count or any(len(value) != count for value in data.values()):
         raise ValueError('Stored trajectory/state lengths differ')
+    incomplete = result.get('status') == 'incomplete'
+    if len(states) != count and not (incomplete and len(states) == count + 1):
+        raise ValueError('Only an incomplete attempt can have one accepted observation without an actor output')
     for key, space in observation_spaces().items():
         value = data[key]
         if value.dtype != space.dtype or value.shape != (count, *space.shape) or not np.isfinite(value).all():
@@ -106,24 +210,24 @@ def load_attempt(folder):
         raise ValueError('Replay must begin at the actual reset and contain one episode')
     if data['is_last'][:-1].any() or np.any(data['is_terminal'] & ~data['is_last']):
         raise ValueError('Invalid recorded episode boundaries')
-    if result.get('track_id') != 'rwanda_official_short':
-        raise ValueError('This audit permits RISE records only')
+    if expected_track not in (RISE, HELDOUT) or result.get('track_id') != expected_track:
+        raise ValueError('Stored track differs from the allowed replay scope')
     if result.get('action_readout') not in ('mean', 'sample'):
         raise ValueError('Missing or unsupported action readout')
     for key in ('policy_seed', 'policy_action_counter_start', 'policy_action_counter_end'):
         if type(result.get(key)) is not int or result[key] < 0:
             raise ValueError(f'Missing nonnegative recorded {key}')
     extra_calls = result['policy_action_counter_end'] - result['policy_action_counter_start'] - count
-    incomplete = result.get('status') == 'incomplete'
     if extra_calls != 0 and not (incomplete and extra_calls == 1):
         raise ValueError('Recorded policy counter does not match the trajectory length')
     for index, row in enumerate(states[:count]):
         state, info = row['state'], row['info']
-        if (info.get('track_id') != 'rwanda_official_short' or info.get('mode') != 'agent'
+        if (info.get('track_id') != expected_track or info.get('mode') != 'agent'
                 or info.get('controller_kind') != 'external_agent'
                 or any(info.get(key) is not False for key in ('teacher_enabled',
                     'teacher_recommendations_allowed', 'native_ai_execution_enabled',
-                    'ai_autopilot', 'human_input_enabled'))):
+                    'ai_autopilot', 'human_input_enabled', 'auto_recovery_enabled'))
+                or info.get('physics_advances_only_on_step') is not True):
             raise ValueError(f'Recorded attempt is not an isolated learned controller at observation {index}')
         if (state['step_id'] != index or state['tick'] != index * 20
                 or abs(state['sim_time'] - index * .04) > 1e-5
@@ -211,13 +315,17 @@ def main(argv=None):
     parser.add_argument('--output', required=True, help='New JSON file outside source directories')
     parser.add_argument('--platform', choices=('cpu', 'cuda'), default='cpu')
     parser.add_argument('--comparison', choices=('auto', 'exact', 'diagnostic'), default='auto')
+    parser.add_argument('--allow-frozen-heldout', action='store_true',
+                        help='Replay existing Spielberg attempts only after verifying their saved freeze records')
     args = parser.parse_args(argv)
     checkpoint_root, directory, output = map(lambda p: Path(p).resolve(),
                                             (args.checkpoint, args.evaluation, args.output))
     if output.exists() or output.is_relative_to(checkpoint_root.parent) or output.is_relative_to(directory):
         raise ValueError('Use a new audit file outside the learner and evaluation directories')
-    summary_path = directory / 'evaluation.json'
-    evaluation = json.loads(summary_path.read_text())
+    training_path = checkpoint_root.parent / 'run.json'
+    config_path = checkpoint_root.parent / 'config.yaml'
+    training = json.loads(training_path.read_text())
+    evaluation, folders, record_paths, partial, pending = evaluation_record(directory, args.allow_frozen_heldout, training)
     if evaluation.get('backend') != 'game' or evaluation.get('teacher_enabled') is not False:
         raise ValueError('Expected a recorded actual-game learned-policy evaluation with teacher disabled')
     checkpoint_id = evaluation['checkpoint_id']
@@ -229,27 +337,33 @@ def main(argv=None):
     digest = checkpoint_digest(selected)
     if digest != evaluation['checkpoint_sha256']:
         raise ValueError('Checkpoint bytes differ from the recorded evaluation')
-    training_path = checkpoint_root.parent / 'run.json'
-    config_path = checkpoint_root.parent / 'config.yaml'
-    training = json.loads(training_path.read_text())
     if training.get('backend') != 'game' or training.get('tracks') != 'rwanda_official_short':
         raise ValueError('Expected a native RISE source learner')
     with (selected / 'agent.pkl').open('rb') as stream:
         saved = pickle.load(stream)
     adapter = load_adapter(saved, training, evaluation)
-    folders = sorted(directory.glob('episode-*'))
     if len(folders) != evaluation['episodes'] or not folders:
         raise ValueError('Evaluation attempt count differs from stored folders')
-    inputs = [summary_path, training_path, config_path, *selected.glob('agent*.pkl')]
+    inputs = [*record_paths, training_path, config_path, *selected.glob('agent*.pkl')]
     attempts = []
-    for folder in folders:
-        result, data, states, extra_calls = load_attempt(folder)
+    recorded_results = evaluation.get('evaluation', [])
+    if len(recorded_results) != len(folders):
+        raise ValueError('Evaluation result rows differ from stored attempts')
+    for folder, recorded_result in zip(folders, recorded_results):
+        result, data, states, extra_calls = load_attempt(folder, HELDOUT if args.allow_frozen_heldout else RISE)
+        if result != recorded_result:
+            raise ValueError('Attempt result differs from its evaluation summary row')
         if result['action_readout'] != evaluation['action_readout']:
             raise ValueError('Attempt and evaluation readouts differ')
         attempts.append((folder, result, data, states, extra_calls))
         inputs.extend(folder / name for name in ('result.json', 'trajectory.npz', 'states.json'))
         if (folder / 'observations.npz').exists():
             inputs.append(folder / 'observations.npz')
+    heldout = None
+    if args.allow_frozen_heldout:
+        extra_paths, heldout = validate_heldout_replay(directory, evaluation, training, attempts, digest)
+        inputs.extend(extra_paths)
+    inputs = list(dict.fromkeys(inputs))
     seeds = {item[1]['policy_seed'] for item in attempts}
     if len(seeds) != 1:
         raise ValueError('Expected one recorded policy seed per evaluation')
@@ -288,14 +402,17 @@ def main(argv=None):
         'visual_actor_variant': training.get('visual_actor_variant'),
         'recorded_runtime': evaluation.get('policy_runtime'), 'replay_runtime': runtime,
         'attempts': results, 'input_files_unchanged': True,
+        'frozen_heldout_replay': heldout, 'final_evaluation_summary_available': not partial,
+        'pending_attempts_not_replayed': pending,
         'input_sha256': [{'name': p.name, 'scope': 'attempt' if p.parent in folders else 'source',
                           'attempt': p.parent.name if p.parent in folders else None, 'sha256': hashes_before[str(p)]} for p in inputs],
-        'notes': ['No simulator, teacher, training update, or test-venue data used.',
+        'notes': ['No simulator connection, teacher call, training update, or checkpoint selection performed.',
             'Replay uses saved observations and the previous recorded raw action proposal. Native RSSM clips its action input.',
             'Each proposed action is compared before the recorded action replaces the carry for the next step.',
             'Different devices or numerical precision can change categorical latent draws; diagnostic mismatches are not policy failures.',
             'Matching runtime fields does not guarantee deterministic GPU kernels. An exact replay mismatch is a reproducibility finding, not proof of a different controller.',
             'Matching outputs supports policy provenance; this audit does not establish a valid lap.']}
+    report['notes'].append('Use the separate native trace audit for every applied_controls_per_tick entry and strict lap validity.')
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2, allow_nan=False)+'\n')
     print(json.dumps({'status': report['status'], 'comparison_mode': mode,

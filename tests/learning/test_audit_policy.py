@@ -28,8 +28,9 @@ def write_attempt(folder, data, mode='mean'):
             'requested_action': np.clip(data['action'][i-1], -1, 1).tolist() if i else [0., 0.]}
         info = {'track_id': 'rwanda_official_short', 'mode': 'agent', 'controller_kind': 'external_agent',
             'native_physics_ticks': i*20, 'native_physics_time_ms': i*40,
+            'physics_advances_only_on_step': True,
             **{key: False for key in ('teacher_enabled', 'teacher_recommendations_allowed',
-                'native_ai_execution_enabled', 'ai_autopilot', 'human_input_enabled')}}
+                'native_ai_execution_enabled', 'ai_autopilot', 'human_input_enabled', 'auto_recovery_enabled')}}
         states.append({'state': state, 'info': info})
     folder.mkdir(exist_ok=True)
     np.savez_compressed(folder / 'trajectory.npz', **data)
@@ -88,6 +89,82 @@ def test_optional_adapter_identity_is_not_silently_ignored():
         audit.load_adapter({}, run, evaluation)
     with pytest.raises(ValueError):
         audit.load_adapter({'visual_adapter': adapter}, run, {**evaluation, 'action_readout': 'sample'})
+
+
+def frozen_heldout_fixture(tmp_path):
+    from corsa_env.game_profiles import TRAIN_APP_COMMIT
+    declared_path = audit.ROOT / 'docs/protocols/actual-game-v2.json'
+    declared = json.loads(declared_path.read_text())
+    digest = 'c'*64
+    data = observations()
+    data['action'] = np.zeros((4, 2), np.float32)
+    folder = tmp_path / 'episode-000'
+    result, states = write_attempt(folder, data)
+    result.update(track_id=audit.HELDOUT, policy_seed=declared['test']['policy_seed'],
+        environment_seed=declared['test']['policy_seed'], policy_action_counter_start=0,
+        policy_action_counter_end=4, game_evaluation_profile='spielberg_inner_test_v1',
+        frozen_test_protocol_sha256='e'*64)
+    for row in states:
+        row['info']['track_id'] = audit.HELDOUT
+    (folder / 'result.json').write_text(json.dumps(result))
+    (folder / 'states.json').write_text(json.dumps(states))
+    training = {'backend': 'game', 'tracks': audit.RISE,
+        'source': {'simulator_commit': TRAIN_APP_COMMIT, 'project_commit': 'a'*40},
+        'behavior_cloning_updates': 11, 'training_source_segments': [
+            {'source': {'simulator_commit': TRAIN_APP_COMMIT}, 'import': {'dataset_manifest_sha256': 'd'*64}}]}
+    selected_path = tmp_path / 'selected-rise-evaluation.json'
+    selected_path.write_text(json.dumps({'checkpoint_sha256': digest, 'backend': 'game',
+        'action_readout': 'mean', 'evaluation': [{'track_id': audit.RISE}]}))
+    record = {'schema_version': 1, 'status': 'frozen_before_test',
+        'protocol_sha256': audit.sha256(declared_path), 'checkpoint_sha256': digest,
+        'checkpoint_id': 'fixture-checkpoint', 'training_project_commit': 'a'*40,
+        'evaluation_project_commit': 'b'*40, 'training_dataset_manifest_sha256': ['d'*64],
+        'native_dreamer_update_count': 3, 'imitation_update_count': 11,
+        'selected_rise_development_result': {'track_id': audit.RISE,
+            'checkpoint_sha256': digest, 'sha256': audit.sha256(selected_path)}}
+    bundle = {'record': record, 'declared_protocol': declared, 'sha256': 'e'*64,
+        'selected_development_artifact': {'path': selected_path.name, 'sha256': audit.sha256(selected_path)}}
+    (tmp_path / 'frozen-test-protocol.json').write_text(json.dumps(bundle))
+    return training, bundle, digest
+
+
+def test_heldout_is_default_denied_and_partial_replay_needs_verified_freeze(tmp_path):
+    training, _, digest = frozen_heldout_fixture(tmp_path)
+    (tmp_path / 'episode-001').mkdir()  # Running attempt has no saved result yet.
+    with pytest.raises(ValueError):
+        audit.load_attempt(tmp_path / 'episode-000')
+    with pytest.raises(ValueError):
+        audit.evaluation_record(tmp_path, False, training)
+    evaluation, folders, _, partial, pending = audit.evaluation_record(tmp_path, True, training)
+    assert partial and pending == ['episode-001'] and len(folders) == 1
+    attempts = [(p, *audit.load_attempt(p, audit.HELDOUT)) for p in folders]
+    _, proof = audit.validate_heldout_replay(tmp_path, evaluation, training, attempts, digest)
+    assert proof['expected_attempts'] == 3 and proof['only_existing_observations_replayed']
+    assert evaluation['policy_runtime'] is None
+
+
+@pytest.mark.parametrize('change', ['checkpoint', 'data', 'source', 'selected_bytes', 'protocol', 'seed', 'counter'])
+def test_heldout_freeze_or_attempt_change_rejected_before_model_calls(tmp_path, change):
+    training, bundle, digest = frozen_heldout_fixture(tmp_path)
+    evaluation, folders, _, _, _ = audit.evaluation_record(tmp_path, True, training)
+    attempts = [(p, *audit.load_attempt(p, audit.HELDOUT)) for p in folders]
+    if change == 'checkpoint':
+        digest = 'f'*64
+    elif change == 'data':
+        training['training_source_segments'][0]['import']['dataset_manifest_sha256'] = 'f'*64
+    elif change == 'source':
+        training['source']['project_commit'] = 'f'*40
+    elif change == 'selected_bytes':
+        (tmp_path / 'selected-rise-evaluation.json').write_text('{}')
+    elif change == 'protocol':
+        bundle['declared_protocol']['test']['policy_seed'] += 1
+        (tmp_path / 'frozen-test-protocol.json').write_text(json.dumps(bundle))
+    elif change == 'seed':
+        attempts[0][1]['policy_seed'] += 1
+    else:
+        attempts[0][1]['policy_action_counter_start'] += 1
+    with pytest.raises(ValueError):
+        audit.validate_heldout_replay(tmp_path, evaluation, training, attempts, digest)
 
 
 @pytest.fixture(scope='module')
