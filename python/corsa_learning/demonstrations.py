@@ -12,6 +12,26 @@ REFERENCE_SOURCE = 'privileged_reference_controller'
 RECOVERY_SOURCE = 'privileged_reference_controller_with_perturbations'
 
 
+def centerline_diagnostic_matches(recorded, recomputed):
+    """Allow roundoff only in recomputed float64 geometry, never controls.
+
+    ARM and x86 NumPy differed by 2.78e-17 in curvature on a retained row.
+    The bound is 1e-10 absolute plus 1e-12 relative (about 1 nm at 1 km).
+    This helper is used only for the two diagnostic objects below.
+    """
+    if isinstance(recomputed, dict):
+        return (isinstance(recorded, dict) and recorded.keys() == recomputed.keys()
+                and all(centerline_diagnostic_matches(recorded[k], v) for k, v in recomputed.items()))
+    if isinstance(recomputed, list):
+        return (isinstance(recorded, list) and len(recorded) == len(recomputed)
+                and all(centerline_diagnostic_matches(a, b) for a, b in zip(recorded, recomputed)))
+    if isinstance(recomputed, (float, np.floating)):
+        return (isinstance(recorded, (float, np.floating)) and np.isfinite(recorded)
+                and np.isfinite(recomputed)
+                and abs(recorded - recomputed) <= 1e-10 + 1e-12 * abs(recomputed))
+    return type(recorded) is type(recomputed) and recorded == recomputed
+
+
 def sha256(path):
     digest = hashlib.sha256()
     with Path(path).open('rb') as stream:
@@ -252,13 +272,18 @@ def native_dataset_episodes(directory, manifest, obs_space):
             if centerline:
                 expected_reference, expected_action, delta, expected_teacher, forced = controller.suggestion(
                     state, info, index, episode_index)
-                if (not np.array_equal(reference, expected_reference) or teacher != expected_teacher
+                diagnostics = ('diagnostic', 'centerline_diagnostic')
+                teacher_matches = (isinstance(teacher, dict) and teacher.keys() == expected_teacher.keys()
+                    and all(type(teacher[k]) is type(value) and teacher[k] == value
+                            for k, value in expected_teacher.items() if k not in diagnostics)
+                    and all(centerline_diagnostic_matches(teacher[k], expected_teacher[k]) for k in diagnostics))
+                if (not np.array_equal(reference, expected_reference) or not teacher_matches
                         or not np.array_equal(data['action'][index], expected_action)
                         or row.get('steering_perturbation') != delta
                         or row.get('action_perturbed') is not forced
                         or row.get('bc_target_valid') is not (not forced)
                         or (index in excluded) != forced):
-                    raise ValueError('Centerline executed action, teacher identity or recovery mask differs')
+                    raise ValueError(f'Centerline executed action, teacher identity or recovery mask differs at observation {index}')
                 continue
             if (reference.shape != (2,) or not np.isfinite(reference).all() or np.any(np.abs(reference) > 1)
                     or not isinstance(teacher, dict) or teacher.get('tick') != state['tick']

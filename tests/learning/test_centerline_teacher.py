@@ -75,7 +75,8 @@ def test_centerline_collection_never_calls_native_teacher_and_preserves_targets(
     assert len(checked) == 1 and len(checked[0][1]['image']) == 4
 
 
-@pytest.mark.parametrize('change', ['native_teacher', 'target', 'mask', 'track'])
+@pytest.mark.parametrize('change', ['native_teacher', 'target', 'mask', 'track',
+                                  'diagnostic', 'action_ulp', 'delta', 'header_type'])
 def test_centerline_validation_rejects_changed_teacher_or_targets(tmp_path, change):
     env, _, _, states, manifest = centerline_dataset(tmp_path)
     if change == 'native_teacher':
@@ -84,8 +85,18 @@ def test_centerline_validation_rejects_changed_teacher_or_targets(tmp_path, chan
         states[0]['reference_action'][0] += .1
     elif change == 'mask':
         states[0]['bc_target_valid'] = True
-    else:
+    elif change == 'track':
         states[0]['info']['track_split'] = 'test'
+    elif change == 'diagnostic':
+        states[0]['teacher_response']['diagnostic']['curvature_left'] += 1e-5
+    elif change == 'action_ulp':
+        value = float(np.nextafter(np.float32(states[0]['reference_action'][0]), np.float32(np.inf)))
+        states[0]['reference_action'][0] = value
+        states[0]['teacher_response']['action'][0] = value
+    elif change == 'delta':
+        states[0]['steering_perturbation'] += 1e-12
+    else:
+        states[0]['teacher_response']['privileged'] = 1
     entry = manifest['episodes'][0]
     state_path = tmp_path / entry['states_file']
     state_path.write_text(json.dumps(states))
@@ -93,3 +104,16 @@ def test_centerline_validation_rejects_changed_teacher_or_targets(tmp_path, chan
     (tmp_path / 'dataset.json').write_text(json.dumps(manifest))
     with pytest.raises(ValueError):
         list(dataset_episodes(tmp_path, env.obs_space))
+
+
+def test_centerline_allows_only_float64_diagnostic_roundoff(tmp_path):
+    env, _, _, states, manifest = centerline_dataset(tmp_path)
+    for field in ('diagnostic', 'centerline_diagnostic'):
+        value = states[0]['teacher_response'][field]['curvature_left']
+        states[0]['teacher_response'][field]['curvature_left'] = float(np.nextafter(value, np.inf))
+    entry = manifest['episodes'][0]
+    state_path = tmp_path / entry['states_file']
+    state_path.write_text(json.dumps(states))
+    entry['states_sha256'] = sha256(state_path)
+    (tmp_path / 'dataset.json').write_text(json.dumps(manifest))
+    assert len(list(dataset_episodes(tmp_path, env.obs_space))) == 1
