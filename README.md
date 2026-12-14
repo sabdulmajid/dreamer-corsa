@@ -10,6 +10,8 @@ This first frame comes from the original 1280 × 720 game canvas. The [renderer 
 
 [Run the original game, import the data and train a driver](docs/RUN_GAME.md) · [See how the research interface works](docs/ACTUAL_GAME.md) · [Review the unseen-track test](docs/protocols/actual-game-v2.json)
 
+The first baseline left the track after 136.23 m on RISE. The [camera-assisted actor](docs/VISUAL_ACTOR.md) and [joint imitation stage](docs/SEQUENCE_IMITATION.md) test two ways to improve steering and braking.
+
 The `v0.1.0` release below is an earlier physics-core experiment. It uses LibreCorsa's Liana physics with original generated tracks, a separate simplified renderer, and a box-shaped spectator car. It does **not** use the game's normal scene, built-in vehicle models, or built-in circuits. Its measured laps apply only to that simplified environment. They do not establish the requested result inside the game.
 
 The correction keeps the original game scene and vehicle. It adds an explicit research control interface, then collects new observations, trains the model, and verifies complete game laps. See [the actual-game integration contract](docs/ACTUAL_GAME.md).

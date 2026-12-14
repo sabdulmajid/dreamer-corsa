@@ -80,6 +80,8 @@ python -m corsa_learning.behavior_clone --source-run runs/worldmodel --dataset r
 
 The bootstrap creates the learner and verifies that updates work. Offline training replays real game observations and executed actions. Dreamer learns recurrent dynamics and trains an actor on imagined futures. Behavior cloning then fits that actor to reference actions with frozen world-model weights. Keep the update counts separate. A low training loss cannot show that a car completes a lap.
 
+Two additional candidates use the original LC26 and camera. The [visual actor](VISUAL_ACTOR.md) adds continuous camera features to the recurrent state. The [joint training stage](SEQUENCE_IMITATION.md) tunes the encoder, world model and original actor together. Each guide specifies its starting checkpoint and data.
+
 ## 4. Drive and inspect the result
 
 ```sh
