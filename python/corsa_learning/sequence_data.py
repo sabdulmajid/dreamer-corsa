@@ -48,7 +48,8 @@ def load_episodes(source_run, directories, obs_space, max_steps):
             transitions += count - 1
             targets += int(mask.sum())
             imported.append({key: metadata.get(key) for key in (
-                'file', 'sha256', 'track_id', 'track_split', 'steps', 'valid_reference_lap',
+                'file', 'sha256', 'states_file', 'states_sha256',
+                'track_id', 'track_split', 'steps', 'valid_reference_lap',
                 'bc_excluded_action_indices', 'collection_episode_index')})
         if not imported or not targets:
             raise ValueError('Dataset has no complete episode with supervised actions')
