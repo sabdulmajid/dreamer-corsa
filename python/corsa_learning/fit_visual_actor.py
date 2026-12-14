@@ -19,6 +19,7 @@ import optax
 import portal
 
 from .centerline_teacher import CenterlineTeacher
+from .behavior_clone import parameter_digest
 from .common import agent_for, environment, source_provenance, write_json
 from .demonstrations import sha256
 from .evaluate import checkpoint_digest
@@ -140,7 +141,8 @@ def main(argv=None):
     env = environment(SimpleNamespace(**run))
     episodes, imports = load_episodes(run, args.dataset, env.obs_space, 100000)
     settings = json.loads((args.camera / 'camera.json').read_bytes())
-    if (sha256(args.camera / 'camera.npz') != settings['camera_sha256']
+    if (not settings['dataset_manifest_sha256']
+            or sha256(args.camera / 'camera.npz') != settings['camera_sha256']
             or not set(settings['dataset_manifest_sha256']).issubset(
                 entry['dataset_manifest_sha256'] for entry in imports)
             or settings['training_track'] != 'rwanda_official_short'
@@ -166,6 +168,8 @@ def main(argv=None):
         raise ValueError('Expected a complete single agent checkpoint')
     with (path / 'agent.pkl').open('rb') as stream:
         saved = pickle.load(stream)
+    frozen_digest = parameter_digest(saved['params'])
+    native_counters = dict(saved['counters'])
     agent.load(saved)
     features = extract(agent, episodes, weights, args.seed)
     print('Extracted posterior, camera and motion', [a.shape for a in features], flush=True)
@@ -178,6 +182,11 @@ def main(argv=None):
     checkpoint.mkdir(parents=True)
     with (checkpoint / 'agent.pkl').open('wb') as stream:
         pickle.dump(saved, stream, protocol=4)
+    with (checkpoint / 'agent.pkl').open('rb') as stream:
+        verified = pickle.load(stream)
+    if (parameter_digest(verified['params']) != frozen_digest
+            or verified['counters'] != native_counters):
+        raise RuntimeError('Actor fitting changed the frozen model or its counters')
     (checkpoint / 'done').write_bytes((path / 'done').read_bytes())
     (out / 'ckpt/latest').write_text(checkpoint.name)
     if checkpoint_digest(path) != digest:
@@ -204,6 +213,7 @@ def main(argv=None):
         'checkpoint_sha256': checkpoint_digest(checkpoint), 'metrics': metrics,
         'source_checkpoint_sha256': digest, 'visual_actor_variant': VARIANT,
         'camera_training_updates': settings['camera_updates'], 'visual_actor_updates': args.updates,
+        'non_actor_parameters_sha256': frozen_digest, 'unchanged_native_counters': native_counters,
         'training_examples': len(target), 'driving_success_claim': False})
 
 

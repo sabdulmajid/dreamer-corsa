@@ -365,6 +365,9 @@ def run_evaluation(argv=None):
         if training_run.get('visual_actor_variant') != (VARIANT if visual_adapter is not None else None):
             raise ValueError('The actor configuration differs from the checkpoint')
     policy = PolicyReadout(agent, args.action_readout, visual_adapter)
+    if args.backend == 'game':
+        from .audit_policy import policy_runtime
+        runtime = policy_runtime(agent, config)
     results = []
     for episode in range(args.episodes):
         folder = outdir / f'episode-{episode:03d}'
@@ -430,7 +433,8 @@ def run_evaluation(argv=None):
                 'fixed_start': True, 'action_readout': args.action_readout,
                 'behavior_cloning_assisted': training_run.get('behavior_cloning_assisted', False)}
             if args.backend == 'game':
-                result.update(native_lap_time_ms=(env.info.get('native_lap_summary') or {}).get('lapTimeMs'),
+                result.update(policy_runtime=runtime,
+                    native_lap_time_ms=(env.info.get('native_lap_summary') or {}).get('lapTimeMs'),
                     actual_game_profile=env.profile, native_canvas_video='native-canvas.mp4' if native_recorder else None,
                     native_canvas_frame_index='native-canvas-frames.jsonl' if native_recorder else None,
                     game_evaluation_profile=args.game_evaluation_profile,
@@ -487,6 +491,8 @@ def run_evaluation(argv=None):
         'teacher_enabled': False, 'control_limits': {'steer': [-1, 1], 'signed_pedal': [-1, 1]},
         'agent_speed_cap_mps': None,
         'time_mode': 'Fixed simulator time; policy wall-time does not advance physics'}
+    if args.backend == 'game':
+        summary['policy_runtime'] = runtime
     if visual_adapter:
         summary.update(policy='Dreamer recurrent mean actor with a learned visual skip',
             visual_actor_variant=training_run['visual_actor_variant'],
