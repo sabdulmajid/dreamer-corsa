@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "comparison_mode": "exact",
+  "comparison_definition": "Elementwise numeric equality with zero tolerance; checkpoint identity uses file bytes",
+  "status": "exact_reproduction_passed",
+  "matched_runtime": true,
+  "exact_reproduction_passed": true,
+  "all_recorded_outputs_exact": true,
+  "checkpoint_sha256": "b5a7615669dbdf4f1a6a25514bdeca0eca680ba0b9cb5e6ac0070546f5d7f3b3",
+  "checkpoint_id": "20261214T034857F289628-000000000623-visual",
+  "action_readout": "mean",
+  "visual_actor_variant": "dreamerv3_actor_visual_skip_v1",
+  "recorded_runtime": {
+    "schema_version": 1,
+    "python": "3.11.12",
+    "jax": "0.4.33",
+    "jaxlib": "0.4.33",
+    "numpy": "1.26.4",
+    "ninjax": "3.5.1",
+    "policy_devices": [
+      {
+        "platform": "cpu",
+        "kind": "cpu"
+      }
+    ],
+    "backend_runtime": "<unknown>",
+    "compute_dtype": "float32",
+    "jax_enable_x64": false,
+    "jax_default_matmul_precision": null,
+    "jax_default_prng_impl": "threefry2x32",
+    "xla_flags_sha256": "1285569071a98fa98e01264d565abaef38f64712a99442d203184d05dc0e768f",
+    "dreamer_upstream_sha": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+    "policy_source_sha256": {
+      "python/corsa_learning/policy.py": "0a79408ccabfdc01bb13de7e8c791666bcd289189901e8b33f187236ef541a5b",
+      "python/corsa_learning/visual_actor.py": "0224d3771c83f0e3ac92306eb7beac9d949faa2e290bcac841f991bc251d1190",
+      "vendor/dreamerv3/embodied/jax/agent.py": "8b89eb35f974f9d311b3b2f3de9e0b432d277bd1db814c18fc940a23746b0c0d",
+      "vendor/dreamerv3/dreamerv3/agent.py": "adce8e4274bc098c218bf9a20fd3327545f0ad7d850b5fe328597382e91b5269",
+      "vendor/dreamerv3/dreamerv3/rssm.py": "d6d50166914e94fb8bd17a5d5dbda9d42cdd37b85819bb1e9fff3a64d4ad2eb6"
+    }
+  },
+  "replay_runtime": {
+    "schema_version": 1,
+    "python": "3.11.12",
+    "jax": "0.4.33",
+    "jaxlib": "0.4.33",
+    "numpy": "1.26.4",
+    "ninjax": "3.5.1",
+    "policy_devices": [
+      {
+        "platform": "cpu",
+        "kind": "cpu"
+      }
+    ],
+    "backend_runtime": "<unknown>",
+    "compute_dtype": "float32",
+    "jax_enable_x64": false,
+    "jax_default_matmul_precision": null,
+    "jax_default_prng_impl": "threefry2x32",
+    "xla_flags_sha256": "1285569071a98fa98e01264d565abaef38f64712a99442d203184d05dc0e768f",
+    "dreamer_upstream_sha": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+    "policy_source_sha256": {
+      "python/corsa_learning/policy.py": "0a79408ccabfdc01bb13de7e8c791666bcd289189901e8b33f187236ef541a5b",
+      "python/corsa_learning/visual_actor.py": "0224d3771c83f0e3ac92306eb7beac9d949faa2e290bcac841f991bc251d1190",
+      "vendor/dreamerv3/embodied/jax/agent.py": "8b89eb35f974f9d311b3b2f3de9e0b432d277bd1db814c18fc940a23746b0c0d",
+      "vendor/dreamerv3/dreamerv3/agent.py": "adce8e4274bc098c218bf9a20fd3327545f0ad7d850b5fe328597382e91b5269",
+      "vendor/dreamerv3/dreamerv3/rssm.py": "d6d50166914e94fb8bd17a5d5dbda9d42cdd37b85819bb1e9fff3a64d4ad2eb6"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": "episode-000",
+      "recorded_status": "complete",
+      "recorded_extra_calls_without_transition": 0,
+      "executed_control_alignment_passed": true,
+      "comparisons": {
+        "action": {
+          "values": 70,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        },
+        "dyn/deter": {
+          "values": 17920,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        },
+        "dyn/stoch": {
+          "values": 4480,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        }
+      },
+      "all_recorded_outputs_exact": true,
+      "recurrent_entry_keys": [
+        "dyn/deter",
+        "dyn/stoch"
+      ],
+      "recurrent_entries_available": true,
+      "previous_proposals_replayed_exactly": true,
+      "selected_action_carry_matches": true,
+      "replayed_observations": 35,
+      "policy_counter_end": 35
+    },
+    {
+      "attempt": "episode-001",
+      "recorded_status": "complete",
+      "recorded_extra_calls_without_transition": 0,
+      "executed_control_alignment_passed": true,
+      "comparisons": {
+        "action": {
+          "values": 70,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        },
+        "dyn/deter": {
+          "values": 17920,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        },
+        "dyn/stoch": {
+          "values": 4480,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        }
+      },
+      "all_recorded_outputs_exact": true,
+      "recurrent_entry_keys": [
+        "dyn/deter",
+        "dyn/stoch"
+      ],
+      "recurrent_entries_available": true,
+      "previous_proposals_replayed_exactly": true,
+      "selected_action_carry_matches": true,
+      "replayed_observations": 35,
+      "policy_counter_end": 1000035
+    },
+    {
+      "attempt": "episode-002",
+      "recorded_status": "complete",
+      "recorded_extra_calls_without_transition": 0,
+      "executed_control_alignment_passed": true,
+      "comparisons": {
+        "action": {
+          "values": 70,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        },
+        "dyn/deter": {
+          "values": 17920,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        },
+        "dyn/stoch": {
+          "values": 4480,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        }
+      },
+      "all_recorded_outputs_exact": true,
+      "recurrent_entry_keys": [
+        "dyn/deter",
+        "dyn/stoch"
+      ],
+      "recurrent_entries_available": true,
+      "previous_proposals_replayed_exactly": true,
+      "selected_action_carry_matches": true,
+      "replayed_observations": 35,
+      "policy_counter_end": 2000035
+    }
+  ],
+  "input_files_unchanged": true,
+  "frozen_heldout_replay": {
+    "track_id": "spielberg_inner",
+    "frozen_test_protocol_sha256": "48b5103b7af9a35439e98a957a623ef2ab124f35a2d8c7e5c3c1afb55c33ad57",
+    "expected_attempts": 3,
+    "checkpoint_selection_changed": false,
+    "only_existing_observations_replayed": true
+  },
+  "final_evaluation_summary_available": true,
+  "pending_attempts_not_replayed": [],
+  "input_sha256": [
+    {
+      "name": "evaluation.json",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "ea43cb4abda70f673475458f05f039dbe05396e1f471b9194027620b000304e5"
+    },
+    {
+      "name": "run.json",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "f8b0e0676cfd80a146bbf02d0539b789d9856d0214b9e62ee58cafcbcec9ea43"
+    },
+    {
+      "name": "config.yaml",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "e1aafc4629c1c7c8afe369e16b104f8fde8b0c365e5a155ed359c6a4b94c72ef"
+    },
+    {
+      "name": "agent.pkl",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "b5a7615669dbdf4f1a6a25514bdeca0eca680ba0b9cb5e6ac0070546f5d7f3b3"
+    },
+    {
+      "name": "result.json",
+      "scope": "attempt",
+      "attempt": "episode-000",
+      "sha256": "9f84f68ecd9583117e300b5fd01dcb972e4e3e4442a9e45421b3e8b26f34cedc"
+    },
+    {
+      "name": "trajectory.npz",
+      "scope": "attempt",
+      "attempt": "episode-000",
+      "sha256": "b83ee4d2133116f4c706129b03619a017db5fe6eaa2f0044326c48e32427ac44"
+    },
+    {
+      "name": "states.json",
+      "scope": "attempt",
+      "attempt": "episode-000",
+      "sha256": "d94c064bd7c74356590d306687d6703ab8d7a8f06d372c212ae0765d3d4f3da8"
+    },
+    {
+      "name": "result.json",
+      "scope": "attempt",
+      "attempt": "episode-001",
+      "sha256": "bf10063225603f258782894c50c3fd9df4c706b5d18ff87cac97fdbf0a9412dd"
+    },
+    {
+      "name": "trajectory.npz",
+      "scope": "attempt",
+      "attempt": "episode-001",
+      "sha256": "4d6bcd3fa0c53f7104099e16e6d8c0cedd8234a9bb938919fe3795e26a96f200"
+    },
+    {
+      "name": "states.json",
+      "scope": "attempt",
+      "attempt": "episode-001",
+      "sha256": "2d197b74a6d9ab20575a2b504f244159a62f3cbf3d62354d220b07320f46cc97"
+    },
+    {
+      "name": "result.json",
+      "scope": "attempt",
+      "attempt": "episode-002",
+      "sha256": "4c4321c1480b850cdaa2d19205d04d4de96c0dab41db3f300258e27290721527"
+    },
+    {
+      "name": "trajectory.npz",
+      "scope": "attempt",
+      "attempt": "episode-002",
+      "sha256": "fb4f9364e73b3852a35cfded8cfafb34663e94c1191efb15435577ba5c8aa95d"
+    },
+    {
+      "name": "states.json",
+      "scope": "attempt",
+      "attempt": "episode-002",
+      "sha256": "559031520ac264aa2ec1e715508e704e124a5fbc66791eb86fdac4339c589ab9"
+    },
+    {
+      "name": "frozen-test-protocol.json",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "9aa9d1e9e86d00a1494e26c078434d49892fdb54c1dc9f63bbbe2ed3e379a75b"
+    },
+    {
+      "name": "actual-game-v2.json",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "ae8512ad5653664e7d06dc587d99e73ffb7be4b0be6dcf7610336c7f9528b511"
+    },
+    {
+      "name": "selected-rise-evaluation.json",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "6c879ad15e89105592108eaf8550082e29c2e4216bc3dd3fc05fc0d70331df39"
+    }
+  ],
+  "notes": [
+    "No simulator connection, teacher call, training update, or checkpoint selection performed.",
+    "Replay uses saved observations and the previous recorded raw action proposal. Native RSSM clips its action input.",
+    "Each proposed action is compared before the recorded action replaces the carry for the next step.",
+    "Different devices or numerical precision can change categorical latent draws; diagnostic mismatches are not policy failures.",
+    "Matching runtime fields does not guarantee deterministic GPU kernels. An exact replay mismatch is a reproducibility finding, not proof of a different controller.",
+    "Matching outputs supports policy provenance; this audit does not establish a valid lap.",
+    "Use the separate native trace audit for every applied_controls_per_tick entry and strict lap validity."
+  ]
+}

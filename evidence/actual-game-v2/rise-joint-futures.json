@@ -1,0 +1,55 @@
+{
+  "kind": "selected_forecast_windows",
+  "playback_speed": 0.5,
+  "frames": 128,
+  "checkpoint_sha256": "fa6c0bcf58e399f4e2a529819f93d5cab87dc5bc9857bdc7f091e901d7b8a6fa",
+  "source_sha256": "bb1914b5be0255acd916ebfd3608b85a7d79c5cfc140fe227dff3b3f249135f7",
+  "video_sha256": "55ff07548de9bbe2ccdf356cb28fdfb7b32aa50035ad5ccf2414f3781a0db08f",
+  "track_id": "rwanda_official_short",
+  "windows": [
+    {
+      "start": 0,
+      "available": true,
+      "origin": 33,
+      "end_exclusive": 65,
+      "future_mae": 33.643409729003906,
+      "persistence_mae": 11.393940925598145,
+      "report_sha256": "050762428dfe5b802f32c0a6090af7870bfc6dd5ff64ad200ff9a3092baca7d7",
+      "horizon_steps": 32
+    },
+    {
+      "start": 400,
+      "available": true,
+      "origin": 433,
+      "end_exclusive": 465,
+      "future_mae": 38.613685607910156,
+      "persistence_mae": 9.914814949035645,
+      "report_sha256": "0c861d2af77b58f452a5b53581c49d5238bad529ea4dcd25cce46c0288f8ab5d",
+      "horizon_steps": 32
+    },
+    {
+      "start": 800,
+      "available": false,
+      "reason": "Window extends beyond the recorded episode"
+    },
+    {
+      "start": 1200,
+      "available": false,
+      "reason": "Window extends beyond the recorded episode"
+    },
+    {
+      "start": 1600,
+      "available": false,
+      "reason": "Window extends beyond the recorded episode"
+    },
+    {
+      "start": 2000,
+      "available": false,
+      "reason": "Window extends beyond the recorded episode"
+    }
+  ],
+  "available": 2,
+  "requested": 6,
+  "mean_window_mae": 36.12854766845703,
+  "mean_window_persistence_mae": 10.654377937316895
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "standard_audit_file": "spielberg-drive-01-policy-replay.json",
+  "standard_audit_sha256": "3403e39cd2aa8ea74d4c728a503f03df1e7bb0c8cd91a593debb3e24b10e0e70",
+  "comparison_mode": "exact",
+  "status": "exact_reproduction_passed",
+  "matched_runtime": true,
+  "exact_reproduction_passed": true,
+  "definition": "Identical NumPy dtype, array shape, and all bytes in C-order output arrays.",
+  "all_dtypes_shapes_and_bytes_equal": true,
+  "attempts": [
+    {
+      "episode": 0,
+      "comparisons": {
+        "action": {
+          "arrays_compared": 35,
+          "values_compared": 70,
+          "bytes_compared": 280,
+          "arrays_with_dtype_mismatch": 0,
+          "arrays_with_shape_mismatch": 0,
+          "arrays_with_unequal_bytes": 0,
+          "unequal_bytes": 0,
+          "first_mismatch_observation": null,
+          "actual_dtypes": [
+            "<f4"
+          ],
+          "recorded_dtypes": [
+            "<f4"
+          ]
+        },
+        "dyn/deter": {
+          "arrays_compared": 35,
+          "values_compared": 17920,
+          "bytes_compared": 71680,
+          "arrays_with_dtype_mismatch": 0,
+          "arrays_with_shape_mismatch": 0,
+          "arrays_with_unequal_bytes": 0,
+          "unequal_bytes": 0,
+          "first_mismatch_observation": null,
+          "actual_dtypes": [
+            "<f4"
+          ],
+          "recorded_dtypes": [
+            "<f4"
+          ]
+        },
+        "dyn/stoch": {
+          "arrays_compared": 35,
+          "values_compared": 4480,
+          "bytes_compared": 17920,
+          "arrays_with_dtype_mismatch": 0,
+          "arrays_with_shape_mismatch": 0,
+          "arrays_with_unequal_bytes": 0,
+          "unequal_bytes": 0,
+          "first_mismatch_observation": null,
+          "actual_dtypes": [
+            "<f4"
+          ],
+          "recorded_dtypes": [
+            "<f4"
+          ]
+        }
+      },
+      "replayed_observations": 35,
+      "all_dtypes_shapes_and_bytes_equal": true
+    },
+    {
+      "episode": 1,
+      "comparisons": {
+        "action": {
+          "arrays_compared": 35,
+          "values_compared": 70,
+          "bytes_compared": 280,
+          "arrays_with_dtype_mismatch": 0,
+          "arrays_with_shape_mismatch": 0,
+          "arrays_with_unequal_bytes": 0,
+          "unequal_bytes": 0,
+          "first_mismatch_observation": null,
+          "actual_dtypes": [
+            "<f4"
+          ],
+          "recorded_dtypes": [
+            "<f4"
+          ]
+        },
+        "dyn/deter": {
+          "arrays_compared": 35,
+          "values_compared": 17920,
+          "bytes_compared": 71680,
+          "arrays_with_dtype_mismatch": 0,
+          "arrays_with_shape_mismatch": 0,
+          "arrays_with_unequal_bytes": 0,
+          "unequal_bytes": 0,
+          "first_mismatch_observation": null,
+          "actual_dtypes": [
+            "<f4"
+          ],
+          "recorded_dtypes": [
+            "<f4"
+          ]
+        },
+        "dyn/stoch": {
+          "arrays_compared": 35,
+          "values_compared": 4480,
+          "bytes_compared": 17920,
+          "arrays_with_dtype_mismatch": 0,
+          "arrays_with_shape_mismatch": 0,
+          "arrays_with_unequal_bytes": 0,
+          "unequal_bytes": 0,
+          "first_mismatch_observation": null,
+          "actual_dtypes": [
+            "<f4"
+          ],
+          "recorded_dtypes": [
+            "<f4"
+          ]
+        }
+      },
+      "replayed_observations": 35,
+      "all_dtypes_shapes_and_bytes_equal": true
+    },
+    {
+      "episode": 2,
+      "comparisons": {
+        "action": {
+          "arrays_compared": 35,
+          "values_compared": 70,
+          "bytes_compared": 280,
+          "arrays_with_dtype_mismatch": 0,
+          "arrays_with_shape_mismatch": 0,
+          "arrays_with_unequal_bytes": 0,
+          "unequal_bytes": 0,
+          "first_mismatch_observation": null,
+          "actual_dtypes": [
+            "<f4"
+          ],
+          "recorded_dtypes": [
+            "<f4"
+          ]
+        },
+        "dyn/deter": {
+          "arrays_compared": 35,
+          "values_compared": 17920,
+          "bytes_compared": 71680,
+          "arrays_with_dtype_mismatch": 0,
+          "arrays_with_shape_mismatch": 0,
+          "arrays_with_unequal_bytes": 0,
+          "unequal_bytes": 0,
+          "first_mismatch_observation": null,
+          "actual_dtypes": [
+            "<f4"
+          ],
+          "recorded_dtypes": [
+            "<f4"
+          ]
+        },
+        "dyn/stoch": {
+          "arrays_compared": 35,
+          "values_compared": 4480,
+          "bytes_compared": 17920,
+          "arrays_with_dtype_mismatch": 0,
+          "arrays_with_shape_mismatch": 0,
+          "arrays_with_unequal_bytes": 0,
+          "unequal_bytes": 0,
+          "first_mismatch_observation": null,
+          "actual_dtypes": [
+            "<f4"
+          ],
+          "recorded_dtypes": [
+            "<f4"
+          ]
+        }
+      },
+      "replayed_observations": 35,
+      "all_dtypes_shapes_and_bytes_equal": true
+    }
+  ],
+  "source_files_unchanged": true,
+  "source_sha256_before": {
+    "python/corsa_learning/audit_policy.py": "4f2757bbeef3a02c473f4095550287e2312304ddbe7c52df9fd860e088ef7e02",
+    "python/corsa_learning/policy.py": "0a79408ccabfdc01bb13de7e8c791666bcd289189901e8b33f187236ef541a5b",
+    "python/corsa_learning/visual_actor.py": "0224d3771c83f0e3ac92306eb7beac9d949faa2e290bcac841f991bc251d1190",
+    "vendor/dreamerv3/embodied/jax/agent.py": "8b89eb35f974f9d311b3b2f3de9e0b432d277bd1db814c18fc940a23746b0c0d",
+    "vendor/dreamerv3/dreamerv3/agent.py": "adce8e4274bc098c218bf9a20fd3327545f0ad7d850b5fe328597382e91b5269",
+    "vendor/dreamerv3/dreamerv3/rssm.py": "d6d50166914e94fb8bd17a5d5dbda9d42cdd37b85819bb1e9fff3a64d4ad2eb6",
+    "audit_wrapper": "6a9a06ef21b321b0820cfa9871df1b0c53d99b5f7e42659e9d0275b4aaa97c73"
+  },
+  "source_sha256_after": {
+    "python/corsa_learning/audit_policy.py": "4f2757bbeef3a02c473f4095550287e2312304ddbe7c52df9fd860e088ef7e02",
+    "python/corsa_learning/policy.py": "0a79408ccabfdc01bb13de7e8c791666bcd289189901e8b33f187236ef541a5b",
+    "python/corsa_learning/visual_actor.py": "0224d3771c83f0e3ac92306eb7beac9d949faa2e290bcac841f991bc251d1190",
+    "vendor/dreamerv3/embodied/jax/agent.py": "8b89eb35f974f9d311b3b2f3de9e0b432d277bd1db814c18fc940a23746b0c0d",
+    "vendor/dreamerv3/dreamerv3/agent.py": "adce8e4274bc098c218bf9a20fd3327545f0ad7d850b5fe328597382e91b5269",
+    "vendor/dreamerv3/dreamerv3/rssm.py": "d6d50166914e94fb8bd17a5d5dbda9d42cdd37b85819bb1e9fff3a64d4ad2eb6",
+    "audit_wrapper": "6a9a06ef21b321b0820cfa9871df1b0c53d99b5f7e42659e9d0275b4aaa97c73"
+  },
+  "notes": [
+    "The original audit main function performed one full policy replay.",
+    "This wrapper added byte checks in memory. It did not edit repository source.",
+    "The original runtime comparison mode is unchanged.",
+    "Byte equality is an observed result. It does not establish runtime-matched exact mode or lap validity."
+  ]
+}

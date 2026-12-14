@@ -1,0 +1,77 @@
+{
+  "kind": "offline_actor_input_sensitivity",
+  "checkpoint_sha256": "b5a7615669dbdf4f1a6a25514bdeca0eca680ba0b9cb5e6ac0070546f5d7f3b3",
+  "trajectory_sha256": "935eea6d5a685589fe2093ec290d66a872f8b01bb11d6046fad04d7684ee6b8f",
+  "actions": 6984,
+  "platform": "cpu",
+  "order": [
+    "steering",
+    "signed_pedal"
+  ],
+  "action_range": [
+    -1,
+    1
+  ],
+  "batched_reconstruction_vs_recorded": {
+    "mean_absolute_delta": [
+      7.456132759955055e-08,
+      5.6246036070506736e-08
+    ],
+    "p95_absolute_delta": [
+      1.8067657947540283e-07,
+      1.341104507446289e-07
+    ],
+    "max_absolute_delta": [
+      1.125037670135498e-06,
+      6.854534149169922e-07
+    ]
+  },
+  "input_changes_vs_batched_reconstruction": {
+    "neutral_visual_estimate": {
+      "mean_absolute_delta": [
+        0.07696506221268824,
+        0.023868396360074293
+      ],
+      "p95_absolute_delta": [
+        0.2946880698204034,
+        0.0148733414709568
+      ],
+      "max_absolute_delta": [
+        0.9511945098638535,
+        1.3099949657917023
+      ]
+    },
+    "no_continuous_skip": {
+      "mean_absolute_delta": [
+        0.3956712367750602,
+        0.48099523803686195
+      ],
+      "p95_absolute_delta": [
+        0.627688202029094,
+        0.7539617381989953
+      ],
+      "max_absolute_delta": [
+        0.8959755003452301,
+        0.935410100966692
+      ]
+    },
+    "no_recurrent_state": {
+      "mean_absolute_delta": [
+        0.08963815045194652,
+        0.08268237724361985
+      ],
+      "p95_absolute_delta": [
+        0.3609269060194492,
+        0.14082348076626655
+      ],
+      "max_absolute_delta": [
+        0.5214432775974274,
+        0.49652236700057983
+      ]
+    }
+  },
+  "neutral_visual_estimate": "Straight road and nominal speed demand. Current motion is retained.",
+  "no_continuous_skip": "Remove camera and direct motion projection. Keep the normalized recurrent state.",
+  "no_recurrent_state": "Remove the full RSSM contribution. Keep the visual and motion projection.",
+  "interpretation": "Same recorded observations throughout. Measures single-step sensitivity only. No alternate laps were driven."
+}

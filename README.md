@@ -1,20 +1,30 @@
 # Dreamer Corsa
 
-A project to train a DreamerV3 driver inside the actual LibreCorsa game, using its built-in vehicles, circuits, and graphics.
+**A camera-assisted DreamerV3 driver completed a 4:28.160 lap in LibreCorsa’s built-in LC26.** It learned on RISE Motordrome Short. On a new circuit, Spielberg Inner, it hit the barrier in all three attempts.
 
-**Current status: the original-game integration is verified. Fresh Dreamer training is in progress. No learned full lap in the original game has been verified yet.**
+![Eight continuous seconds of the LC26 braking and turning at RISE](evidence/actual-game-v2/rise-hairpin.gif)
 
-![Original LibreCorsa LC26 and RISE circuit on the RTX 3090](evidence/actual-game-integration/verified-rtx3090-lc26.png)
+This is an eight-second excerpt from the original game camera. The full recording starts before the timing line. The game recorded three sectors of 70.322, 105.328 and 92.510 seconds. The driver stayed on track with zero recorded wall contact.
 
-This first frame comes from the original 1280 × 720 game canvas. The [renderer and data checks](evidence/actual-game-integration/README.md) cover the built-in assets, High graphics, fixed physics clock, teacher isolation and reference laps. Only the reference controller drove those laps.
+[Review the measurements](evidence/actual-game-v2/README.md) · [Run LibreCorsa and collect data](docs/RUN_GAME.md) · [Train the driver](docs/VISUAL_ACTOR.md) · [Inspect the game integration](docs/ACTUAL_GAME.md)
 
-[Run the original game, import the data and train a driver](docs/RUN_GAME.md) · [See how the research interface works](docs/ACTUAL_GAME.md) · [Review the unseen-track test](docs/protocols/actual-game-v2.json)
+## What did the car learn?
 
-The first baseline left the track after 136.23 m on RISE. The [camera-assisted actor](docs/VISUAL_ACTOR.md) and [joint imitation stage](docs/SEQUENCE_IMITATION.md) test two ways to improve steering and braking.
+Every 40 ms, the actor takes a 64 × 64 camera image, speed, yaw rate and its own recent history. It chooses steering and a signed pedal command. LibreCorsa advances its normal physics for 20 ticks, then returns the next image. The browser can run without a monitor. The game clock pauses during inference and capture.
 
-The `v0.1.0` release below is an earlier physics-core experiment. It uses LibreCorsa's Liana physics with original generated tracks, a separate simplified renderer, and a box-shaped spectator car. It does **not** use the game's normal scene, built-in vehicle models, or built-in circuits. Its measured laps apply only to that simplified environment. They do not establish the requested result inside the game.
+The driver combines Dreamer’s recurrent state with a learned estimate of the upcoming bend and speed demand. It learned from RISE demonstrations and recovery examples. The game’s route planner helped generate data. It supplied no controls during evaluation. The driver had no map, racing line, position or track ID. The car retained the game’s semi-pro setup, automatic gears and clutch.
 
-The correction keeps the original game scene and vehicle. It adds an explicit research control interface, then collects new observations, trains the model, and verifies complete game laps. See [the actual-game integration contract](docs/ACTUAL_GAME.md).
+## Could it predict what came next?
+
+![Recorded LC26 camera and one 1.28-second Dreamer forecast at half speed](evidence/actual-game-v2/rise-future.gif)
+
+After the drive, Dreamer received the recorded actions and predicted 32 future camera frames. The large image is the game recording. The smaller images compare model input, decoded output and the last observed frame. The actor did not search these videos while driving.
+
+Over six windows of the first RISE lap, Dreamer’s mean absolute error was **33.49** on a 0–255 pixel scale. Repeating the last image scored **12.63**. A lower value is better. The lap establishes control on a familiar track. The test found poor image prediction and no transfer to Spielberg.
+
+## Earlier experiment
+
+The `v0.1.0` videos used the Liana physics core, a separate renderer, generated tracks and a box-shaped spectator car. Their lap times belong to that earlier experiment. The LC26 results above use fresh game data, the built-in vehicle, the original scene and LibreCorsa’s lap clock.
 
 <details>
 <summary>Earlier physics-core experiment (v0.1.0): simplified graphics and generated tracks</summary>

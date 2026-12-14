@@ -1,0 +1,75 @@
+{
+  "kind": "selected_forecast_windows",
+  "playback_speed": 0.5,
+  "frames": 384,
+  "checkpoint_sha256": "b5a7615669dbdf4f1a6a25514bdeca0eca680ba0b9cb5e6ac0070546f5d7f3b3",
+  "source_sha256": "3ec58f24f5fed81e2ad1597e84fc0e2b1983a73755a7f8efca4f85a8a1dcfbc2",
+  "video_sha256": "1e45037984730b03429de8c5438bd592a268d4115c5d770ede01e0f6370bb353",
+  "track_id": "rwanda_official_short",
+  "windows": [
+    {
+      "start": 0,
+      "available": true,
+      "origin": 33,
+      "end_exclusive": 65,
+      "future_mae": 31.500288009643555,
+      "persistence_mae": 19.601192474365234,
+      "report_sha256": "ac68bbb92faa215b7371df327dc6c4115c46bf130ef6d967836e517993cfec17",
+      "horizon_steps": 32
+    },
+    {
+      "start": 400,
+      "available": true,
+      "origin": 433,
+      "end_exclusive": 465,
+      "future_mae": 37.906158447265625,
+      "persistence_mae": 8.983819961547852,
+      "report_sha256": "7db72e7f05ea43896f0472a55ff1c0438bf4f88e44c82353633cd2683908689d",
+      "horizon_steps": 32
+    },
+    {
+      "start": 800,
+      "available": true,
+      "origin": 833,
+      "end_exclusive": 865,
+      "future_mae": 33.26397705078125,
+      "persistence_mae": 15.647669792175293,
+      "report_sha256": "578d2a55e94ad1c2a671bda85deb8abb213aaeacf3d65f528015473bb50e383d",
+      "horizon_steps": 32
+    },
+    {
+      "start": 1200,
+      "available": true,
+      "origin": 1233,
+      "end_exclusive": 1265,
+      "future_mae": 30.001388549804688,
+      "persistence_mae": 13.826997756958008,
+      "report_sha256": "f9e080e4dcbffc086f8b971f72defbf4282bb13214cef629823b94b8089f24b3",
+      "horizon_steps": 32
+    },
+    {
+      "start": 1600,
+      "available": true,
+      "origin": 1633,
+      "end_exclusive": 1665,
+      "future_mae": 38.98249816894531,
+      "persistence_mae": 11.308027267456055,
+      "report_sha256": "f2e488680aee69d5ef496a6bdb17163add650ebef33307f56c8fcf13a5c968bc",
+      "horizon_steps": 32
+    },
+    {
+      "start": 2000,
+      "available": true,
+      "origin": 2033,
+      "end_exclusive": 2065,
+      "future_mae": 29.28384780883789,
+      "persistence_mae": 6.4279632568359375,
+      "report_sha256": "73b1a46b68bb3c06c744ef8348b81935343885dbc028a03c58de4720dd4dbaa7",
+      "horizon_steps": 32
+    }
+  ],
+  "available": 6,
+  "requested": 6,
+  "mean_window_mae": 33.48969300587972,
+  "mean_window_persistence_mae": 12.632611751556396
+}

@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "comparison_mode": "diagnostic",
+  "comparison_definition": "Elementwise numeric equality with zero tolerance; checkpoint identity uses file bytes",
+  "status": "diagnostic_only",
+  "matched_runtime": false,
+  "exact_reproduction_passed": null,
+  "all_recorded_outputs_exact": true,
+  "checkpoint_sha256": "20280501dc77870193af302bd12fd88c75d7bbd6c80e9674963c183f26ccc3e5",
+  "checkpoint_id": "20261214T035032F292348-000000000623",
+  "action_readout": "mean",
+  "visual_actor_variant": null,
+  "recorded_runtime": null,
+  "replay_runtime": {
+    "schema_version": 1,
+    "python": "3.11.14",
+    "jax": "0.4.33",
+    "jaxlib": "0.4.33",
+    "numpy": "1.26.4",
+    "ninjax": "3.5.1",
+    "policy_devices": [
+      {
+        "platform": "gpu",
+        "kind": "NVIDIA GeForce RTX 3090"
+      }
+    ],
+    "backend_runtime": "PJRT C API\ncuda 12030",
+    "compute_dtype": "bfloat16",
+    "jax_enable_x64": false,
+    "jax_default_matmul_precision": null,
+    "jax_default_prng_impl": "threefry2x32",
+    "xla_flags_sha256": "1285569071a98fa98e01264d565abaef38f64712a99442d203184d05dc0e768f",
+    "dreamer_upstream_sha": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+    "policy_source_sha256": {
+      "python/corsa_learning/policy.py": "0a79408ccabfdc01bb13de7e8c791666bcd289189901e8b33f187236ef541a5b",
+      "python/corsa_learning/visual_actor.py": "0224d3771c83f0e3ac92306eb7beac9d949faa2e290bcac841f991bc251d1190",
+      "vendor/dreamerv3/embodied/jax/agent.py": "8b89eb35f974f9d311b3b2f3de9e0b432d277bd1db814c18fc940a23746b0c0d",
+      "vendor/dreamerv3/dreamerv3/agent.py": "adce8e4274bc098c218bf9a20fd3327545f0ad7d850b5fe328597382e91b5269",
+      "vendor/dreamerv3/dreamerv3/rssm.py": "d6d50166914e94fb8bd17a5d5dbda9d42cdd37b85819bb1e9fff3a64d4ad2eb6"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": "episode-000",
+      "recorded_status": "complete",
+      "recorded_extra_calls_without_transition": 0,
+      "executed_control_alignment_passed": true,
+      "comparisons": {
+        "action": {
+          "values": 420,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        },
+        "dyn/deter": {
+          "values": 107520,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        },
+        "dyn/stoch": {
+          "values": 26880,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        }
+      },
+      "all_recorded_outputs_exact": true,
+      "recurrent_entry_keys": [
+        "dyn/deter",
+        "dyn/stoch"
+      ],
+      "recurrent_entries_available": true,
+      "previous_proposals_replayed_exactly": true,
+      "selected_action_carry_matches": true,
+      "replayed_observations": 210,
+      "policy_counter_end": 210
+    }
+  ],
+  "input_files_unchanged": true,
+  "frozen_heldout_replay": null,
+  "final_evaluation_summary_available": true,
+  "pending_attempts_not_replayed": [],
+  "input_sha256": [
+    {
+      "name": "evaluation.json",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "88954c935d8ef5ad682f3d22336b54c83ab396cb51e5322c4ba853b239ce926b"
+    },
+    {
+      "name": "run.json",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "37d87d12bd25d60b3992bc88be7f9094cc842ea3b71a2730407e132eb5b7e911"
+    },
+    {
+      "name": "config.yaml",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "09ab5c6605e281affda5bc6d08e39cb8407e06f4957e4266c8c16e54b1dde003"
+    },
+    {
+      "name": "agent.pkl",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "20280501dc77870193af302bd12fd88c75d7bbd6c80e9674963c183f26ccc3e5"
+    },
+    {
+      "name": "result.json",
+      "scope": "attempt",
+      "attempt": "episode-000",
+      "sha256": "a99f1989ddf6ff8c5e343c221a2fa4c9491e3a568fc0c8fa7d79fca88ef22d3c"
+    },
+    {
+      "name": "trajectory.npz",
+      "scope": "attempt",
+      "attempt": "episode-000",
+      "sha256": "ff06b91d61d9e72dffcf34758fd30d0973cc39b8d7fcc7cd425cc613b7769f08"
+    },
+    {
+      "name": "states.json",
+      "scope": "attempt",
+      "attempt": "episode-000",
+      "sha256": "5f3b20411d0be9783a75f30122b477494ce9c037f7295c159c3a64fd1190ac84"
+    }
+  ],
+  "notes": [
+    "No simulator connection, teacher call, training update, or checkpoint selection performed.",
+    "Replay uses saved observations and the previous recorded raw action proposal. Native RSSM clips its action input.",
+    "Each proposed action is compared before the recorded action replaces the carry for the next step.",
+    "Different devices or numerical precision can change categorical latent draws; diagnostic mismatches are not policy failures.",
+    "Matching runtime fields does not guarantee deterministic GPU kernels. An exact replay mismatch is a reproducibility finding, not proof of a different controller.",
+    "Matching outputs supports policy provenance; this audit does not establish a valid lap.",
+    "Use the separate native trace audit for every applied_controls_per_tick entry and strict lap validity."
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "policy": "Dreamer recurrent mean actor with a learned visual skip",
+  "action_readout": "mean",
+  "checkpoint_sha256": "b5a7615669dbdf4f1a6a25514bdeca0eca680ba0b9cb5e6ac0070546f5d7f3b3",
+  "training_updates": 1003,
+  "behavior_cloning_updates": 4000,
+  "lap_successes": 0,
+  "episodes": 3,
+  "lap_success_wilson_95": [
+    0.0,
+    0.5615060804490177
+  ],
+  "initial_speed_mps": 5.0,
+  "control_limits": {
+    "steer": [
+      -1,
+      1
+    ],
+    "signed_pedal": [
+      -1,
+      1
+    ]
+  },
+  "agent_speed_cap_mps": null,
+  "teacher_enabled": false,
+  "training_writes": false,
+  "evaluation_commit": "41212258075953a5bb1fdb7c5954562d30338b07",
+  "app_commit": "47db3940edf4cdb6ff3582a185070c948f8a32ac",
+  "audit_sha256": "41c61bece9b7bccfe7342cf1770b110087d77481fb96863c3f8acabde8e34dc7",
+  "observation": "64x64 RGB, speed and yaw rate",
+  "attempts": [
+    {
+      "episode": 0,
+      "policy_seed": 271828,
+      "policy_action_counter_start": 0,
+      "steps": 34,
+      "fixed_start": true,
+      "simulation_time_s": 1.36,
+      "valid_lap": false,
+      "native_lap_time_ms": null,
+      "vehicle": "lc26",
+      "track_id": "spielberg_inner",
+      "venue_id": "spielberg",
+      "track_split": "test",
+      "track_length_m": 931.91,
+      "camera": "tv_pod",
+      "renderer": "original_DriveSession_WebGL_postFX",
+      "controller_kind": "external_agent",
+      "action_dt": 0.04,
+      "physics_dt": 0.002,
+      "max_steps": 9000,
+      "valid_progress_m": 8.23525314040944,
+      "route_progress_m": 8.23525314040944,
+      "native_sector_times_ms": [
+        0,
+        0,
+        0
+      ],
+      "off_track_time_s": 0,
+      "wall_contact_time_s": 0.006,
+      "termination_reason": "collision",
+      "track_data_sha256": "ceef64e2f4e431223e5827453b3f6bc4e02a39983f0836500e15c62b8c947b76",
+      "assists": {
+        "assistPreset": "semi_pro",
+        "autoGearbox": true,
+        "autoClutch": true,
+        "gamepadAssistEnabled": false
+      },
+      "prediction_error_rgb_0_255": {
+        "requested_starts": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000
+        ],
+        "available_starts": []
+      }
+    },
+    {
+      "episode": 1,
+      "policy_seed": 271828,
+      "policy_action_counter_start": 1000000,
+      "steps": 34,
+      "fixed_start": true,
+      "simulation_time_s": 1.36,
+      "valid_lap": false,
+      "native_lap_time_ms": null,
+      "vehicle": "lc26",
+      "track_id": "spielberg_inner",
+      "venue_id": "spielberg",
+      "track_split": "test",
+      "track_length_m": 931.91,
+      "camera": "tv_pod",
+      "renderer": "original_DriveSession_WebGL_postFX",
+      "controller_kind": "external_agent",
+      "action_dt": 0.04,
+      "physics_dt": 0.002,
+      "max_steps": 9000,
+      "valid_progress_m": 8.248752560458342,
+      "route_progress_m": 8.248752560458342,
+      "native_sector_times_ms": [
+        0,
+        0,
+        0
+      ],
+      "off_track_time_s": 0,
+      "wall_contact_time_s": 0.006,
+      "termination_reason": "collision",
+      "track_data_sha256": "ceef64e2f4e431223e5827453b3f6bc4e02a39983f0836500e15c62b8c947b76",
+      "assists": {
+        "assistPreset": "semi_pro",
+        "autoGearbox": true,
+        "autoClutch": true,
+        "gamepadAssistEnabled": false
+      },
+      "prediction_error_rgb_0_255": {
+        "requested_starts": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000
+        ],
+        "available_starts": []
+      }
+    },
+    {
+      "episode": 2,
+      "policy_seed": 271828,
+      "policy_action_counter_start": 2000000,
+      "steps": 34,
+      "fixed_start": true,
+      "simulation_time_s": 1.36,
+      "valid_lap": false,
+      "native_lap_time_ms": null,
+      "vehicle": "lc26",
+      "track_id": "spielberg_inner",
+      "venue_id": "spielberg",
+      "track_split": "test",
+      "track_length_m": 931.91,
+      "camera": "tv_pod",
+      "renderer": "original_DriveSession_WebGL_postFX",
+      "controller_kind": "external_agent",
+      "action_dt": 0.04,
+      "physics_dt": 0.002,
+      "max_steps": 9000,
+      "valid_progress_m": 8.231116700157827,
+      "route_progress_m": 8.231116700157827,
+      "native_sector_times_ms": [
+        0,
+        0,
+        0
+      ],
+      "off_track_time_s": 0,
+      "wall_contact_time_s": 0.006,
+      "termination_reason": "collision",
+      "track_data_sha256": "ceef64e2f4e431223e5827453b3f6bc4e02a39983f0836500e15c62b8c947b76",
+      "assists": {
+        "assistPreset": "semi_pro",
+        "autoGearbox": true,
+        "autoClutch": true,
+        "gamepadAssistEnabled": false
+      },
+      "prediction_error_rgb_0_255": {
+        "requested_starts": [
+          0,
+          400,
+          800,
+          1200,
+          1600,
+          2000
+        ],
+        "available_starts": []
+      }
+    }
+  ]
+}

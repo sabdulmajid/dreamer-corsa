@@ -1,10 +1,10 @@
 # Actual LibreCorsa integration
 
-## Required result
+## Measured result
 
-Run a learned Dreamer driver in the original LibreCorsa game with a built-in car and circuit. Show a continuous full-lap recording from the original game renderer, the measured lap time, the actual model camera input, and separately labeled predicted versus actual futures. Publish the source changes and reproducible evidence on GitHub.
+The [camera-assisted Dreamer driver](VISUAL_ACTOR.md) completed a verified **268.160-second** timed lap in the LC26 on RISE Motordrome Short. The same frozen driver hit the barrier in three attempts on Spielberg Inner. See the [recordings, audits and forecast errors](../evidence/actual-game-v2/README.md).
 
-The old generated-track experiment does not meet this requirement. A new car mesh placed in its simplified renderer would not meet it either.
+The game runs in Chromium. [The fork](https://github.com/sabdulmajid/librecorsa/tree/910669354127b71c3905c8cae0d31aefb695532a) adds an opt-in [research bridge](https://github.com/sabdulmajid/librecorsa/blob/910669354127b71c3905c8cae0d31aefb695532a/src/lib/research/bridge.ts). The [Python environment](../python/corsa_env/game.py) steps the game and reads its camera and motion. [The policy](../python/corsa_learning/policy.py) supplies each steering and pedal command.
 
 ## Initial content and architecture
 
@@ -76,4 +76,4 @@ An independent A/B test verified that asking the teacher for a suggestion does n
 
 A native reference controller completed a valid 222.992-second game lap, plus its out-lap. Independent review checked all 5,812 actions and 116,240 physics ticks. This reference check used the original cockpit camera; the final T-cam profile separately passed the control/reset smoke. Neither result is learned driving evidence.
 
-See the [integration evidence](../evidence/actual-game-integration/README.md). Fresh actual-game learning is in progress. **No actual-game learned full lap has been verified yet.** The `v0.1.0` videos remain clearly labeled earlier experiments.
+See the [integration checks](../evidence/actual-game-integration/README.md) for the initial reference laps. The [learned-drive records](../evidence/actual-game-v2/README.md) cover the original scene, fresh RISE training, policy replay and the separate Spielberg test.

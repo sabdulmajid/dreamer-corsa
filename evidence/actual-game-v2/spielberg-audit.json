@@ -1,0 +1,146 @@
+{
+  "kind": "independent_actual_game_learned_evidence_audit",
+  "trace_integrity_passed": true,
+  "current_fidelity_verified": true,
+  "source_artifacts_verified": true,
+  "native_lap_successes": 0,
+  "valid_learned_laps": 0,
+  "lap_claim_ready": false,
+  "checkpoint_sha256": "b5a7615669dbdf4f1a6a25514bdeca0eca680ba0b9cb5e6ac0070546f5d7f3b3",
+  "evaluation_sha256": "ea43cb4abda70f673475458f05f039dbe05396e1f471b9194027620b000304e5",
+  "training_run_sha256": "f8b0e0676cfd80a146bbf02d0539b789d9856d0214b9e62ee58cafcbcec9ea43",
+  "source_manifest_sha256": "68837f6c5416a0d9841d33aadbe25eb7407ad8ef79f9e9e5f8645454ee37035d",
+  "source": {
+    "schema_version": 1,
+    "project_commit": "41212258075953a5bb1fdb7c5954562d30338b07",
+    "project_has_uncommitted_changes": false,
+    "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+    "snapshot_sha256": "c42adfa3cd0d1798829c842d88294f9a2510a7ee291182f4c8713b21b106d114",
+    "source_kind": "staged_snapshot"
+  },
+  "executed_app_commit": "47db3940edf4cdb6ff3582a185070c948f8a32ac",
+  "frozen_test": {
+    "sha256": "48b5103b7af9a35439e98a957a623ef2ab124f35a2d8c7e5c3c1afb55c33ad57",
+    "checkpoint_unchanged": true,
+    "selected_rise_development_sha256": "6c879ad15e89105592108eaf8550082e29c2e4216bc3dd3fc05fc0d70331df39"
+  },
+  "verified_archives": {
+    "project_archive_sha256": "c42adfa3cd0d1798829c842d88294f9a2510a7ee291182f4c8713b21b106d114",
+    "app_archive_sha256": "d69f03024304d16d426b434e63c9c1113c0a7bcb4b98c0dffc57ae28538f1760"
+  },
+  "episodes": [
+    {
+      "actions": 34,
+      "native_ticks": 680,
+      "simulation_seconds": 1.36,
+      "native_valid_lap": false,
+      "native_lap_ms": null,
+      "termination_reason": "collision",
+      "legacy_sky_profile": false,
+      "current_fidelity_verified": true,
+      "track_id": "spielberg_inner",
+      "episode_id": 1,
+      "native_run_id": 1,
+      "policy_rgb_hashes_verified": 35,
+      "lossless_native_snapshots_verified": [
+        "native-start",
+        "native-end"
+      ],
+      "native_video_frames_verified": 35,
+      "native_video_sha256": "9f7b1562f1de0c14904e61a738b51743bb6c4d5a4628d1a2f663afd53f42bd56",
+      "unretained_full_resolution_rgb_hashes_recomputed": false,
+      "annotation": {
+        "frames": 35,
+        "sha256": "a980af3e9be8aca36191fe2d207c3d1e7bdb6459454d8d92f78559ce76c7dd60",
+        "maximum_native_region_mae": 2.118609666824341,
+        "maximum_policy_inset_mae": 4.5431132316589355,
+        "comparison": "Decoded native video and exact policy RGB, allowing only lossy presentation re-encoding"
+      },
+      "episode": 0,
+      "files_sha256": {
+        "states.json": "d94c064bd7c74356590d306687d6703ab8d7a8f06d372c212ae0765d3d4f3da8",
+        "trajectory.npz": "b83ee4d2133116f4c706129b03619a017db5fe6eaa2f0044326c48e32427ac44",
+        "result.json": "9f84f68ecd9583117e300b5fd01dcb972e4e3e4442a9e45421b3e8b26f34cedc",
+        "native-canvas-frames.jsonl": "7eff0da4b1c1237f1deced5c1009abda5ff42972efb936ad27fa6c84c925a28c",
+        "native-canvas.json": "5ad0b6e9e7faf30b3da6f551c9a23a27df8815775be3ff4d5a59b318c22d22d1"
+      }
+    },
+    {
+      "actions": 34,
+      "native_ticks": 680,
+      "simulation_seconds": 1.36,
+      "native_valid_lap": false,
+      "native_lap_ms": null,
+      "termination_reason": "collision",
+      "legacy_sky_profile": false,
+      "current_fidelity_verified": true,
+      "track_id": "spielberg_inner",
+      "episode_id": 1,
+      "native_run_id": 1,
+      "policy_rgb_hashes_verified": 35,
+      "lossless_native_snapshots_verified": [
+        "native-start",
+        "native-end"
+      ],
+      "native_video_frames_verified": 35,
+      "native_video_sha256": "9b199e29f9c7f011856f118d907233967bd71d0a14d408770acc20560e6681c1",
+      "unretained_full_resolution_rgb_hashes_recomputed": false,
+      "annotation": {
+        "frames": 35,
+        "sha256": "1bfc1b98bf3691eb527af8bca24bc1ea6d7b393c30c7045d1c809b74a09d2ad2",
+        "maximum_native_region_mae": 2.1189894676208496,
+        "maximum_policy_inset_mae": 4.591353893280029,
+        "comparison": "Decoded native video and exact policy RGB, allowing only lossy presentation re-encoding"
+      },
+      "episode": 1,
+      "files_sha256": {
+        "states.json": "2d197b74a6d9ab20575a2b504f244159a62f3cbf3d62354d220b07320f46cc97",
+        "trajectory.npz": "4d6bcd3fa0c53f7104099e16e6d8c0cedd8234a9bb938919fe3795e26a96f200",
+        "result.json": "bf10063225603f258782894c50c3fd9df4c706b5d18ff87cac97fdbf0a9412dd",
+        "native-canvas-frames.jsonl": "6df518ecab5bce4c747e9b01d034633439576e301416f81c862b4d247be779d4",
+        "native-canvas.json": "5ad0b6e9e7faf30b3da6f551c9a23a27df8815775be3ff4d5a59b318c22d22d1"
+      }
+    },
+    {
+      "actions": 34,
+      "native_ticks": 680,
+      "simulation_seconds": 1.36,
+      "native_valid_lap": false,
+      "native_lap_ms": null,
+      "termination_reason": "collision",
+      "legacy_sky_profile": false,
+      "current_fidelity_verified": true,
+      "track_id": "spielberg_inner",
+      "episode_id": 1,
+      "native_run_id": 1,
+      "policy_rgb_hashes_verified": 35,
+      "lossless_native_snapshots_verified": [
+        "native-start",
+        "native-end"
+      ],
+      "native_video_frames_verified": 35,
+      "native_video_sha256": "ee645c8030a330a9363ca1ca7673ff96d92d65a85066d2785657fe1bfe9e78e7",
+      "unretained_full_resolution_rgb_hashes_recomputed": false,
+      "annotation": {
+        "frames": 35,
+        "sha256": "526b1101b7fdaf7a165b813597e4cf82d94d1dff70b3907ff6607b704776070a",
+        "maximum_native_region_mae": 2.1390819549560547,
+        "maximum_policy_inset_mae": 4.552553653717041,
+        "comparison": "Decoded native video and exact policy RGB, allowing only lossy presentation re-encoding"
+      },
+      "episode": 2,
+      "files_sha256": {
+        "states.json": "559031520ac264aa2ec1e715508e704e124a5fbc66791eb86fdac4339c589ab9",
+        "trajectory.npz": "fb4f9364e73b3852a35cfded8cfafb34663e94c1191efb15435577ba5c8aa95d",
+        "result.json": "4c4321c1480b850cdaa2d19205d04d4de96c0dab41db3f300258e27290721527",
+        "native-canvas-frames.jsonl": "235c75c775c963038254316bd8306442bd5b56dd3fa89f79d12184337a7390ee",
+        "native-canvas.json": "5ad0b6e9e7faf30b3da6f551c9a23a27df8815775be3ff4d5a59b318c22d22d1"
+      }
+    }
+  ],
+  "limitations": [
+    "Actor execution is checked from saved actions and the declared immutable source; the actor is not rerun.",
+    "Every policy RGB hash is recomputed. Full-resolution RGB hashes are recomputed only for retained lossless PNGs; lossy MP4 cannot recover the other source bytes."
+  ]
+}
