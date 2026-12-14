@@ -22,23 +22,22 @@ The optimizer is separate Adam for the world-model and actor groups. Each group 
 
 ## Command
 
-Use one clean centerline dataset and the dataset with two complete centerline pulse episodes for the first proposed candidate. Keep the native racing-line datasets separate from this stage's imitation targets. Earlier source training remains fully recorded.
+Complete steps 1 through 3 of [Run the game](RUN_GAME.md). Use the stopped baseline in `runs/learner`, including its replay, after the first 1,000 imitation updates. This branch uses the clean centerline episode and the two centerline pulse episodes from step 2. Keep native racing-line examples out of this stage's imitation targets.
 
 ```sh
 PYTHONPATH=python python -m corsa_learning.sequence_clone \
-  --source-run /path/to/stopped-native-learner \
-  --dataset /path/to/clean-centerline \
-  --dataset /path/to/two-pulse-centerline \
-  --logdir /path/to/new-joint-learner \
+  --source-run runs/learner \
+  --dataset runs/center --dataset runs/center-recovery \
+  --logdir runs/joint \
   --platform cuda --updates 1000 --batch-size 4 --sequence-length 64 \
   --world-learning-rate 1e-5 --actor-learning-rate 3e-4 \
   --mirror-probability 0.5 --brake-row-weight 3 --slow-turn-row-weight 2 \
-  --seed 1302
+  --seed 1302 --max-demonstration-steps 25000
 ```
 
-The weights 3 and 2 in this example are proposed candidate settings. Freeze them before the run. Repeat `--dataset` for each complete, validated RISE dataset. The output directory must not exist. The command copies the full source learner and records all imported manifest digests in freeze-compatible source-history segments.
+The [GPU job](../scripts/compute/game_joint_candidate.sh) used the weights 3 and 2. A separate 10-update check used its own output directory. The 1,000-update run started again from the baseline. The output directory must not exist. The command copies the full source learner and records all imported manifest digests in the training history.
 
-Use the existing evaluator with `--action-readout mean` on RISE to test the output. The ordinary checkpoint loader refreshes the native policy parameters. Do not evaluate a live in-memory policy cache from this command. No learned Spielberg test is permitted before the separate frozen-test protocol is complete.
+Use step 4 of [Run the game](RUN_GAME.md) to test the saved checkpoint. Set `--checkpoint runs/joint/ckpt` and replace every `runs/rise` prefix with `runs/joint-rise`. Keep `--action-readout mean`. The checkpoint loader refreshes the native policy parameters. Use only RISE for model selection.
 
 ## Acceptance and records
 

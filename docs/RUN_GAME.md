@@ -4,9 +4,11 @@ Use this guide for the built-in LC26 and RISE Motordrome Short. The browser runs
 
 Use `--backend game` for training and evaluation. The historical `sim` backend runs the simplified experiment. The two have separate datasets and weights.
 
+**To reproduce the camera-assisted driver**, complete steps 1 and 2, then run the first two commands in step 3. Continue with [the visual actor](VISUAL_ACTOR.md#reproduce-the-visual-branch). The last command in step 3 and the evaluation in step 4 test the earlier baseline.
+
 ## 1. Check the camera and clock
 
-Use Git, npm, Chrome and Python 3.11. Start in a new checkout. The project lock file installs a local Node binary.
+Use Git, Node.js 24 with npm, Chrome and Python 3.11. Start in a new checkout. The project lock file installs a local Node binary. Install dependencies inside the game checkout. Next.js can reject links to a different checkout.
 
 ```sh
 git clone --recurse-submodules https://github.com/sabdulmajid/dreamer-corsa.git
@@ -19,6 +21,8 @@ NEXT_PUBLIC_HOSTED_CONTENT=0 NEXT_PUBLIC_ONLINE_API='' NEXT_TELEMETRY_DISABLED=1
 ```
 
 Keep the server running. Open a second terminal in the project root. Use an installed Chromium executable. The example uses macOS. On Linux, set `CORSA_CHROME_PATH` to the executable on that host.
+
+The Python modules load from `PYTHONPATH`. Keep this terminal open for the commands below. The requirements select CPU JAX on macOS and CUDA 12 JAX on Linux. For a fixed package set, replace `python/requirements.txt` with [the Apple Silicon lock](../python/requirements-macos-arm64.lock) or [the Linux x86-64 CUDA lock](../python/requirements-linux-cuda12.lock).
 
 ```sh
 python3.11 -m venv .venv
@@ -34,7 +38,7 @@ Inspect `runs/check/frame-00000.png` and `runs/check/native-canvas.mp4`. Expect 
 
 ## 2. Collect the data
 
-The bundled RISE course supplies all training data. These commands create separate datasets for the baseline, short steering disturbances and larger road-center corrections. Use new output directories for additional attempts.
+Use the bundled RISE course to generate all training data. The baseline needs only `runs/clean`. The visual actor uses all four datasets. Generate each dataset once. Use new output directories for additional attempts.
 
 ```sh
 python -m corsa_learning.collect_game --game-url "$CORSA_GAME_URL" \
@@ -43,12 +47,17 @@ python -m corsa_learning.collect_game --game-url "$CORSA_GAME_URL" \
   --episodes 2 --seed 1302 --steering-perturbation .06 --perturbation-steps 6 \
   --perturbation-interval 72 --perturbation-warmup 85 --logdir runs/recovery
 python -m corsa_learning.collect_game --game-url "$CORSA_GAME_URL" \
+  --controller centerline --episodes 1 --seed 2000 --max-episode-steps 9000 \
+  --logdir runs/center
+python -m corsa_learning.collect_game --game-url "$CORSA_GAME_URL" \
   --controller centerline --episodes 2 --seed 2100 --lateral-target-pulse-m 1.5 \
   --lateral-pulse-steps 60 --lateral-pulse-interval 125 --lateral-pulse-warmup 250 \
   --logdir runs/center-recovery
 ```
 
 The first controller can use the game's route planner. The centerline controller can use RISE road geometry and car pose. Both are privileged teachers. The centerline pulse requests an offset in meters. Measure the actual displacement separately. Every episode starts from the game's fixed start. Two identical clean laps add little variety.
+
+The original clean and recovery jobs had wall-clock limits of 1,200 and 1,800 seconds respectively. These examples use the default of no wall-clock limit so slower hosts can finish. The 9,000-action limit still applies. The [dataset records](../evidence/actual-game-v2/datasets.json) identify the original runs. New manifests can differ with runtime settings and source revisions.
 
 Each directory has a manifest, compressed arrays and separate state records. Import the data with the validator to check the source hashes, timing, reset, real frames, motion, actions, exclusions and termination. It uses no browser.
 
@@ -65,7 +74,9 @@ For 5,812 actions there are 5,813 observations. The first action moves the car f
 
 ## 3. Fit the first candidate
 
-The baseline uses fresh DreamerV3 weights and the two clean demonstrations. Run on an allocated CUDA worker with a local game server and the variables from step 1. The Python environment must match the worker platform. The [WATcloud jobs](../scripts/compute/README.md) stage and check this setup. Use `--platform cpu` for local software checks.
+The baseline uses fresh DreamerV3 weights and the two clean demonstrations. The commands below use CUDA. For a local CPU run, replace each `--platform cuda` in steps 3 and 4 with `--platform cpu`. Chromium still needs working WebGL graphics.
+
+For remote execution, the game server, Chromium and Python must share the worker during collection, bootstrap and evaluation. The loopback URL points to that worker. Follow the [WATcloud job setup](../scripts/compute/README.md) for an allocated GPU. If you collect locally, copy the complete dataset directories to the worker at the same relative paths. Copy the full learner directory when moving between training stages. It includes configuration, replay and checkpoint files.
 
 ```sh
 python -m corsa_learning.train --backend game --tracks rwanda_official_short \
@@ -95,7 +106,7 @@ python scripts/evidence/game_forecasts.py runs/rise/episode-000 --output runs/ri
 
 The driver sees the resized game canvas, speed, yaw rate and its own action history. The actor selects its mean steering and pedal. The recurrent model still samples its internal state. Hardware latency changes the time to record the run. It cannot advance the car between actions.
 
-Use `evaluation.json` for all attempts and `episode-000/native-canvas.mp4` for the unannotated game recording. The video includes the approach to the start line. A valid lap needs the game's finish event, three agreeing sector times and zero recorded departure or contact. Report the timed lap separately from total simulation time. A failure before a declared prediction window leaves that window unavailable.
+Use `runs/rise/evaluation.json` for all attempts and `runs/rise/episode-000/native-canvas.mp4` for the unannotated game recording. The video includes the approach to the start line. A valid lap needs the game's finish event, three agreeing sector times and zero recorded departure or contact. Report the timed lap separately from total simulation time. An early failure can leave every forecast window unavailable. In that case the forecast command reports an error and creates no comparison video.
 
 The comparison uses the first 32 observed frames after the recurrent context and predicts 32 future frames at 25 Hz. The forecast uses the recorded future actions. The last-observed-frame baseline repeats one image. A smaller mean absolute pixel error is better. These predictions diagnose the world model after the drive. They do not show the actor comparing alternative trajectories in real time.
 

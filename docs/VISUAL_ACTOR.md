@@ -51,11 +51,9 @@ The camera estimator trains for 4,000 updates with extra samples from slower cor
 
 ## Reproduce the visual branch
 
-Follow [Run the game](RUN_GAME.md) through the native world-model stage. Keep the same game URL, Python environment and pinned app. Use a new directory for each attempt. The commands below assume the other three datasets from that guide. The CPU option here selects JAX inference. Chromium still uses hardware graphics.
+Follow [Run the game](RUN_GAME.md) through `runs/worldmodel` in step 3. Use all four datasets from step 2. Keep the same game URL, Python environment and pinned app. If you trained on another machine, copy the full `runs/worldmodel` directory and the three datasets below to this checkout. The actor fit and evaluation use JAX on the CPU here. Chromium still uses hardware graphics. Use a new output directory for each attempt.
 
 ```sh
-python -m corsa_learning.collect_game --game-url "$CORSA_GAME_URL" \
-  --controller centerline --episodes 1 --max-episode-steps 9000 --logdir runs/center
 python -m corsa_learning.fit_camera --dataset runs/recovery --dataset runs/center \
   --output runs/camera --updates 4000 --seed 367
 python -m corsa_learning.fit_visual_actor --source-run runs/worldmodel \
@@ -65,7 +63,12 @@ python -m corsa_learning.evaluate --backend game --tracks rwanda_official_short 
   --platform cpu --checkpoint runs/visual/ckpt --logdir runs/visual-rise \
   --episodes 1 --seed 0 --max-episode-steps 9000 --initial-speed-mps 5 \
   --action-readout mean --predictions --prediction-start-steps 0,400,800,1200,1600,2000
+python scripts/evidence/annotate_game.py runs/visual-rise/episode-000
+python scripts/evidence/game_forecasts.py runs/visual-rise/episode-000 \
+  --output runs/visual-rise-futures.mp4
 ```
+
+Open `runs/visual-rise/episode-000/annotated-native-canvas.mp4` to see the game recording with timing, controls and camera input. The separate forecast video requires at least one complete prediction window. Keep `runs/visual-rise/evaluation.json` for the [frozen test procedure](HELDOUT_EVALUATION.txt).
 
 The exported checkpoint includes the new projection and camera network inside the hashed agent file. It supports evaluation only. Use the project evaluator to load the visual path. An upstream-only evaluation would omit that path. The software checks that the run record and the checkpoint agree. Only open trusted checkpoints because they contain Python pickle data.
 
