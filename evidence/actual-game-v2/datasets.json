@@ -1,0 +1,99 @@
+[
+  {
+    "archive": "rise-center-recovery.tar.gz",
+    "archive_sha256": "d4fe6ae9355cdf9eeae8f8ee84d7a4dff3e7bc34879d667b339b5119fe62be62",
+    "bytes": 144668028,
+    "folder": "rise-center-recovery",
+    "source": "actual_game_privileged_centerline_reference_with_lateral_target_pulses",
+    "learned_driver": false,
+    "dataset_manifest_sha256": "5a51469e1372e58bb8dfcc3d7c037631adcf0c5b02f7c666d66b54d68f9ac076",
+    "episodes": [
+      {
+        "steps": 6989,
+        "bc_excluded_action_count": 3240,
+        "valid_reference_lap": true,
+        "track_id": "rwanda_official_short",
+        "track_split": "train"
+      },
+      {
+        "steps": 6983,
+        "bc_excluded_action_count": 3240,
+        "valid_reference_lap": true,
+        "track_id": "rwanda_official_short",
+        "track_split": "train"
+      }
+    ],
+    "checked_members": 5
+  },
+  {
+    "archive": "rise-center.tar.gz",
+    "archive_sha256": "edea565f3388af42f5d15453e4851e187a08ed4016c954922eb973929d1eab99",
+    "bytes": 70569609,
+    "folder": "rise-center",
+    "source": "actual_game_privileged_centerline_reference",
+    "learned_driver": false,
+    "dataset_manifest_sha256": "2a439a84025369d7596ad486f6f91be859eba85b6a87a893d9b9c77ddf61a0d2",
+    "episodes": [
+      {
+        "steps": 6982,
+        "bc_excluded_action_count": 0,
+        "valid_reference_lap": true,
+        "track_id": "rwanda_official_short",
+        "track_split": "train"
+      }
+    ],
+    "checked_members": 3
+  },
+  {
+    "archive": "rise-clean.tar.gz",
+    "archive_sha256": "76762dd9d5fe0c15d4fc0c5a86b4ba2889a3d04f4800be60e046658826836be5",
+    "bytes": 117347815,
+    "folder": "rise-clean",
+    "source": "actual_game_native_planner_reference",
+    "learned_driver": false,
+    "dataset_manifest_sha256": "804720aa27ebc1bf5e424ccd9534ec91f3e0ad3444d9ff7236aebb879145fc40",
+    "episodes": [
+      {
+        "steps": 5812,
+        "bc_excluded_action_count": 0,
+        "valid_reference_lap": true,
+        "track_id": "rwanda_official_short",
+        "track_split": "train"
+      },
+      {
+        "steps": 5812,
+        "bc_excluded_action_count": 0,
+        "valid_reference_lap": true,
+        "track_id": "rwanda_official_short",
+        "track_split": "train"
+      }
+    ],
+    "checked_members": 5
+  },
+  {
+    "archive": "rise-recovery.tar.gz",
+    "archive_sha256": "09f4fc8d5d44adb9aaa16b1220ebb1188771e603a23976745c690e145fd180a5",
+    "bytes": 118371453,
+    "folder": "rise-recovery",
+    "source": "actual_game_native_planner_reference_with_perturbations",
+    "learned_driver": false,
+    "dataset_manifest_sha256": "5e925c4623204f56f1df3e6af540f354d6edb6bf236c2a4b6811f06ea13f62e7",
+    "episodes": [
+      {
+        "steps": 5812,
+        "bc_excluded_action_count": 480,
+        "valid_reference_lap": true,
+        "track_id": "rwanda_official_short",
+        "track_split": "train"
+      },
+      {
+        "steps": 5812,
+        "bc_excluded_action_count": 480,
+        "valid_reference_lap": true,
+        "track_id": "rwanda_official_short",
+        "track_split": "train"
+      }
+    ],
+    "checked_members": 5
+  }
+]

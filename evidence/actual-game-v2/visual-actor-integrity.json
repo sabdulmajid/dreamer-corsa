@@ -1,0 +1,19 @@
+{
+  "test": "all native non-actor parameters and counters identical after visual actor fit",
+  "frozen_non_actor": "0cc947f6df12e6dfbb74c4a1bac6535537a7402888f30a6ff3519aaaa1263fff",
+  "counters": {
+    "updates": 1003,
+    "batches": 1004,
+    "actions": 623
+  },
+  "source_actor": "26208aef11e39767a9d0b09945affcfc2014cc0ffb7726a88795c60e0db9cf34",
+  "actor": "857e76f254fb0e6004f407718fca9bec1b6823334312498751e3642ccd7b2bbc",
+  "projection_norm": [
+    23.91177749633789,
+    25.972816467285156,
+    24.599563598632812,
+    25.737411499023438,
+    25.58808708190918,
+    25.394237518310547
+  ]
+}

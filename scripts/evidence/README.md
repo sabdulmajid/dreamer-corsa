@@ -81,3 +81,22 @@ The MP4 is lossy. The auditor can recompute raw full-resolution RGB hashes only 
 Use the same command with `--frozen-protocol /absolute/path/to/original-freeze.json`. The run must retain its exported `frozen-test-protocol.json` and `heldout-app-source.json`. Preserve the selected RISE development result at the relative path recorded in the original freeze file.
 
 For the declared `spielberg_inner_test_v1` profile, the auditor uses the separate app pin `47db3940edf4cdb6ff3582a185070c948f8a32ac`, exact verified source/asset hashes, the frozen checkpoint and selection record, and `checkpoint_unchanged: true`. The project submodule still identifies the TRAIN app. Do not replace that identity with the test app commit. Keep all predeclared test attempts, including failures.
+
+## Compare prediction accuracy and export the results
+
+Use the game directory for the corresponding track. Keep the episodes in their original order. This command checks the audit identity and trajectory hashes. It checks prediction inputs against the saved camera pixels and actions. Its public output includes aggregate numbers and hashes. Keep the original records for local review.
+
+```sh
+PYTHONPATH=python python scripts/evidence/results_table.py \
+  --evaluation "$AUDIT_RUN/evaluation" --audit "$AUDIT_RUN/native-audit.json" \
+  --public vendor/librecorsa/public --output "$AUDIT_RUN/metrics.json"
+```
+
+Each forecast uses 32 future images. The first element in each error array measures the first 40 ms. The last measures 1.28 seconds. Each value averages all RGB channels, pixels and complete windows at that horizon within one attempt. The arrays use 0–255 channel values. MAE is the mean absolute error. MSE is the mean squared error. Lower values indicate a closer match. A missing window has no score.
+
+To export the corresponding half-speed comparison, use the original episode directory.
+
+```sh
+PYTHONPATH=python python scripts/evidence/game_forecasts.py \
+  "$AUDIT_RUN/evaluation/episode-000" --output "$AUDIT_RUN/futures.mp4"
+```
