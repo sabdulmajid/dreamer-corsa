@@ -68,10 +68,10 @@ def strict_reference_lap(obs, info):
         and abs(sum(summary['sectorTimesMs']) - summary['lapTimeMs']) <= 2)
 
 
-def collect_episode(env, deadline=None, perturbation=None, episode_index=0):
+def collect_episode(env, deadline=None, perturbation=None, episode_index=0, controller=None):
     """Keep every returned observation and attempted action, including failures."""
     perturbation = perturbation or SteeringPerturbation()
-    policy_source = RECOVERY_SOURCE if perturbation.amplitude else REFERENCE_SOURCE
+    policy_source = controller.policy_source if controller else (RECOVERY_SOURCE if perturbation.amplitude else REFERENCE_SOURCE)
     rows, states, error, failed_request = [], [], None, None
     started, loop_started = time.monotonic(), None
     try:
@@ -94,10 +94,15 @@ def collect_episode(env, deadline=None, perturbation=None, episode_index=0):
                 'action_perturbed': False, 'steering_perturbation': 0., 'bc_target_valid': False})
             if obs['is_last'] or (deadline is not None and time.monotonic() >= deadline):
                 break
-            # Exactly one raw planner call per held 40 ms external action.
-            reference = np.asarray(env.teacher_action(), np.float32)
-            action, delta = perturbation.apply(reference, index, episode_index)
-            teacher = copy.deepcopy(env.last_teacher_response)
+            if controller:
+                reference, action, delta, teacher, forced = controller.suggestion(
+                    env.state, env.info, index, episode_index)
+            else:
+                # Exactly one raw planner call per held 40 ms external action.
+                reference = np.asarray(env.teacher_action(), np.float32)
+                action, delta = perturbation.apply(reference, index, episode_index)
+                teacher = copy.deepcopy(env.last_teacher_response)
+                forced = bool(delta)
             failed_request = {'observation_index': index, 'reference_action': reference.tolist(),
                 'attempted_action': action.tolist(), 'steering_perturbation': delta,
                 'teacher_response': teacher}
@@ -105,9 +110,13 @@ def collect_episode(env, deadline=None, perturbation=None, episode_index=0):
             # A training target exists only after its resulting frame is accepted.
             rows[-1]['action'] = action.copy()
             states[-1].update(reference_action=reference.tolist(), teacher_response=teacher,
-                action_perturbed=bool(delta), steering_perturbation=delta, bc_target_valid=not bool(delta))
+                action_perturbed=forced, steering_perturbation=delta, bc_target_valid=not forced)
             failed_request = None
             obs = next_obs
+            if controller and len(rows) % 500 == 0:
+                print(json.dumps({'progress_step': len(rows), 'track_s_m': env.info.get('track_s_m'),
+                    'lateral_offset_m': env.info.get('lateral_offset_m'), 'speed_mps': env.state['speed_mps'],
+                    'actions_per_wall_second': len(rows) / (time.monotonic() - loop_started)}), flush=True)
     except Exception as exc:
         error = f'{type(exc).__name__}: {exc}'
         failed_request = {**(failed_request or {'observation_index': len(rows) - 1}),
@@ -169,12 +178,28 @@ def main(argv=None):
     parser.add_argument('--perturbation-steps', type=int, default=12)
     parser.add_argument('--perturbation-interval', type=int, default=125)
     parser.add_argument('--perturbation-warmup', type=int, default=25)
+    parser.add_argument('--controller', choices=('native', 'centerline'), default='native')
+    parser.add_argument('--centerline-speed-mps', type=float, default=20.)
+    parser.add_argument('--lateral-target-pulse-m', type=float, default=0.)
+    parser.add_argument('--lateral-pulse-steps', type=int, default=100)
+    parser.add_argument('--lateral-pulse-interval', type=int, default=350)
+    parser.add_argument('--lateral-pulse-warmup', type=int, default=250)
     args = parser.parse_args(argv)
     if (args.episodes <= 0 or not 1 <= args.max_episode_steps <= 100000 or args.seed < 0
             or not np.isfinite(args.max_wall_seconds) or args.max_wall_seconds < 0
             or args.initial_speed_mps != 5.):
         parser.error('Use positive episode/step limits, nonnegative seed/time cap and the pinned 5 m/s start')
     try:
+        controller = None
+        if args.controller == 'centerline':
+            from .centerline_teacher import CenterlineTeacher, CenterlineSettings
+            if args.steering_perturbation:
+                raise ValueError('Use centerline lateral-target pulses without additive steering pulses')
+            controller = CenterlineTeacher(CenterlineSettings(target_speed_mps=args.centerline_speed_mps,
+                lateral_pulse_m=args.lateral_target_pulse_m, pulse_steps=args.lateral_pulse_steps,
+                pulse_interval=args.lateral_pulse_interval, pulse_warmup=args.lateral_pulse_warmup, seed=args.seed))
+        elif args.lateral_target_pulse_m:
+            raise ValueError('Lateral-target pulses require --controller centerline')
         perturbation = SteeringPerturbation(args.steering_perturbation, args.perturbation_steps,
             args.perturbation_interval, args.perturbation_warmup, args.seed)
         track = native_train_manifest()
@@ -188,7 +213,7 @@ def main(argv=None):
         parser.error('Dataset directory must be empty; preserve all earlier attempts')
     for folder in ('episodes', 'states'):
         (outdir / folder).mkdir(parents=True, exist_ok=True)
-    policy_source = RECOVERY_SOURCE if perturbation.amplitude else REFERENCE_SOURCE
+    policy_source = controller.policy_source if controller else (RECOVERY_SOURCE if perturbation.amplitude else REFERENCE_SOURCE)
     dataset = {'schema_version': 2, 'environment': GAME_ENVIRONMENT, 'status': 'collecting',
         'policy_source': policy_source, 'learned_driver': False, 'privileged': True,
         'profile': None, 'actual_game_profile': None, 'actual_game_profile_sha256': None,
@@ -206,6 +231,11 @@ def main(argv=None):
             'seed_changes_start_state': False, 'max_episode_steps': args.max_episode_steps,
             'image_size': 64, 'max_wall_seconds': args.max_wall_seconds,
             'steering_perturbation': perturbation.profile()}, 'episodes': []}
+    if controller:
+        from .centerline_teacher import CONTROLLER_PATH as CENTERLINE_PATH
+        dataset.update(controller_source_path=CENTERLINE_PATH, controller_sha256=sha256(ROOT / CENTERLINE_PATH),
+            centerline_controller_profile=controller.profile(),
+            control_authority='Python TRAIN centerline; native recommendation endpoint is never called')
     write_json(outdir / 'dataset.json', dataset)
     env = GameEnv(seed=args.seed, max_steps=args.max_episode_steps, game_url=args.game_url,
                   mode='native_reference', initial_speed_mps=args.initial_speed_mps)
@@ -217,7 +247,7 @@ def main(argv=None):
         for episode_index in range(args.episodes):
             if deadline is not None and time.monotonic() >= deadline:
                 break
-            arrays, states, result = collect_episode(env, deadline, perturbation, episode_index)
+            arrays, states, result = collect_episode(env, deadline, perturbation, episode_index, controller)
             pending_stop = []
             for number in old_handlers:
                 signal.signal(number, lambda signum, frame: pending_stop.append(signum))

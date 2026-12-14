@@ -128,8 +128,11 @@ def native_dataset_episodes(directory, manifest, obs_space):
     from .collect_game import (APP_COMMIT, PINNED_FILES, CONTROLLER_PATH, BRIDGE_PATH,
         REFERENCE_SOURCE as NATIVE_REFERENCE, RECOVERY_SOURCE as NATIVE_RECOVERY,
         canonical_hash, native_train_manifest, strict_reference_lap)
+    from .centerline_teacher import (CenterlineTeacher, CenterlineSettings, SOURCE as CENTERLINE_SOURCE,
+        RECOVERY_SOURCE as CENTERLINE_RECOVERY, CONTROLLER_PATH as CENTERLINE_PATH)
+    centerline = manifest.get('policy_source') in (CENTERLINE_SOURCE, CENTERLINE_RECOVERY)
     if (manifest.get('environment') != GAME_ENVIRONMENT
-            or manifest.get('policy_source') not in (NATIVE_REFERENCE, NATIVE_RECOVERY)
+            or manifest.get('policy_source') not in (NATIVE_REFERENCE, NATIVE_RECOVERY, CENTERLINE_SOURCE, CENTERLINE_RECOVERY)
             or manifest.get('learned_driver') is not False or manifest.get('privileged') is not True
             or manifest.get('status') != 'complete' or not manifest.get('episodes')):
         raise ValueError('Expected complete, labelled actual-game reference data')
@@ -141,7 +144,16 @@ def native_dataset_episodes(directory, manifest, obs_space):
     track = native_train_manifest()
     if manifest.get('tracks') != {GAME_TRACK: track}:
         raise ValueError('Native collection permits the authoritative RISE TRAIN track only')
-    if (manifest.get('controller_sha256') != PINNED_FILES[CONTROLLER_PATH]
+    controller = None
+    if centerline:
+        from corsa_env import ROOT
+        profile = manifest.get('centerline_controller_profile', {})
+        controller = CenterlineTeacher(CenterlineSettings(**profile.get('settings', {})))
+        if (profile != controller.profile() or controller.policy_source != manifest['policy_source']
+                or manifest.get('controller_source_path') != CENTERLINE_PATH
+                or manifest.get('controller_sha256') != sha256(ROOT / CENTERLINE_PATH)):
+            raise ValueError('Privileged TRAIN centerline controller source/profile differs')
+    if ((not centerline and manifest.get('controller_sha256') != PINNED_FILES[CONTROLLER_PATH])
             or manifest.get('controller_helper_sha256') != PINNED_FILES[BRIDGE_PATH]):
         raise ValueError('Native reference controller hash differs from the pinned source')
     profile = manifest.get('actual_game_profile')
@@ -158,8 +170,9 @@ def native_dataset_episodes(directory, manifest, obs_space):
     pulse = settings.get('steering_perturbation', {})
     perturbation = SteeringPerturbation(**{key: pulse[key] for key in
         ('amplitude', 'steps', 'interval', 'warmup', 'seed')})
-    if (pulse != perturbation.profile() or perturbation.seed != settings['seed'] or (bool(perturbation.amplitude)
-            != (manifest['policy_source'] == NATIVE_RECOVERY))):
+    if (pulse != perturbation.profile() or perturbation.seed != settings['seed']
+            or (centerline and (perturbation.amplitude or controller.settings.seed != settings['seed']))
+            or (not centerline and bool(perturbation.amplitude) != (manifest['policy_source'] == NATIVE_RECOVERY))):
         raise ValueError('Native recovery source and pulse schedule differ')
     for episode_index, episode in enumerate(manifest['episodes']):
         result, source = episode.get('result', {}), episode.get('source_metadata', {})
@@ -236,6 +249,17 @@ def native_dataset_episodes(directory, manifest, obs_space):
                     raise ValueError('Final native observation must not have a target')
                 continue
             reference = np.asarray(reference, np.float32)
+            if centerline:
+                expected_reference, expected_action, delta, expected_teacher, forced = controller.suggestion(
+                    state, info, index, episode_index)
+                if (not np.array_equal(reference, expected_reference) or teacher != expected_teacher
+                        or not np.array_equal(data['action'][index], expected_action)
+                        or row.get('steering_perturbation') != delta
+                        or row.get('action_perturbed') is not forced
+                        or row.get('bc_target_valid') is not (not forced)
+                        or (index in excluded) != forced):
+                    raise ValueError('Centerline executed action, teacher identity or recovery mask differs')
+                continue
             if (reference.shape != (2,) or not np.isfinite(reference).all() or np.any(np.abs(reference) > 1)
                     or not isinstance(teacher, dict) or teacher.get('tick') != state['tick']
                     or teacher.get('advances_physics') is not False or teacher.get('privileged') is not True
