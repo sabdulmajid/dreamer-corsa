@@ -19,6 +19,7 @@
 <footer>Source and method: <a href="https://github.com/sabdulmajid/dreamer-corsa">GitHub repository</a> · <a href="manifest.json">Artifact manifest and hashes</a></footer>
 </section>
 </main>
+<script id="recording" type="application/json"></script>
 <script type="module">
 const el=id=>document.getElementById(id);
 let manifest;
@@ -28,7 +29,10 @@ function setLink(id,path){el(id).href=url(path)}
 function valid(row){
  const info=row.result.final_info;
  const common=row.result.valid_lap===true&&info.lap_valid===true&&info.termination_reason==='lap_complete'&&info.mode==='agent'&&info.controller_kind==='external_agent';
- if(manifest.backend==='game')return common&&info.teacher_enabled===false&&info.ai_autopilot===false&&info.native_ai_execution_enabled===false&&info.native_last_lap_valid===true&&info.native_lap_summary?.valid===true&&info.native_lap_summary?.autopilot===false&&info.native_lap_count>info.native_lap_count_at_reset&&info.native_lap_summary?.lapTimeMs>0;
+ if(manifest.backend==='game'){
+  const sectors=info.native_sector_times_ms,lap=info.native_lap_summary;
+  return common&&info.teacher_enabled===false&&info.ai_autopilot===false&&info.native_ai_execution_enabled===false&&info.native_last_lap_valid===true&&lap?.valid===true&&lap?.autopilot===false&&info.native_lap_count===info.native_lap_count_at_reset+1&&lap.lapTimeMs>0&&row.result.native_lap_time_ms===lap.lapTimeMs&&info.wall_contact_time_s===0&&info.off_track_time_s===0&&sectors?.length===3&&sectors.every((t,i)=>t>0&&t===lap.sectorTimesMs?.[i])&&Math.abs(sectors.reduce((a,b)=>a+b,0)-lap.lapTimeMs)<=2;
+ }
  return common&&info.lap_count===1&&info.completed_checkpoints===16;
 }
 function timeText(row){
@@ -49,7 +53,7 @@ function selectEpisode(index){
  el('drive').src=url(drive);
  el('drive-title').textContent=game?'Original LibreCorsa game + policy input':row.spectator?'Historical simplified replay + policy camera':'Recorded policy camera';
  el('drive-caption').textContent=game?`Continuous original game canvas, with the exact saved policy input beside it. No replacement geometry or interpolated frames. Episode time: ${r.simulation_time_s.toFixed(2)} s, including the out lap. The car is the built-in ${info.vehicle}.`:row.spectator?'Historical simplified renderer. Presentation frames use saved car poses. The inset shows the exact saved policy observations.':'These are the exact low-resolution camera observations from this evaluation episode, enlarged for display.';
- const method=manifest.behavior_cloning_assisted?'Dreamer + behavior cloning':'Dreamer';
+ const method=game?manifest.policy:(manifest.behavior_cloning_assisted?'Dreamer + behavior cloning':'Dreamer');
  el('checkpoint').textContent=`${method} · ${manifest.action_readout??'sample'} actions · ${manifest.training_updates} native Dreamer updates · ${manifest.behavior_cloning_updates??0} imitation updates. Checkpoint SHA256: ${manifest.checkpoint_sha256}`;
  setLink('result-link',row.result_path);setLink('states-link',row.states);setLink('video-link',drive);
  el('native-link').classList.toggle('hidden',!game);el('capture-link').classList.toggle('hidden',!game);
@@ -81,7 +85,9 @@ function selectWindow(index,seekDrive=true){
 }
  el('window').addEventListener('change',event=>selectWindow(Number(event.target.value)));
 try{
- const response=await fetch('manifest.json');if(!response.ok)throw new Error(`Manifest unavailable (${response.status})`);manifest=await response.json();
+ const embedded=el('recording').textContent.trim();
+ if(embedded)manifest=JSON.parse(embedded);
+ else{const response=await fetch('manifest.json');if(!response.ok)throw new Error(`Manifest unavailable (${response.status})`);manifest=await response.json()}
  if(!manifest.episodes?.length)throw new Error('No recorded evaluation has been published yet.');
  el('time-column').textContent=manifest.backend==='game'?'Native lap time':'Episode time';
  manifest.episodes.forEach((row,index)=>{const opt=document.createElement('option');opt.value=index;opt.textContent=`${row.id} · ${row.result.track_id}`;el('episode').append(opt);const tr=document.createElement('tr');[row.id,`${row.result.track_id} / ${row.result.final_info.track_split}`,valid(row)?'Yes':'No',timeText(row),row.result.final_info.termination_reason].forEach(text=>{const td=document.createElement('td');td.textContent=text;tr.append(td)});el('results').append(tr)});

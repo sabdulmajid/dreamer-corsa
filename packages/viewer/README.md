@@ -2,7 +2,19 @@
 
 This viewer serves saved evaluation artifacts. It needs no model server, cluster account, or GPU during playback. It does not control a live simulator.
 
-First use the [learner commands](../../python/README.md) to evaluate a real simulator checkpoint with video and predictions enabled. Then render the saved car poses at presentation resolution:
+For the built-in LC26, use the [original-game guide](../../docs/RUN_GAME.md) and annotate each episode. Then package the complete recording.
+
+```sh
+PYTHONPATH=python python scripts/evidence/annotate_game.py runs/visual-rise/episode-000
+python scripts/evidence/package_viewer.py runs/visual-rise \
+  --output runs/visual-viewer --interpretation 'RISE is the training course. This run tests closed-loop driving there.'
+```
+
+Open `runs/visual-viewer/index.html` directly. The page contains the presentation data. It reads the recordings from the adjacent episode folders. Keep those folders with the page. The original game canvas and model inputs come from the recorded drive. Choose a prediction window to seek to its start. The raw state and trajectory files are for local verification.
+
+## Earlier simplified experiment
+
+Use the [earlier learner commands](../../python/README.md) to evaluate a simplified simulator checkpoint. Then render the saved car poses at presentation resolution.
 
 ```sh
 PYTHONPATH=python python scripts/evidence/render_replay.py \
@@ -21,7 +33,7 @@ python scripts/evidence/package_viewer.py runs/oval-eval \
 python scripts/evidence/serve.py runs/recorded-viewer --port 8788
 ```
 
-Open `http://127.0.0.1:8788`. The included server supports byte ranges, which browsers need for reliable video seeking. Direct `file://` loading is not supported because the viewer fetches its JSON manifest. The static files can also be served by GitHub Pages or another static host with byte-range support.
+Open `http://127.0.0.1:8788`. The optional local server supports byte ranges for video seeking. Use it if the browser restricts direct file access.
 
 The package includes continuous drive videos, short prediction videos, result records, saved states, raw evaluation arrays (`trajectory.npz`), and file hashes. Large training replay and checkpoint files are excluded from this bounded viewer package. Publish a compatible checkpoint separately and record its hash.
 

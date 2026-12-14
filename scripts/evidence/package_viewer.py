@@ -72,7 +72,7 @@ def main():
         raise ValueError('Only recorded simulator evaluation belongs in the driving viewer')
     actual_game = evaluation['backend'] == 'game'
     target.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT / 'packages/viewer/index.html', target / 'index.html')
+    template = (ROOT / 'packages/viewer/index.html').read_text()
     shutil.copyfile(source / 'evaluation.json', target / 'evaluation.json')
     for name in ('frozen-test-protocol.json', 'heldout-app-source.json', 'selected-rise-evaluation.json'):
         if (source / name).is_file():
@@ -105,6 +105,7 @@ def main():
         if actual_game:
             names += ['native-canvas.mp4', 'native-canvas-frames.jsonl', 'native-canvas.json',
                       'native-start.png', 'native-start.json', 'native-end.png', 'native-end.json',
+                      'native-midlap.png', 'native-midlap.json',
                       'annotated-native-canvas.mp4', 'annotated-native-canvas.json']
         else:
             names += ['spectator.mp4', 'spectator.json']
@@ -150,6 +151,14 @@ def main():
         manifest['episodes'].append(row)
     if not manifest['episodes']:
         raise ValueError('No complete episode artifacts found')
+    # Include the presentation data in the page for file:// playback. The
+    # external manifest retains the hashes, including the finished HTML hash.
+    marker = '<script id="recording" type="application/json"></script>'
+    if template.count(marker) != 1:
+        raise ValueError('Missing offline viewer placeholder')
+    payload = json.dumps({k: v for k, v in manifest.items() if k != 'files'},
+                         ensure_ascii=True, allow_nan=False).replace('<', r'\u003c')
+    (target / 'index.html').write_text(template.replace(marker, marker[:-9] + payload + '</script>'))
     for file in sorted(target.rglob('*')):
         if file.is_file():
             manifest['files'][file.relative_to(target).as_posix()] = {
