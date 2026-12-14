@@ -1,5 +1,7 @@
 # Research and execution plan
 
+This is the original plan for the historical generated-track experiment. For the built-in LC26, start with the [measured results](../evidence/actual-game-v2/README.md) and the [next transfer study](TRANSFER_STUDY.md).
+
 The main question is: can a camera-based Dreamer driver complete a circuit whose geometry was excluded from training?
 
 The visible result pairs a saved drive with actual Dreamer predictions. It also reports lap validity and time. This is a simulation study of visual control and generalization. It does not establish real-road autonomy.

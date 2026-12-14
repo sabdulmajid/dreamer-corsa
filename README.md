@@ -69,7 +69,7 @@ Read the [results and reproduction guide](docs/RESULTS.md) for training stages, 
 | `jobs`, `scripts/compute` | Remote GPU setup and job scripts |
 | `tests` | Timing, state, camera, and learning checks |
 
-Read the [research and execution plan](docs/RESEARCH_PLAN.md), [environment contract](docs/ENVIRONMENT.md), and [evidence rules](docs/EVIDENCE.md).
+See the [next transfer experiment and model choices](docs/TRANSFER_STUDY.md), [original game contract](docs/ACTUAL_GAME.md) and [evidence rules](docs/EVIDENCE.md).
 
 Implementation guides: [track generation](tools/tracks/README.md), [physics protocol](packages/sim-runner/README.md), [training and evaluation](python/README.md), [remote GPU jobs](scripts/compute/README.md), and [recorded video viewer](packages/viewer/README.md).
 
