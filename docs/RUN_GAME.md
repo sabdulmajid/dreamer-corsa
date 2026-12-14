@@ -111,3 +111,15 @@ Use `runs/rise/evaluation.json` for all attempts and `runs/rise/episode-000/nati
 The comparison uses the first 32 observed frames after the recurrent context and predicts 32 future frames at 25 Hz. The forecast uses the recorded future actions. The last-observed-frame baseline repeats one image. A smaller mean absolute pixel error is better. These predictions diagnose the world model after the drive. They do not show the actor comparing alternative trajectories in real time.
 
 Select the model on RISE. Then follow [the frozen Spielberg procedure](HELDOUT_EVALUATION.txt) to test an unseen venue. Publish all three outcomes, including failures. A RISE short-to-long transfer would share geometry and cannot answer the same question.
+
+## Watch a new local drive
+
+Use a trusted local checkpoint after the [visual training stage](VISUAL_ACTOR.md#reproduce-the-visual-branch). The public videos need no checkpoint. To drive a new lap, keep the environment from step 1 active and stop the earlier development server for this checkout. The launcher manages its own server.
+
+```sh
+python scripts/compute/drive_local.py --checkpoint runs/visual/ckpt --show
+```
+
+The command opens an isolated Chrome window. It loads the original LC26 on RISE, runs the frozen actor on the CPU and saves the recording. The browser needs hardware graphics. The live label shows speed and simulation time outside the game canvas. The policy cannot see the label. A first compile can take a minute. The window closes when the drive ends. Prediction export can continue after the last frame.
+
+Omit `--show` for headless capture. Add `--steps 25` for a one-second software check. Each invocation uses a fresh directory in `runs/` and prints its location. The original recording is in `evaluation/episode-000/native-canvas.mp4` under that directory. A fresh simulation can differ from a recording even with the same random seed. The measured lap and transfer tests used the headless evaluator directly.

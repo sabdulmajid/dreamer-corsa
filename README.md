@@ -6,7 +6,7 @@
 
 This is an eight-second excerpt from the original game camera. The full recording starts before the timing line. The game recorded three sectors of 70.322, 105.328 and 92.510 seconds. The driver stayed on track with zero recorded wall contact.
 
-[Review the measurements](evidence/actual-game-v2/README.md) · [Run LibreCorsa and collect data](docs/RUN_GAME.md) · [Train the driver](docs/VISUAL_ACTOR.md) · [Inspect the game integration](docs/ACTUAL_GAME.md)
+[Review the measurements](evidence/actual-game-v2/README.md) · [Run LibreCorsa and collect data](docs/RUN_GAME.md) · [Train the driver](docs/VISUAL_ACTOR.md) · [Watch a new drive](docs/RUN_GAME.md#watch-a-new-local-drive) · [Inspect the game integration](docs/ACTUAL_GAME.md)
 
 ## What did the car learn?
 
