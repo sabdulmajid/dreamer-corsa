@@ -1,4 +1,24 @@
-# GPU pilot
+# Original LibreCorsa on a remote GPU
+
+Use the [game guide](../../docs/RUN_GAME.md) for the commands within each stage. Run the browser and learner on the same compute node. Only the scheduler, stage logs and saved files need the network. The browser connects to a loopback web server.
+
+The `game_*` jobs target WATcloud Slurm. Change account and GPU resource directives for other clusters. The project needs Python 3.11, Node, Chromium with system libraries, CUDA JAX and a renderer that can use the assigned GPU. Keep account details and credentials out of archives. Copy the pinned game submodule explicitly when staging a Git archive. A top-level Git archive omits submodule contents.
+
+| Job in `jobs/` | Operation | Evidence needed for the next stage |
+| --- | --- | --- |
+| `game_build.sbatch` | Build the pinned original game on a CPU node | Archive hash, game build record, static file check |
+| `game_pilot.sbatch` | Check Chromium, GPU assignment, JAX, save and reload | Successful pilot summary and hardware WebGL configuration |
+| `game_render_probe.sbatch` | Record 50 actions and collect 128 transitions | Inspect the first frames and record an app-specific fidelity check |
+| `game_collect_bootstrap.sbatch` | Collect two clean RISE laps, validate the data and train a fresh small model | Complete dataset and three native updates with a checkpoint digest |
+| `game_fit_candidate.sbatch` | Fit the world model and actor, then drive on RISE | Training metrics, checkpoint digest, full attempt, video and forecasts |
+
+Set `DC_PROJECT_ROOT` to persistent storage and choose a fresh `DC_RUN_ID` per job. These scripts expect a staged checkout in `source/`, a clean snapshot description in `source-state.json`, the separate exported app in `game-app/`, and environments under `env/venv` and `env/browsers`. Keep the game commit in `DC_GAME_COMMIT`. The build requires `DC_GAME_ARCHIVE`, its SHA-256 in `DC_GAME_ARCHIVE_SHA256`, and the static server script in `setup-source/`. The pilot checks the actual GPU. Later stages read its directory through `DC_VALIDATED_PILOT` and the inspection record through `DC_FIDELITY_CHECK`. For fitting, supply `DC_SOURCE_LEARNER`, `DC_SOURCE_CHECKPOINT_SHA256`, `DC_DEMONSTRATIONS` and `DC_DATASET_MANIFEST_SHA256`. The scripts verify that source weights and demonstrations remain unchanged.
+
+The [measured RTX 3090 probe](../../evidence/actual-game-integration/fidelity-check-91066935.json) recorded about 16.5 transitions per wall second for collection and 5.1 with full video. Simulation still advances 25 actions per simulated second. At the measured video rate, 5,812 actions would take about 19 minutes to record, plus startup, training and prediction export. Estimate job limits from a local probe on other hardware.
+
+## Earlier GPU pilot for the simplified environment
+
+The jobs below concern v0.1.0. Use the `game_*` jobs above for original vehicles and circuits.
 
 This pilot checks the actual Linux GPU software path before longer training. It
 uses the pinned Python requirements, Node lock file, and vendored simulator and

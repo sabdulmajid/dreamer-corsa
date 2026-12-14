@@ -4,9 +4,11 @@ A project to train a DreamerV3 driver inside the actual LibreCorsa game, using i
 
 **Current status: the original-game integration is verified. Fresh Dreamer training is in progress. No learned full lap in the original game has been verified yet.**
 
-![Original LibreCorsa LC26 and RISE circuit through the controlled game renderer](evidence/actual-game-integration/actual-lc26-tcam.png)
+![Original LibreCorsa LC26 and RISE circuit on the RTX 3090](evidence/actual-game-integration/verified-rtx3090-lc26.png)
 
-This is an integration-test image from the original game, not a learned lap. The built-in LC26 car and RISE circuit load through the normal game renderer with High graphics. [Control, reset, asset, and reference-lap checks](evidence/actual-game-integration/README.md) passed. The reference lap took 222.992 seconds; its controller is not Dreamer.
+This first frame comes from the original 1280 × 720 game canvas. The [renderer and data checks](evidence/actual-game-integration/README.md) cover the built-in assets, High graphics, fixed physics clock, teacher isolation and reference laps. Only the reference controller drove those laps.
+
+[Run the original game, import the data and train a driver](docs/RUN_GAME.md) · [See how the research interface works](docs/ACTUAL_GAME.md) · [Review the unseen-track test](docs/protocols/actual-game-v2.json)
 
 The `v0.1.0` release below is an earlier physics-core experiment. It uses LibreCorsa's Liana physics with original generated tracks, a separate simplified renderer, and a box-shaped spectator car. It does **not** use the game's normal scene, built-in vehicle models, or built-in circuits. Its measured laps apply only to that simplified environment. They do not establish the requested result inside the game.
 
@@ -70,7 +72,7 @@ npm ci
 export PATH="$PWD/node_modules/node/bin:$PATH"
 cd vendor/librecorsa
 npm ci
-NEXT_PUBLIC_ONLINE_API='' npm run dev -- --hostname 127.0.0.1 --port 3015
+NEXT_PUBLIC_HOSTED_CONTENT=0 NEXT_PUBLIC_ONLINE_API='' npm run dev -- --hostname 127.0.0.1 --port 3015
 ```
 
 Open [the local game](http://127.0.0.1:3015/play?track=rwanda_official_short&car=lc26&lc26engine=rigid&sim=main). The original LC26 and RISE assets are included. The empty online API setting keeps research activity off the public leaderboard and usage service.

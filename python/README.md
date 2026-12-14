@@ -1,5 +1,11 @@
 # Dreamer learner
 
+For the built-in LC26 and original LibreCorsa circuits, use the [game training guide](../docs/RUN_GAME.md). It covers data collection, validation, training, camera recording and evaluation. The original app requires `--backend game`.
+
+## Earlier simplified experiment
+
+The `--backend sim` examples below use the generated courses and simplified graphics of v0.1.0.
+
 This adapter trains the pinned native DreamerV3 model from pixels and two car measurements. It is not a pretrained racer. Dreamer learns a recurrent world model and trains its actor on imagined futures. At execution, the actor samples an action from the observed history. It does not run an online action search.
 
 Use Python 3.11 in an isolated environment. Run these commands from the repository root after cloning with `--recurse-submodules`. The committed track pack is ready to use. Generate and validate additional tracks only when you need them. The source pin and MIT license are in `vendor/dreamerv3`.
@@ -19,7 +25,7 @@ PYTHONPATH=python python -m pytest tests/learning -q
 PYTHONPATH=python python -m corsa_learning.train --backend mock --model debug --platform cpu --steps 128 --max-updates 3 --logdir runs/mock-smoke
 ```
 
-Check the real simulator on macOS or another CPU JAX host:
+Check the earlier simplified environment on macOS or another CPU JAX host.
 
 ```sh
 PYTHONPATH=python python -m corsa_learning.train --backend sim --model debug --platform cpu --tracks oval_train_001 --random-start --steps 128 --max-updates 3 --logdir runs/sim-cpu-smoke
