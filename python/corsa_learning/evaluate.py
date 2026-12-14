@@ -356,7 +356,15 @@ def run_evaluation(argv=None):
             'path': 'selected-rise-evaluation.json', 'sha256': selected['sha256']}
         write_json(outdir / 'frozen-test-protocol.json', frozen_test)
         write_json(outdir / 'heldout-app-source.json', app_source)
-    policy = PolicyReadout(agent, args.action_readout)
+    visual_adapter = None
+    if args.backend == 'game':
+        import pickle
+        from .visual_actor import VARIANT
+        with (Path(str(checkpoint_path)) / 'agent.pkl').open('rb') as stream:
+            visual_adapter = pickle.load(stream).get('visual_adapter')
+        if training_run.get('visual_actor_variant') != (VARIANT if visual_adapter is not None else None):
+            raise ValueError('The actor configuration differs from the checkpoint')
+    policy = PolicyReadout(agent, args.action_readout, visual_adapter)
     results = []
     for episode in range(args.episodes):
         folder = outdir / f'episode-{episode:03d}'
@@ -403,6 +411,8 @@ def run_evaluation(argv=None):
             write_json(folder / 'states.json', states)
             if not args.no_video:
                 method = 'Dreamer + BC' if training_run.get('behavior_cloning_assisted') else 'Dreamer'
+                if visual_adapter:
+                    method = 'Dreamer + visual BC'
                 caption = f'{method} | {args.action_readout} | RL {int(agent.n_updates)}'
                 if training_run.get('behavior_cloning_assisted'):
                     caption += f" | BC {training_run['behavior_cloning_updates']}"
@@ -477,6 +487,10 @@ def run_evaluation(argv=None):
         'teacher_enabled': False, 'control_limits': {'steer': [-1, 1], 'signed_pedal': [-1, 1]},
         'agent_speed_cap_mps': None,
         'time_mode': 'Fixed simulator time; policy wall-time does not advance physics'}
+    if visual_adapter:
+        summary.update(policy='Dreamer recurrent mean actor with a learned visual skip',
+            visual_actor_variant=training_run['visual_actor_variant'],
+            camera_training_updates=training_run['camera_training_updates'])
     if heldout:
         if checkpoint_digest(checkpoint_path) != digest:
             raise RuntimeError('Held-out evaluation changed its source checkpoint')

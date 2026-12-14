@@ -23,25 +23,38 @@ class PolicyReadout:
     PRNG counter. Its action sample is discarded in mean mode. This must be
     reported separately from native sampled-policy evaluation.
     """
-    def __init__(self, agent, mode='sample'):
+    def __init__(self, agent, mode='sample', visual_adapter=None):
         if mode not in ('sample', 'mean'):
             raise ValueError(mode)
         self.agent, self.mode = agent, mode
+        self.visual = visual_adapter is not None
+        if self.visual and mode != 'mean':
+            raise ValueError('The continuous visual skip was trained for the mean actor only')
         if mode == 'mean':
             if len(agent.policy_devices) != 1:
                 raise ValueError('Mean readout currently supports one policy device')
             model = agent.model
-            def readout(state):
-                return model.pol(model.feat2tensor(state), bdims=1)['action'].pred()
+            if self.visual:
+                from .visual_actor import validate_adapter, actor_input, camera
+                validate_adapter(visual_adapter, agent.policy_params['pol/mlp/linear0/kernel'].shape[0])
+                self.adapter = jax.device_put({k: visual_adapter[k] for k in ('camera', 'projection')})
+            def readout(state, extra):
+                features = model.feat2tensor(state)
+                if self.visual:
+                    weights, images, motion = extra
+                    estimates = camera(weights['camera'], images)
+                    features = actor_input(features, estimates, motion, weights['projection'])
+                return model.pol(features, bdims=1)['action'].pred()
             pure = nj.pure(readout)
-            self.mean = jax.jit(lambda params, state: pure(
-                params, state, seed=0, create=False, modify=False)[1])
+            self.mean = jax.jit(lambda params, state, extra=None: pure(
+                params, state, extra, seed=0, create=False, modify=False)[1])
 
     def __call__(self, carry, obs):
         carry, actions, outputs = self.agent.policy(carry, obs, mode='eval')
         if self.mode == 'mean':
             state = internal.to_global(self.agent._stack(carry)[1], self.agent.policy_sharded)
-            action = np.asarray(jax.device_get(self.mean(self.agent.policy_params, state)), np.float32)
+            extra = (self.adapter, *jax.device_put((obs['image'], obs['proprio']))) if self.visual else None
+            action = np.asarray(jax.device_get(self.mean(self.agent.policy_params, state, extra)), np.float32)
             if not np.isfinite(action).all() or action.shape != actions['action'].shape:
                 raise ValueError('Invalid actor mean')
             action = np.clip(action, -1, 1)
