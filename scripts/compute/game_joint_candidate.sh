@@ -4,6 +4,7 @@ set -euo pipefail
 : "${DC_PROJECT_ROOT:?Set persistent project root}"
 : "${DC_SOURCE_LEARNER:?Set the stopped native baseline learner}"
 : "${DC_SOURCE_CHECKPOINT_SHA256:?Set its exact checkpoint digest}"
+: "${DC_SOURCE_EVALUATION:?Set the saved baseline RISE evaluation}"
 : "${DC_CENTERLINE_CLEAN:?Set the one-episode clean centerline dataset}"
 : "${DC_CENTERLINE_RECOVERY:?Set the two-episode pulse centerline dataset}"
 : "${DC_CLEAN_MANIFEST_SHA256:?Set the clean manifest digest}"
@@ -32,6 +33,9 @@ for prefix, count, recovery in [('CLEAN', 1, False), ('RECOVERY', 2, True)]:
 PYCODE
 }
 check_datasets
+run_python -m corsa_learning.audit_policy --checkpoint "$DC_SOURCE_LEARNER/ckpt" \
+  --evaluation "$DC_SOURCE_EVALUATION" --platform cuda --comparison auto \
+  --output "$run_dir/baseline-policy-replay-audit.json"
 joint_args=(--source-run "$DC_SOURCE_LEARNER" --dataset "$DC_CENTERLINE_CLEAN"
   --dataset "$DC_CENTERLINE_RECOVERY" --platform cuda --batch-size 4 --sequence-length 64
   --world-learning-rate 1e-5 --actor-learning-rate 3e-4 --mirror-probability 0.5
@@ -93,6 +97,9 @@ run_python -m corsa_learning.evaluate --backend game --tracks rwanda_official_sh
   --platform cuda --checkpoint "$run_dir/learner/ckpt" --logdir "$run_dir/train-evaluation" \
   --episodes 1 --seed 0 --max-episode-steps 9000 --initial-speed-mps 5 \
   --action-readout mean --predictions --prediction-start-steps 0,400,800,1200,1600,2000
+run_python -m corsa_learning.audit_policy --checkpoint "$run_dir/learner/ckpt" \
+  --evaluation "$run_dir/train-evaluation" --platform cuda --comparison exact \
+  --output "$run_dir/policy-replay-audit.json"
 "$python" - "$run_dir" <<'PYCODE'
 import json, pathlib, sys
 root = pathlib.Path(sys.argv[1])
