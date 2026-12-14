@@ -100,3 +100,13 @@ To export the corresponding half-speed comparison, use the original episode dire
 PYTHONPATH=python python scripts/evidence/game_forecasts.py \
   "$AUDIT_RUN/evaluation/episode-000" --output "$AUDIT_RUN/futures.mp4"
 ```
+
+The result file also reports reconstruction error over the observed part of the same windows. This checks how much image detail the model keeps when it has access to the camera.
+
+To check how much the visual actor responds to each input, run the following command with a trusted learner. It restores the model and recomputes its means from saved RISE observations. It never advances the game.
+
+```sh
+PYTHONPATH=python python scripts/evidence/actor_sensitivity.py \
+  --run "$AUDIT_RUN/learner" --episode "$AUDIT_RUN/evaluation/episode-000" \
+  --output "$AUDIT_RUN/input-sensitivity.json"
+```

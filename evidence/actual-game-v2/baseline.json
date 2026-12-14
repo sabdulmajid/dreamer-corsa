@@ -78,6 +78,8 @@
         "available_starts": [
           0
         ],
+        "observed_reconstruction_mae": 30.567286173502602,
+        "observed_reconstruction_frames": 32,
         "dreamer": {
           "mae": 31.68537139892578,
           "mse": 1808.4346186319985,

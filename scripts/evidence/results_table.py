@@ -13,12 +13,14 @@ def select(mapping, names):
 
 def score(episode):
     """Measure error per horizon on the exact action-conditioned comparisons."""
-    starts, available, errors = [], [], []
+    starts, available, errors, reconstructions = [], [], [], []
     for window, frames in verified_windows(episode):
         starts.append(window['start'])
         if not window['available']:
             continue
         available.append(window['start'])
+        reconstructions.extend(float(np.abs(actual.astype(np.float64) - decoded).mean())
+            for step, (actual, decoded, _) in frames.items() if step < window['origin'])
         rows = []
         for step in range(window['origin'], window['end_exclusive']):
             actual, estimate, last = frames[step]
@@ -27,6 +29,8 @@ def score(episode):
         errors.append(rows)
     result = dict(requested_starts=starts, available_starts=available)
     if errors:
+        result['observed_reconstruction_mae'] = float(np.mean(reconstructions))
+        result['observed_reconstruction_frames'] = len(reconstructions)
         values = np.mean(errors, axis=0)
         for i, name in enumerate(['dreamer', 'repeat_last_observation']):
             result[name] = dict(mae=float(values[:, 0, i].mean()), mse=float(values[:, 1, i].mean()),

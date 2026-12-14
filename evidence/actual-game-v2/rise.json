@@ -83,6 +83,8 @@
           1600,
           2000
         ],
+        "observed_reconstruction_mae": 30.264253828260635,
+        "observed_reconstruction_frames": 192,
         "dreamer": {
           "mae": 33.48969311184353,
           "mse": 1922.03962665134,

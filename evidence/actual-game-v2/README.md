@@ -58,6 +58,8 @@ The world model predicts what the camera will see given the recorded future comm
 
 MAE measures the average absolute difference between predicted and actual RGB channel values from 0 to 255. MSE averages squared differences. Lower is better for both. The individual drive files above include the errors at each 40 ms step. Different drives cover different scenes, so compare the two methods within a row.
 
+The first RISE visual run gives a useful clue. The [decoder](../../vendor/dreamerv3/dreamerv3/agent.py#L271-L307) scored **30.26 MAE** even on the 192 observed frames that it reconstructed. Its first forecast step scored 32.11. Its last step scored 33.09. A repeated frame scored 5.40 at the first step and 16.79 at the last. Both the observed and future images lose detail. This suggests a useful next experiment. Improve image reconstruction on a separate validation set before increasing the prediction horizon. The observed and future windows show different images, so their error difference cannot isolate the dynamics model.
+
 Each Spielberg attempt has 35 images. The declared test requires 65. A [separate post-test diagnostic](../../scripts/evidence/SHORT_FORECAST.md) used the first 16 observed and 16 future images after context on all three attempts. The short comparison ends at 1.28 s, before contact. It scored 53.58 versus 18.77 for the repeated image. Masking all future observations left the decoder output unchanged. [Diagnostic checks](spielberg-diagnostic.json) are separate from the official scores.
 
 ## Verification

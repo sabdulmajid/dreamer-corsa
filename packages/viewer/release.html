@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreamer Corsa · Lap review</title>
+<style>
+:root{color-scheme:dark;--fg:#f4f7fc;--sub:#acbcd2;--lime:#d4fc56;--line:#27384b;--bg:#0a111c;--orange:#ffba72}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:20px clamp(14px,3.5vw,60px);max-width:1560px;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.title,footer,.controls,.stats{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;color:var(--sub)}
+strong{font-weight:690}
+.brand{display:inline-flex;align-items:center;letter-spacing:.07em;color:var(--lime);font-weight:800}
+.brand:before{content:"";width:23px;height:16px;margin:0 13px 0 3px;transform:skew(-24deg);background:repeating-linear-gradient(90deg,var(--lime) 0 5px,transparent 5px 8px)}
+a{color:var(--sub)}a:hover{color:var(--lime)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 298px;gap:clamp(18px,2.5vw,42px)}
+h1{font-size:clamp(24px,2.4vw,38px);letter-spacing:-.035em;margin:0;line-height:1.2}
+h2,.eyebrow{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.11em}
+h2{margin:0 0 12px} .eyebrow{margin:0 0 6px}
+.title{margin:24px 0 18px}
+#result{font-size:clamp(24px,2.3vw,36px);letter-spacing:-.025em}
+.valid{color:var(--lime)}.failed{color:var(--orange)}
+video{width:100%;aspect-ratio:1520/816;display:block;background:#020509;border-radius:6px;object-fit:contain}
+button{cursor:pointer;appearance:none;border:1px solid transparent;background:none;color:var(--sub);font:inherit;text-align:left;border-radius:6px}
+button:hover{color:white;background:#152337}
+button:focus-visible{outline:2px solid #fff}
+.controls{justify-content:flex-start;margin-top:12px;gap:5px}
+.controls button{padding:7px 11px;font-size:14px}
+.controls button[aria-pressed=true]{color:var(--lime);background:#1b2b37}
+#jump button{border-color:var(--line);font-size:13px}
+aside{margin-top:26px}
+aside button{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:5px;padding:11px;font-size:14px;gap:8px}
+aside button span{color:var(--fg)}
+aside button small{white-space:nowrap}
+aside button[aria-pressed=true]{background:#17283b;border-color:#526980}
+section{border-top:1px solid var(--line);padding-top:16px;margin-top:17px}
+#context{max-width:94ch;color:var(--sub);margin:14px 0}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+#stats small{color:var(--sub);display:block}
+#stats strong{font-size:clamp(16px,1.6vw,23px);font-weight:560}
+#insight{font-size:14px;color:var(--sub)}#insight b{color:var(--fg)}
+#horizon{width:100%;accent-color:var(--lime);margin:8px 0}
+#detail{font-size:13px;color:var(--sub);margin-top:14px}#score{display:block;color:white}
+#lines{display:block;width:100%;height:auto;margin-top:8px;background:#0e1927;border-radius:6px}
+footer{padding:16px 0;border-top:1px solid var(--line);color:var(--sub);font-size:13px;margin-top:22px}
+@media(max-width:930px){main{grid-template-columns:1fr;gap:0}aside button{max-width:450px}#stats{grid-template-columns:repeat(2,1fr)}.controls button{padding:6px 7px}header,footer{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand">DREAMER CORSA</div><div>LibreCorsa &nbsp; / &nbsp; LC26 &nbsp; / &nbsp; Recorded drives</div></header>
+<main>
+<article>
+<div class="title"><div><p id="label" class="eyebrow"></p><h1 id="name">Lap review</h1></div><strong id="result"></strong></div>
+<video id="video" controls playsinline preload="auto" aria-label="Selected recording"></video>
+<nav id="modes" class="controls" aria-label="Video type"></nav>
+<nav id="jump" class="controls" aria-label="Jump to a moment"></nav>
+<p id="context" aria-live="polite">Use the release player script with the downloaded MP4 files.</p>
+<section id="stats" aria-label="Episode measurements"></section>
+</article>
+<aside>
+<h2>RISE · Training circuit</h2>
+<div id="primary"></div>
+<section><h2>Spielberg · Unseen circuit</h2><div id="tests"></div></section>
+<section><h2>Earlier RISE drivers</h2><div id="earlier"></div></section>
+<section><h2>Forecast accuracy</h2><div id="insight"></div>
+<div id="detail" hidden>
+<label for="horizon">Time ahead <strong id="ahead"></strong></label>
+<svg id="lines" viewBox="0 0 300 110" aria-label="Mean absolute pixel error by time ahead">
+<path d="M30 12H291 M30 52H291 M30 92H291" stroke="#334560" fill="none"/>
+<g fill="#afbdd3" font-size="11"><text x="6" y="16">40</text><text x="6" y="56">20</text><text x="12" y="96">0</text></g>
+<path id="model" fill="none" stroke="#d4fc56" stroke-width="2.5"/>
+<path id="repeat" fill="none" stroke="#ffba72" stroke-width="2.5"/>
+<line id="marker" y1="5" y2="98" stroke="#fff" opacity=".8"/>
+</svg>
+<input type="range" id="horizon" min="1" max="32" value="32" step="1">
+<output id="score" for="horizon"></output>
+</div>
+</section>
+</aside>
+</main>
+<footer><span id="identity"></span><a href="https://github.com/sabdulmajid/dreamer-corsa/tree/main/evidence/actual-game-v2">Results and audit records ↗</a></footer>
+<script>
+const drives = /* RECORDS */[];
+const el = id => document.getElementById(id);
+const video = el('video');
+const time = ms => Math.floor(ms/60000)+':'+(ms%60000/1000).toFixed(3).padStart(6,'0');
+const outcome = r => r.valid_lap ? time(r.native_lap_time_ms) : r.termination_reason === 'collision' ? 'Collision' : 'Off track';
+const button = (label, click, parent) => {
+  const b = document.createElement('button'); b.textContent = label; b.onclick = click; el(parent).append(b); return b;
+};
+function selectDrive(index, mode) {
+  const d = drives[index], r = d.summary, forecast = mode === 'forecast';
+  if (!d[mode]) mode = 'original';
+  el('label').textContent = d.label + '  /  ' + (d.test ? 'Unseen circuit' : 'Training circuit');
+  el('name').textContent = d.track;
+  el('result').textContent = outcome(r);
+  el('result').className = r.valid_lap ? 'valid' : 'failed';
+  el('identity').textContent = 'Checkpoint ' + d.checkpoint.slice(0,16) + '…   ·   Policy seed ' + r.policy_seed;
+  document.querySelectorAll('aside button').forEach(b=>b.setAttribute('aria-pressed', Number(b.dataset.index) === index));
+  el('modes').replaceChildren();
+  for(const [key,label] of [['timing','Timing & controls'],['original','Original camera'],['forecast',d.test?'Short forecast':'Predicted vs actual']]){
+    if(!d[key]) continue;
+    const b=button(label,()=>selectDrive(index,key),'modes');
+    b.setAttribute('aria-pressed',key===mode);
+  }
+  video.src=d[mode];
+  el('jump').replaceChildren();
+  function jump(text, seconds) {
+    button(text,()=>{video.currentTime=seconds; video.play().catch(()=>{});},'jump');
+  }
+  if(!forecast && r.valid_lap){
+    jump('Start line',Math.max(0,r.simulation_time_s-r.native_lap_time_ms/1000-2));
+    if(index===0) jump('Hairpin',72);
+    jump('Finish',r.simulation_time_s-6);
+  }
+  if(forecast && d.test) [1,2,3].forEach(i=>jump('Attempt '+i,(i-1)*5.12));
+  if(forecast && !d.test) r.prediction_error_rgb_0_255.available_starts.forEach((s,i)=>jump('Window '+(i+1),i*5.12));
+  el('context').textContent=forecast ? (d.test ?
+    'Post-test diagnostic covering all three attempts at quarter speed. Each 0.64 s forecast ends before contact. The planned 1.28 s comparisons were unavailable.' :
+    'Half-speed playback. The first 32 frames show observations and reconstructions. Then Dreamer predicts 32 future frames from the recorded controls. The largest panel is the actual game.') :
+    (mode==='timing'?'The inset shows the 64 × 64 image the driver received. The timing and controls sit outside the game canvas. ':'The recording shows the original game canvas as the policy drove. ')+
+    (r.valid_lap?'The episode includes the approach to the timing line. The game timed the lap separately.':'The video runs from reset to termination. No human or route planner took control.');
+  el('stats').replaceChildren();
+  for(const [title,value] of [['Episode time',r.simulation_time_s.toFixed(2)+' s'],['Route progress',r.valid_progress_m.toFixed(2)+' m'],['Off track',r.off_track_time_s.toFixed(3)+' s'],['Contact',r.wall_contact_time_s.toFixed(3)+' s']]){
+    const box=document.createElement('div'), name=document.createElement('small'), data=document.createElement('strong');
+    name.textContent=title; data.textContent=value; box.append(name,data); el('stats').append(box);
+  }
+  const err=r.prediction_error_rgb_0_255;
+  const count=err.available_starts.length;
+  el('insight').textContent = d.test ? 'All three attempts ended after 35 frames. The planned comparison needs 65 frames. The shorter diagnostic uses the same 16-step horizon in all three drives.' :
+    count ? 'Mean pixel error across '+count+' complete '+(count===1?'window':'windows')+'. Lower is better. The forecasts use the recorded controls after the drive.' : 'No complete forecast window.';
+  el('detail').hidden = count===0;
+  if (count) {
+    const a=err.dreamer.mae_by_step, b=err.repeat_last_observation.mae_by_step;
+    const x = i => 30 + i * 261 / (a.length-1);
+    const path = points => points.map((v,i)=>(i?'L':'M')+x(i)+' '+(92-2*v)).join(' ');
+    el('model').setAttribute('d',path(a)); el('repeat').setAttribute('d',path(b));
+    const slider=el('horizon');
+    slider.max=a.length;
+    slider.oninput=()=>{
+      const i=Number(slider.value)-1;
+      el('ahead').textContent=((i+1)*r.action_dt).toFixed(2)+' s';
+      el('marker').setAttribute('x1',x(i)); el('marker').setAttribute('x2',x(i));
+      el('score').innerHTML='<span class="valid">Dreamer '+a[i].toFixed(2)+'</span> &nbsp; <span class="failed">Last image '+b[i].toFixed(2)+'</span>';
+    };
+    slider.oninput();
+  }
+}
+drives.forEach((d,i)=>{
+  const b=button('',()=>selectDrive(i,'timing'),d.test?'tests':d.label.startsWith('Visual')?'primary':'earlier');
+  b.dataset.index=i;
+  const name=document.createElement('span'), result=document.createElement('small');
+  name.textContent=d.label; result.textContent=outcome(d.summary); result.className=d.summary.valid_lap?'valid':'failed';
+  b.append(name,result);
+});
+video.onerror=()=>{el('context').textContent='Cannot open this recording. Keep the MP4 files beside Watch.html.'};
+if(drives.length)selectDrive(0,'timing');
+</script>
+</body>
+</html>
