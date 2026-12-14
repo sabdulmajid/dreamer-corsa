@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import signal
 import time
 from pathlib import Path
 import numpy as np
@@ -11,6 +12,113 @@ import portal
 from .common import parser, environment, agent_for, write_json, UPSTREAM_SHA, source_provenance
 from .video import encode_video, observed_frames, prediction_frames
 from .policy import PolicyReadout
+from corsa_env import ROOT
+from corsa_env.game_profiles import (HELDOUT_PROFILE, HELDOUT_TRACK, HELDOUT_APP_COMMIT,
+    TRAIN_APP_COMMIT, ALLOWED_VENUE_DIFFERENCES, validate_evaluation_profile)
+
+
+class EvaluationStopped(RuntimeError):
+    pass
+
+
+def save_incomplete_attempt(folder, observations, transitions, states, metadata, error, env, action):
+    """Retain observed facts without inventing an action, next frame or finish."""
+    folder = Path(folder)
+    if (folder / 'result.json').exists():
+        # A signal after a completed result must not replace that result.
+        write_json(folder / 'post_result_error.json', {'error': f'{type(error).__name__}: {error}'})
+        return
+    old_handlers = {number: signal.signal(number, signal.SIG_IGN)
+                    for number in (signal.SIGINT, signal.SIGTERM)}
+    try:
+        write_json(folder / 'states.json', states)
+        if observations:
+            np.savez_compressed(folder / 'observations.npz',
+                **{key: np.stack([row[key] for row in observations]) for key in observations[0]})
+        if transitions:
+            np.savez_compressed(folder / 'trajectory.npz',
+                **{key: np.stack([row[key] for row in transitions]) for key in transitions[0]})
+        write_json(folder / 'result.json', {**metadata, 'status': 'incomplete', 'episode_complete': False,
+            'valid_lap': False, 'terminated': False, 'error': f'{type(error).__name__}: {error}',
+            'observations_recorded': len(observations), 'actor_transitions_recorded': len(transitions),
+            'steps': max(0, len(observations) - 1), 'termination_reason': 'incomplete_runtime_error',
+            'last_accepted_state': env.state, 'final_info': env.info,
+            'last_requested_action': np.asarray(action['action']).tolist(),
+            'last_request_was_reset': bool(action['reset']),
+            'last_raw_bridge_response': getattr(env, 'last_transition', None),
+            'observation_note': 'Raw accepted observations are in observations.npz; no synthetic terminal frame was added'})
+    finally:
+        for number, handler in old_handlers.items():
+            signal.signal(number, handler)
+
+
+def evaluation_environment(args, index=0, allow_test_actions=False):
+    if args.game_evaluation_profile == 'training':
+        return environment(args, index)
+    from corsa_env.game import GameEnv
+    return GameEnv(seed=args.seed + index * 100000, tracks=args.tracks.split(','), size=args.size,
+        max_steps=args.max_episode_steps, initial_speed_mps=args.initial_speed_mps,
+        game_url=args.game_url, evaluation_profile=args.game_evaluation_profile,
+        game_app_root=args.game_app_root, allow_test_actions=allow_test_actions)
+
+
+def validate_frozen_test(args, training_run, digest, checkpoint_id, native_updates, evaluation_source):
+    """Check the preselected identity and settings before a held-out actor call."""
+    if not args.heldout_protocol:
+        raise ValueError('Held-out evaluation needs --heldout-protocol frozen before the first test')
+    protocol_path = ROOT / 'docs/protocols/actual-game-v2.json'
+    declared = json.loads(protocol_path.read_text())
+    freeze_path = Path(args.heldout_protocol)
+    freeze = json.loads(freeze_path.read_text())
+    test = declared['test']
+    if (freeze.get('schema_version') != 1 or freeze.get('status') != 'frozen_before_test'
+            or freeze.get('protocol_sha256') != hashlib.sha256(protocol_path.read_bytes()).hexdigest()):
+        raise ValueError('Frozen test record must reference the declared actual-game protocol')
+    expected_args = {'backend': 'game', 'tracks': HELDOUT_TRACK, 'episodes': test['episodes'],
+        'action_readout': test['action_readout'], 'seed': test['policy_seed'],
+        'max_episode_steps': test['max_episode_steps'], 'initial_speed_mps': test['initial_speed_mps'],
+        'prediction_start_steps': declared['prediction']['sequence_prefix_start_steps'],
+        'predictions': True, 'no_video': False, 'size': 64}
+    if any(getattr(args, key) != value for key, value in expected_args.items()):
+        raise ValueError('Held-out command differs from the predeclared test settings')
+    if (declared['training']['app_commit'] != TRAIN_APP_COMMIT or test['app_commit'] != HELDOUT_APP_COMMIT
+            or training_run.get('backend') != 'game' or training_run.get('tracks') != 'rwanda_official_short'
+            or training_run.get('source', {}).get('simulator_commit') != TRAIN_APP_COMMIT
+            or evaluation_source.get('project_has_uncommitted_changes') is not False):
+        raise ValueError('Held-out test requires a frozen RISE-only actual-game training source')
+    segments = training_run.get('training_source_segments', [])
+    for segment in segments:
+        if (segment.get('source', {}).get('simulator_commit') != TRAIN_APP_COMMIT
+                or segment.get('environment', {}).get('backend', 'game') != 'game'):
+            raise ValueError('Training history includes an undeclared app or synthetic environment')
+    dataset_hashes = sorted({segment['import']['dataset_manifest_sha256'] for segment in segments
+        if segment.get('import', {}).get('dataset_manifest_sha256')})
+    identities = {'checkpoint_sha256': digest, 'checkpoint_id': checkpoint_id,
+        'training_project_commit': training_run['source']['project_commit'],
+        'evaluation_project_commit': evaluation_source['project_commit'],
+        'training_dataset_manifest_sha256': dataset_hashes,
+        'native_dreamer_update_count': native_updates,
+        'imitation_update_count': training_run.get('behavior_cloning_updates', 0)}
+    if any(freeze.get(key) != value for key, value in identities.items()):
+        raise ValueError('Frozen test checkpoint, source, data or update identity differs')
+    selected = freeze.get('selected_rise_development_result', {})
+    selected_hash = selected.get('sha256', '') if isinstance(selected, dict) else ''
+    if (not isinstance(selected, dict) or selected.get('track_id') != 'rwanda_official_short'
+            or selected.get('checkpoint_sha256') != digest or len(selected_hash) != 64
+            or any(char not in '0123456789abcdef' for char in selected_hash)):
+        raise ValueError('Record the selected RISE development result and its exact checkpoint/hash')
+    selected_path = (freeze_path.parent / selected.get('path', '')).resolve()
+    if (not selected_path.is_relative_to(freeze_path.parent.resolve()) or not selected_path.is_file()
+            or hashlib.sha256(selected_path.read_bytes()).hexdigest() != selected_hash):
+        raise ValueError('Selected RISE development file is missing or differs from its frozen hash')
+    development = json.loads(selected_path.read_text())
+    if (development.get('checkpoint_sha256') != digest or development.get('backend') != 'game'
+            or development.get('action_readout') != test['action_readout']
+            or not development.get('evaluation')
+            or any(row.get('track_id') != 'rwanda_official_short' for row in development['evaluation'])):
+        raise ValueError('Selected development result is not this frozen actor readout on RISE')
+    return {'record': freeze, 'sha256': hashlib.sha256(freeze_path.read_bytes()).hexdigest(),
+            'declared_protocol': declared}
 
 
 def checkpoint_digest(path):
@@ -187,7 +295,7 @@ def export_prediction_windows(agent, config, transitions, outdir, start_steps, e
     return legacy, index
 
 
-def main(argv=None):
+def run_evaluation(argv=None):
     p = parser(__doc__)
     p.add_argument('--checkpoint', required=True, help='Training run ckpt directory')
     p.add_argument('--episodes', type=int, default=3)
@@ -197,9 +305,17 @@ def main(argv=None):
     p.add_argument('--no-video', action='store_true')
     p.add_argument('--action-readout', choices=['sample', 'mean'], default='sample',
                    help='Mean is a separate actor readout; latent posterior remains stochastic')
+    p.add_argument('--game-evaluation-profile', choices=['training', HELDOUT_PROFILE], default='training')
+    p.add_argument('--game-app-root', help='Separate pinned held-out app source and downloaded assets')
+    p.add_argument('--heldout-protocol', help='Frozen checkpoint record for the predeclared Spielberg test')
     args = p.parse_args(argv)
     if args.episodes <= 0:
         p.error('episodes must be positive')
+    heldout = args.game_evaluation_profile == HELDOUT_PROFILE
+    if heldout and (args.backend != 'game' or not args.heldout_protocol or not args.game_app_root):
+        p.error('Held-out profile requires backend game, --heldout-protocol and --game-app-root')
+    if not heldout and args.heldout_protocol:
+        p.error('--heldout-protocol only applies to the explicit held-out profile')
     checkpoint_root = Path(args.checkpoint).resolve()
     training_run = json.loads((checkpoint_root.parent / 'run.json').read_text())
     if ('game' in (args.backend, training_run.get('backend'))
@@ -212,9 +328,12 @@ def main(argv=None):
     if args.platform == 'cpu':
         config = config.update({'jax.compute_dtype': 'float32'})
     outdir = Path(config.logdir)
+    if outdir.exists() and any(outdir.iterdir()):
+        raise ValueError('Evaluation output must be empty; preserve every earlier attempt')
     outdir.mkdir(parents=True, exist_ok=True)
     portal.setup(ipv6=False)
-    shape_env = environment(args)
+    shape_env = evaluation_environment(args)
+    app_source = shape_env.app_source if heldout else None
     agent = agent_for(config, shape_env)
     shape_env.close()
     checkpoint = elements.Checkpoint(checkpoint_root, write=False)
@@ -224,19 +343,32 @@ def main(argv=None):
         raise FileNotFoundError(f'No checkpoint in {checkpoint_root}')
     checkpoint.load(checkpoint_path, keys=['agent'])
     digest = checkpoint_digest(checkpoint_path)
+    evaluation_source = source_provenance()
+    frozen_test = (validate_frozen_test(args, training_run, digest, checkpoint_path.name,
+                    int(agent.n_updates), evaluation_source) if heldout else None)
+    if frozen_test:
+        selected = frozen_test['record']['selected_rise_development_result']
+        selected_bytes = (Path(args.heldout_protocol).parent / selected['path']).read_bytes()
+        if hashlib.sha256(selected_bytes).hexdigest() != selected['sha256']:
+            raise ValueError('Selected RISE result changed after freeze validation')
+        (outdir / 'selected-rise-evaluation.json').write_bytes(selected_bytes)
+        frozen_test['selected_development_artifact'] = {
+            'path': 'selected-rise-evaluation.json', 'sha256': selected['sha256']}
+        write_json(outdir / 'frozen-test-protocol.json', frozen_test)
+        write_json(outdir / 'heldout-app-source.json', app_source)
     policy = PolicyReadout(agent, args.action_readout)
     results = []
     for episode in range(args.episodes):
         folder = outdir / f'episode-{episode:03d}'
         folder.mkdir(exist_ok=True)
-        env = environment(args, episode)
+        env = evaluation_environment(args, episode, allow_test_actions=bool(frozen_test))
         env.tracks = (args.tracks.split(',')[episode % len(args.tracks.split(','))],)
         policy_action_start = episode * 1000000
         with agent.n_actions.lock:
             agent.n_actions.value = policy_action_start
         carry = agent.init_policy(1)
         action = {'action': np.zeros(2, np.float32), 'reset': True}
-        transitions, states, latencies = [], [], []
+        transitions, observations, states, latencies = [], [], [], []
         score = 0.
         native_recorder = None
         if args.backend == 'game' and not args.no_video:
@@ -245,10 +377,11 @@ def main(argv=None):
         try:
             while True:
                 obs = env.step(action)
+                observations.append(obs)
+                states.append({'state': env.state, 'info': env.info})
                 if args.backend == 'game':
-                    expected_profile = training_run.get('actual_game_profile')
-                    if not expected_profile or env.profile != expected_profile:
-                        raise RuntimeError('Actual-game evaluation profile differs from its checkpoint')
+                    validate_evaluation_profile(training_run.get('actual_game_profile'),
+                        env.profile, args.game_evaluation_profile)
                 if native_recorder:
                     native_recorder.add(env.capture_native(), env.state, env.info, obs['image'])
                 started = time.perf_counter()
@@ -258,7 +391,6 @@ def main(argv=None):
                 transition = {**obs, **{k: v[0] for k, v in acts.items()},
                               **{k: v[0] for k, v in outputs.items()}}
                 transitions.append(transition)
-                states.append({'state': env.state, 'info': env.info})
                 score += float(obs['reward'])
                 action = {'action': acts['action'][0], 'reset': False}
                 if obs['is_last']:
@@ -290,7 +422,9 @@ def main(argv=None):
             if args.backend == 'game':
                 result.update(native_lap_time_ms=(env.info.get('native_lap_summary') or {}).get('lapTimeMs'),
                     actual_game_profile=env.profile, native_canvas_video='native-canvas.mp4' if native_recorder else None,
-                    native_canvas_frame_index='native-canvas-frames.jsonl' if native_recorder else None)
+                    native_canvas_frame_index='native-canvas-frames.jsonl' if native_recorder else None,
+                    game_evaluation_profile=args.game_evaluation_profile,
+                    frozen_test_protocol_sha256=frozen_test['sha256'] if frozen_test else None)
             if args.predictions:
                 result['predictions'], prediction_index = export_prediction_windows(
                     agent, config, transitions, folder, args.prediction_start_steps, episode)
@@ -298,6 +432,16 @@ def main(argv=None):
                 result['prediction_index_path'] = 'prediction-index.json'
             results.append(result)
             write_json(folder / 'result.json', result)
+        except BaseException as exc:
+            save_incomplete_attempt(folder, observations, transitions, states,
+                {'episode': episode, 'environment_seed': args.seed + episode * 100000,
+                 'policy_seed': config.seed, 'policy_action_counter_start': policy_action_start,
+                 'policy_action_counter_end': int(agent.n_actions), 'track_id': env.track_id,
+                 'action_readout': args.action_readout, 'checkpoint_sha256': digest,
+                 'game_evaluation_profile': args.game_evaluation_profile,
+                 'frozen_test_protocol_sha256': frozen_test['sha256'] if frozen_test else None},
+                exc, env, action)
+            raise
         finally:
             if native_recorder:
                 native_recorder.close()
@@ -323,7 +467,7 @@ def main(argv=None):
         'demonstration_policy_source': training_run.get('demonstration_policy_source'),
         'behavior_cloning_assisted': training_run.get('behavior_cloning_assisted', False),
         'behavior_cloning_updates': training_run.get('behavior_cloning_updates', 0),
-        'evaluation_source': source_provenance(), 'training_source': training_run.get('source'),
+        'evaluation_source': evaluation_source, 'training_source': training_run.get('source'),
         'training_source_segments': training_run.get('training_source_segments',
             [{'start_step': 0, 'source': training_run.get('source')}]),
         'lap_successes': completed, 'episodes': n, 'lap_success_rate': proportion,
@@ -333,8 +477,25 @@ def main(argv=None):
         'teacher_enabled': False, 'control_limits': {'steer': [-1, 1], 'signed_pedal': [-1, 1]},
         'agent_speed_cap_mps': None,
         'time_mode': 'Fixed simulator time; policy wall-time does not advance physics'}
+    if heldout:
+        if checkpoint_digest(checkpoint_path) != digest:
+            raise RuntimeError('Held-out evaluation changed its source checkpoint')
+        summary.update(game_evaluation_profile=HELDOUT_PROFILE, heldout_app_source=app_source,
+            frozen_test_protocol_sha256=frozen_test['sha256'], checkpoint_unchanged=True,
+            allowed_training_profile_differences=list(ALLOWED_VENUE_DIFFERENCES))
     write_json(outdir / 'evaluation.json', summary)
     print(json.dumps(summary, allow_nan=False), flush=True)
+
+
+def main(argv=None):
+    def stop(signum, frame):
+        raise EvaluationStopped(f'Evaluation stopped by signal {signum}')
+    old_handlers = {number: signal.signal(number, stop) for number in (signal.SIGINT, signal.SIGTERM)}
+    try:
+        run_evaluation(argv)
+    finally:
+        for number, handler in old_handlers.items():
+            signal.signal(number, handler)
 
 
 if __name__ == '__main__':

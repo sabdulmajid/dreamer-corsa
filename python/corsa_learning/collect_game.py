@@ -10,10 +10,10 @@ import numpy as np
 from corsa_env import ROOT
 from corsa_env.game import GameEnv, GAME_ENVIRONMENT, GAME_TRACK
 from corsa_env.game_lap import valid_native_lap
+from corsa_env.game_profiles import TRAIN_APP_COMMIT as APP_COMMIT
 from .collect import OBSERVATION_KEYS, SteeringPerturbation, sha256, write_json
 from .common import source_provenance
 
-APP_COMMIT = '01b8062a8b6348764b4994b88f5424a0497c1728'
 REFERENCE_SOURCE = 'actual_game_native_planner_reference'
 RECOVERY_SOURCE = REFERENCE_SOURCE + '_with_perturbations'
 COLLECTOR_PATH = 'python/corsa_learning/collect_game.py'
@@ -23,8 +23,10 @@ BRIDGE_PATH = 'src/lib/research/bridge.ts'
 # hashed in place; this collector does not copy game assets into the dataset.
 PINNED_FILES = {
     BRIDGE_PATH: '560ec26b025056dadd80a5dbe0a2810ce34a64149a53b063f58a4ce29f1d80f2',
-    'src/lib/drive-session.ts': 'b84e675bd6a7694436d7bae85e5735b01c24f2a17a0fefc94d47611ad070e502',
+    'src/lib/drive-session.ts': 'f504a31376d9005652c08f2c50d13f4a94abc4fad94767c95bfec5cbe95f630b',
+    'src/lib/render/physical-sky.ts': 'a61dc36c3daf3c90e219fb9d1587ee36c40a713b6b9ad760adcadf561c48f16b',
     CONTROLLER_PATH: 'fb3ca214c112a8947fc472a817e0240cbeadcf03c413d7c8a7a7111817436b14',
+    'src/lib/sim/f12026-car/VehiclePhysics.ts': 'c1e0c46657ac92009e9f3a40703cb84402a9f9b5296684f7c72c77356adcb9c5',
     'public/cars/f12026/model/f12026.glb': '573d77d7f511e5c32bf55d82c1f8b98a2d1f197349c7f4f2fecce5b78328d553',
     'public/tracks/rwanda_official_short/track_data.json': '3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a',
     'public/tracks/rwanda_official/rwanda_official.glb': 'afdb3df31ce06556395d7863c6fac27b97681f8c49de2ad1136fc1c3145a7ec5',

@@ -5,6 +5,7 @@ import numpy as np
 from . import ROOT
 from .env import CorsaEnv
 from .transport import JsonProcess, node_binary
+from .game_profiles import HELDOUT_PROFILE, HELDOUT_TRACK, HELDOUT_TRACK_PROFILE, EXPECTED_SKY, verify_heldout_app
 
 GAME_TRACK = 'rwanda_official_short'
 GAME_ENVIRONMENT = 'actual_librecorsa_drive_session_v1'
@@ -13,11 +14,23 @@ GAME_ENVIRONMENT = 'actual_librecorsa_drive_session_v1'
 class GameEnv(CorsaEnv):
     def __init__(self, seed=0, tracks=(GAME_TRACK,), size=64, max_steps=30000,
                  game_url=None, mode='agent', bridge=None, root=ROOT,
-                 random_start=False, initial_speed_mps=5., **kwargs):
-        if tuple(tracks) != (GAME_TRACK,) or size != 64 or random_start:
-            raise ValueError('Actual-game profile requires RISE Short, 64px RGB, and native fixed resets')
+                 random_start=False, initial_speed_mps=5., evaluation_profile='training',
+                 game_app_root=None, allow_test_actions=False, **kwargs):
+        if evaluation_profile not in ('training', HELDOUT_PROFILE):
+            raise ValueError('Unknown actual-game evaluation profile')
+        self.evaluation_profile = evaluation_profile
+        self.is_heldout = evaluation_profile == HELDOUT_PROFILE
+        track = HELDOUT_TRACK if self.is_heldout else GAME_TRACK
+        if tuple(tracks) != (track,) or size != 64 or random_start:
+            raise ValueError('Actual-game profile requires its declared track, 64px RGB, and native fixed resets')
         if mode not in ('agent', 'native_reference'):
             raise ValueError('Actual-game mode must be agent or native_reference')
+        if self.is_heldout and (mode != 'agent' or initial_speed_mps != 5.):
+            raise ValueError('Held-out profile permits external evaluation only, with the frozen 5 m/s reset')
+        if allow_test_actions and not self.is_heldout:
+            raise ValueError('Test action permission only applies to the declared held-out profile')
+        self.allow_test_actions = bool(allow_test_actions)
+        self.app_source = verify_heldout_app(game_app_root) if self.is_heldout else None
         if kwargs.get('renderer_url'):
             raise ValueError('Actual game cannot use the separate synthetic renderer')
         super().__init__(seed=seed, tracks=tracks, size=size, max_steps=max_steps,
@@ -27,7 +40,7 @@ class GameEnv(CorsaEnv):
         self.game_url = game_url or os.environ.get('CORSA_GAME_URL')
         self.episode_id = None
         self.profile = None
-        self.track_id = GAME_TRACK
+        self.track_id = track
         self.last_transition = None
         self.last_teacher_response = None
 
@@ -46,10 +59,13 @@ class GameEnv(CorsaEnv):
     def _validate(self, result, reset, control):
         state, info, frame = result['state'], result['info'], result['image']
         if (info.get('environment') != GAME_ENVIRONMENT or info.get('vehicle') != 'lc26'
-                or info.get('track_id') != GAME_TRACK
+                or info.get('track_id') != self.track_id
                 or info.get('renderer') != 'original_DriveSession_WebGL_postFX'
                 or info.get('camera') != 'tv_pod'):
             raise RuntimeError('Observation is not from the declared native game profile')
+        if self.is_heldout and (info.get('track_profile') != HELDOUT_TRACK_PROFILE
+                or info.get('assets_ready') is not True):
+            raise RuntimeError('Held-out venue, layout, split or native asset readiness mismatch')
         required_false = ('ai_autopilot', 'auto_recovery_enabled', 'native_ai_execution_enabled', 'human_input_enabled')
         if any(info.get(key) is not False for key in required_false):
             raise RuntimeError('An undeclared controller, recovery feature, or racing line is active')
@@ -57,6 +73,10 @@ class GameEnv(CorsaEnv):
                 or info.get('action_dt') != .04 or info.get('physics_dt') != .002):
             raise RuntimeError('Actual-game clock differs from the fixed-step contract')
         fidelity = info.get('fidelity', {})
+        sky = fidelity.get('sky', {})
+        if (sky != EXPECTED_SKY or type(sky.get('cloud_seed')) is not int
+                or any(sky.get(key) is not True for key in EXPECTED_SKY if key != 'cloud_seed')):
+            raise RuntimeError('Original physical sky must be ready with the declared fixed cloud seed before observation')
         if (fidelity.get('original_car_mesh_loaded') is not True
                 or fidelity.get('original_track_mesh_loaded') is not True
                 or fidelity.get('procedural_fallback_visible') is not False
@@ -64,7 +84,7 @@ class GameEnv(CorsaEnv):
                 or fidelity.get('racing_line_visible') is not False
                 or fidelity.get('actual_main_thread') is not True
                 or fidelity.get('actual_car_id') != 'lc26'
-                or fidelity.get('actual_track_id') != GAME_TRACK):
+                or fidelity.get('actual_track_id') != self.track_id):
             raise RuntimeError('Original game assets or renderer fidelity checks failed')
         graphics = fidelity.get('configured_graphics', {})
         effective = fidelity.get('effective_graphics_plan', {})
@@ -115,7 +135,7 @@ class GameEnv(CorsaEnv):
         profile['fidelity'] = {key: fidelity.get(key) for key in (
             'original_car_mesh_loaded', 'original_track_mesh_loaded', 'procedural_fallback_visible',
             'authored_track_children', 'canvas_width', 'canvas_height', 'pixel_ratio',
-            'configured_graphics', 'effective_graphics_plan', 'actual_car_id', 'actual_track_id')}
+            'configured_graphics', 'effective_graphics_plan', 'actual_car_id', 'actual_track_id', 'sky')}
         setup = fidelity.get('driving_setup', {})
         profile['driving_setup'] = {key: value for key, value in setup.items() if key != 'fuelKg'}
         if self.profile is not None and profile != self.profile:
@@ -128,6 +148,8 @@ class GameEnv(CorsaEnv):
 
     def step(self, action):
         reset = bool(action['reset']) or self.done
+        if self.is_heldout and not reset and not self.allow_test_actions:
+            raise RuntimeError('Held-out software checks permit reset only; freeze the test protocol before actions')
         control = np.asarray(action['action'], np.float32)
         if control.shape != (2,) or not np.isfinite(control).all():
             raise ValueError('Expected finite [steer, signed pedal]')
@@ -150,8 +172,8 @@ class GameEnv(CorsaEnv):
         terminated = bool(result['terminated']) and not reset
         truncated = bool(result['truncated'])
         self.done = terminated or truncated
-        self.info = {**self.info, 'backend': 'game', 'track_split': 'train',
-            'venue_id': 'rise_motordrome', 'reset_index': self.episode,
+        self.info = {**self.info, 'backend': 'game', 'track_split': 'test' if self.is_heldout else 'train',
+            'venue_id': 'spielberg' if self.is_heldout else 'rise_motordrome', 'reset_index': self.episode,
             'reset_seed': self.reset_seed, 'reset_seed_method': 'native_full_reset_v1',
             'adapter_time_limit': False}
         obs = {'image': image,
@@ -164,7 +186,7 @@ class GameEnv(CorsaEnv):
         return obs
 
     def teacher_action(self):
-        if self.mode != 'native_reference' or self.done:
+        if self.is_heldout or self.mode != 'native_reference' or self.done:
             raise RuntimeError('Teacher suggestion is only available during reference collection')
         result = self.bridge.request('teacher_action')
         self.last_teacher_response = result

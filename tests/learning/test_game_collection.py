@@ -45,6 +45,8 @@ class NativeBridge:
             'effective_graphics_plan': {'quality': 'high', 'renderScale': 1, 'reflections': True,
                 'msaa': True, 'bloom': True, 'shadows': 'full'},
             'driving_setup': {'realism': 'full', 'fuelKg': 35}}
+        fidelity['sky'] = {'physical_sky_exists': True, 'atmosphere_ready': True,
+            'blue_noise_ready': True, 'physical_sky_showing': True, 'cloud_seed': 0}
         state = {'episode_id': self.episode, 'step_id': i, 'tick': tick, 'sim_time': i * .04,
             'speed_mps': 5 + i, 'yaw_rate': .1, 'requested_action': action}
         info = {'environment': GAME_ENVIRONMENT, 'vehicle': 'lc26', 'track_id': GAME_TRACK,
