@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_test",
+  "protocol_sha256": "ae8512ad5653664e7d06dc587d99e73ffb7be4b0be6dcf7610336c7f9528b511",
+  "checkpoint_sha256": "b5a7615669dbdf4f1a6a25514bdeca0eca680ba0b9cb5e6ac0070546f5d7f3b3",
+  "checkpoint_id": "20261214T034857F289628-000000000623-visual",
+  "training_project_commit": "afd13dc97f586f68f51aa9530c0a045b0829d2f7",
+  "evaluation_project_commit": "41212258075953a5bb1fdb7c5954562d30338b07",
+  "training_dataset_manifest_sha256": [
+    "2a439a84025369d7596ad486f6f91be859eba85b6a87a893d9b9c77ddf61a0d2",
+    "5a51469e1372e58bb8dfcc3d7c037631adcf0c5b02f7c666d66b54d68f9ac076",
+    "5e925c4623204f56f1df3e6af540f354d6edb6bf236c2a4b6811f06ea13f62e7",
+    "804720aa27ebc1bf5e424ccd9534ec91f3e0ad3444d9ff7236aebb879145fc40"
+  ],
+  "native_dreamer_update_count": 1003,
+  "imitation_update_count": 4000,
+  "selected_rise_development_result": {
+    "path": "rise-evaluation.json",
+    "sha256": "6c879ad15e89105592108eaf8550082e29c2e4216bc3dd3fc05fc0d70331df39",
+    "track_id": "rwanda_official_short",
+    "checkpoint_sha256": "b5a7615669dbdf4f1a6a25514bdeca0eca680ba0b9cb5e6ac0070546f5d7f3b3"
+  }
+}
