@@ -1,0 +1,76 @@
+Run the frozen native-game test only after selecting a checkpoint from RISE development results. This guide does not authorize a test run or claim learned transfer.
+
+Implementation: 8223b50d7b451f1a82f00b28d9557cff196039b0.
+TRAIN app: 910669354127b71c3905c8cae0d31aefb695532a.
+TEST app: 47db3940edf4cdb6ff3582a185070c948f8a32ac.
+Declared protocol: docs/protocols/actual-game-v2.json.
+
+1. Prepare the separate TEST app.
+
+Keep the project submodule and all training data at the TRAIN pin. Put the TEST checkout at its exact pin in a separate directory. Download its original assets with:
+
+  ./node_modules/node/bin/node scripts/assets/fetch-spielberg.mjs --public-dir "$DC_TEST_APP/public"
+
+Build or start that TEST app with NEXT_PUBLIC_HOSTED_CONTENT=1 and NEXT_PUBLIC_ONLINE_API=''. The hosted-content flag enables the track listing for the locally downloaded assets. Without it the game can select RISE instead of Spielberg; the adapter rejects this mismatch. The TRAIN build keeps NEXT_PUBLIC_HOSTED_CONTENT=0.
+
+Serve the local app at a loopback URL such as:
+  http://127.0.0.1:3016/play?sim=main&lc26engine=rigid&track=spielberg_inner&research=1
+
+The adapter verifies native source and asset hashes. When Git is present, it also verifies the TEST commit and clean tracked files. It requires LC26, T-cam, High graphics, a 1280x720 source canvas, 64x64 RGB observations, ready physical sky, cloud seed 0, 40 ms actions and 20 native physics ticks per action. It permits changes only to the track ID, native track ID and authored-track child count. The car setup and all other saved profile fields must match training.
+
+2. Freeze the checkpoint and development evidence before testing.
+
+Select the checkpoint using RISE results only. Copy the selected mean-readout evaluation.json next to the new freeze.json as rise-evaluation.json. Preserve its exact bytes. Fill this schema with actual values; angle-bracket values below are placeholders, not valid evidence:
+
+{
+  "schema_version": 1,
+  "status": "frozen_before_test",
+  "protocol_sha256": "<SHA256 of the declared protocol file>",
+  "checkpoint_sha256": "<digest from corsa_learning.evaluate.checkpoint_digest>",
+  "checkpoint_id": "<selected checkpoint directory name>",
+  "training_project_commit": "<selected run.json source.project_commit>",
+  "evaluation_project_commit": "<clean evaluation snapshot commit>",
+  "training_dataset_manifest_sha256": ["<sorted unique imported dataset manifest hashes>"],
+  "native_dreamer_update_count": 0,
+  "imitation_update_count": 0,
+  "selected_rise_development_result": {
+    "path": "rise-evaluation.json",
+    "sha256": "<SHA256 of those exact development-result bytes>",
+    "track_id": "rwanda_official_short",
+    "checkpoint_sha256": "<same selected checkpoint digest>"
+  }
+}
+
+Replace both update counts with the actual saved counts. Derive the dataset list from run.json training_source_segments[*].import.dataset_manifest_sha256, sorted and deduplicated. Use the complete selected run directory, including run.json, config.yaml and ckpt/. The evaluator compares the frozen identities with these saved records and the loaded checkpoint. It also reads and hashes the selected development file, and checks its checkpoint, mean readout and RISE-only episode records.
+
+3. Run exactly the declared evaluation when the coordinator authorizes it.
+
+Set DC_TEST_APP, DC_TEST_URL, DC_FREEZE_FILE, DC_SELECTED_RUN and DC_TEST_OUTPUT to the prepared locations. DC_TEST_OUTPUT must be new or empty. Run from the project root with the verified Python environment and source-state manifest:
+
+  PYTHONPATH=python python -m corsa_learning.evaluate \
+    --backend game --tracks spielberg_inner \
+    --game-evaluation-profile spielberg_inner_test_v1 \
+    --game-app-root "$DC_TEST_APP" --game-url "$DC_TEST_URL" \
+    --heldout-protocol "$DC_FREEZE_FILE" \
+    --checkpoint "$DC_SELECTED_RUN/ckpt" --logdir "$DC_TEST_OUTPUT" \
+    --platform cuda --episodes 3 --seed 271828 \
+    --max-episode-steps 9000 --initial-speed-mps 5 \
+    --action-readout mean --predictions \
+    --prediction-start-steps 0,400,800,1200,1600,2000
+
+The three attempts use the native fixed start. Different seeds do not establish different physical starting states. The actor uses the mean action readout, with the native stochastic posterior. No teacher, manual recovery, training writes or checkpoint selection may use Spielberg. Do not replace failed attempts with retries. Any later adaptation is a separate experiment and cannot claim that Spielberg remained unseen.
+
+4. Retain the complete evidence.
+
+Before the first actor call, the evaluator writes frozen-test-protocol.json, heldout-app-source.json and an exact-byte selected-rise-evaluation.json copy. The freeze record names and hashes that copy. Each complete episode retains its native video, policy observations, states, controls, strict native lap result and prediction windows. Windows beyond termination stay unavailable.
+
+SIGINT, SIGTERM and runtime errors retain available observations, completed actor transitions and states with an explicit incomplete result. An incomplete result cannot count as a valid lap. It has no invented terminal frame. A scheduler must forward its stop signal to Python and allow time for file saves; SIGKILL cannot be handled. All evaluation output directories must be empty to prevent earlier evidence from being overwritten.
+
+Verification already completed:
+- A load/reset-only comparison of the pinned RISE and Spielberg apps passed.
+- Both native clocks stayed at tick 0 during the idle check.
+- The heldout action guard rejected a requested action before transport.
+- That check used zero model calls, teacher calls, driving actions or exported images.
+- A fixture-only evaluator packaging check preserved the selected result's exact bytes and SHA256, including CRLF line endings. It used no model, browser or simulator.
+
+These checks verify software boundaries. They are not learned-driving or generalization results.
