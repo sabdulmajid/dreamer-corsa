@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "app_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "project_commit": "8223b50d7b451f1a82f00b28d9557cff196039b0",
+  "checked_utc": "2026-12-14T03:31:51.619265+00:00",
+  "kind": "native_renderer_readiness_and_visual_fidelity",
+  "visual_review": "Original LC26 T-cam, wheels and halo, RISE signage, pits and grandstand verified. Sky and clouds are present from the first frame and stable in the next frame.",
+  "fidelity": {
+    "original_car_mesh_loaded": true,
+    "original_track_mesh_loaded": true,
+    "procedural_fallback_visible": false,
+    "authored_track_children": 1,
+    "canvas_width": 1280,
+    "canvas_height": 720,
+    "pixel_ratio": 1,
+    "configured_graphics": {
+      "quality": "high",
+      "renderScale": 1,
+      "driverBody": false,
+      "autoQuality": false,
+      "autoQualityMinScale": 0.6,
+      "fpsCap": 0,
+      "sharpLow": false,
+      "sharpen": false
+    },
+    "effective_graphics_plan": {
+      "quality": "high",
+      "renderScale": 1,
+      "reflections": true,
+      "msaa": true,
+      "bloom": true,
+      "shadows": "full",
+      "sharpLow": false,
+      "sharpen": false
+    },
+    "actual_car_id": "lc26",
+    "actual_track_id": "rwanda_official_short",
+    "sky": {
+      "physical_sky_exists": true,
+      "atmosphere_ready": true,
+      "blue_noise_ready": true,
+      "physical_sky_showing": true,
+      "cloud_seed": 0
+    }
+  },
+  "reviewed_frames": [
+    {
+      "frame_index": 0,
+      "step_id": 0,
+      "native_tick": 0,
+      "simulation_seconds": 0,
+      "png_file": "control-smoke/frame-00000.png",
+      "png_sha256": "71550746f89a91dd1a01793828bc5eecd09d90f43e959dcd338e2de032138232",
+      "source_rgb_sha256": "5e694783df2bf901f807f1545d5ba45501c9b0000bc16b60efa3a04d3b1380a8"
+    },
+    {
+      "frame_index": 1,
+      "step_id": 1,
+      "native_tick": 20,
+      "simulation_seconds": 0.04,
+      "png_file": "control-smoke/frame-00001.png",
+      "png_sha256": "745ddbbbe2cb504d088f027d2c8318b45c89cd86dd00a3a217f455c3e2f8aebe",
+      "source_rgb_sha256": "39d798e9e8d24f7112e5dbc15427ecf6adf877a944af2966a14f64dab285b16c"
+    },
+    {
+      "frame_index": 2,
+      "step_id": 2,
+      "native_tick": 40,
+      "simulation_seconds": 0.08,
+      "png_file": "control-smoke/frame-00002.png",
+      "png_sha256": "94000578434e73bed1532de91c9f6c85fbfd640f81337837f302577f58f3be9d",
+      "source_rgb_sha256": "c915fbca61e12132d76b8dec0cc1767bacc39869db9930f0d2cf159a3385ae9b"
+    }
+  ],
+  "hash_encoding": "PNG SHA256 hashes the lossless file. Source RGB SHA256 hashes uncompressed row-major uint8 RGB pixels.",
+  "control_actions": 50,
+  "actual_native_ticks": 1000,
+  "collection_rate_probe_actions": 128,
+  "reference_actions_per_second": 16.537152870004498,
+  "native_video_action_frames_per_second": 5.092627451632733,
+  "training_enabled_during_check": false
+}

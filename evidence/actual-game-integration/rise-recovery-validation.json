@@ -1,0 +1,82 @@
+{
+  "manifest_sha256": "5e925c4623204f56f1df3e6af540f354d6edb6bf236c2a4b6811f06ea13f62e7",
+  "provenance": {
+    "source_kind": "git_worktree",
+    "project_commit": "8223b50d7b451f1a82f00b28d9557cff196039b0",
+    "project_has_uncommitted_changes": true,
+    "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c"
+  },
+  "adapter_and_collector_match_commit": true,
+  "policy_source": "actual_game_native_planner_reference_with_perturbations",
+  "learned_driver": false,
+  "collection": {
+    "episodes_requested": 2,
+    "seed": 1302,
+    "random_start": false,
+    "initial_speed_mps": 5.0,
+    "reset_seed_method": "native_full_reset_v1",
+    "seed_changes_start_state": false,
+    "max_episode_steps": 9000,
+    "image_size": 64,
+    "max_wall_seconds": 1800.0,
+    "steering_perturbation": {
+      "enabled": true,
+      "amplitude": 0.06,
+      "steps": 6,
+      "interval": 72,
+      "warmup": 85,
+      "schedule": "alternating_pulses_v1",
+      "starting_sign_rule": "positive_when_seed_plus_episode_index_is_even",
+      "seed": 1302
+    }
+  },
+  "profile_sha256": "ecc035303bd3de7171fc1f683344631da9a6127e7b5f6231bb1d33c06137cdc2",
+  "sky": {
+    "physical_sky_exists": true,
+    "atmosphere_ready": true,
+    "blue_noise_ready": true,
+    "physical_sky_showing": true,
+    "cloud_seed": 0
+  },
+  "validated_episodes": [
+    {
+      "steps": 5812,
+      "track_id": "rwanda_official_short",
+      "track_split": "train",
+      "valid_reference_lap": true,
+      "bc_excluded_action_count": 480,
+      "sha256": "efa7448aa82962cb68d9c46b7daf64299d725d1400b7c805bc9926fbdd622d07",
+      "states_sha256": "84ea4b07c234cb8c545f33ea4485a27fa7cff2f24a11541e304f2d54c6b7c3aa",
+      "native_last_lap_ms": 223014,
+      "native_sector_times_ms": [
+        58932,
+        88694,
+        75388
+      ],
+      "termination_reason": "lap_complete",
+      "wall_contact_time_s": 0,
+      "off_track_time_s": 0,
+      "imitation_targets": 5332
+    },
+    {
+      "steps": 5812,
+      "track_id": "rwanda_official_short",
+      "track_split": "train",
+      "valid_reference_lap": true,
+      "bc_excluded_action_count": 480,
+      "sha256": "77d9a060845c52e5e1832730000b2fc0199970c0c9735effcf5dc459946f2884",
+      "states_sha256": "d3b26918f81b887140e305959b3b7f1705049627c0436148933b51e9c81839a6",
+      "native_last_lap_ms": 223016,
+      "native_sector_times_ms": [
+        58934,
+        88696,
+        75386
+      ],
+      "termination_reason": "lap_complete",
+      "wall_contact_time_s": 0,
+      "off_track_time_s": 0,
+      "imitation_targets": 5332
+    }
+  ]
+}

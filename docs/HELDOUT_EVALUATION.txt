@@ -1,4 +1,4 @@
-Run the frozen native-game test only after selecting a checkpoint from RISE development results. This guide does not authorize a test run or claim learned transfer.
+Run the frozen native-game test only after selecting a checkpoint from RISE development results. This procedure does not establish learned transfer.
 
 Implementation: 8223b50d7b451f1a82f00b28d9557cff196039b0.
 TRAIN app: 910669354127b71c3905c8cae0d31aefb695532a.
@@ -20,30 +20,16 @@ The adapter verifies native source and asset hashes. When Git is present, it als
 
 2. Freeze the checkpoint and development evidence before testing.
 
-Select the checkpoint using RISE results only. Copy the selected mean-readout evaluation.json next to the new freeze.json as rise-evaluation.json. Preserve its exact bytes. Fill this schema with actual values; angle-bracket values below are placeholders, not valid evidence:
+Use the same clean evaluation source for selection and testing. Set DC_SELECTED_RUN to the selected learner directory with run.json, summary.json, config.yaml and ckpt/. Set DC_RISE_EVAL to its RISE evaluation directory. Set DC_SELECTION to a new directory outside tracked source files.
 
-{
-  "schema_version": 1,
-  "status": "frozen_before_test",
-  "protocol_sha256": "<SHA256 of the declared protocol file>",
-  "checkpoint_sha256": "<digest from corsa_learning.evaluate.checkpoint_digest>",
-  "checkpoint_id": "<selected checkpoint directory name>",
-  "training_project_commit": "<selected run.json source.project_commit>",
-  "evaluation_project_commit": "<clean evaluation snapshot commit>",
-  "training_dataset_manifest_sha256": ["<sorted unique imported dataset manifest hashes>"],
-  "native_dreamer_update_count": 0,
-  "imitation_update_count": 0,
-  "selected_rise_development_result": {
-    "path": "rise-evaluation.json",
-    "sha256": "<SHA256 of those exact development-result bytes>",
-    "track_id": "rwanda_official_short",
-    "checkpoint_sha256": "<same selected checkpoint digest>"
-  }
-}
+  PYTHONPATH=python python -m corsa_learning.freeze_game \
+    --run "$DC_SELECTED_RUN" --development "$DC_RISE_EVAL/evaluation.json" \
+    --output "$DC_SELECTION"
+  export DC_FREEZE_FILE="$DC_SELECTION/freeze.json"
 
-Replace both update counts with the actual saved counts. Derive the dataset list from run.json training_source_segments[*].import.dataset_manifest_sha256, sorted and deduplicated. Use the complete selected run directory, including run.json, config.yaml and ckpt/. The evaluator compares the frozen identities with these saved records and the loaded checkpoint. It also reads and hashes the selected development file, and checks its checkpoint, mean readout and RISE-only episode records.
+Save the printed hash with the experiment records before the first test. This command reads the agent file bytes and development records. It does not load a model or open a simulator. It saves the exact development file as rise-evaluation.json. It checks the checkpoint, app and source identity, training history, distinct dataset hashes, update counts, mean readout and RISE-only episodes. It refuses to overwrite a previous selection. The test evaluator checks the file again against the loaded checkpoint.
 
-3. Run exactly the declared evaluation when the coordinator authorizes it.
+3. Run the declared evaluation once.
 
 Set DC_TEST_APP, DC_TEST_URL, DC_FREEZE_FILE, DC_SELECTED_RUN and DC_TEST_OUTPUT to the prepared locations. DC_TEST_OUTPUT must be new or empty. Run from the project root with the verified Python environment and source-state manifest:
 
