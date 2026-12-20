@@ -1,0 +1,14 @@
+{
+  "dc_arc_b929ad63d39b0c50": {
+    "transitions": 2983,
+    "data_sha256": "df8df0afb90627d89060a59d2f06a457181b879bd83fb8a6619b77d586ae2a5c",
+    "median_speed_mps": 24.849,
+    "mean_absolute_error_per_m": 0.000864
+  },
+  "dc_arc_fce3902a4cd7464d": {
+    "transitions": 2380,
+    "data_sha256": "f7fe1e6050cf803d81306e9fecd3c0526b139f1076d12a06f5e08d519d111018",
+    "median_speed_mps": 24.847,
+    "mean_absolute_error_per_m": 0.001422
+  }
+}

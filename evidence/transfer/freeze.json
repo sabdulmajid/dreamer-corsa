@@ -1,0 +1,67 @@
+{
+  "test": [
+    {
+      "seed": 9,
+      "mirror": false,
+      "variant": 0
+    },
+    {
+      "seed": 19,
+      "mirror": true,
+      "variant": 0
+    }
+  ],
+  "train_data_sha256": {
+    "dc_arc_b929ad63d39b0c50": "df8df0afb90627d89060a59d2f06a457181b879bd83fb8a6619b77d586ae2a5c",
+    "dc_arc_fce3902a4cd7464d": "f7fe1e6050cf803d81306e9fecd3c0526b139f1076d12a06f5e08d519d111018"
+  },
+  "source_sha256": {
+    "evidence/transfer/plan.json": "e4cbb77c737bd5f479ed2b06cb2db2c6744f95d0bfd1db8822c4d5722d911d63",
+    "scripts/transfer6/camera.py": "23ef84d072771f6d25acf0ccc1319deb7f77569a960678c345b6aafdca901cf1",
+    "scripts/transfer6/fit.py": "f456059f76146342424b69d2e07adac50515966080cb8a7f0aec12455424fe61",
+    "scripts/transfer6/labels.ts": "0193e4bd1f15cebbe94f6467b8463c8353178207df3891c61cfa5f19861de869",
+    "scripts/transfer6/drive.py": "1eb31d528d3923dc61a2e087a2b8e4cd7e359ea8be105635417a71d4dc0af403",
+    "scripts/transfer6/drive.mjs": "695dc26455ad5a708990de6af184531d65b4193aaa07321767b8dd07b22bc1c3",
+    "scripts/variants/generate.py": "0d9f161654f9f7ccba246306cadf8dabb2d884bfeb8e7641aaa2be19ccf23b78",
+    "scripts/variants/session.ts": "83516c7b9f3be338054b1ce0cbbba87937200ed53d46932163647c158a4ee302",
+    "scripts/variants/development.py": "e903469103bed5fb1b152a3123ba503147780e71eae454a83802888f3a8c8068",
+    "scripts/variants/archive.py": "c940a20ffc31c2a79053d28b41020e4f33047e6c94b7303db34e74813da4230d",
+    "python/corsa_learning/transfer.py": "493f45811d820b033c6f0c49abec2dce2aa5039807e89e607daabf5a93038dcf",
+    "python/corsa_learning/common.py": "9cc321b6d10f6526bf649f4ed9466db6c89cdd40c138edc2b400952e77dfa55b",
+    "scripts/variants/drivers.py": "01f51b8cba067b9f0af90b56ccefe19b33ae4ce436d3d9c64efcc66ec82c3dcc",
+    "scripts/variants/track.mjs": "c50a601e740b232f75bb79e3a92fe693cf229377b985748aa39b0c6035d088ab",
+    "python/corsa_learning/policy.py": "0a79408ccabfdc01bb13de7e8c791666bcd289189901e8b33f187236ef541a5b",
+    "python/corsa_learning/visual_actor.py": "0224d3771c83f0e3ac92306eb7beac9d949faa2e290bcac841f991bc251d1190",
+    "python/corsa_learning/audit_policy.py": "8d485845248574e53356be86514edddccc499455b59194ca78b3d02985c2b86c",
+    "scripts/evidence/audit_game.py": "ee2199993b7ce753e6498309981eab8d364e44d4cb2e2778df029ee3dedca1c7",
+    "scripts/distill/audit_transfer.py": "6c25d1ba723e1a2552f1725bdcb53bbdcab022316803a39fadbfd916adc50f00",
+    "tools/tracks/generate.py": "759c228892c24e61e0259838d85fa58eaa2114b3b1e16b6f4ebd8a685cda0106"
+  },
+  "checkpoint": {
+    "checkpoint_id": "20261214T034857F289628-000000000623-motion-student",
+    "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+    "training_sha256": "70385eeaaeb732b68e1295e994f07e162d07d41c85d274f1cfb6ebe3dcac1429",
+    "config_sha256": "045d02fe671b7fccd2947ea1ee4a54984712a3e83757baebe5d9ebfa26963d8c"
+  },
+  "calibration_sha256": "931e64ceca94fe643f74e855b4de343885ab0351c2965db08fef6088f0ab7b2f",
+  "drivers": [
+    "d",
+    "calibrated"
+  ],
+  "attempts_per_pair": 1,
+  "max_actions": 6500,
+  "initial_speed_mps": 5,
+  "policy_seed": 1,
+  "environment_seed": 1,
+  "action_readout": "mean",
+  "reward": 0,
+  "inputs": [
+    "64x64 RGB",
+    "speed_mps",
+    "yaw_rate",
+    "episode flags"
+  ],
+  "primary": "Native lap_complete with no off-track or wall contact from reset.",
+  "secondary": "On-road timed progress excluding approach. Compare lap times only for valid laps.",
+  "reporting": "Report all four trials. No updates or test selection."
+}
