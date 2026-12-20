@@ -1,0 +1,32 @@
+{
+  "fps": 25,
+  "frames": 1000,
+  "mode": "timed_excerpt",
+  "controls": "Last applied physics tick at the image. Positive steer is right.",
+  "peak": "Highest 25 Hz speed sample since reset, including the approach.",
+  "sources": [
+    {
+      "title": "DreamerV3  /  v0.4",
+      "checkpoint_sha256": "21a481479e127b31b033328e898454280537324145f93b42627d77ded9f31887",
+      "input_video_sha256": "e18a00a761ef1011a4e6e3177fd0888578a8f007fa67f55cb21d15b42a922209",
+      "input_log_sha256": "7e4f152a285eedd01636783850922bed89e99e84e37f6ea5749ce03d3880422c",
+      "start_frame": 155,
+      "start_lap_ms": 30,
+      "valid_lap": true,
+      "reason": "lap_complete",
+      "result": "2:10.354"
+    },
+    {
+      "title": "Pace A  /  DreamerV3",
+      "checkpoint_sha256": "bc71a5e0f52e4cca3bc55f74588a2ce2c79e8100643c498eab80a3d95620d26c",
+      "input_video_sha256": "952aba95aaf0301328f82af07aedcce3e92a05bf5ee449d1dfea923dca3043a1",
+      "input_log_sha256": "6ec71b97803c3d54d1457235da774ddd54b8afdae949bdc0e3995bccdde118b9",
+      "start_frame": 153,
+      "start_lap_ms": 4,
+      "valid_lap": true,
+      "reason": "lap_complete",
+      "result": "1:51.480"
+    }
+  ],
+  "output_sha256": "e7bb9089e440adc66a0ed2cf69981e431f892bbbace74d30a636893cee521936"
+}

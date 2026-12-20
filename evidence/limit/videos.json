@@ -1,0 +1,50 @@
+{
+  "release": "v0.5.0",
+  "base_url": "https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/",
+  "files": {
+    "arc0-reference.mp4": {
+      "bytes": 6504896,
+      "sha256": "6d69dd2614d28ac6e787f81b243ceb8074b3f6aa10a707a3b228d17251434b6d"
+    },
+    "arc1-reference.mp4": {
+      "bytes": 6638716,
+      "sha256": "62ca0434f1b926b069c02d595aac6968a91e8676c30a590319ac0052bdba8152"
+    },
+    "compare.mp4": {
+      "bytes": 14722444,
+      "sha256": "e7bb9089e440adc66a0ed2cf69981e431f892bbbace74d30a636893cee521936"
+    },
+    "corner.mp4": {
+      "bytes": 4015814,
+      "sha256": "f66b58f16e6180c068199a31832e6e07cadd9fcc2fb9a480da5225a2f5aab513"
+    },
+    "fastest.mp4": {
+      "bytes": 126423276,
+      "sha256": "bf8e0c5b6c77ce189a99762d604d495819f6137a94e2bc6f7b270a2b89dd9f8b"
+    },
+    "futures.mp4": {
+      "bytes": 13855972,
+      "sha256": "960ea130ccc17509994d4c1db645ce9dc5061bc75bdfd510170c2d17a4b32243"
+    },
+    "generated-a.mp4": {
+      "bytes": 1755281,
+      "sha256": "5a3041cd80d9307a9fadc3c11b30ad130a2e031ba678c0258563e7485b7651c3"
+    },
+    "generated.mp4": {
+      "bytes": 2082653,
+      "sha256": "67d35cea8176f02991c7cdf4c55b6d2ca5b2f9e5c50b04c6d51424aeda83cae6"
+    },
+    "rise-a.mp4": {
+      "bytes": 137474859,
+      "sha256": "952aba95aaf0301328f82af07aedcce3e92a05bf5ee449d1dfea923dca3043a1"
+    },
+    "rise-b.mp4": {
+      "bytes": 81407567,
+      "sha256": "5f35f1822eb92ed272415de05d97039db7c73660286820d697eaef7110dae88c"
+    },
+    "rise-c.mp4": {
+      "bytes": 80514517,
+      "sha256": "1abb572242cd406d4198d4d5590dbe15cac566b7334463916f31bdf9c030f2fd"
+    }
+  }
+}

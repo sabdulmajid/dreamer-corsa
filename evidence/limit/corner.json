@@ -1,0 +1,282 @@
+{
+  "kind": "Recorded LC26 RISE training drives. No simulation or model update.",
+  "fps": 25,
+  "frames": 226,
+  "duration_s": 9.04,
+  "on_screen": [
+    "A",
+    "C"
+  ],
+  "c_held_seconds": 2.0,
+  "timing": "First 25 Hz observation at or beyond 3050 m. Play both at 1x. Hold the last image when stopped.",
+  "measurements": "First sample at or past each marker. Pedals and right-positive steering use the last applied tick of the 40 ms block. Distance follows the centerline. Margin = 6 m minus absolute lateral offset of car center. Negative values mean outside.",
+  "limits": "This margin ignores vehicle width and wheel contacts. The game also checks its own off-track flag. It invalidates the lap on departure and stops after 400 ms continuously outside. Each reading is one sample. The three attempts cannot isolate a cause.",
+  "runs": {
+    "A": {
+      "audit_sha256": "5408ed61ea10538435b071a2982a9740fad9e9fb1dbe1f836c8b759d0550c97c",
+      "checkpoint_sha256": "bc71a5e0f52e4cca3bc55f74588a2ce2c79e8100643c498eab80a3d95620d26c",
+      "video_sha256": "952aba95aaf0301328f82af07aedcce3e92a05bf5ee449d1dfea923dca3043a1",
+      "states_sha256": "6ec71b97803c3d54d1457235da774ddd54b8afdae949bdc0e3995bccdde118b9",
+      "policy_replay_sha256": "cabb3837b517bf5f76b39ac1ec68293517b03b4122ec66b1db644d93c49c891e",
+      "start": {
+        "frame": 1657,
+        "track_m": 3051.669,
+        "speed_kmh": 230.92,
+        "throttle_pct": 91.4,
+        "brake_pct": 0,
+        "steering_pct": -0.8,
+        "lateral_m": 0.77,
+        "center_margin_m": 5.23,
+        "off_track_ms": 0
+      },
+      "stations": {
+        "3200": {
+          "frame": 1715,
+          "track_m": 3202.282,
+          "speed_kmh": 232.68,
+          "throttle_pct": 12.7,
+          "brake_pct": 0,
+          "steering_pct": -8.2,
+          "lateral_m": -0.112,
+          "center_margin_m": 5.888,
+          "off_track_ms": 0
+        },
+        "3381": {
+          "frame": 1797,
+          "track_m": 3381.224,
+          "speed_kmh": 134.94,
+          "throttle_pct": 0,
+          "brake_pct": 75.1,
+          "steering_pct": -9.4,
+          "lateral_m": 0.14,
+          "center_margin_m": 5.86,
+          "off_track_ms": 0
+        },
+        "3400": {
+          "frame": 1812,
+          "track_m": 3400.409,
+          "speed_kmh": 104.18,
+          "throttle_pct": 1.7,
+          "brake_pct": 0,
+          "steering_pct": -20.1,
+          "lateral_m": 0.425,
+          "center_margin_m": 5.575,
+          "off_track_ms": 0
+        },
+        "3420": {
+          "frame": 1831,
+          "track_m": 3420.58,
+          "speed_kmh": 91.38,
+          "throttle_pct": 23.0,
+          "brake_pct": 0,
+          "steering_pct": -41.2,
+          "lateral_m": 0.795,
+          "center_margin_m": 5.205,
+          "off_track_ms": 0
+        },
+        "3427": {
+          "frame": 1838,
+          "track_m": 3427.488,
+          "speed_kmh": 89.38,
+          "throttle_pct": 0,
+          "brake_pct": 10.4,
+          "steering_pct": -54.6,
+          "lateral_m": 0.815,
+          "center_margin_m": 5.185,
+          "off_track_ms": 0
+        }
+      },
+      "first_recorded_departure": null,
+      "termination": "lap_complete",
+      "native_clean_lap": true,
+      "final_frame": 2940
+    },
+    "B": {
+      "audit_sha256": "98ce11ed5893ee92dd53b585b5b6c88429c94f18bedcc67a95cecaac61007116",
+      "checkpoint_sha256": "ce5c14d26368523611fc04cb2a54cec3b4e54e0f0e2054aa41c76d19a313c67a",
+      "video_sha256": "5f35f1822eb92ed272415de05d97039db7c73660286820d697eaef7110dae88c",
+      "states_sha256": "4555d260437bcce562a3de6622beff2d32ee65f33a06626b8a601dccfff9321b",
+      "policy_replay_sha256": "f0fed5dee656c78c022180b9d90682773c310c6b05af269baa456652d0598c25",
+      "start": {
+        "frame": 1558,
+        "track_m": 3050.831,
+        "speed_kmh": 216.77,
+        "throttle_pct": 99.9,
+        "brake_pct": 0,
+        "steering_pct": -2.0,
+        "lateral_m": 1.666,
+        "center_margin_m": 4.334,
+        "off_track_ms": 0
+      },
+      "stations": {
+        "3200": {
+          "frame": 1617,
+          "track_m": 3200.312,
+          "speed_kmh": 239.37,
+          "throttle_pct": 99.9,
+          "brake_pct": 0,
+          "steering_pct": -8.1,
+          "lateral_m": -0.24,
+          "center_margin_m": 5.76,
+          "off_track_ms": 0
+        },
+        "3381": {
+          "frame": 1695,
+          "track_m": 3382.546,
+          "speed_kmh": 149.71,
+          "throttle_pct": 0,
+          "brake_pct": 83.3,
+          "steering_pct": -14.6,
+          "lateral_m": 0.243,
+          "center_margin_m": 5.757,
+          "off_track_ms": 0
+        },
+        "3400": {
+          "frame": 1708,
+          "track_m": 3401.266,
+          "speed_kmh": 127.38,
+          "throttle_pct": 94.9,
+          "brake_pct": 0,
+          "steering_pct": -25.7,
+          "lateral_m": 1.419,
+          "center_margin_m": 4.581,
+          "off_track_ms": 0
+        },
+        "3420": {
+          "frame": 1723,
+          "track_m": 3420.328,
+          "speed_kmh": 108.65,
+          "throttle_pct": 0,
+          "brake_pct": 23.1,
+          "steering_pct": -46.7,
+          "lateral_m": 4.525,
+          "center_margin_m": 1.475,
+          "off_track_ms": 0
+        },
+        "3427": {
+          "frame": 1730,
+          "track_m": 3427.293,
+          "speed_kmh": 109.61,
+          "throttle_pct": 99.9,
+          "brake_pct": 0,
+          "steering_pct": -5.8,
+          "lateral_m": 6.738,
+          "center_margin_m": -0.738,
+          "off_track_ms": 90
+        }
+      },
+      "first_recorded_departure": {
+        "frame": 1728,
+        "track_m": 3425.335,
+        "speed_kmh": 108.37,
+        "throttle_pct": 99.5,
+        "brake_pct": 0,
+        "steering_pct": -20.0,
+        "lateral_m": 6.075,
+        "center_margin_m": -0.075,
+        "off_track_ms": 10
+      },
+      "termination": "off_track",
+      "native_clean_lap": false,
+      "final_frame": 1738
+    },
+    "C": {
+      "audit_sha256": "db554fbf62da01fbad1ba64ba06b5943b61a6dc2fade0ea8bfc1230a98619cfd",
+      "checkpoint_sha256": "fe8f1a1a0f38e659f30da10618257a8472fd1300e16d394646c018721711d5a4",
+      "video_sha256": "1abb572242cd406d4198d4d5590dbe15cac566b7334463916f31bdf9c030f2fd",
+      "states_sha256": "e85c574cd52f8a487a7eb76082cec8357eb9375b754f7c8702c635b7e1e1047a",
+      "policy_replay_sha256": "7ed1460da22a2c00f24c5f0eac39c7cfe75bade91d4ea53ce2a3c08ef893bb1e",
+      "start": {
+        "frame": 1536,
+        "track_m": 3052.539,
+        "speed_kmh": 240.23,
+        "throttle_pct": 99.5,
+        "brake_pct": 0,
+        "steering_pct": -0.4,
+        "lateral_m": 0.873,
+        "center_margin_m": 5.127,
+        "off_track_ms": 0
+      },
+      "stations": {
+        "3200": {
+          "frame": 1590,
+          "track_m": 3200.026,
+          "speed_kmh": 249.66,
+          "throttle_pct": 61.6,
+          "brake_pct": 0,
+          "steering_pct": -10.4,
+          "lateral_m": -0.15,
+          "center_margin_m": 5.85,
+          "off_track_ms": 0
+        },
+        "3381": {
+          "frame": 1666,
+          "track_m": 3382.431,
+          "speed_kmh": 149.69,
+          "throttle_pct": 0,
+          "brake_pct": 37.8,
+          "steering_pct": -13.6,
+          "lateral_m": 0.477,
+          "center_margin_m": 5.523,
+          "off_track_ms": 0
+        },
+        "3400": {
+          "frame": 1679,
+          "track_m": 3400.984,
+          "speed_kmh": 119.55,
+          "throttle_pct": 99.7,
+          "brake_pct": 0,
+          "steering_pct": -25.7,
+          "lateral_m": 1.424,
+          "center_margin_m": 4.576,
+          "off_track_ms": 0
+        },
+        "3420": {
+          "frame": 1695,
+          "track_m": 3420.93,
+          "speed_kmh": 110.09,
+          "throttle_pct": 19.4,
+          "brake_pct": 0,
+          "steering_pct": -38.2,
+          "lateral_m": 4.426,
+          "center_margin_m": 1.574,
+          "off_track_ms": 0
+        },
+        "3427": {
+          "frame": 1702,
+          "track_m": 3427.961,
+          "speed_kmh": 106.5,
+          "throttle_pct": 97.2,
+          "brake_pct": 0,
+          "steering_pct": -25.6,
+          "lateral_m": 6.544,
+          "center_margin_m": -0.544,
+          "off_track_ms": 70
+        }
+      },
+      "first_recorded_departure": {
+        "frame": 1701,
+        "track_m": 3426.996,
+        "speed_kmh": 106.69,
+        "throttle_pct": 65.4,
+        "brake_pct": 0,
+        "steering_pct": -28.8,
+        "lateral_m": 6.231,
+        "center_margin_m": -0.231,
+        "off_track_ms": 30
+      },
+      "termination": "off_track",
+      "native_clean_lap": false,
+      "final_frame": 1711
+    }
+  },
+  "output_sha256": "f66b58f16e6180c068199a31832e6e07cadd9fcc2fb9a480da5225a2f5aab513",
+  "verification": {
+    "checked_frames": 226,
+    "max_frame_luma_mae_2px_grid": {
+      "header": 0.35032327586206896,
+      "camera": 1.5809288194444444,
+      "instruments": 0.38856301229508194
+    }
+  }
+}
