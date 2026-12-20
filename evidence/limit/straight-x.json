@@ -1,0 +1,130 @@
+{
+  "kind": "LC26 straight-line physics check",
+  "track_id": "dc_arc_fc51f4870ed841d7",
+  "split": "bench",
+  "librecorsa_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "mesh_sha256": "90d2290850c7653f324d766648979accd2982a066a30d219adc0c3546d5276a6",
+  "road_sha256": "1a7dfdee62d330d3a80e22d1affa34cc48d06aa8f18d2bb0b072a371e7b1364e",
+  "policy": false,
+  "timed_lap": false,
+  "throttle_request": 1,
+  "start": "centre of straight, 180 m before line, 5 m/s",
+  "steering": "bench-only centre feedback",
+  "max_abs_requested_steer": 0.006544780492137333,
+  "brake": 0,
+  "auto_gearbox": true,
+  "auto_clutch": true,
+  "aero": "balanced",
+  "automatic_overtake": false,
+  "requested_low_drag_when_available": true,
+  "low_drag_seconds": 0,
+  "full_realism": true,
+  "timestep_s": 0.002,
+  "max_abs_lateral_m": 0.1102996930460317,
+  "peak": {
+    "m": 756.26,
+    "seconds": 13.054,
+    "speed_kmh": 305.162,
+    "gear": 8,
+    "rpm": 10823,
+    "battery_kj": 652
+  },
+  "milestones": [
+    {
+      "m": 0,
+      "seconds": 0,
+      "speed_kmh": 18,
+      "gear": 1,
+      "rpm": 1909,
+      "battery_kj": 4000
+    },
+    {
+      "m": 200.06,
+      "seconds": 6.0040000000000004,
+      "speed_kmh": 235.823,
+      "gear": 6,
+      "rpm": 11115,
+      "battery_kj": 3042
+    },
+    {
+      "m": 400.01,
+      "seconds": 8.748,
+      "speed_kmh": 282.387,
+      "gear": 7,
+      "rpm": 11529,
+      "battery_kj": 2089
+    },
+    {
+      "m": 600.14,
+      "seconds": 11.204,
+      "speed_kmh": 300.938,
+      "gear": 8,
+      "rpm": 10690,
+      "battery_kj": 1236
+    },
+    {
+      "m": 800.15,
+      "seconds": 13.572000000000001,
+      "speed_kmh": 304.835,
+      "gear": 8,
+      "rpm": 10803,
+      "battery_kj": 519
+    },
+    {
+      "m": 1000.02,
+      "seconds": 15.956,
+      "speed_kmh": 297.341,
+      "gear": 8,
+      "rpm": 10525,
+      "battery_kj": 77
+    },
+    {
+      "m": 1500.03,
+      "seconds": 22.5,
+      "speed_kmh": 258.485,
+      "gear": 8,
+      "rpm": 9106,
+      "battery_kj": 20
+    },
+    {
+      "m": 2000.1,
+      "seconds": 29.704,
+      "speed_kmh": 243.88,
+      "gear": 8,
+      "rpm": 8577,
+      "battery_kj": 20
+    },
+    {
+      "m": 3000.05,
+      "seconds": 44.76,
+      "speed_kmh": 236.565,
+      "gear": 8,
+      "rpm": 8326,
+      "battery_kj": 20
+    },
+    {
+      "m": 4000.03,
+      "seconds": 60.022,
+      "speed_kmh": 235.499,
+      "gear": 8,
+      "rpm": 8276,
+      "battery_kj": 20
+    },
+    {
+      "m": 5000.12,
+      "seconds": 75.318,
+      "speed_kmh": 235.297,
+      "gear": 8,
+      "rpm": 8281,
+      "battery_kj": 20
+    },
+    {
+      "m": 6000.03,
+      "seconds": 90.618,
+      "speed_kmh": 235.251,
+      "gear": 8,
+      "rpm": 8269,
+      "battery_kj": 20
+    }
+  ]
+}

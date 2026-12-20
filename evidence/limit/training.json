@@ -1,0 +1,116 @@
+{
+  "plan_sha256": "62e742e12c700112c315e476b9d09114b9468b04e2133b75a9cc13e6e28f3032",
+  "adapted_world_sha256": "d5aa5143efb6bab2ad094830573b81bd55f205a29a414271847627eb45204c2f",
+  "actor_source": "Fit each visual actor separately from the same RISE-adapted world model.",
+  "data": "Same four original RISE reference datasets and motion 02 through 04 for each fit.",
+  "frozen_digest": "af97788ed43b17e737892651229de1f71770c8b3c0e06ca17ca96b6654826013",
+  "earlier_rl_updates": 1003,
+  "motion_world_updates": 156,
+  "learners": {
+    "a": {
+      "checkpoint_sha256": "bc71a5e0f52e4cca3bc55f74588a2ce2c79e8100643c498eab80a3d95620d26c",
+      "camera_sha256": "b16b8d1e10ccd1998034a811ac6eb46d09a19786e23995289816f300c945a9e7",
+      "training_run_sha256": "375a3c3aed5a21208dcb0456eb19d7548b7f8e639b8df1c73fb0792b5523e802",
+      "config_sha256": "29973b9806f5074fa057a1f315839ef15be6a49078734f44e15f1a99fad1cb54",
+      "training_source": {
+        "source_kind": "git_worktree",
+        "project_commit": "26b7750f746ed290e7f42ca39ce9dd1c07a9240d",
+        "project_has_uncommitted_changes": true,
+        "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c"
+      },
+      "settings": {
+        "ceiling": 81.0,
+        "fraction": 0.946,
+        "lateral": 20.0,
+        "braking": 14.5,
+        "acceleration": 12.5,
+        "reserve": 9.0,
+        "lookahead": 0.4,
+        "bend_accel": 23.0,
+        "throttle_gain": 0.23
+      },
+      "target_percentiles_mps": [
+        15.824372855212664,
+        44.06756314448803,
+        56.48097454051525,
+        67.24257668869976,
+        78.27288576204941
+      ],
+      "reference_and_teacher_examples": 51641,
+      "direct_teacher_examples": 7439,
+      "camera_updates": 11500,
+      "actor_updates": 9500
+    },
+    "b": {
+      "checkpoint_sha256": "ce5c14d26368523611fc04cb2a54cec3b4e54e0f0e2054aa41c76d19a313c67a",
+      "camera_sha256": "7f294742adacb3e6266429854c027de16c496981d46555ddace065fa5126d7e9",
+      "training_run_sha256": "71d4ff081fd41acb8410468a99527423fd45dc2e81e16be8a417329140cac2fe",
+      "config_sha256": "e864f673d698f5cd773e1d1c9ebeff855c08b380a75857d1b1d198ed388c837b",
+      "training_source": {
+        "source_kind": "git_worktree",
+        "project_commit": "26b7750f746ed290e7f42ca39ce9dd1c07a9240d",
+        "project_has_uncommitted_changes": true,
+        "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c"
+      },
+      "settings": {
+        "ceiling": 85.0,
+        "fraction": 0.995,
+        "lateral": 26.0,
+        "braking": 18.0,
+        "acceleration": 15.0,
+        "reserve": 6.0,
+        "lookahead": 0.38,
+        "bend_accel": 29.0,
+        "throttle_gain": 0.245
+      },
+      "target_percentiles_mps": [
+        16.644028531645457,
+        49.0887265767074,
+        60.85853869546828,
+        71.65006700775902,
+        82.66041179157695
+      ],
+      "reference_and_teacher_examples": 51641,
+      "direct_teacher_examples": 7439,
+      "camera_updates": 11500,
+      "actor_updates": 9500
+    },
+    "c": {
+      "checkpoint_sha256": "fe8f1a1a0f38e659f30da10618257a8472fd1300e16d394646c018721711d5a4",
+      "camera_sha256": "ee2c4573a512dec1f03a11959c699668fede275c46bb1cc857b1d176b81d923a",
+      "training_run_sha256": "f70055321e3dbd4de2bcc24edb598e9063bbe6ed214fa8b968d40320ffe9eefd",
+      "config_sha256": "63e890d974d666f4e117c8e667e8dff7dd4e12a799bdc588d559a7212d0ec0bc",
+      "training_source": {
+        "source_kind": "git_worktree",
+        "project_commit": "26b7750f746ed290e7f42ca39ce9dd1c07a9240d",
+        "project_has_uncommitted_changes": true,
+        "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c"
+      },
+      "settings": {
+        "ceiling": 85.0,
+        "fraction": 1.0,
+        "lateral": 33.0,
+        "braking": 23.0,
+        "acceleration": 17.0,
+        "reserve": 4.0,
+        "lookahead": 0.37,
+        "bend_accel": 38.0,
+        "throttle_gain": 0.27
+      },
+      "target_percentiles_mps": [
+        16.727666865975333,
+        53.732295348065705,
+        63.1401439415404,
+        72.25853727196208,
+        83.19280466349316
+      ],
+      "reference_and_teacher_examples": 51641,
+      "direct_teacher_examples": 7439,
+      "camera_updates": 11500,
+      "actor_updates": 9500
+    }
+  }
+}

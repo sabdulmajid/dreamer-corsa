@@ -62,6 +62,16 @@ def recipe(args):
         student=motion + references + ['--source-run',out/'world','--camera',out/'camera',
                                        '--logdir',out/'student'] + short,
         probe=motion + ['--before',args.source_run,'--after',out/'world','--output',out/'probe.json'])
+    if getattr(args,'pace',None):
+        plan = json.loads((Path(__file__).resolve().parents[2]/'evidence/limit/plan.json').read_bytes())
+        profile = plan['profiles'][args.pace]
+        for key, value in profile.items():
+            stage = 'student' if key in ('throttle_gain','bend_accel') else 'camera'
+            stages[stage] += ['--'+key.replace('_','-'), str(value)]
+        for stage, field in [('camera','camera_updates'),('student','actor_updates')]:
+            stages[stage] += ['--seed', str(plan['training_seed'])]
+            if not args.smoke:
+                stages[stage] += ['--updates',str(plan[field])]
     if not args.smoke:
         stages['check'] = motion + ['--world',out/'world','--output',out/'generalization.json']
     return stages
@@ -73,6 +83,7 @@ def main():
     parser.add_argument('--source-run', type=Path, required=True)
     parser.add_argument('--dataset', type=Path, required=True, action='append')
     parser.add_argument('--logdir', type=Path, required=True)
+    parser.add_argument('--pace',choices=('a','b','c'),help='Use a v0.5 RISE training profile')
     parser.add_argument('--smoke', action='store_true', help='One dynamics pass and four camera and actor updates')
     args = parser.parse_args()
     if len(args.dataset) != 4:
@@ -81,7 +92,7 @@ def main():
     print('Checking four RISE recordings and exporting transitions', flush=True)
     snapshot = audit_new_runs(args.runs, args.logdir/'data')
     context = multiprocessing.get_context('spawn')
-    status = dict(kind='fresh_RISE_fit', smoke_only=args.smoke,
+    status = dict(kind='fresh_RISE_fit', smoke_only=args.smoke, pace=args.pace,
                   audited_manifest_canonical_sha256=hashlib.sha256(snapshot.payload).hexdigest(),
                   finished=[], driving_claim=False)
     record = args.logdir/'fresh.json'

@@ -1,5 +1,8 @@
 """Public numerical evidence and independent checks of the transfer analysis."""
+import hashlib
 from pathlib import Path
+import shutil
+import subprocess
 
 import numpy as np
 import pytest
@@ -25,8 +28,12 @@ def test_release_links_the_frozen_pair_and_all_drives():
     assert checks['checkpoint_sha256'] == pair['learners']['student']['checkpoint_sha256']
     assert checks['world_training_data'] == read(MOTION)['episodes'][1:]
     assert read(DATA/'probe.json')['archive_sha256'] == read(MOTION)['episodes'][0]['sha256']
+    # The published hashes refer to the v0.4 source. v0.5 adds training-only
+    # arguments to two of these files. Check their active hashes separately.
+    active = read(ROOT/'evidence/limit/plan.json')['training_files_sha256']
     for script, checksum in checks['scripts'].items():
-        assert digest(ROOT/'scripts/distill'/script) == checksum
+        path = 'scripts/distill/'+script
+        assert digest(ROOT/path) == active.get(path, checksum)
     assert [(r['role'],r['track_id']) for r in report['results']] == [
         (role,track) for role in study['policy_roles'] for track in study['exposed']+study['tests']]
     for row in report['results']:
@@ -69,3 +76,14 @@ def test_clips_cannot_cross_a_reset_or_accept_changed_input(tmp_path):
     recording.write_bytes(b'changed')
     with pytest.raises(ValueError, match='altered'):
         clips(records, tmp_path)
+
+
+def test_archived_fitting_sources_at_published_revision():
+    # A shallow checkout or source archive may lack earlier Git objects.
+    rev = 'e7c095682405e516c1e4b8cf844e149defa47b4d'
+    if not shutil.which('git') or subprocess.run(
+            ['git', 'cat-file', '-e', rev], cwd=ROOT, capture_output=True).returncode:
+        pytest.skip('Requires Git history through the v0.4.0 release')
+    for script, checksum in read(DATA/'training-check.json')['scripts'].items():
+        blob = subprocess.check_output(['git','show',f'{rev}:scripts/distill/{script}'],cwd=ROOT)
+        assert hashlib.sha256(blob).hexdigest() == checksum
