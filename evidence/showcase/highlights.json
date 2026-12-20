@@ -1,0 +1,116 @@
+{
+  "file": "highlights.mp4",
+  "sha256": "d477952a0497e0db99a9cf15ef512aa95880275931b55c34953836ea0a379ae1",
+  "bytes": 9392796,
+  "fps": 25,
+  "frames": 1017,
+  "duration_s": 40.68,
+  "audio_hz": 48000,
+  "method": "Zero-based ranges exclude the end. Full views fit below each caption. The forecast repeats each frame twice to retain half-speed playback. Audio uses the same intervals, with 10 ms fades at each edge. Stereo similarity excludes those fades. No added music.",
+  "cuts": [
+    {
+      "source": "early-brake.mp4",
+      "sha256": "4e8459d1f9ca68e76276835ca4fc61df0a2859f47faa34b5e7bd701dddc70613",
+      "source_fps": 25.0,
+      "source_frames": [
+        1040,
+        1320
+      ],
+      "source_s": [
+        41.6,
+        52.8
+      ],
+      "film_frames": [
+        0,
+        280
+      ],
+      "film_s": [
+        0.0,
+        11.2
+      ],
+      "title": "A clean lap in 1:48.464",
+      "caption": "Early Brake slows from 257 to 98 km/h in three seconds.",
+      "checked_frames": 280,
+      "max_camera_luma_mae_2px_grid": 2.091,
+      "stereo_cosine": 0.99752
+    },
+    {
+      "source": "turn-seven.mp4",
+      "sha256": "de269ce1f99ba2d8684a4aa48acb8e383844ef7c5289d969df13dee8ff5840c5",
+      "source_fps": 25.0,
+      "source_frames": [
+        0,
+        226
+      ],
+      "source_s": [
+        0.0,
+        9.04
+      ],
+      "film_frames": [
+        280,
+        506
+      ],
+      "film_s": [
+        11.2,
+        20.24
+      ],
+      "title": "Two approaches to Turn 7",
+      "caption": "At 3,400 m, Balanced uses 2% throttle. Attack uses 100% and then runs wide.",
+      "checked_frames": 226,
+      "max_camera_luma_mae_2px_grid": 1.529,
+      "stereo_cosine": 0.99718
+    },
+    {
+      "source": "forecast.mp4",
+      "sha256": "043bb43772d69745a728706434e7c1223d3db657eb4789d4999cf144f4b692ff",
+      "source_fps": 12.5,
+      "source_frames": [
+        128,
+        256
+      ],
+      "source_s": [
+        10.24,
+        20.48
+      ],
+      "film_frames": [
+        506,
+        762
+      ],
+      "film_s": [
+        20.24,
+        30.48
+      ],
+      "title": "Dreamer predicts the next 1.28 seconds",
+      "caption": "In both examples, repeating the last image gives a lower average pixel error.",
+      "checked_frames": 256,
+      "max_camera_luma_mae_2px_grid": 1.346,
+      "stereo_cosine": 0.99859
+    },
+    {
+      "source": "training-roads.mp4",
+      "sha256": "05fe2e2ffd84184d535a38ec9c264b70f0d52476ff1dbd6d2a6a41dae65d7f22",
+      "source_fps": 25.0,
+      "source_frames": [
+        80,
+        335
+      ],
+      "source_s": [
+        3.2,
+        13.4
+      ],
+      "film_frames": [
+        762,
+        1017
+      ],
+      "film_s": [
+        30.48,
+        40.68
+      ],
+      "title": "Two more training circuits",
+      "caption": "Early Brake crashes on both. Each view freezes when that run ends.",
+      "checked_frames": 255,
+      "max_camera_luma_mae_2px_grid": 0.902,
+      "stereo_cosine": 0.99727
+    }
+  ]
+}

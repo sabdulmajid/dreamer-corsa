@@ -1,0 +1,666 @@
+{
+  "release": "v0.6.0",
+  "base_url": "https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/",
+  "files": {
+    "early-brake.mp4": {
+      "original": "pace-d.mp4",
+      "replay": {
+        "source_sha256": "63fc456cb05b4b818bbb673eddf100c1d2a9bd2df7cdb9829a1b7c3495e75a0c",
+        "track": "rwanda_official_short",
+        "reference": false,
+        "frames": 2866,
+        "max_speed_error_mps": 7.502135730419468e-07,
+        "max_yaw_error_rad_s": 3.309400784523575e-07,
+        "gear_changes": 61,
+        "max_rpm": 12205,
+        "video_sha256": "899c2a90252b08685856f5a22240662ff76ca865217288193cb99180006dc24d",
+        "audio_sha256": "a99a1c951f85e21491cff8daf238881368cb7bd3a8eb78116d237b0a3a890c2d",
+        "duration_s": 114.64,
+        "lane": "single",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 2866
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "relabel": {
+        "original_sha256": "899c2a90252b08685856f5a22240662ff76ca865217288193cb99180006dc24d",
+        "original_report": "evidence/limit/d/pace-d.json",
+        "output_sha256": "e96a0be6abf1ebd1d9ead0cf2e4c184c7814442e2828b9c4aaf7281ebf7a4705",
+        "labels": [
+          "Early Brake"
+        ],
+        "frames": 2866,
+        "fps": 25,
+        "verification": {
+          "checked_frames": 2866,
+          "max_frame_luma_mae_2px_grid": {
+            "header": 0.4993832236842105,
+            "camera": 1.622478298611111,
+            "instruments": 0.4116957720588235
+          }
+        }
+      },
+      "sha256": "4e8459d1f9ca68e76276835ca4fc61df0a2859f47faa34b5e7bd701dddc70613",
+      "bytes": 126628364,
+      "frames": 2866,
+      "duration_s": 114.64,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -17.07
+    },
+    "turn-seven.mp4": {
+      "original": "corner.mp4",
+      "replay": {
+        "source_sha256": "e85c574cd52f8a487a7eb76082cec8357eb9375b754f7c8702c635b7e1e1047a",
+        "track": "rwanda_official_short",
+        "reference": false,
+        "frames": 1712,
+        "max_speed_error_mps": 5.255302681916874e-07,
+        "max_yaw_error_rad_s": 2.7596860918688293e-07,
+        "gear_changes": 37,
+        "max_rpm": 12204,
+        "video_sha256": "f66b58f16e6180c068199a31832e6e07cadd9fcc2fb9a480da5225a2f5aab513",
+        "audio_sha256": "6232236bde3bbfde36b2c3f812f5d472190990fffe282260631e673ea299158a",
+        "duration_s": 9.04,
+        "lane": "C",
+        "windows": [
+          {
+            "start": 1536,
+            "frames": 176
+          }
+        ],
+        "silent_tail_s": 2
+      },
+      "relabel": {
+        "original_sha256": "f66b58f16e6180c068199a31832e6e07cadd9fcc2fb9a480da5225a2f5aab513",
+        "original_report": "evidence/limit/corner.json",
+        "output_sha256": "65df67db3f3eb325ccb02977579aa43eba1e53e0b1a84f79196b310c28d74812",
+        "labels": [
+          "Balanced",
+          "Attack"
+        ],
+        "frames": 226,
+        "fps": 25,
+        "verification": {
+          "checked_frames": 226,
+          "max_frame_luma_mae_2px_grid": {
+            "header": 0.35757004310344825,
+            "camera": 1.5809288194444444,
+            "instruments": 0.38856301229508194
+          }
+        }
+      },
+      "sha256": "de269ce1f99ba2d8684a4aa48acb8e383844ef7c5289d969df13dee8ff5840c5",
+      "bytes": 4191701,
+      "frames": 226,
+      "duration_s": 9.04,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -17.81
+    },
+    "forecast.mp4": {
+      "original": "futures-d.mp4",
+      "replay": {
+        "source_sha256": "63fc456cb05b4b818bbb673eddf100c1d2a9bd2df7cdb9829a1b7c3495e75a0c",
+        "track": "rwanda_official_short",
+        "reference": false,
+        "frames": 2866,
+        "max_speed_error_mps": 7.502135730419468e-07,
+        "max_yaw_error_rad_s": 3.309400784523575e-07,
+        "gear_changes": 61,
+        "max_rpm": 12205,
+        "video_sha256": "1c0847399f15aa4b1fa8b0a6a400582b76eee77023dab91fca5cb8a8d6983cb8",
+        "audio_sha256": "e6e66b9849513a1a1d46f346db33f7ed7ee50a2dc0c6a6d8c32aca25bb8fce35",
+        "duration_s": 30.72,
+        "lane": "actual",
+        "windows": [
+          {
+            "start": 1,
+            "frames": 64,
+            "speed": 0.5
+          },
+          {
+            "start": 401,
+            "frames": 64,
+            "speed": 0.5
+          },
+          {
+            "start": 801,
+            "frames": 64,
+            "speed": 0.5
+          },
+          {
+            "start": 1201,
+            "frames": 64,
+            "speed": 0.5
+          },
+          {
+            "start": 1601,
+            "frames": 64,
+            "speed": 0.5
+          },
+          {
+            "start": 2001,
+            "frames": 64,
+            "speed": 0.5
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "sha256": "043bb43772d69745a728706434e7c1223d3db657eb4789d4999cf144f4b692ff",
+      "bytes": 15429455,
+      "frames": 384,
+      "duration_s": 30.72,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -17.51
+    },
+    "training-roads.mp4": {
+      "original": "generated-d.mp4",
+      "replay": {
+        "source_sha256": "f22cdf1b94e7f3cec8a122737616097b51a2cae4edfc72388763ad9b90bb7462",
+        "track": "dc_arc_b929ad63d39b0c50",
+        "reference": false,
+        "frames": 320,
+        "max_speed_error_mps": 2.7711166694643907e-13,
+        "max_yaw_error_rad_s": 3.166911177743259e-13,
+        "gear_changes": 3,
+        "max_rpm": 12180,
+        "video_sha256": "132b5534de1577c0a5f676effe0f6d982da9155eeed4846a57ad29dccc07891c",
+        "audio_sha256": "9bb48434ba861fe70028a01d8dcdace31d1392bc1b6be498174ba705998ca178",
+        "duration_s": 14.8,
+        "lane": "seed 0",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 320
+          }
+        ],
+        "silent_tail_s": 2
+      },
+      "relabel": {
+        "original_sha256": "132b5534de1577c0a5f676effe0f6d982da9155eeed4846a57ad29dccc07891c",
+        "original_report": "evidence/variants/generated-d.json",
+        "output_sha256": "584ebe6432201a307cec75e2d8418297b164502d0bea02a12f1dc33211470955",
+        "labels": [
+          "Early Brake",
+          "Arc Park",
+          "Switchback"
+        ],
+        "frames": 370,
+        "fps": 25,
+        "verification": {
+          "checked_frames": 370,
+          "max_frame_luma_mae_2px_grid": {
+            "header": 0.37451508620689655,
+            "camera": 0.8538541666666667,
+            "instruments": 0.44795081967213113
+          }
+        }
+      },
+      "sha256": "05fe2e2ffd84184d535a38ec9c264b70f0d52476ff1dbd6d2a6a41dae65d7f22",
+      "bytes": 2063578,
+      "frames": 370,
+      "duration_s": 14.8,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -16.47
+    },
+    "balanced.mp4": {
+      "original": "fastest.mp4",
+      "replay": {
+        "source_sha256": "6ec71b97803c3d54d1457235da774ddd54b8afdae949bdc0e3995bccdde118b9",
+        "track": "rwanda_official_short",
+        "reference": false,
+        "frames": 2941,
+        "max_speed_error_mps": 2.8152052422569795e-07,
+        "max_yaw_error_rad_s": 1.0337245170966014e-07,
+        "gear_changes": 63,
+        "max_rpm": 12196,
+        "video_sha256": "bf8e0c5b6c77ce189a99762d604d495819f6137a94e2bc6f7b270a2b89dd9f8b",
+        "audio_sha256": "cc690522a188d5db8c775d44048da6318838fdc635e7a3537837ac81f04882a2",
+        "duration_s": 117.64,
+        "lane": "single",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 2941
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "relabel": {
+        "original_sha256": "bf8e0c5b6c77ce189a99762d604d495819f6137a94e2bc6f7b270a2b89dd9f8b",
+        "original_report": "evidence/limit/fastest.json",
+        "output_sha256": "c639619a106000dc9dfcf844c74e675eb19be7b72deee36bd19d17cfdf0a37b4",
+        "labels": [
+          "Balanced"
+        ],
+        "frames": 2941,
+        "fps": 25,
+        "verification": {
+          "checked_frames": 2941,
+          "max_frame_luma_mae_2px_grid": {
+            "header": 0.4951891447368421,
+            "camera": 1.694982638888889,
+            "instruments": 0.41596966911764705
+          }
+        }
+      },
+      "sha256": "48f9bc9479067dce546b081510dd7dafcc191869e6cffd24b79b15916f488859",
+      "bytes": 129319739,
+      "frames": 2941,
+      "duration_s": 117.64,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -17.17
+    },
+    "comparison.mp4": {
+      "original": "compare.mp4",
+      "replay": {
+        "source_sha256": "6ec71b97803c3d54d1457235da774ddd54b8afdae949bdc0e3995bccdde118b9",
+        "track": "rwanda_official_short",
+        "reference": false,
+        "frames": 2941,
+        "max_speed_error_mps": 2.8152052422569795e-07,
+        "max_yaw_error_rad_s": 1.0337245170966014e-07,
+        "gear_changes": 63,
+        "max_rpm": 12196,
+        "video_sha256": "e7bb9089e440adc66a0ed2cf69981e431f892bbbace74d30a636893cee521936",
+        "audio_sha256": "7c60c5c547c35a93939a621c2c422367892daeea66c9ad3c480fcf24ddebb15d",
+        "duration_s": 40,
+        "lane": "A",
+        "windows": [
+          {
+            "start": 153,
+            "frames": 1000
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "relabel": {
+        "original_sha256": "e7bb9089e440adc66a0ed2cf69981e431f892bbbace74d30a636893cee521936",
+        "original_report": "evidence/limit/compare.json",
+        "output_sha256": "bb0adf3c4589925ad4c4a882752305f780103d5cebc00e978ee020441473e688",
+        "labels": [
+          "Original",
+          "Balanced"
+        ],
+        "frames": 1000,
+        "fps": 25,
+        "verification": {
+          "checked_frames": 1000,
+          "max_frame_luma_mae_2px_grid": {
+            "header": 0.5016971982758621,
+            "camera": 1.4294965277777778,
+            "instruments": 0.42474662162162163
+          }
+        }
+      },
+      "sha256": "46f2ade1fb56d8ad9f58fa1bec6ba5646c72952b3ec91b15e5acdd74e39c9b3b",
+      "bytes": 15704070,
+      "frames": 1000,
+      "duration_s": 40.0,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -17.17
+    },
+    "balanced-training-roads.mp4": {
+      "original": "generated-a.mp4",
+      "replay": {
+        "source_sha256": "ab62eb17551a74f5241d263ea5ced592e65ba8aa500ca3602b438a164276687f",
+        "track": "dc_arc_b929ad63d39b0c50",
+        "reference": false,
+        "frames": 329,
+        "max_speed_error_mps": 3.694822225952521e-13,
+        "max_yaw_error_rad_s": 1.9984014443252818e-13,
+        "gear_changes": 3,
+        "max_rpm": 12177,
+        "video_sha256": "5a3041cd80d9307a9fadc3c11b30ad130a2e031ba678c0258563e7485b7651c3",
+        "audio_sha256": "a88b70377060ee08430b16ab172d70e3490d23b9aaac79d297fc22dec06514ab",
+        "duration_s": 15.16,
+        "lane": "seed 0",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 329
+          }
+        ],
+        "silent_tail_s": 2
+      },
+      "relabel": {
+        "original_sha256": "5a3041cd80d9307a9fadc3c11b30ad130a2e031ba678c0258563e7485b7651c3",
+        "original_report": "evidence/variants/generated-a.json",
+        "output_sha256": "3614bf970d32d622a15141bbd84e72347bb8110ff7e96bf7d76adf936352f53b",
+        "labels": [
+          "Balanced",
+          "Arc Park",
+          "Switchback"
+        ],
+        "frames": 379,
+        "fps": 25,
+        "verification": {
+          "checked_frames": 379,
+          "max_frame_luma_mae_2px_grid": {
+            "header": 0.37742456896551724,
+            "camera": 0.8455989583333333,
+            "instruments": 0.4405737704918033
+          }
+        }
+      },
+      "sha256": "3b8d5c9081f53a740778e1a0e343a82b3c301b0fb3110057584643be35cfa7ed",
+      "bytes": 2076631,
+      "frames": 379,
+      "duration_s": 15.16,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -17.29
+    },
+    "original-training-roads.mp4": {
+      "original": "generated.mp4",
+      "replay": {
+        "source_sha256": "49204ddaf9a4ad0540de00fa2c48f0cfa8a82e26a2c25fe1e3933e2fe995ee37",
+        "track": "dc_arc_b929ad63d39b0c50",
+        "reference": false,
+        "frames": 383,
+        "max_speed_error_mps": 3.304023721284466e-12,
+        "max_yaw_error_rad_s": 1.8336443474709085e-12,
+        "gear_changes": 2,
+        "max_rpm": 12193,
+        "video_sha256": "67d35cea8176f02991c7cdf4c55b6d2ca5b2f9e5c50b04c6d51424aeda83cae6",
+        "audio_sha256": "0ffc9220b9b2494f97cdf351900f34d8f7a8b7748e2dbbd9b84ec267b39785a4",
+        "duration_s": 17.32,
+        "lane": "seed 0",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 383
+          }
+        ],
+        "silent_tail_s": 2
+      },
+      "relabel": {
+        "original_sha256": "67d35cea8176f02991c7cdf4c55b6d2ca5b2f9e5c50b04c6d51424aeda83cae6",
+        "original_report": "evidence/variants/generated.json",
+        "output_sha256": "37a556b54638ff827f5d1b0f997d25de29d80b935c475329980655429e97d53f",
+        "labels": [
+          "Original",
+          "Arc Park",
+          "Switchback"
+        ],
+        "frames": 433,
+        "fps": 25,
+        "verification": {
+          "checked_frames": 433,
+          "max_frame_luma_mae_2px_grid": {
+            "header": 0.4150053879310345,
+            "camera": 0.8653993055555556,
+            "instruments": 0.46794313524590164
+          }
+        }
+      },
+      "sha256": "7515870939cd06067604fc2c71acc07b57e8fe7290a97014d572c8dc4ba74a16",
+      "bytes": 2458660,
+      "frames": 433,
+      "duration_s": 17.32,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -16.8
+    },
+    "balanced-forecast.mp4": {
+      "original": "futures.mp4",
+      "replay": {
+        "source_sha256": "6ec71b97803c3d54d1457235da774ddd54b8afdae949bdc0e3995bccdde118b9",
+        "track": "rwanda_official_short",
+        "reference": false,
+        "frames": 2941,
+        "max_speed_error_mps": 2.8152052422569795e-07,
+        "max_yaw_error_rad_s": 1.0337245170966014e-07,
+        "gear_changes": 63,
+        "max_rpm": 12196,
+        "video_sha256": "960ea130ccc17509994d4c1db645ce9dc5061bc75bdfd510170c2d17a4b32243",
+        "audio_sha256": "b886017c428760a12ab4012e46fd025409f9c698e44935a2c4f53927f3671ca4",
+        "duration_s": 30.72,
+        "lane": "actual",
+        "windows": [
+          {
+            "start": 1,
+            "frames": 64,
+            "speed": 0.5
+          },
+          {
+            "start": 401,
+            "frames": 64,
+            "speed": 0.5
+          },
+          {
+            "start": 801,
+            "frames": 64,
+            "speed": 0.5
+          },
+          {
+            "start": 1201,
+            "frames": 64,
+            "speed": 0.5
+          },
+          {
+            "start": 1601,
+            "frames": 64,
+            "speed": 0.5
+          },
+          {
+            "start": 2001,
+            "frames": 64,
+            "speed": 0.5
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "sha256": "0cacbc0c8a2268c266eb00f72184a329dbb09e44690e4a3a5d09e7413072b02c",
+      "bytes": 14607232,
+      "frames": 384,
+      "duration_s": 30.72,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -17.76
+    },
+    "onboard-balanced.mp4": {
+      "original": "rise-a.mp4",
+      "replay": {
+        "source_sha256": "6ec71b97803c3d54d1457235da774ddd54b8afdae949bdc0e3995bccdde118b9",
+        "track": "rwanda_official_short",
+        "reference": false,
+        "frames": 2941,
+        "max_speed_error_mps": 2.8152052422569795e-07,
+        "max_yaw_error_rad_s": 1.0337245170966014e-07,
+        "gear_changes": 63,
+        "max_rpm": 12196,
+        "video_sha256": "952aba95aaf0301328f82af07aedcce3e92a05bf5ee449d1dfea923dca3043a1",
+        "audio_sha256": "cc690522a188d5db8c775d44048da6318838fdc635e7a3537837ac81f04882a2",
+        "duration_s": 117.64,
+        "lane": "single",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 2941
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "sha256": "a2b57b049d1d6b1eb47d9dc778a6babeceab0a56d3d7c9b541784cc9160dfc4a",
+      "bytes": 140358570,
+      "frames": 2941,
+      "duration_s": 117.64,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -17.17
+    },
+    "onboard-late-brake.mp4": {
+      "original": "rise-b.mp4",
+      "replay": {
+        "source_sha256": "4555d260437bcce562a3de6622beff2d32ee65f33a06626b8a601dccfff9321b",
+        "track": "rwanda_official_short",
+        "reference": false,
+        "frames": 1739,
+        "max_speed_error_mps": 1.2637299207085562e-07,
+        "max_yaw_error_rad_s": 6.046463030262572e-08,
+        "gear_changes": 37,
+        "max_rpm": 12196,
+        "video_sha256": "5f35f1822eb92ed272415de05d97039db7c73660286820d697eaef7110dae88c",
+        "audio_sha256": "39a8b8ee08cefbe0c2a659a626d629124e07a35ca5f318aea91625a72e43e0c1",
+        "duration_s": 69.56,
+        "lane": "single",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 1739
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "sha256": "68e6c5c311d59756611f1938998ff15f7f1324fd64da54bbb8bd350e7d79440d",
+      "bytes": 83112818,
+      "frames": 1739,
+      "duration_s": 69.56,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -16.68
+    },
+    "onboard-attack.mp4": {
+      "original": "rise-c.mp4",
+      "replay": {
+        "source_sha256": "e85c574cd52f8a487a7eb76082cec8357eb9375b754f7c8702c635b7e1e1047a",
+        "track": "rwanda_official_short",
+        "reference": false,
+        "frames": 1712,
+        "max_speed_error_mps": 5.255302681916874e-07,
+        "max_yaw_error_rad_s": 2.7596860918688293e-07,
+        "gear_changes": 37,
+        "max_rpm": 12204,
+        "video_sha256": "1abb572242cd406d4198d4d5590dbe15cac566b7334463916f31bdf9c030f2fd",
+        "audio_sha256": "ff26db424e33b7a7a03886fd0ebf4e0fe133c43dc14566636715b3a0bebe42f2",
+        "duration_s": 68.48,
+        "lane": "single",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 1712
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "sha256": "51e67a15be85104b151acc8e14114a2c435306af41bed5f118fdea8229d68822",
+      "bytes": 82192861,
+      "frames": 1712,
+      "duration_s": 68.48,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -16.87
+    },
+    "onboard-early-brake.mp4": {
+      "original": "rise-d.mp4",
+      "replay": {
+        "source_sha256": "63fc456cb05b4b818bbb673eddf100c1d2a9bd2df7cdb9829a1b7c3495e75a0c",
+        "track": "rwanda_official_short",
+        "reference": false,
+        "frames": 2866,
+        "max_speed_error_mps": 7.502135730419468e-07,
+        "max_yaw_error_rad_s": 3.309400784523575e-07,
+        "gear_changes": 61,
+        "max_rpm": 12205,
+        "video_sha256": "f2f8f138fe809df74a60a7254efa0d8bce1ed22f7ffc1476ffc0cd9f24440835",
+        "audio_sha256": "a99a1c951f85e21491cff8daf238881368cb7bd3a8eb78116d237b0a3a890c2d",
+        "duration_s": 114.64,
+        "lane": "single",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 2866
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "sha256": "bd5e92f245d31abac5b4ed15b6b45bb6a730f9453192b909d352c363963fe240",
+      "bytes": 137080703,
+      "frames": 2866,
+      "duration_s": 114.64,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -17.07
+    },
+    "arc-park-reference.mp4": {
+      "original": "arc0-reference.mp4",
+      "replay": {
+        "source_sha256": "3b029b0e7aa596ca580b5119487e08c95d59bee778953d12e5fe6daf6894e7a4",
+        "track": "dc_arc_b929ad63d39b0c50",
+        "reference": true,
+        "frames": 2984,
+        "max_speed_error_mps": 1.340723088105733e-10,
+        "max_yaw_error_rad_s": 5.10103681516938e-10,
+        "gear_changes": 0,
+        "max_rpm": 9953,
+        "video_sha256": "6d69dd2614d28ac6e787f81b243ceb8074b3f6aa10a707a3b228d17251434b6d",
+        "audio_sha256": "5be93317ffbdefa5094ec4c3e16444cc8762b0e662b795d323da4987f5f5a53b",
+        "duration_s": 119.36,
+        "lane": "single",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 2984
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "sha256": "1d82018911cd67c415b5c4ca0459792430e51ff3ad75265d90a4c29611f7b519",
+      "bytes": 9419191,
+      "frames": 1492,
+      "duration_s": 119.36,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -18.37
+    },
+    "switchback-reference.mp4": {
+      "original": "arc1-reference.mp4",
+      "replay": {
+        "source_sha256": "9e556025cc03abbc224bb57c7444049db77587ef5da9fc245e007d7aa4dad2cb",
+        "track": "dc_arc_fce3902a4cd7464d",
+        "reference": true,
+        "frames": 2381,
+        "max_speed_error_mps": 9.726939254051103e-10,
+        "max_yaw_error_rad_s": 3.228493028473167e-10,
+        "gear_changes": 0,
+        "max_rpm": 10128,
+        "video_sha256": "62ca0434f1b926b069c02d595aac6968a91e8676c30a590319ac0052bdba8152",
+        "audio_sha256": "903fc433c6bdf0f821bfc5ca071b0614aa1a0ea6113f84e86c778540fb2babf0",
+        "duration_s": 95.2,
+        "lane": "single",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 2380
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "sha256": "2daee7f2ea870c2e84bfe2f5a0038e538109312552eb9dc3cf5b41153cc7f738",
+      "bytes": 8962573,
+      "frames": 1190,
+      "duration_s": 95.2,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -18.56
+    },
+    "highlights.mp4": {
+      "sha256": "d477952a0497e0db99a9cf15ef512aa95880275931b55c34953836ea0a379ae1",
+      "bytes": 9392796,
+      "frames": 1017,
+      "duration_s": 40.68,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -17.03
+    }
+  }
+}
