@@ -1,0 +1,27 @@
+{
+  "status": "frozen_before_transfer",
+  "learners": {
+    "baseline": {
+      "checkpoint_id": "20261214T034857F289628-000000000623-pace",
+      "checkpoint_sha256": "aa8c46c718237d52a5b86bcc2a84b77983ddeafcc272a18eac80b53573e65b46",
+      "training_sha256": "b8f805b45d96811fa58c284e1e3b372b39d9b75785b6dae7692706129bc8183f",
+      "config_sha256": "ac5a3f3adc315bc88c059c7de61d44556e6bdc30ea9705f8c0b1e85bbe2ee741"
+    },
+    "student": {
+      "checkpoint_id": "20261214T034857F289628-000000000623-motion-student",
+      "checkpoint_sha256": "21a481479e127b31b033328e898454280537324145f93b42627d77ded9f31887",
+      "training_sha256": "853f3fabd601277f996c754739938216aa90a8768523a573faa60dddc19e6375",
+      "config_sha256": "981a355fba25d23eba1b3b4388c673314fc366a9ade9143160f2e6cf906a6654"
+    }
+  },
+  "protocol_sha256": "5b19a3c39f3555cdc615384397853d79a0aa308c6996253c8f7e7ed65dbcab1c",
+  "venues_sha256": "3d5cb4925332f7aebe4e560d19a58bed83c501c6a28f2463b09deef3951b79f7",
+  "motion_manifest_sha256": "f9726a795751ab0f4bbaee0b160612b792ae0d3a19912af4efccbdc57f121532",
+  "evaluation_source": {
+    "source_kind": "git_worktree",
+    "project_commit": "ab83d9e3e8769bf3562f324ea8c33a6fe7454100",
+    "project_has_uncommitted_changes": false,
+    "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c"
+  }
+}
