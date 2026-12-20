@@ -1,0 +1,21 @@
+{
+  "fps": 25,
+  "frames": 2478,
+  "mode": "full_recording",
+  "controls": "Last applied physics tick at the image. Positive steer is right.",
+  "peak": "Highest 25 Hz speed sample since reset, including the approach.",
+  "sources": [
+    {
+      "title": "Motion spline",
+      "checkpoint_sha256": "4cde457e90e69d26177f3742a5960acacb263b8825da710a7983ca0c470ee076",
+      "input_video_sha256": "785876a1671fcc534dae3b8ebc2a0fab8eba2d610e33c14ce804e32739c2443a",
+      "input_log_sha256": "1c63e1312f6007a61caa51b1f5315dafe8819124cae73c71464f1eca8c2ef2b4",
+      "start_frame": 0,
+      "start_lap_ms": null,
+      "valid_lap": true,
+      "reason": "lap_complete",
+      "result": "1:32.824"
+    }
+  ],
+  "output_sha256": "d06e3286c895c1e210333eccc1b8622b2563a1791541c2cd6b9fa2cf12245362"
+}

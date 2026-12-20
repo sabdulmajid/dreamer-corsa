@@ -1,0 +1,45 @@
+{
+  "kind": "RISE_visual_pace_training_check",
+  "checkpoint_sha256": "aa8c46c718237d52a5b86bcc2a84b77983ddeafcc272a18eac80b53573e65b46",
+  "initial_checkpoint_sha256": "75b81fee47eda44bee5dde73f9f2bcd86a0e704fc3e1955716891de6192ba7f0",
+  "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "camera_training_script_sha256": "c8c5a3e4bc7ca8865a1de61bf6bc83933932d9af98ccb272840310f0bab33249",
+  "actor_training_script_sha256": "7908bed1dba60ab7a0f7dbf397b7b0253af90d1b036b141eca7246df75c8f22f",
+  "training_source": {
+    "source_kind": "git_worktree",
+    "project_commit": "6dde6f92e364971947bdbd18ef1bdba4bff6ce0a",
+    "project_has_uncommitted_changes": true,
+    "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c"
+  },
+  "source_scope": "Training started with local uncommitted work. The two fitting scripts are identified by SHA256. Evaluation uses a separate clean source archive.",
+  "raw_data_scope": "Original RISE training demonstrations only. Sensor and target values were augmented offline.",
+  "training_track": "rwanda_official_short",
+  "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+  "dataset_manifest_sha256": [
+    "804720aa27ebc1bf5e424ccd9534ec91f3e0ad3444d9ff7236aebb879145fc40",
+    "5e925c4623204f56f1df3e6af540f354d6edb6bf236c2a4b6811f06ea13f62e7",
+    "2a439a84025369d7596ad486f6f91be859eba85b6a87a893d9b9c77ddf61a0d2",
+    "5a51469e1372e58bb8dfcc3d7c037631adcf0c5b02f7c666d66b54d68f9ac076"
+  ],
+  "training_examples": 44202,
+  "camera_profile": {
+    "max_speed_mps": 55.0,
+    "lateral_accel_mps2": 13.0,
+    "brake_mps2": 8.0,
+    "acceleration_mps2": 8.5,
+    "reserve_m": 14.0,
+    "lookahead_s": 0.4
+  },
+  "camera_seed": 367,
+  "actor_seed": 367,
+  "camera_updates": 10000,
+  "actor_updates": 8000,
+  "camera_sha256": "617bb95ee139babfdfb1791855445aaa20aab329742a36907825df96a1911b45",
+  "native_updates": 1003,
+  "native_non_actor_parameters_sha256": "0cc947f6df12e6dfbb74c4a1bac6535537a7402888f30a6ff3519aaaa1263fff",
+  "native_non_actor_unchanged": true,
+  "actor_changed": true,
+  "counters_unchanged": true,
+  "online_training_steps_in_this_stage": 0
+}

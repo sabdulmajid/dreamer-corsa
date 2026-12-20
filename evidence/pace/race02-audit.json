@@ -1,0 +1,172 @@
+{
+  "kind": "rise_motion_audit_v1",
+  "controller": "rise-motion-v1",
+  "inputs": [
+    "speed_mps",
+    "yaw_rate"
+  ],
+  "project": "6dde6f92e364971947bdbd18ef1bdba4bff6ce0a",
+  "project_dirty": false,
+  "seed": 0,
+  "vehicle": "lc26",
+  "camera": "tv_pod",
+  "assist": "semi_pro",
+  "realism": "full",
+  "tyres": "soft",
+  "initial_speed_mps": 5,
+  "action_hz": 25,
+  "physics_hz": 500,
+  "track_length_m": 5340,
+  "initial_fuel_kg": 35,
+  "automatic_gears": true,
+  "automatic_clutch": true,
+  "max_steps": 4000,
+  "gains": {
+    "speed": 0.25,
+    "look": 0.4,
+    "cross": 0.6,
+    "turn": 0.35,
+    "lambda": 0.005
+  },
+  "training_planner": {
+    "grip": 1.1,
+    "line": 0.8,
+    "front": 1.2
+  },
+  "offline_feedback": {
+    "decisions": 2485,
+    "steering": {
+      "mean_absolute_change": 0.0011167,
+      "largest_absolute_change": 0.039554,
+      "decisions_with_change_ge_0_01": 52
+    },
+    "signed_pedal": {
+      "mean_absolute_change": 0.0031823,
+      "largest_absolute_change": 0.1062444,
+      "decisions_with_change_ge_0_01": 140
+    },
+    "speed_tracking_rmse_kmh": 0.3194,
+    "scope": "All decisions including the approach. Compare bounded commands with and without feedback at the same observed distance. This does not measure how the car would drive without feedback."
+  },
+  "simulator": "910669354127b71c3905c8cae0d31aefb695532a",
+  "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+  "checkpoint_sha256": "2c984a072f8319d4b42bf7206614db03acd743731e4aa3af42a8050e08942d99",
+  "training_sha256": "7249bccbd5f840681dec119d46724d00a9aa0dc4012143254f694acd000b4895",
+  "drive_sha256": "13aec38bbeb95e21c751c652bf18aa539a9056030a5c0ce124f12f262c78ed1c",
+  "camera_sha256": "096b277a53e18353d88b0acc08c250a912fc6245b94afe727146596585228ad7",
+  "execution_sources": {
+    "drive.py": "91bae021ff1c703fbfbafe2050584c90010da4c29084a3f4114abf6cdc783621",
+    "motion.mjs": "a513de1a3cd070f36ae9eef85f47a5450044cd53005f8789ef66cc7835cc8795",
+    "readout.mjs": "e6e8fbf613e24843a7acc4d188de711027b13f83bc8068da3915fadad82fa7f7"
+  },
+  "exact_replayed_actions": 2485,
+  "teacher_enabled": false,
+  "autopilot_enabled": false,
+  "off_track_s": 0,
+  "contact_s": 0,
+  "actions": 2485,
+  "native_ticks": 49700,
+  "simulation_seconds": 99.4,
+  "native_valid_lap": true,
+  "native_lap_ms": 93148,
+  "termination_reason": "lap_complete",
+  "legacy_sky_profile": false,
+  "current_fidelity_verified": true,
+  "track_id": "rwanda_official_short",
+  "episode_id": 1,
+  "native_run_id": 1,
+  "timed": {
+    "start_ms": 6244,
+    "finish_ms": 99392,
+    "timed_ticks": 46574,
+    "sectors_ms": [
+      23848,
+      35358,
+      33942
+    ],
+    "average_kmh": 206.381,
+    "average_basis": "5340 m official circuit length divided by game lap time",
+    "sampled_speed_hz": 25,
+    "first_sample_kmh": 234.218,
+    "peak_kmh": 299.509,
+    "minimum_kmh": 60.21,
+    "requested_throttle_ge_95_pct": 72.86,
+    "requested_brake_ge_05_pct": 13.097,
+    "applied_throttle_ge_95_pct": 72.86,
+    "applied_brake_ge_05_pct": 13.097,
+    "pedal_basis": "Percent of native ticks between the two timing line crossings. Applied values include game aids.",
+    "braking_zones": [
+      {
+        "video_seconds": 16.32,
+        "brake_start_m": 772.8,
+        "sampled_minimum_m": 861.6,
+        "distance_to_minimum_m": 88.8,
+        "entry_kmh": 238.14,
+        "minimum_kmh": 167.83
+      },
+      {
+        "video_seconds": 24.28,
+        "brake_start_m": 1224.7,
+        "sampled_minimum_m": 1312.1,
+        "distance_to_minimum_m": 87.4,
+        "entry_kmh": 234.33,
+        "minimum_kmh": 60.21
+      },
+      {
+        "video_seconds": 42.0,
+        "brake_start_m": 2242.1,
+        "sampled_minimum_m": 2335.0,
+        "distance_to_minimum_m": 92.9,
+        "entry_kmh": 242.21,
+        "minimum_kmh": 88.37
+      },
+      {
+        "video_seconds": 61.12,
+        "brake_start_m": 3326.3,
+        "sampled_minimum_m": 3427.7,
+        "distance_to_minimum_m": 101.3,
+        "entry_kmh": 226.54,
+        "minimum_kmh": 103.01
+      },
+      {
+        "video_seconds": 69.48,
+        "brake_start_m": 3722.7,
+        "sampled_minimum_m": 3810.1,
+        "distance_to_minimum_m": 87.3,
+        "entry_kmh": 229.46,
+        "minimum_kmh": 177.02
+      },
+      {
+        "video_seconds": 78.0,
+        "brake_start_m": 4224.0,
+        "sampled_minimum_m": 4291.6,
+        "distance_to_minimum_m": 67.6,
+        "entry_kmh": 224.46,
+        "minimum_kmh": 142.25
+      },
+      {
+        "video_seconds": 89.44,
+        "brake_start_m": 4875.9,
+        "sampled_minimum_m": 4983.2,
+        "distance_to_minimum_m": 107.3,
+        "entry_kmh": 246.19,
+        "minimum_kmh": 82.94
+      }
+    ],
+    "braking_basis": "Requested brake >=5%, gaps <=240 ms, speed drop >=25 km/h. Find the minimum through 1.2 s after release or before the next group. Distances follow the track center. Speed minima need not coincide with apexes."
+  },
+  "video": {
+    "policy_rgb_hashes_verified": 2486,
+    "lossless_native_snapshots_verified": [
+      "native-start",
+      "native-midlap",
+      "native-end"
+    ],
+    "native_video_frames_verified": 2486,
+    "native_video_sha256": "598059f573ec28804f8a0eeea5b242e51db3c9270a1e92bb9299e6a1b32abcf7",
+    "unretained_full_resolution_rgb_hashes_recomputed": false,
+    "maximum_frame_rgb_mae_0_255": 2.7205,
+    "camera_used_by_actor": false
+  },
+  "scope": "Replay uses logged speed and yaw only. The fitted motion profile is circuit-specific. The audit checks saved evidence, not a new simulator run. Only retained PNGs allow exact verification of full-resolution source pixels."
+}

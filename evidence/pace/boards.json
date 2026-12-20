@@ -1,0 +1,162 @@
+{
+  "read_utc": "2026-12-20T06:38:02+00:00",
+  "venue": "RISE Motordrome Short",
+  "distance_m": 5340,
+  "car": "LC26",
+  "comparison": "Only V2 revision 538 matches the experiment. V3 revision 539 is context only.",
+  "caveat": "A public board leader is a benchmark. The checks cannot prove human input or an optimal lap.",
+  "538": {
+    "unfiltered": {
+      "source": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1",
+      "drivers": 5913,
+      "lap_ms": 85688,
+      "sector_ms": [
+        21376,
+        33608,
+        30704
+      ],
+      "recorded_utc": "2026-11-26T03:42:54.919000+00:00",
+      "conditions": {
+        "assists": "semi_pro",
+        "realism": "full",
+        "surface": "dry",
+        "compound": "soft",
+        "physicsVersion": 538,
+        "input": "controller"
+      }
+    },
+    "semi_pro_full_dry": {
+      "source": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1&assists=semi_pro&realism=full&surface=dry",
+      "drivers": 3892,
+      "lap_ms": 85688,
+      "sector_ms": [
+        21376,
+        33608,
+        30704
+      ],
+      "recorded_utc": "2026-11-26T03:42:54.919000+00:00",
+      "conditions": {
+        "assists": "semi_pro",
+        "realism": "full",
+        "surface": "dry",
+        "compound": "soft",
+        "physicsVersion": 538,
+        "input": "controller"
+      },
+      "milestones_nearest_rank": [
+        {
+          "percent_from_fast_end": 10,
+          "driver_rank": 390,
+          "lap_ms": 95112,
+          "source": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1&offset=389&assists=semi_pro&realism=full&surface=dry"
+        },
+        {
+          "percent_from_fast_end": 25,
+          "driver_rank": 973,
+          "lap_ms": 98248,
+          "source": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1&offset=972&assists=semi_pro&realism=full&surface=dry"
+        },
+        {
+          "percent_from_fast_end": 50,
+          "driver_rank": 1946,
+          "lap_ms": 102696,
+          "source": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1&offset=1945&assists=semi_pro&realism=full&surface=dry"
+        },
+        {
+          "percent_from_fast_end": 75,
+          "driver_rank": 2919,
+          "lap_ms": 110404,
+          "source": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1&offset=2918&assists=semi_pro&realism=full&surface=dry"
+        },
+        {
+          "percent_from_fast_end": 90,
+          "driver_rank": 3503,
+          "lap_ms": 127372,
+          "source": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1&offset=3502&assists=semi_pro&realism=full&surface=dry"
+        },
+        {
+          "percent_from_fast_end": 95,
+          "driver_rank": 3698,
+          "lap_ms": 142500,
+          "source": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1&offset=3697&assists=semi_pro&realism=full&surface=dry"
+        },
+        {
+          "percent_from_fast_end": 99,
+          "driver_rank": 3854,
+          "lap_ms": 189036,
+          "source": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1&offset=3853&assists=semi_pro&realism=full&surface=dry"
+        }
+      ],
+      "median": {
+        "lap_ms": 102696.0,
+        "middle_times_ms": [
+          102696,
+          102696
+        ],
+        "source": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=2&offset=1945&assists=semi_pro&realism=full&surface=dry"
+      }
+    }
+  },
+  "checked_leader": {
+    "source_method": "GET /api/laps/{id} using the revision 538 filtered leader returned by the public board",
+    "validator": "cloudflare/api/lap-check.ts checkLap",
+    "app_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "validator_passed": true,
+    "raw_samples_saved": false,
+    "samples": 1512,
+    "sample_duration_s": 85.688,
+    "speed_kmh": {
+      "first_sample": 274.1,
+      "last_sample": 268.2,
+      "peak": 325.5,
+      "minimum": 72,
+      "nominal_lap_average": 224.35
+    },
+    "full_throttle_fraction_gte_095": 0.8003,
+    "brake_fraction_gte_005": 0.0753,
+    "input_fraction_method": "Each sample is held until the next sample, with times from the public ghost.",
+    "fuel_disclosed": false
+  },
+  "539": {
+    "unfiltered": {
+      "source": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=539&limit=1",
+      "drivers": 12028,
+      "lap_ms": 85004,
+      "sector_ms": [
+        21372,
+        33816,
+        29816
+      ],
+      "recorded_utc": "2026-12-16T18:37:09.454000+00:00",
+      "conditions": {
+        "assists": "pro",
+        "realism": "full",
+        "surface": "dry",
+        "compound": "soft",
+        "physicsVersion": 539,
+        "input": "controller",
+        "damage": false
+      }
+    },
+    "semi_pro_full_dry": {
+      "source": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=539&limit=1&assists=semi_pro&realism=full&surface=dry",
+      "drivers": 7911,
+      "lap_ms": 85076,
+      "sector_ms": [
+        20728,
+        33022,
+        31326
+      ],
+      "recorded_utc": "2026-12-15T22:20:12.888000+00:00",
+      "conditions": {
+        "assists": "semi_pro",
+        "realism": "full",
+        "surface": "dry",
+        "compound": "soft",
+        "physicsVersion": 539,
+        "input": "keyboard",
+        "damage": false
+      }
+    }
+  }
+}

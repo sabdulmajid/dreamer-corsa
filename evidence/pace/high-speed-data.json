@@ -1,0 +1,85 @@
+{
+  "kind": "rise_motion_transitions_v1",
+  "policy_source": "rise-motion-v1",
+  "track": "rwanda_official_short",
+  "vehicle": "lc26",
+  "split": "train",
+  "action_hz": 25,
+  "physics_hz": 500,
+  "privileged_reference": false,
+  "source_policy_inputs": [
+    "speed_mps",
+    "yaw_rate_rad_s"
+  ],
+  "description": "Four successful motion-policy drives on the same training circuit. The driver had a fitted RISE motion profile. It did not use the recorded images. These highly related laps are not independent validation examples.",
+  "training_inputs": [
+    "image",
+    "proprio"
+  ],
+  "requested_target": "action",
+  "diagnostic_only": [
+    "applied"
+  ],
+  "schema": {
+    "image": "uint8 [T+1,64,64,3] RGB",
+    "proprio": "float32 [T+1,2] speed m/s, yaw rate rad/s",
+    "action": "float32 [T,2] requested steer, signed pedal (positive throttle, negative brake)",
+    "applied": "float32 [T,20,4] applied steer, throttle, brake, ignitionCut in tick order",
+    "is_first": "bool [T+1] reset observation",
+    "is_terminal": "bool [T+1] finish observation"
+  },
+  "alignment": "Input at t produces action[t]. The next 20 native ticks use applied[t]. The next observation is at t+1. T is the action count. No action is padded at finish.",
+  "episodes": [
+    {
+      "file": "race01.npz",
+      "sha256": "b3207dc4650d235af0a7b697e6273d398a89e6569b46604404b58e8bd11d7570",
+      "audit_sha256": "3e28ce0b2a01df0e62582775eaeec934fe6fa00f50228416b0677a16d2588711",
+      "checkpoint_sha256": "1b6efb9d942bc84993a802dbb28e3f0fa71029ec84bc88dfbda71e6089b7d2f5",
+      "drive_sha256": "05daaf1b43eb1acf7408bad2f5b89c07a34300bf89018dc58e19deafa930463b",
+      "camera_sha256": "c83c2a16222d89a9abfa159b78e60ae7772746020e393dc03f908a2dc2597ff7",
+      "native_lap_ms": 94098,
+      "transitions": 2510,
+      "observations": 2511,
+      "applied_ticks": 50200
+    },
+    {
+      "file": "race02.npz",
+      "sha256": "233ce4155ce04819340b77110baf4662b355852bf52f14764d5f9e250e605463",
+      "audit_sha256": "9c97ec469225bef1d7662750014963c18133846a323196e7d0277956d66a8353",
+      "checkpoint_sha256": "2c984a072f8319d4b42bf7206614db03acd743731e4aa3af42a8050e08942d99",
+      "drive_sha256": "13aec38bbeb95e21c751c652bf18aa539a9056030a5c0ce124f12f262c78ed1c",
+      "camera_sha256": "096b277a53e18353d88b0acc08c250a912fc6245b94afe727146596585228ad7",
+      "native_lap_ms": 93148,
+      "transitions": 2485,
+      "observations": 2486,
+      "applied_ticks": 49700
+    },
+    {
+      "file": "race03.npz",
+      "sha256": "9e9ea8e8161f7ea1eabbc3b6a3a29bae280044d9e247ef050c6636c775616dde",
+      "audit_sha256": "5c41610a699c3724f13d57df28672558cd84c67a64c1d48a43bbd6c34e019787",
+      "checkpoint_sha256": "4cde457e90e69d26177f3742a5960acacb263b8825da710a7983ca0c470ee076",
+      "drive_sha256": "1c63e1312f6007a61caa51b1f5315dafe8819124cae73c71464f1eca8c2ef2b4",
+      "camera_sha256": "951b6aba8ee236954c8dac90e7057efea03fb4cd1ea6abf008c91d3790eaa64b",
+      "native_lap_ms": 92824,
+      "transitions": 2477,
+      "observations": 2478,
+      "applied_ticks": 49540
+    },
+    {
+      "file": "race04.npz",
+      "sha256": "ca677faf7204e9dd98e0b9fed69430f49c3ecbec2570263b445c739268473870",
+      "audit_sha256": "8973b700d03ed1fa9b48b3389f2776728a3a0bbda1d34c60bdf3acb28b92f51a",
+      "checkpoint_sha256": "7ca436bf8ca7a44e9b8dc7017666fede20fe70ec707a43eb0ef53194afc5612d",
+      "drive_sha256": "9bd514c08b682ce902658ac1fa086ad59e2cc7bcd55cb72dcac82bb1d713477d",
+      "camera_sha256": "49c436e8914f06dbf85bf2e5ba59813e855bf37e84f97d9dab9a9143fa6bd789",
+      "native_lap_ms": 92820,
+      "transitions": 2477,
+      "observations": 2478,
+      "applied_ticks": 49540
+    }
+  ],
+  "transitions": 9949,
+  "observations": 9953,
+  "applied_ticks": 198980
+}

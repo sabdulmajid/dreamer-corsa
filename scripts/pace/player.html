@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RISE • LC26 lap review</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0c1015;color:#f4f6fa;font:15px system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main{max-width:1180px;padding:20px 24px 32px;margin:auto}
+header,nav,.row,.stats,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row{justify-content:space-between}
+h1{font-size:clamp(21px,4vw,34px);margin:3px 0;letter-spacing:-.04em}
+h2{font-size:17px;margin:0}small,#inputs,.foot{color:#afbdcc;font-size:13px}
+.brand{color:#d2fb57;font-size:12px;letter-spacing:.17em;font-weight:750}
+button,select{color:inherit;border:1px solid #354153;background:#19212b;border-radius:8px;padding:10px 12px;font:inherit;cursor:pointer}
+button:hover,select:hover{background:#263749}
+button[aria-pressed=true]{background:#d2fb57;color:#121808;border-color:#d2fb57}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #7ed4ff}
+nav{margin:16px 0}
+.grid{display:grid;grid-template-columns: minmax(0, 1fr) 285px;gap:18px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#050608;border-radius:10px}
+aside,.trace{background:#141b24;border-radius:12px;padding:17px}
+aside{display:flex;flex-direction:column;gap:13px}
+#time{color:#d2fb57;font-weight:650;font-size:34px;letter-spacing:-.03em}
+#speed{font-size:26px}meter{width:100%;height:17px;display:block;appearance:none;background:#293442;border:0;border-radius:4px}
+meter::-webkit-meter-bar{background:#293442;border:0}
+meter::-webkit-meter-optimum-value{background:#d2fb57}
+#brake::-webkit-meter-optimum-value{background:#ff826a}
+#steer{height:10px;position:relative;background:#293442;border-radius:4px;margin-top:3px}
+#steer:before{position:absolute;content:"";background:#80ceff;left:var(--x);width:var(--w);height:100%}
+#steer:after{position:absolute;content:"";background:#c9d7ea;left:50%;width:1px;height:100%}
+.spacer{flex-grow:1}
+.stats{justify-content:space-between;gap:7px}
+.stats span{font-weight:550}
+.stats small{display:block;margin:2px 0}
+.controls{margin:14px 0 0}
+.controls select{flex:1;min-width:0;max-width:100%}
+.trace{margin-top:16px}
+canvas{display:block;width:100%;height:144px;touch-action:pan-y;cursor:crosshair}
+input{width:100%;accent-color:#d2fb57;cursor:pointer}
+#at{font-size:13px}
+#times{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+#times b{font-weight:550}
+#times small{margin-right:6px}
+.foot{margin-top:16px;line-height:1.55}
+@media(max-width:780px){main{padding:12px}.grid{grid-template-columns:minmax(0,1fr)}aside{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.spacer{display:none}#time{font-size:23px}#speed{font-size:20px}.stats,#inputs{grid-column:1/-1}.trace{padding:12px}nav button{font-size:13px;padding:10px}nav{gap:6px}.controls select{flex-basis:100%}.controls button{flex-grow:1}.row{gap:4px}}
+</style>
+<main>
+<header><div><div class="brand">DREAMER CORSA  /  LC26</div><h1>RISE Motordrome Short</h1></div>
+<small>5.34 km &nbsp; • &nbsp; Semi-pro &nbsp; • &nbsp; Dry &nbsp; • &nbsp; Soft tyres</small></header>
+<nav id="drivers" aria-label="Compare a driver at the same distance"></nav>
+<div class="grid"><div>
+<video controls playsinline preload="auto" id="video" aria-label="Complete LC26 game recording"></video>
+<div class="controls">
+<button id="start">Start line</button>
+<select id="turn" aria-label="Jump to the approach for a turn"></select>
+<button id="finish">Finish</button>
+<label><select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+</div></div>
+<aside>
+<div><small>Game lap clock</small><div id="time"></div></div>
+<div class="row"><div><strong id="speed"></strong> km/h</div><small id="peak"></small></div>
+<div><div class="row">Throttle <b id="th"></b></div><meter id="gas" min="0" max="100"></meter></div>
+<div><div class="row">Brake <b id="br"></b></div><meter id="brake" min="0" max="100"></meter></div>
+<div><div class="row">Steering <b id="st"></b></div><div id="steer" aria-hidden="true"></div></div>
+<div class="spacer"></div>
+<div class="stats" id="sectors"></div>
+<div id="inputs"></div>
+</aside></div>
+<section class="trace">
+<div class="row"><h2>Speed by distance <small>km/h</small></h2><span id="at"></span></div>
+<canvas id="chart" aria-label="Speed traces for complete laps. Select a distance to seek."></canvas>
+<input id="progress" type="range" aria-label="Lap distance in metres" min="0" max="5340" step="1">
+<div id="times"></div>
+<div class="controls" id="review" aria-label="Go to the three largest time losses">
+<small>Motion 04 vs. V2 leader · estimated loss</small></div>
+</section>
+<div class="foot">Choose a driver to keep the same track position. Pick a turn to start three seconds before its marker.
+The numbers 35 and 55 refer to training targets in metres per second. The video includes the approach to the timing line. Each speed comes from a 25 Hz sample. The white dots show the public LC26 leader at the 14 turn markers. They do not indicate corner minimum speeds. The three shortcuts use gaps from the published Motion 04 run. They seek in the selected video. <br>All recordings use the game camera. Motion policies sense speed and yaw rate. The visual actors also use the camera.</div>
+</main>
+<script>
+const {runs,board,markers,names,gaps}=/* laps */null;
+const el=id=>document.getElementById(id);
+const v=el("video"), canvas=el("chart"), ctx=canvas.getContext("2d");
+const palette=["#d2fb57","#6fcdff","#ffab70","#e88df6","#86eed9","#e2ca9d","#a3b1cb"];
+let current;
+function nearest(r,m){
+ let lo=r.entry,hi=r.samples.length-1;
+ while(lo<hi){const i=(lo+hi)>>1;if(r.samples[i][0]<m)lo=i+1;else hi=i}
+ return lo>r.entry&&Math.abs(r.samples[lo-1][0]-m)<Math.abs(r.samples[lo][0]-m)?lo-1:lo
+}
+function seek(t){v.currentTime=Math.max(0,Math.min(t,(current.samples.length-1)/25));render()}
+function clock(ms){return ms==null?"Run-up":Math.floor(ms/60000)+":"+((ms%60000)/1000).toFixed(3).padStart(6,"0")}
+function frame(){return current.samples[Math.min(current.samples.length-1,Math.floor(25*v.currentTime+.00001))]}
+function distance(){const a=frame();return a[2]==null?0:a[0]}
+function pick(i){
+ if(current===runs[i])return;
+ const target=current?distance():0,playing=!v.paused;
+ current=runs[i];
+ [...el("drivers").children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+ el("inputs").textContent=current.model+" · "+current.sensors;
+ el("sectors").replaceChildren(...current.sectors.map((s,j)=>{let t=document.createElement("span");let k=document.createElement("small");k.textContent="Sector "+(j+1);t.append(k,s);return t}));
+ el("peak").textContent="Peak "+current.peak;
+ v.src=current.file;v.onloadedmetadata=()=>{v.playbackRate=+el("rate").value;seek(nearest(current,target)/25);if(playing)v.play().catch(()=>{})};
+ v.onerror=()=>{el("inputs").textContent="Keep "+current.file+" next to this page."};
+ render()
+}
+function plot(m){
+ const w=canvas.clientWidth,h=canvas.clientHeight,s=devicePixelRatio||1;
+ if(canvas.width!==Math.round(w*s)||canvas.height!==Math.round(h*s)){canvas.width=w*s;canvas.height=h*s}
+ ctx.setTransform(s,0,0,s,0,0);ctx.clearRect(0,0,w,h);
+ const X=d=>30+d*(w-37)/5340,Y=k=>h-10-k*(h-22)/340;
+ ctx.font="11px system-ui"; ctx.fillStyle="#aab9ca";
+ for(const k of [0,100,200,300]){ctx.fillText(k,3,Y(k)+4);ctx.fillStyle="#33404d";ctx.fillRect(30,Y(k),w-37,1);ctx.fillStyle="#aab9ca"}
+ for(const r of [...runs.filter(r=>r!==current),current]){
+   ctx.beginPath();ctx.strokeStyle=palette[runs.indexOf(r)];ctx.lineWidth=r===current?2.5:1.3;ctx.globalAlpha=r===current?1:.74;
+   for(let i=r.entry;i<r.samples.length;i+=3){let p=r.samples[i];ctx.lineTo(X(p[0]),Y(p[1]))}
+   ctx.stroke()
+ }
+ ctx.globalAlpha=1;ctx.fillStyle="#f5f7fa";board.forEach((speed,i)=>{ctx.beginPath();ctx.arc(X(markers[i]),Y(speed),2.9,0,Math.PI*2);ctx.fill()});
+ ctx.fillRect(X(m),4,1.2,h-8)
+}
+function render(){
+ if(!current)return;
+ const [d,k,t,gas,brake,steer]=frame(),m=distance();
+ el("time").textContent=clock(t);el("speed").textContent=k.toFixed(1);
+ el("th").textContent=gas+"%";el("br").textContent=brake+"%";
+ el("st").textContent=steer===0?"Center":Math.abs(steer)+"% "+(steer>0?"right":"left");
+ el("gas").value=gas;el("brake").value=brake;
+ el("steer").style.setProperty("--x",50+Math.min(steer,0)/2+"%");
+ el("steer").style.setProperty("--w",Math.abs(steer)/2+"%");
+ el("progress").value=m;
+ const j=markers.findIndex(x=>x>=m);
+ el("at").textContent=Math.round(m)+" m · "+(j<0?"Finish":names[j]);plot(m);
+ runs.forEach((r,i)=>{const x=r.samples[nearest(r,m)];el("read"+i).textContent=x[1].toFixed(1)+" km/h"})
+}
+runs.forEach((r,i)=>{
+ const b=document.createElement("button");b.textContent=r.label+"  ·  "+r.lap;b.onclick=()=>pick(i);el("drivers").append(b);
+ const box=document.createElement("span"),l=document.createElement("small"),x=document.createElement("b");
+ x.id="read"+i;l.textContent=r.label;l.style.color=palette[i];box.append(l,x);el("times").append(box)
+});
+gaps.slice(1).sort((a,b)=>b.interval_delta_ms-a.interval_delta_ms).slice(0,3).forEach(segment=>{
+ const i=gaps.indexOf(segment)-1,b=document.createElement("button");
+ b.textContent=gaps[i].marker+" → "+segment.marker+"   +"+(segment.interval_delta_ms/1000).toFixed(3)+" s";
+ b.onclick=()=>{
+    seek((i?current.at[i-1]/25:current.entry/25)-3);
+    if(v.getBoundingClientRect().top<0)v.scrollIntoView({block:"start"});
+ };
+ el("review").append(b);
+});
+el("turn").add(new Option("Approach a turn…",""));
+names.forEach((n,i)=>el("turn").add(new Option(n,i)));
+el("turn").onchange=e=>{if(e.target.value!=="")seek(current.at[+e.target.value]/25-3);e.target.value=""};
+el("start").onclick=()=>seek(current.entry/25);
+el("finish").onclick=()=>seek(v.duration-5);
+el("progress").oninput=e=>seek(nearest(current,+e.target.value)/25);
+el("rate").onchange=e=>v.playbackRate=+e.target.value;
+canvas.onclick=e=>seek(nearest(current,(e.offsetX-30)*5340/(canvas.clientWidth-37))/25);
+v.addEventListener("seeked",render);v.addEventListener("timeupdate",render);
+if(v.requestVideoFrameCallback){const tick=()=>{if(!v.paused)render();v.requestVideoFrameCallback(tick)};v.requestVideoFrameCallback(tick)}
+window.addEventListener("resize",render);pick(0);
+</script></html>

@@ -1,5 +1,26 @@
 # Dreamer Corsa
 
+**Dreamer drove the built-in LibreCorsa LC26 around RISE Motordrome Short in 2:16.254.** The original camera driver took 4:28.162 on the same GPU setup. A separate driver fitted to the motion of this one circuit reached **1:32.820**. The [matching public leader](https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1&assists=semi_pro&realism=full&surface=dry) recorded 1:25.688.
+
+**[Watch Dreamer drive](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/dreamer-55.mp4)** · [Compare the old and new camera drivers](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/compare-dreamer.mp4) · [Predicted and actual views](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/futures-55.mp4) · [All videos](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.3.0)
+
+[![Dreamer 55 braking and turning through the Link Hairpin in the original LC26 camera](evidence/pace/dreamer-hairpin.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/dreamer-55.mp4)
+
+Dreamer 55 slows from 141 to 48 km/h at the Link Hairpin. Watch the brake, steering and throttle indicators. [See the full original camera recording](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/lc26-dreamer-55.mp4) or [compare it with the fastest motion lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/motion-04.mp4).
+
+| Driver | Clean lap | Peak speed | What changed |
+| --- | ---: | ---: | --- |
+| Original camera actor | 4:28.162 | 73.2 km/h | Learned a low cruise speed |
+| [Dreamer 35](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/dreamer-35.mp4) | 2:54.250 | 127.3 km/h | Learned different targets for straights and turns |
+| [Dreamer 55](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/dreamer-55.mp4) | 2:16.254 | 195.0 km/h | Trained for faster entries, braking and acceleration |
+| [Motion 04](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/motion-04.mp4) | 1:32.820 | 299.5 km/h | Fitted commands to one lap and added motion feedback |
+
+Both visual models use the original game camera, speed, yaw rate and DreamerV3 state. We retrained the camera estimator and control network. The world model stayed fixed. Its forecasts still had larger image errors than repeating the last view. Each new model completed one timed test on its training circuit. The results leave reliability and transfer to another circuit open.
+
+[Read the timing study and all attempts](evidence/pace/README.md) · [Reproduce a fast lap](docs/RISE_PACE.md) · [Train the camera driver](docs/VISUAL_PACE.md) · [Run on WATcloud](scripts/compute/README.md)
+
+## Earlier camera experiment (v0.2.0)
+
 **A camera-assisted DreamerV3 driver completed two timed laps in LibreCorsa’s built-in LC26.** It drove RISE Motordrome Short in **4:28.160** on a Mac and **4:28.162** on an RTX 3090. On a new circuit, Spielberg Inner, it hit the barrier in all three attempts.
 
 [![Eight continuous seconds of the LC26 braking and turning at RISE](evidence/actual-game-v2/rise-hairpin.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.2.0/rise-visual-annotated.mp4)
@@ -12,13 +33,13 @@ The [LC26 model, vehicle physics and RISE files](evidence/actual-game-v2/origina
 
 [Review the measurements](evidence/actual-game-v2/README.md) · [Run LibreCorsa and collect data](docs/RUN_GAME.md) · [Train the driver](docs/VISUAL_ACTOR.md) · [Watch a new drive](docs/RUN_GAME.md#watch-a-new-local-drive) · [Inspect the game integration](docs/ACTUAL_GAME.md)
 
-## What did the car learn?
+### How did the original camera actor work?
 
 Every 40 ms, the actor takes a 64 × 64 camera image, speed, yaw rate and its own recent history. It chooses steering and a signed pedal command. LibreCorsa advances its normal physics for 20 ticks, then returns the next image. The browser can run without a monitor. The game clock pauses during inference and capture.
 
 The driver combines Dreamer’s recurrent state with a learned estimate of the upcoming bend and speed demand. It learned from RISE demonstrations and recovery examples. The game’s route planner helped generate data. It supplied no controls during evaluation. The driver had no map, racing line, position or track ID. The car retained the game’s semi-pro setup, automatic gears and clutch.
 
-## Could it predict what came next?
+### Could the original actor predict what came next?
 
 [![Recorded LC26 camera and one 1.28-second Dreamer forecast at half speed](evidence/actual-game-v2/rise-future.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.2.0/rise-visual-futures.mp4)
 
@@ -28,7 +49,7 @@ After the drive, Dreamer received the recorded actions and predicted 32 future c
 
 Over six windows of the first RISE lap, Dreamer’s mean absolute error was **33.49** on a 0–255 pixel scale. Repeating the last image scored **12.63**. A lower value is better. The lap establishes control on a familiar track. The test found poor image prediction and no transfer to Spielberg.
 
-## Earlier experiment
+## Historical experiment (v0.1.0)
 
 The `v0.1.0` videos used the Liana physics core, a separate renderer, generated tracks and a box-shaped spectator car. Their lap times belong to that earlier experiment. The LC26 results above use fresh game data, the built-in vehicle, the original scene and LibreCorsa’s lap clock.
 

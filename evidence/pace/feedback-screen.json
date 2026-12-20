@@ -1,0 +1,78 @@
+[
+  {
+    "hash": "1b6efb9d942bc84993a802dbb28e3f0fa71029ec84bc88dfbda71e6089b7d2f5",
+    "normal": {
+      "ms": 94098,
+      "failure": null,
+      "peakKmh": 299.50288029408614,
+      "distance": 5541.077401189785,
+      "clearance": 1.6773040982686291,
+      "actions": 2510
+    },
+    "odometerOnly": {
+      "ms": null,
+      "failure": "offtrack",
+      "peakKmh": 299.50223701830026,
+      "distance": 2208.785277222709,
+      "clearance": -0.011684853339366086,
+      "actions": 984
+    }
+  },
+  {
+    "hash": "2c984a072f8319d4b42bf7206614db03acd743731e4aa3af42a8050e08942d99",
+    "normal": {
+      "ms": 93148,
+      "failure": null,
+      "peakKmh": 299.5085220779479,
+      "distance": 5540.687845573979,
+      "clearance": 0.7993274987586911,
+      "actions": 2485
+    },
+    "odometerOnly": {
+      "ms": null,
+      "failure": "offtrack",
+      "peakKmh": 299.50861989036287,
+      "distance": 1823.9929620921184,
+      "clearance": -0.017833123711314514,
+      "actions": 853
+    }
+  },
+  {
+    "hash": "4cde457e90e69d26177f3742a5960acacb263b8825da710a7983ca0c470ee076",
+    "normal": {
+      "ms": 92824,
+      "failure": null,
+      "peakKmh": 299.50842337939446,
+      "distance": 5540.944041261891,
+      "clearance": 0.17093142097490777,
+      "actions": 2477
+    },
+    "odometerOnly": {
+      "ms": null,
+      "failure": "offtrack",
+      "peakKmh": 299.50847956691,
+      "distance": 2707.9291342230754,
+      "clearance": -0.16326899473042022,
+      "actions": 1234
+    }
+  },
+  {
+    "hash": "7ca436bf8ca7a44e9b8dc7017666fede20fe70ec707a43eb0ef53194afc5612d",
+    "normal": {
+      "ms": 92820,
+      "failure": null,
+      "peakKmh": 299.50842337939446,
+      "distance": 5541.266540509373,
+      "clearance": 0.6593486564967819,
+      "actions": 2477
+    },
+    "odometerOnly": {
+      "ms": null,
+      "failure": "offtrack",
+      "peakKmh": 299.50847956691,
+      "distance": 2639.1217986711126,
+      "clearance": -0.44453313039508124,
+      "actions": 1209
+    }
+  }
+]

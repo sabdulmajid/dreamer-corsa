@@ -1,0 +1,228 @@
+{
+  "motion_audit": "race04-audit.json",
+  "checkpoint_sha256": "7ca436bf8ca7a44e9b8dc7017666fede20fe70ec707a43eb0ef53194afc5612d",
+  "board": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1&assists=semi_pro&realism=full&surface=dry",
+  "board_recorded_utc": "2026-11-26T03:42:54.919000+00:00",
+  "lap_gap_ms": 7132,
+  "motion_spacing_ms": [
+    40,
+    40
+  ],
+  "board_spacing_ms": [
+    40,
+    60
+  ],
+  "method": "Time and speed use linear interpolation in track distance at each approximate turn marker. The two timing lines use the official lap clocks. Start speed is the first timed sample. Finish speed is interpolated at the line.",
+  "sign": "Motion minus board leader. Positive interval deltas mean the driver lost time since the previous marker.",
+  "limitations": "Brackets use adjacent sample times at each end. They exclude other uncertainties. A marker need not be a true apex. Intervals include the road between turns. The traces cannot identify causes. Fuel load, setup and approach can differ.",
+  "markers": [
+    {
+      "marker": "Start",
+      "motion_ms": 0,
+      "board_ms": 0,
+      "motion_kmh": 234.2,
+      "board_kmh": 274.1,
+      "gap_ms": 0,
+      "interval_delta_ms": 0,
+      "interval_bracket_ms": [
+        0,
+        0
+      ]
+    },
+    {
+      "marker": "T1",
+      "motion_ms": 5581,
+      "board_ms": 5002,
+      "motion_kmh": 294.0,
+      "board_kmh": 320.4,
+      "gap_ms": 579,
+      "interval_delta_ms": 579,
+      "interval_bracket_ms": [
+        524,
+        620
+      ]
+    },
+    {
+      "marker": "T2",
+      "motion_ms": 12306,
+      "board_ms": 11093,
+      "motion_kmh": 163.8,
+      "board_kmh": 194.0,
+      "gap_ms": 1213,
+      "interval_delta_ms": 634,
+      "interval_bracket_ms": [
+        512,
+        708
+      ]
+    },
+    {
+      "marker": "T3",
+      "motion_ms": 21507,
+      "board_ms": 19420,
+      "motion_kmh": 61.7,
+      "board_kmh": 74.3,
+      "gap_ms": 2087,
+      "interval_delta_ms": 874,
+      "interval_bracket_ms": [
+        800,
+        1000
+      ]
+    },
+    {
+      "marker": "T4",
+      "motion_ms": 38692,
+      "board_ms": 35408,
+      "motion_kmh": 90.5,
+      "board_kmh": 92.6,
+      "gap_ms": 3284,
+      "interval_delta_ms": 1197,
+      "interval_bracket_ms": [
+        1116,
+        1308
+      ]
+    },
+    {
+      "marker": "T5",
+      "motion_ms": 46207,
+      "board_ms": 42591,
+      "motion_kmh": 260.2,
+      "board_kmh": 260.2,
+      "gap_ms": 3616,
+      "interval_delta_ms": 332,
+      "interval_bracket_ms": [
+        252,
+        444
+      ]
+    },
+    {
+      "marker": "T6",
+      "motion_ms": 55936,
+      "board_ms": 52219,
+      "motion_kmh": 141.8,
+      "board_kmh": 146.6,
+      "gap_ms": 3717,
+      "interval_delta_ms": 101,
+      "interval_bracket_ms": [
+        -8,
+        192
+      ]
+    },
+    {
+      "marker": "T7",
+      "motion_ms": 57340,
+      "board_ms": 53372,
+      "motion_kmh": 104.8,
+      "board_kmh": 129.9,
+      "gap_ms": 3968,
+      "interval_delta_ms": 251,
+      "interval_bracket_ms": [
+        160,
+        360
+      ]
+    },
+    {
+      "marker": "T8",
+      "motion_ms": 64470,
+      "board_ms": 60217,
+      "motion_kmh": 183.1,
+      "board_kmh": 223.8,
+      "gap_ms": 4253,
+      "interval_delta_ms": 285,
+      "interval_bracket_ms": [
+        160,
+        360
+      ]
+    },
+    {
+      "marker": "T9",
+      "motion_ms": 69363,
+      "board_ms": 64507,
+      "motion_kmh": 226.6,
+      "board_kmh": 239.8,
+      "gap_ms": 4856,
+      "interval_delta_ms": 603,
+      "interval_bracket_ms": [
+        524,
+        716
+      ]
+    },
+    {
+      "marker": "T10",
+      "motion_ms": 70608,
+      "board_ms": 65687,
+      "motion_kmh": 230.9,
+      "board_kmh": 243.0,
+      "gap_ms": 4921,
+      "interval_delta_ms": 65,
+      "interval_bracket_ms": [
+        -24,
+        164
+      ]
+    },
+    {
+      "marker": "T11",
+      "motion_ms": 72974,
+      "board_ms": 67626,
+      "motion_kmh": 144.2,
+      "board_kmh": 224.4,
+      "gap_ms": 5348,
+      "interval_delta_ms": 427,
+      "interval_bracket_ms": [
+        316,
+        512
+      ]
+    },
+    {
+      "marker": "T12",
+      "motion_ms": 77478,
+      "board_ms": 71124,
+      "motion_kmh": 214.6,
+      "board_kmh": 241.8,
+      "gap_ms": 6354,
+      "interval_delta_ms": 1006,
+      "interval_bracket_ms": [
+        912,
+        1104
+      ]
+    },
+    {
+      "marker": "T13",
+      "motion_ms": 79317,
+      "board_ms": 72786,
+      "motion_kmh": 221.6,
+      "board_kmh": 241.1,
+      "gap_ms": 6531,
+      "interval_delta_ms": 177,
+      "interval_bracket_ms": [
+        104,
+        292
+      ]
+    },
+    {
+      "marker": "T14",
+      "motion_ms": 85827,
+      "board_ms": 79125,
+      "motion_kmh": 86.4,
+      "board_kmh": 103.8,
+      "gap_ms": 6702,
+      "interval_delta_ms": 171,
+      "interval_bracket_ms": [
+        24,
+        220
+      ]
+    },
+    {
+      "marker": "Finish",
+      "motion_ms": 92820,
+      "board_ms": 85688,
+      "motion_kmh": 271.2,
+      "board_kmh": 268.2,
+      "gap_ms": 7132,
+      "interval_delta_ms": 430,
+      "interval_bracket_ms": [
+        396,
+        496
+      ]
+    }
+  ]
+}

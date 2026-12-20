@@ -4,7 +4,9 @@ Use this guide for the built-in LC26 and RISE Motordrome Short. The browser runs
 
 Use `--backend game` for training and evaluation. The historical `sim` backend runs the simplified experiment. The two have separate datasets and weights.
 
-**To reproduce the camera-assisted driver**, complete steps 1 and 2, then run the first two commands in step 3. Continue with [the visual actor](VISUAL_ACTOR.md#reproduce-the-visual-branch). The last command in step 3 and the evaluation in step 4 test the earlier baseline.
+**For the newer speed study**, start with [the training guide](RISE_PACE.md). It links back here for common setup and data collection.
+
+**To reproduce the v0.2.0 camera-assisted driver**, complete steps 1 and 2, then run the first two commands in step 3. Continue with [the visual actor](VISUAL_ACTOR.md#reproduce-the-visual-branch). The last command in step 3 and the evaluation in step 4 test the earlier baseline.
 
 ## 1. Check the camera and clock
 

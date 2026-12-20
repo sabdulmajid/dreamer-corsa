@@ -1,0 +1,54 @@
+{
+  "release": "v0.3.0",
+  "base_url": "https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/",
+  "files": {
+    "motion-01.mp4": {
+      "bytes": 111790102,
+      "sha256": "e5c4f8842d10f3d4de7a3d7d42223ade00f386754284ed325a6aaceb224366ca"
+    },
+    "motion-02.mp4": {
+      "bytes": 110731248,
+      "sha256": "ce3c6489448adf86b04942b6ec80c06a9cf94e59a651cfec2730d392d6fcea65"
+    },
+    "motion-03.mp4": {
+      "bytes": 110713139,
+      "sha256": "d06e3286c895c1e210333eccc1b8622b2563a1791541c2cd6b9fa2cf12245362"
+    },
+    "motion-04.mp4": {
+      "bytes": 110689018,
+      "sha256": "79f5f6de0a359d1eddebacd667d021ac326316ad2154c2ebfe909e1057936206"
+    },
+    "lc26-motion-04.mp4": {
+      "bytes": 120987805,
+      "sha256": "e5512618d019bc93fd1b334fc7d746d26d85e4da90fa01678238f8664d1e4d22"
+    },
+    "futures-35.mp4": {
+      "bytes": 12762955,
+      "sha256": "4bd8cd864dca8c47c6ef88633f649e532a98c0c22f43d2ed5c7112f5f0d297af"
+    },
+    "dreamer-35.mp4": {
+      "bytes": 180684634,
+      "sha256": "d9b61b5c1b4431c84ae6a5eeac85b0476e357ecd983494b007d1aff6720d3253"
+    },
+    "futures-55.mp4": {
+      "bytes": 14406951,
+      "sha256": "340137deaab8c324a0a22de3a107696ff3379c7939a080620c5bf0d63e9beec8"
+    },
+    "dreamer-55.mp4": {
+      "bytes": 147572102,
+      "sha256": "4f251c79f5a5a0701d8a43d1617f99d03f4be98964146814fad4a25b0eca7666"
+    },
+    "lc26-dreamer-55.mp4": {
+      "bytes": 160479895,
+      "sha256": "8f2979aaaeb0f8cd5c2394518a4ab7ca149667ac069d43bac9edba0c2b726159"
+    },
+    "compare.mp4": {
+      "bytes": 9445127,
+      "sha256": "99266d3daacb0c17bc504a5f066883e9c3c732e290227c46c58729a10ac6ab80"
+    },
+    "compare-dreamer.mp4": {
+      "bytes": 9261175,
+      "sha256": "342be6a63b371e7e1c62cf7a2da072c4ce4d39413ef57bd95eb98b4c633330b4"
+    }
+  }
+}

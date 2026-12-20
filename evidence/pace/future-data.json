@@ -1,0 +1,58 @@
+{
+  "kind": "motion_data_future_training_review",
+  "existing_training_actions": 44202,
+  "existing_maximum_recorded_mps": 25.88733673095703,
+  "existing_data_sha256": [
+    "2a439a84025369d7596ad486f6f91be859eba85b6a87a893d9b9c77ddf61a0d2",
+    "5a51469e1372e58bb8dfcc3d7c037631adcf0c5b02f7c666d66b54d68f9ac076",
+    "5e925c4623204f56f1df3e6af540f354d6edb6bf236c2a4b6811f06ea13f62e7",
+    "804720aa27ebc1bf5e424ccd9534ec91f3e0ad3444d9ff7236aebb879145fc40"
+  ],
+  "motion_runs": [
+    {
+      "checkpoint_sha256": "1b6efb9d942bc84993a802dbb28e3f0fa71029ec84bc88dfbda71e6089b7d2f5",
+      "drive_sha256": "05daaf1b43eb1acf7408bad2f5b89c07a34300bf89018dc58e19deafa930463b",
+      "camera_sha256": "c83c2a16222d89a9abfa159b78e60ae7772746020e393dc03f908a2dc2597ff7",
+      "native_lap_ms": 94098,
+      "image_action_pairs": 2510,
+      "timed_decisions": 2352,
+      "timed_above_existing_training_speed": 2170,
+      "timed_above_55_mps": 1440,
+      "peak_step_estimate_m": 3.3278097810454343
+    },
+    {
+      "checkpoint_sha256": "2c984a072f8319d4b42bf7206614db03acd743731e4aa3af42a8050e08942d99",
+      "drive_sha256": "13aec38bbeb95e21c751c652bf18aa539a9056030a5c0ce124f12f262c78ed1c",
+      "camera_sha256": "096b277a53e18353d88b0acc08c250a912fc6245b94afe727146596585228ad7",
+      "native_lap_ms": 93148,
+      "image_action_pairs": 2485,
+      "timed_decisions": 2328,
+      "timed_above_existing_training_speed": 2156,
+      "timed_above_55_mps": 1475,
+      "peak_step_estimate_m": 3.3278724675327567
+    },
+    {
+      "checkpoint_sha256": "4cde457e90e69d26177f3742a5960acacb263b8825da710a7983ca0c470ee076",
+      "drive_sha256": "1c63e1312f6007a61caa51b1f5315dafe8819124cae73c71464f1eca8c2ef2b4",
+      "camera_sha256": "951b6aba8ee236954c8dac90e7057efea03fb4cd1ea6abf008c91d3790eaa64b",
+      "native_lap_ms": 92824,
+      "image_action_pairs": 2477,
+      "timed_decisions": 2320,
+      "timed_above_existing_training_speed": 2168,
+      "timed_above_55_mps": 1473,
+      "peak_step_estimate_m": 3.3278713708821432
+    },
+    {
+      "checkpoint_sha256": "7ca436bf8ca7a44e9b8dc7017666fede20fe70ec707a43eb0ef53194afc5612d",
+      "drive_sha256": "9bd514c08b682ce902658ac1fa086ad59e2cc7bcd55cb72dcac82bb1d713477d",
+      "camera_sha256": "49c436e8914f06dbf85bf2e5ba59813e855bf37e84f97d9dab9a9143fa6bd789",
+      "native_lap_ms": 92820,
+      "image_action_pairs": 2477,
+      "timed_decisions": 2320,
+      "timed_above_existing_training_speed": 2157,
+      "timed_above_55_mps": 1472,
+      "peak_step_estimate_m": 3.3278713708821432
+    }
+  ],
+  "meaning": "Compare decision speeds from each clean motion lap to the top speed in the original seven demonstrations. These motion examples were not used to train the current visual actor. Distance per step is speed times 0.04 s."
+}

@@ -1,6 +1,10 @@
 # Actual LibreCorsa integration
 
-## Measured result
+## RISE time trial
+
+The [speed study](../evidence/pace/README.md) tests faster visual actors and a separate motion driver in the same game. See [how they train](RISE_PACE.md).
+
+## Earlier camera experiment (v0.2.0)
 
 The [camera-assisted Dreamer driver](VISUAL_ACTOR.md) completed two verified LC26 laps on RISE Motordrome Short. LibreCorsa timed **268.160 s** on the Mac and **268.162 s** on a WATcloud RTX 3090. The same frozen driver hit the barrier in three attempts on Spielberg Inner. See the [recordings, audits and forecast errors](../evidence/actual-game-v2/README.md).
 

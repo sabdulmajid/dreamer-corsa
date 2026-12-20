@@ -1,0 +1,50 @@
+{
+  "checked_utc": "2026-12-20T06:51:09+00:00",
+  "conditions": "RISE Short, LC26, revision 538, semi-pro, full realism, dry",
+  "basis": "One best lap per driver. Local times were never uploaded.",
+  "drivers": 3892,
+  "record_ms": 85688,
+  "comparisons": [
+    {
+      "local_ms": 94098,
+      "faster": 252,
+      "equal": 0,
+      "slower": 3640,
+      "nearest_faster_ms": 94096,
+      "nearest_slower_ms": 94112,
+      "slower_percent": 93.53
+    },
+    {
+      "local_ms": 93148,
+      "faster": 154,
+      "equal": 0,
+      "slower": 3738,
+      "nearest_faster_ms": 93144,
+      "nearest_slower_ms": 93164,
+      "slower_percent": 96.04
+    },
+    {
+      "local_ms": 92824,
+      "faster": 131,
+      "equal": 0,
+      "slower": 3761,
+      "nearest_faster_ms": 92820,
+      "nearest_slower_ms": 92834,
+      "slower_percent": 96.63
+    },
+    {
+      "local_ms": 92820,
+      "faster": 130,
+      "equal": 1,
+      "slower": 3761,
+      "nearest_faster_ms": 92808,
+      "nearest_slower_ms": 92834,
+      "slower_percent": 96.63
+    }
+  ],
+  "sources": [
+    "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=100&assists=semi_pro&realism=full&surface=dry",
+    "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=100&offset=100&assists=semi_pro&realism=full&surface=dry",
+    "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=100&offset=200&assists=semi_pro&realism=full&surface=dry"
+  ]
+}

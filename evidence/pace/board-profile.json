@@ -1,0 +1,33 @@
+{
+  "source": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1&assists=semi_pro&realism=full&surface=dry",
+  "recorded_utc": "2026-11-26T03:42:54.919000+00:00",
+  "method": "The public V2 leader recording. Time shares hold each input until the next sample.",
+  "lap_ms": 85688,
+  "sector_ms": [
+    21376,
+    33608,
+    30704
+  ],
+  "nominal_average_kmh": 224.35,
+  "first_timed_sample_kmh": 274.1,
+  "maximum_sample_kmh": 325.5,
+  "minimum_sample_kmh": 72,
+  "throttle_at_least_95pct_time_share_pct": 80.03,
+  "braking_at_least_5pct_time_share_pct": 7.53,
+  "speed_kmh_nearest_turn_markers_1_to_14": [
+    320.9,
+    194,
+    74.5,
+    92.6,
+    260.2,
+    146.3,
+    129.9,
+    224,
+    239.8,
+    243,
+    224,
+    241.8,
+    241.1,
+    103.9
+  ]
+}

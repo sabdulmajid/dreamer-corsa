@@ -1,0 +1,27 @@
+{
+  "backend": "Node training physics. No WebGL lap claims.",
+  "experts": {
+    "count": 51,
+    "outcomes": {
+      "completed": 40,
+      "offtrack": 9,
+      "reversed": 2
+    },
+    "best_ms": 92672
+  },
+  "fitted": {
+    "count": 228,
+    "outcomes": {
+      "offtrack": 189,
+      "completed": 38,
+      "reversed": 1
+    },
+    "best_ms": 92820
+  },
+  "selected": [
+    "1b6efb9d942bc84993a802dbb28e3f0fa71029ec84bc88dfbda71e6089b7d2f5",
+    "2c984a072f8319d4b42bf7206614db03acd743731e4aa3af42a8050e08942d99",
+    "4cde457e90e69d26177f3742a5960acacb263b8825da710a7983ca0c470ee076",
+    "7ca436bf8ca7a44e9b8dc7017666fede20fe70ec707a43eb0ef53194afc5612d"
+  ]
+}
