@@ -25,7 +25,13 @@ for (const name of ['source/layout.json', 'track_data.json', id+'.glb']) {
 const spec = JSON.parse(readFileSync(join(folder,'source/layout.json'),'utf8'));
 assert.deepEqual(spec.segments[0],['str',6000]);
 assert.deepEqual(spec.segments.at(-1),['str',350]);
-setActiveTrack(id, JSON.parse(readFileSync(join(folder,'track_data.json'),'utf8')));
+// Vary only this private fixture's air-density setting in memory. The file
+// hash below always identifies the unmodified synthetic road.
+const road = JSON.parse(readFileSync(join(folder,'track_data.json'),'utf8'));
+assert.equal(road.metadata.baseAltitudeM,0);
+const altitude = process.argv.includes('--rise-altitude') ? 1328 : 0;
+road.metadata.baseAltitudeM = altitude;
+setActiveTrack(id,road);
 const track = getActiveTrackData(1200);
 const root = loadGlbGeometry(join(folder,id+'.glb'));
 const env = new TrackEnvironment(track);
@@ -57,7 +63,7 @@ function reading(m:number) {
 }
 let previous = car.sMeters, distance = 0, maxOffset = 0, maxSteer = 0;
 let lastOffset = car.lateralOffsetM;
-const requestDRS = process.argv[3]==='--low-drag';
+const requestDRS = process.argv.includes('--low-drag');
 let openTicks=0;
 let peak = reading(0);
 const milestones = [peak], marks=[200,400,600,800,1000,1500,2000,3000,4000,5000,6000];
@@ -87,7 +93,7 @@ for(let i=1; i<=75000 && marks.length; ++i) {
 }
 assert.equal(marks.length,0);
 console.log(JSON.stringify({kind:'LC26 straight-line physics check', track_id:id, split:manifest.split,
-  librecorsa_commit:manifest.librecorsa_commit, mesh_sha256:manifest.files[id+'.glb'],
+  base_altitude_m:altitude, librecorsa_commit:manifest.librecorsa_commit, mesh_sha256:manifest.files[id+'.glb'],
   road_sha256:manifest.files['track_data.json'], policy:false, timed_lap:false, throttle_request:1,
   start:'centre of straight, 180 m before line, 5 m/s', steering:'bench-only centre feedback', max_abs_requested_steer:maxSteer, brake:0, auto_gearbox:true, auto_clutch:true, aero:'balanced', automatic_overtake:false,
   requested_low_drag_when_available:requestDRS, low_drag_seconds:openTicks*.002,

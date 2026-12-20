@@ -2,6 +2,7 @@
   "kind": "LC26 straight-line physics check",
   "track_id": "dc_arc_fc51f4870ed841d7",
   "split": "bench",
+  "base_altitude_m": 0,
   "librecorsa_commit": "910669354127b71c3905c8cae0d31aefb695532a",
   "mesh_sha256": "90d2290850c7653f324d766648979accd2982a066a30d219adc0c3546d5276a6",
   "road_sha256": "1a7dfdee62d330d3a80e22d1affa34cc48d06aa8f18d2bb0b072a371e7b1364e",
