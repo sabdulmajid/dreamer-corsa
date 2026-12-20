@@ -25,8 +25,9 @@ def load(run):
         return meta, pickle.load(f)
 
 
-def check(world,folder):
-    plan=read(STUDY/'plan.json')
+def check(world,folder,followup=False):
+    path=STUDY/('followup.json' if followup else 'plan.json')
+    plan=read(path)
     original=read(ROOT/'evidence/distill/training-check.json')
     wm, base=load(world)
     source=plan['training_files_sha256']
@@ -34,7 +35,7 @@ def check(world,folder):
             or wm['data']!=original['world_training_data']
             or any(digest(ROOT/name)!=sha for name,sha in source.items())):
         raise ValueError('Wrong fitting source, teacher data or starting world model')
-    report=dict(plan_sha256=digest(STUDY/'plan.json'), adapted_world_sha256=wm['checkpoint_sha256'],
+    report=dict(plan_sha256=digest(path), adapted_world_sha256=wm['checkpoint_sha256'],
         actor_source='Fit each visual actor separately from the same RISE-adapted world model.',
         data='Same four original RISE reference datasets and motion 02 through 04 for each fit.',
         frozen_digest=parameter_digest(base['params']), earlier_rl_updates=wm['updates'],
@@ -88,5 +89,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('world',type=Path)
     p.add_argument('folder',type=Path)
+    p.add_argument('--followup',action='store_true',help='Verify exploratory pace D separately')
     a=p.parse_args()
-    print(json.dumps(check(a.world,a.folder),indent=2,allow_nan=False))
+    print(json.dumps(check(a.world,a.folder,a.followup),indent=2,allow_nan=False))

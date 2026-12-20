@@ -63,7 +63,8 @@ def recipe(args):
                                        '--logdir',out/'student'] + short,
         probe=motion + ['--before',args.source_run,'--after',out/'world','--output',out/'probe.json'])
     if getattr(args,'pace',None):
-        plan = json.loads((Path(__file__).resolve().parents[2]/'evidence/limit/plan.json').read_bytes())
+        record = 'followup.json' if args.pace == 'd' else 'plan.json'
+        plan = json.loads((Path(__file__).resolve().parents[2]/'evidence/limit'/record).read_bytes())
         profile = plan['profiles'][args.pace]
         for key, value in profile.items():
             stage = 'student' if key in ('throttle_gain','bend_accel') else 'camera'
@@ -83,7 +84,7 @@ def main():
     parser.add_argument('--source-run', type=Path, required=True)
     parser.add_argument('--dataset', type=Path, required=True, action='append')
     parser.add_argument('--logdir', type=Path, required=True)
-    parser.add_argument('--pace',choices=('a','b','c'),help='Use a v0.5 RISE training profile')
+    parser.add_argument('--pace',choices=('a','b','c','d'),help='Use a v0.5 RISE training profile')
     parser.add_argument('--smoke', action='store_true', help='One dynamics pass and four camera and actor updates')
     args = parser.parse_args()
     if len(args.dataset) != 4:
