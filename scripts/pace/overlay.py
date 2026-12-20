@@ -388,6 +388,8 @@ def main():
     parser.add_argument('--beside',type=Path,help='Second completed drive, aligned to the first timed sample')
     parser.add_argument('--seconds',type=int,default=20,help='Comparison length only')
     parser.add_argument('--verify',action='store_true',help='Read and check an existing MP4 and sidecar')
+    parser.add_argument('--pace-study',action='store_true',
+                        help='Identify the v0.4 and v0.5 drivers from their checkpoint hashes')
     args = parser.parse_args()
     out = args.output
     manifest = out.with_suffix('.json')
@@ -402,6 +404,17 @@ def main():
             parser.error('Compare two valid laps for a positive number of seconds')
         starts = [next(f.index for f in d.frames if f.ms is not None) for d in drives]
         count = min(args.seconds*FPS,*(len(d.frames)-i for d,i in zip(drives,starts)))
+    if args.pace_study:
+        data = Path(__file__).resolve().parents[2]/'evidence'
+        baseline = json.loads((data/'distill/training-check.json').read_bytes())
+        study = json.loads((data/'limit/training.json').read_bytes())
+        labels = {baseline['checkpoint_sha256']: 'DreamerV3  /  v0.4'}
+        for key, learner in study['learners'].items():
+            labels[learner['checkpoint_sha256']] = 'Pace ' + key.upper() + '  /  DreamerV3'
+        for drive in drives:
+            if drive.checkpoint not in labels:
+                parser.error('Unrecognized driver in the RISE pace study')
+            drive.title = labels[drive.checkpoint]
     report = dict(fps=FPS,frames=count,mode='timed_excerpt' if args.beside else 'full_recording',
         controls='Last applied physics tick at the image. Positive steer is right.',
         peak='Highest 25 Hz speed sample since reset, including the approach.',
