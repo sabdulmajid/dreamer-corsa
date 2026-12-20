@@ -409,7 +409,8 @@ def main():
         baseline = json.loads((data/'distill/training-check.json').read_bytes())
         study = json.loads((data/'limit/training.json').read_bytes())
         labels = {baseline['checkpoint_sha256']: 'DreamerV3  /  v0.4'}
-        for key, learner in study['learners'].items():
+        followup = json.loads((data/'limit/d-training.json').read_bytes())
+        for key, learner in (study['learners'] | followup['learners']).items():
             labels[learner['checkpoint_sha256']] = 'Pace ' + key.upper() + '  /  DreamerV3'
         for drive in drives:
             if drive.checkpoint not in labels:

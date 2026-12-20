@@ -90,3 +90,39 @@ def test_new_runs_keep_profile_controls_out_of_evaluation(tmp_path):
     for name in ('student','camera'):
         assert tiny[name].count('--updates')==1
         assert tiny[name][tiny[name].index('--updates')+1]=='4'
+
+
+def test_world_adaptation_streams_are_causal_and_disjoint():
+    from scripts.limit.adapt import blocks, paired
+    def drive(n, value):
+        return dict(image=np.full((n,1,1,3),value,np.uint8),
+                    proprio=np.full((n,2),value,np.float32),
+                    action=np.tile(np.arange(1,n,dtype=np.float32)[:,None],(1,2)))
+    observed=blocks(drive(193,1))
+    extra=blocks(drive(64,2))
+    assert observed['image'].shape[:2]==(3,64)
+    assert observed['is_first'].sum()==3 and observed['is_first'][:,0].all()
+    assert (observed['previous_action'][:,0]==0).all()
+    np.testing.assert_array_equal(observed['previous_action'][:,32,0],[32,96,160])
+    np.testing.assert_array_equal(observed['previous_action'][:,-1,0],[63,127,191])
+    pair=paired(observed,extra)
+    changed=pair['mixed']['image'][:,0,0,0,0]==2
+    assert changed.sum()==1 and (pair['rise']['image']==1).all()
+    for key in observed:
+        np.testing.assert_array_equal(pair['mixed'][key][changed],extra[key])
+        np.testing.assert_array_equal(pair['mixed'][key][~changed],observed[key][~changed])
+
+
+def test_straight_modes_keep_same_synthetic_road():
+    proofs=[json.loads((ROOT/f'evidence/limit/{n}.json').read_bytes()) for n in
+            ['straight','straight-x','straight-rise','straight-rise-x']]
+    assert len({r['road_sha256'] for r in proofs})==1
+    assert len({r['mesh_sha256'] for r in proofs})==1
+    for i,r in enumerate(proofs):
+        assert r['base_altitude_m']==(0 if i<2 else 1328)
+        assert r['overtaking_rules']=='straight-mode-2026'
+        assert (r['low_drag_seconds']>0)==r['requested_low_drag_when_available']==bool(i%2)
+        assert r['split']=='bench' and not r['policy'] and not r['timed_lap']
+        assert r['milestones'][0]['battery_kj']==4000
+        assert r['milestones'][-1]['m']>=6000
+        assert r['peak']['speed_kmh']>=max(s['speed_kmh'] for s in r['milestones'])

@@ -1,0 +1,611 @@
+{
+  "scope": "Offline development on training tracks. No actor fitting or lap.",
+  "script_sha256": "3b01ddb6c35dafcc7841315538cfb40e5a61cc17b59c5307e3d7ff1dba243269",
+  "smoke": false,
+  "world_sha256": "d5aa5143efb6bab2ad094830573b81bd55f205a29a414271847627eb45204c2f",
+  "rise_train": [
+    "233ce4155ce04819340b77110baf4662b355852bf52f14764d5f9e250e605463",
+    "9e9ea8e8161f7ea1eabbc3b6a3a29bae280044d9e247ef050c6636c775616dde",
+    "ca677faf7204e9dd98e0b9fed69430f49c3ecbec2570263b445c739268473870"
+  ],
+  "generated_train": {
+    "track_id": "dc_arc_b929ad63d39b0c50",
+    "parent_id": "33a5a82448460b8151b54e88fa5e70acbe0d57d7b15583ecc0157b6360a6a2c6",
+    "data_sha256": "df8df0afb90627d89060a59d2f06a457181b879bd83fb8a6619b77d586ae2a5c",
+    "transitions": 2983
+  },
+  "excluded_recordings": {
+    "motion01": "b3207dc4650d235af0a7b697e6273d398a89e6569b46604404b58e8bd11d7570",
+    "generated1": "f7fe1e6050cf803d81306e9fecd3c0526b139f1076d12a06f5e08d519d111018",
+    "pace_a": "936ff106f06a9e7dfd561aa376865bf86b9b14e056844fc8398f93e7a274db99"
+  },
+  "training_seed": 367,
+  "forecast_seeds": [
+    678,
+    679,
+    680
+  ],
+  "rate": 0.0001,
+  "batch": 3,
+  "length": 32,
+  "windows": 114,
+  "replaced": 46,
+  "protocol": "Same budget. Reset every 64 steps. Observe 32, predict 32 from commands. Errors average all forecast steps, windows and sampling seeds.",
+  "experiments": {
+    "base": {
+      "updates": 0,
+      "parameters": {
+        "enc/": "2ca4132031c79e57398bb9f6f9a165eb4aab253f6f6f6b974a98527c202eda81",
+        "dyn/": "8a7d9b37b68b8797b64035de4ee1c4bae8d064c48b2479bdb7c46816716dd5be",
+        "dec/": "d2b9df67564520ec4ea0f5caf5d0d1cdc23d649c83a5fe439268bc98ed70c932"
+      },
+      "motion01": {
+        "windows": 39,
+        "repeat_last": {
+          "mean": {
+            "rgb_mae_0_255": 21.261388778686523,
+            "speed_mae_kmh": 15.21792984008789,
+            "yaw_rate_mae_rad_s": 0.14206697046756744
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 7.275384426116943,
+              "speed_mae_kmh": 0.928593099117279,
+              "yaw_rate_mae_rad_s": 0.04179217666387558
+            },
+            "8": {
+              "rgb_mae_0_255": 16.540496826171875,
+              "speed_mae_kmh": 6.948998928070068,
+              "yaw_rate_mae_rad_s": 0.09113044291734695
+            },
+            "16": {
+              "rgb_mae_0_255": 21.86199188232422,
+              "speed_mae_kmh": 14.696728706359863,
+              "yaw_rate_mae_rad_s": 0.1386825293302536
+            },
+            "32": {
+              "rgb_mae_0_255": 29.576793670654297,
+              "speed_mae_kmh": 29.664623260498047,
+              "yaw_rate_mae_rad_s": 0.2015644609928131
+            }
+          }
+        },
+        "dreamer": {
+          "mean": {
+            "rgb_mae_0_255": 39.357948303222656,
+            "speed_mae_kmh": 51.08452224731445,
+            "yaw_rate_mae_rad_s": 0.22838632762432098
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 36.401611328125,
+              "speed_mae_kmh": 55.122039794921875,
+              "yaw_rate_mae_rad_s": 0.21982550621032715
+            },
+            "8": {
+              "rgb_mae_0_255": 37.62505340576172,
+              "speed_mae_kmh": 51.42428207397461,
+              "yaw_rate_mae_rad_s": 0.2513402998447418
+            },
+            "16": {
+              "rgb_mae_0_255": 39.25027847290039,
+              "speed_mae_kmh": 53.60585403442383,
+              "yaw_rate_mae_rad_s": 0.22902746498584747
+            },
+            "32": {
+              "rgb_mae_0_255": 42.68388366699219,
+              "speed_mae_kmh": 47.632991790771484,
+              "yaw_rate_mae_rad_s": 0.2201276272535324
+            }
+          }
+        }
+      },
+      "generated1": {
+        "windows": 37,
+        "repeat_last": {
+          "mean": {
+            "rgb_mae_0_255": 4.245275497436523,
+            "speed_mae_kmh": 1.263278603553772,
+            "yaw_rate_mae_rad_s": 0.052881691604852676
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 1.1645265817642212,
+              "speed_mae_kmh": 0.18252429366111755,
+              "yaw_rate_mae_rad_s": 0.008854988031089306
+            },
+            "8": {
+              "rgb_mae_0_255": 2.9348363876342773,
+              "speed_mae_kmh": 1.016686201095581,
+              "yaw_rate_mae_rad_s": 0.04090787097811699
+            },
+            "16": {
+              "rgb_mae_0_255": 4.427936553955078,
+              "speed_mae_kmh": 1.1423319578170776,
+              "yaw_rate_mae_rad_s": 0.06019693613052368
+            },
+            "32": {
+              "rgb_mae_0_255": 6.505414962768555,
+              "speed_mae_kmh": 2.449045419692993,
+              "yaw_rate_mae_rad_s": 0.07608070224523544
+            }
+          }
+        },
+        "dreamer": {
+          "mean": {
+            "rgb_mae_0_255": 44.44435119628906,
+            "speed_mae_kmh": 105.97190856933594,
+            "yaw_rate_mae_rad_s": 0.09463995695114136
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 39.5199089050293,
+              "speed_mae_kmh": 102.35042572021484,
+              "yaw_rate_mae_rad_s": 0.0997600182890892
+            },
+            "8": {
+              "rgb_mae_0_255": 42.260990142822266,
+              "speed_mae_kmh": 107.37810516357422,
+              "yaw_rate_mae_rad_s": 0.10519703477621078
+            },
+            "16": {
+              "rgb_mae_0_255": 45.205142974853516,
+              "speed_mae_kmh": 109.0883560180664,
+              "yaw_rate_mae_rad_s": 0.09415455907583237
+            },
+            "32": {
+              "rgb_mae_0_255": 47.83234786987305,
+              "speed_mae_kmh": 104.99173736572266,
+              "yaw_rate_mae_rad_s": 0.10154736042022705
+            }
+          }
+        }
+      },
+      "pace_a": {
+        "windows": 45,
+        "repeat_last": {
+          "mean": {
+            "rgb_mae_0_255": 19.617164611816406,
+            "speed_mae_kmh": 14.683581352233887,
+            "yaw_rate_mae_rad_s": 0.13678517937660217
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 7.314908981323242,
+              "speed_mae_kmh": 1.0434149503707886,
+              "yaw_rate_mae_rad_s": 0.07298459112644196
+            },
+            "8": {
+              "rgb_mae_0_255": 15.509977340698242,
+              "speed_mae_kmh": 7.66689395904541,
+              "yaw_rate_mae_rad_s": 0.10345222800970078
+            },
+            "16": {
+              "rgb_mae_0_255": 20.536874771118164,
+              "speed_mae_kmh": 15.111677169799805,
+              "yaw_rate_mae_rad_s": 0.13811694085597992
+            },
+            "32": {
+              "rgb_mae_0_255": 27.219253540039062,
+              "speed_mae_kmh": 25.95768165588379,
+              "yaw_rate_mae_rad_s": 0.20921175181865692
+            }
+          }
+        },
+        "dreamer": {
+          "mean": {
+            "rgb_mae_0_255": 39.171958923339844,
+            "speed_mae_kmh": 47.03010559082031,
+            "yaw_rate_mae_rad_s": 0.1993437558412552
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 36.3371696472168,
+              "speed_mae_kmh": 46.83024215698242,
+              "yaw_rate_mae_rad_s": 0.19978642463684082
+            },
+            "8": {
+              "rgb_mae_0_255": 37.35293197631836,
+              "speed_mae_kmh": 48.70158767700195,
+              "yaw_rate_mae_rad_s": 0.1948155015707016
+            },
+            "16": {
+              "rgb_mae_0_255": 38.42902755737305,
+              "speed_mae_kmh": 48.705135345458984,
+              "yaw_rate_mae_rad_s": 0.1816161423921585
+            },
+            "32": {
+              "rgb_mae_0_255": 42.76052474975586,
+              "speed_mae_kmh": 45.13705825805664,
+              "yaw_rate_mae_rad_s": 0.21834087371826172
+            }
+          }
+        }
+      }
+    },
+    "rise": {
+      "updates": 152,
+      "parameters": {
+        "enc/": "e8f6b3f2e03700bcc940bb370a510564bd4c9ad72cbe977d163533da5e4ade39",
+        "dyn/": "89570403aaefe67dd81ec21977ec3f1ba58e194d8ef48d4f341dc76866a06df2",
+        "dec/": "1c4b9691a3d4221a8781e06b345ee8b8e23a8ead44f6c8fe378f17ae7c02dba8"
+      },
+      "weights_sha256": "b407337c4e40ba073fb222e47d912fe75ab003343b1d694ead91ff580e2aad6d",
+      "motion01": {
+        "windows": 39,
+        "repeat_last": {
+          "mean": {
+            "rgb_mae_0_255": 21.261388778686523,
+            "speed_mae_kmh": 15.21792984008789,
+            "yaw_rate_mae_rad_s": 0.14206697046756744
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 7.275384426116943,
+              "speed_mae_kmh": 0.928593099117279,
+              "yaw_rate_mae_rad_s": 0.04179217666387558
+            },
+            "8": {
+              "rgb_mae_0_255": 16.540496826171875,
+              "speed_mae_kmh": 6.948998928070068,
+              "yaw_rate_mae_rad_s": 0.09113044291734695
+            },
+            "16": {
+              "rgb_mae_0_255": 21.86199188232422,
+              "speed_mae_kmh": 14.696728706359863,
+              "yaw_rate_mae_rad_s": 0.1386825293302536
+            },
+            "32": {
+              "rgb_mae_0_255": 29.576793670654297,
+              "speed_mae_kmh": 29.664623260498047,
+              "yaw_rate_mae_rad_s": 0.2015644609928131
+            }
+          }
+        },
+        "dreamer": {
+          "mean": {
+            "rgb_mae_0_255": 34.80554962158203,
+            "speed_mae_kmh": 46.4288444519043,
+            "yaw_rate_mae_rad_s": 0.19640888273715973
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 32.8861198425293,
+              "speed_mae_kmh": 48.44035720825195,
+              "yaw_rate_mae_rad_s": 0.18718861043453217
+            },
+            "8": {
+              "rgb_mae_0_255": 33.86726760864258,
+              "speed_mae_kmh": 47.82420349121094,
+              "yaw_rate_mae_rad_s": 0.22185494005680084
+            },
+            "16": {
+              "rgb_mae_0_255": 34.886531829833984,
+              "speed_mae_kmh": 47.50341796875,
+              "yaw_rate_mae_rad_s": 0.19127792119979858
+            },
+            "32": {
+              "rgb_mae_0_255": 36.42103958129883,
+              "speed_mae_kmh": 40.36237716674805,
+              "yaw_rate_mae_rad_s": 0.1775294989347458
+            }
+          }
+        }
+      },
+      "generated1": {
+        "windows": 37,
+        "repeat_last": {
+          "mean": {
+            "rgb_mae_0_255": 4.245275497436523,
+            "speed_mae_kmh": 1.263278603553772,
+            "yaw_rate_mae_rad_s": 0.052881691604852676
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 1.1645265817642212,
+              "speed_mae_kmh": 0.18252429366111755,
+              "yaw_rate_mae_rad_s": 0.008854988031089306
+            },
+            "8": {
+              "rgb_mae_0_255": 2.9348363876342773,
+              "speed_mae_kmh": 1.016686201095581,
+              "yaw_rate_mae_rad_s": 0.04090787097811699
+            },
+            "16": {
+              "rgb_mae_0_255": 4.427936553955078,
+              "speed_mae_kmh": 1.1423319578170776,
+              "yaw_rate_mae_rad_s": 0.06019693613052368
+            },
+            "32": {
+              "rgb_mae_0_255": 6.505414962768555,
+              "speed_mae_kmh": 2.449045419692993,
+              "yaw_rate_mae_rad_s": 0.07608070224523544
+            }
+          }
+        },
+        "dreamer": {
+          "mean": {
+            "rgb_mae_0_255": 34.2489013671875,
+            "speed_mae_kmh": 93.9837646484375,
+            "yaw_rate_mae_rad_s": 0.2072441279888153
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 32.69263458251953,
+              "speed_mae_kmh": 90.58919525146484,
+              "yaw_rate_mae_rad_s": 0.2189815193414688
+            },
+            "8": {
+              "rgb_mae_0_255": 33.70920181274414,
+              "speed_mae_kmh": 93.73381805419922,
+              "yaw_rate_mae_rad_s": 0.20031411945819855
+            },
+            "16": {
+              "rgb_mae_0_255": 34.46953201293945,
+              "speed_mae_kmh": 94.15097045898438,
+              "yaw_rate_mae_rad_s": 0.19241978228092194
+            },
+            "32": {
+              "rgb_mae_0_255": 35.17300796508789,
+              "speed_mae_kmh": 97.4052963256836,
+              "yaw_rate_mae_rad_s": 0.2075275182723999
+            }
+          }
+        }
+      },
+      "pace_a": {
+        "windows": 45,
+        "repeat_last": {
+          "mean": {
+            "rgb_mae_0_255": 19.617164611816406,
+            "speed_mae_kmh": 14.683581352233887,
+            "yaw_rate_mae_rad_s": 0.13678517937660217
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 7.314908981323242,
+              "speed_mae_kmh": 1.0434149503707886,
+              "yaw_rate_mae_rad_s": 0.07298459112644196
+            },
+            "8": {
+              "rgb_mae_0_255": 15.509977340698242,
+              "speed_mae_kmh": 7.66689395904541,
+              "yaw_rate_mae_rad_s": 0.10345222800970078
+            },
+            "16": {
+              "rgb_mae_0_255": 20.536874771118164,
+              "speed_mae_kmh": 15.111677169799805,
+              "yaw_rate_mae_rad_s": 0.13811694085597992
+            },
+            "32": {
+              "rgb_mae_0_255": 27.219253540039062,
+              "speed_mae_kmh": 25.95768165588379,
+              "yaw_rate_mae_rad_s": 0.20921175181865692
+            }
+          }
+        },
+        "dreamer": {
+          "mean": {
+            "rgb_mae_0_255": 34.78759765625,
+            "speed_mae_kmh": 44.85456848144531,
+            "yaw_rate_mae_rad_s": 0.15818680822849274
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 33.05588150024414,
+              "speed_mae_kmh": 43.87105178833008,
+              "yaw_rate_mae_rad_s": 0.16310299932956696
+            },
+            "8": {
+              "rgb_mae_0_255": 33.89045715332031,
+              "speed_mae_kmh": 46.68423080444336,
+              "yaw_rate_mae_rad_s": 0.14987708628177643
+            },
+            "16": {
+              "rgb_mae_0_255": 34.36088943481445,
+              "speed_mae_kmh": 44.225406646728516,
+              "yaw_rate_mae_rad_s": 0.14199461042881012
+            },
+            "32": {
+              "rgb_mae_0_255": 36.608489990234375,
+              "speed_mae_kmh": 45.11390686035156,
+              "yaw_rate_mae_rad_s": 0.18254102766513824
+            }
+          }
+        }
+      }
+    },
+    "mixed": {
+      "updates": 152,
+      "parameters": {
+        "enc/": "03cba513fe8fb5801c2ad063a90cd6634d74d6a0661e5cecdcb6a707f2f05816",
+        "dyn/": "1c56f5087b0f287b9b62bb4b543025cb9e8efc075ad2c98499f7a0e1f9c4be92",
+        "dec/": "c8861ad379e40808d3c916a67d967bf8ded9c22e031fa477024a74b1d77ef6f6"
+      },
+      "weights_sha256": "f5475a2ebadee6490a7c5a694b061cc9915338c4cf09eaae0bdd3a98dc9ce61c",
+      "motion01": {
+        "windows": 39,
+        "repeat_last": {
+          "mean": {
+            "rgb_mae_0_255": 21.261388778686523,
+            "speed_mae_kmh": 15.21792984008789,
+            "yaw_rate_mae_rad_s": 0.14206697046756744
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 7.275384426116943,
+              "speed_mae_kmh": 0.928593099117279,
+              "yaw_rate_mae_rad_s": 0.04179217666387558
+            },
+            "8": {
+              "rgb_mae_0_255": 16.540496826171875,
+              "speed_mae_kmh": 6.948998928070068,
+              "yaw_rate_mae_rad_s": 0.09113044291734695
+            },
+            "16": {
+              "rgb_mae_0_255": 21.86199188232422,
+              "speed_mae_kmh": 14.696728706359863,
+              "yaw_rate_mae_rad_s": 0.1386825293302536
+            },
+            "32": {
+              "rgb_mae_0_255": 29.576793670654297,
+              "speed_mae_kmh": 29.664623260498047,
+              "yaw_rate_mae_rad_s": 0.2015644609928131
+            }
+          }
+        },
+        "dreamer": {
+          "mean": {
+            "rgb_mae_0_255": 35.5379753112793,
+            "speed_mae_kmh": 60.265323638916016,
+            "yaw_rate_mae_rad_s": 0.19857360422611237
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 33.755859375,
+              "speed_mae_kmh": 58.741451263427734,
+              "yaw_rate_mae_rad_s": 0.21040688455104828
+            },
+            "8": {
+              "rgb_mae_0_255": 34.62761306762695,
+              "speed_mae_kmh": 61.50312423706055,
+              "yaw_rate_mae_rad_s": 0.24077863991260529
+            },
+            "16": {
+              "rgb_mae_0_255": 35.83384323120117,
+              "speed_mae_kmh": 60.28431701660156,
+              "yaw_rate_mae_rad_s": 0.19646085798740387
+            },
+            "32": {
+              "rgb_mae_0_255": 36.713932037353516,
+              "speed_mae_kmh": 58.127140045166016,
+              "yaw_rate_mae_rad_s": 0.17275060713291168
+            }
+          }
+        }
+      },
+      "generated1": {
+        "windows": 37,
+        "repeat_last": {
+          "mean": {
+            "rgb_mae_0_255": 4.245275497436523,
+            "speed_mae_kmh": 1.263278603553772,
+            "yaw_rate_mae_rad_s": 0.052881691604852676
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 1.1645265817642212,
+              "speed_mae_kmh": 0.18252429366111755,
+              "yaw_rate_mae_rad_s": 0.008854988031089306
+            },
+            "8": {
+              "rgb_mae_0_255": 2.9348363876342773,
+              "speed_mae_kmh": 1.016686201095581,
+              "yaw_rate_mae_rad_s": 0.04090787097811699
+            },
+            "16": {
+              "rgb_mae_0_255": 4.427936553955078,
+              "speed_mae_kmh": 1.1423319578170776,
+              "yaw_rate_mae_rad_s": 0.06019693613052368
+            },
+            "32": {
+              "rgb_mae_0_255": 6.505414962768555,
+              "speed_mae_kmh": 2.449045419692993,
+              "yaw_rate_mae_rad_s": 0.07608070224523544
+            }
+          }
+        },
+        "dreamer": {
+          "mean": {
+            "rgb_mae_0_255": 30.223352432250977,
+            "speed_mae_kmh": 44.61731719970703,
+            "yaw_rate_mae_rad_s": 0.11998345702886581
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 27.176315307617188,
+              "speed_mae_kmh": 28.500732421875,
+              "yaw_rate_mae_rad_s": 0.13218756020069122
+            },
+            "8": {
+              "rgb_mae_0_255": 28.83574867248535,
+              "speed_mae_kmh": 37.96401596069336,
+              "yaw_rate_mae_rad_s": 0.11821082979440689
+            },
+            "16": {
+              "rgb_mae_0_255": 30.46356773376465,
+              "speed_mae_kmh": 46.91913986206055,
+              "yaw_rate_mae_rad_s": 0.11132387071847916
+            },
+            "32": {
+              "rgb_mae_0_255": 32.48432159423828,
+              "speed_mae_kmh": 54.473388671875,
+              "yaw_rate_mae_rad_s": 0.11386113613843918
+            }
+          }
+        }
+      },
+      "pace_a": {
+        "windows": 45,
+        "repeat_last": {
+          "mean": {
+            "rgb_mae_0_255": 19.617164611816406,
+            "speed_mae_kmh": 14.683581352233887,
+            "yaw_rate_mae_rad_s": 0.13678517937660217
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 7.314908981323242,
+              "speed_mae_kmh": 1.0434149503707886,
+              "yaw_rate_mae_rad_s": 0.07298459112644196
+            },
+            "8": {
+              "rgb_mae_0_255": 15.509977340698242,
+              "speed_mae_kmh": 7.66689395904541,
+              "yaw_rate_mae_rad_s": 0.10345222800970078
+            },
+            "16": {
+              "rgb_mae_0_255": 20.536874771118164,
+              "speed_mae_kmh": 15.111677169799805,
+              "yaw_rate_mae_rad_s": 0.13811694085597992
+            },
+            "32": {
+              "rgb_mae_0_255": 27.219253540039062,
+              "speed_mae_kmh": 25.95768165588379,
+              "yaw_rate_mae_rad_s": 0.20921175181865692
+            }
+          }
+        },
+        "dreamer": {
+          "mean": {
+            "rgb_mae_0_255": 35.40280532836914,
+            "speed_mae_kmh": 50.019691467285156,
+            "yaw_rate_mae_rad_s": 0.1638004630804062
+          },
+          "steps": {
+            "1": {
+              "rgb_mae_0_255": 33.83719253540039,
+              "speed_mae_kmh": 47.23896408081055,
+              "yaw_rate_mae_rad_s": 0.17214243113994598
+            },
+            "8": {
+              "rgb_mae_0_255": 34.754493713378906,
+              "speed_mae_kmh": 49.70249938964844,
+              "yaw_rate_mae_rad_s": 0.17197638750076294
+            },
+            "16": {
+              "rgb_mae_0_255": 35.142452239990234,
+              "speed_mae_kmh": 51.79343795776367,
+              "yaw_rate_mae_rad_s": 0.13537397980690002
+            },
+            "32": {
+              "rgb_mae_0_255": 36.87413787841797,
+              "speed_mae_kmh": 52.0157470703125,
+              "yaw_rate_mae_rad_s": 0.18010379374027252
+            }
+          }
+        }
+      }
+    }
+  }
+}

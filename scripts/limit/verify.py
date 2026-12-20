@@ -33,6 +33,12 @@ def attempt(key, learner, plan, videos):
           and plan['profiles'][key]==learner['settings']
           and learner['camera_updates']==plan['camera_updates']
           and learner['actor_updates']==plan['actor_updates'], key+' identity')
+    inputs = {r['name']:r['sha256'] for r in replay['input_sha256']}
+    check(len(replay['input_sha256'])==7 and inputs=={
+        'evaluation.json':audit['evaluation_sha256'], 'run.json':audit['training_run_sha256'],
+        'config.yaml':learner['config_sha256'], 'agent.pkl':learner['checkpoint_sha256'],
+        **{f:ep['files_sha256'][f] for f in ('result.json','trajectory.npz','states.json')}
+    }, key+' replay inputs')
     check(audit['trace_integrity_passed'] and audit['current_fidelity_verified']
           and audit['source_artifacts_verified'] and audit['source']==read('../distill/rise-audit')['source']
           and replay['exact_reproduction_passed'] and replay['all_recorded_outputs_exact']
@@ -94,6 +100,20 @@ def verify(folder=None):
           and all(digest(ROOT/f)==h for f,h in plan['training_files_sha256'].items()), 'training')
     videos={}
     times={k:attempt(k,v,plan,videos) for k,v in training['learners'].items()}
+    data=read('expanded')
+    world=read('adapt')
+    check(not world['smoke'] and world['script_sha256']==digest(ROOT/'scripts/limit/adapt.py')
+          and world['world_sha256']==training['adapted_world_sha256']
+          and world['generated_train']==data['extra'] and data['extra']['parent_id']!=data['development']['parent_id']
+          and world['excluded_recordings']['generated1']==data['development']['data_sha256']
+          and world['excluded_recordings']['motion01']==data['rise_probe_sha256']
+          and world['excluded_recordings']['pace_a']==read('a/audit')['episodes'][0]['files_sha256']['trajectory.npz']
+          and world['excluded_recordings']['motion01'] not in world['rise_train']
+          and data['extra_windows']==world['replaced']==46 and world['windows']==114
+          and world['experiments']['mixed']['updates']==world['experiments']['rise']['updates']==152
+          and world['experiments']['base']['updates']==0,'world comparison')
+    for group in ('enc/','dec/','dyn/'):
+        check(len({fit['parameters'][group] for fit in world['experiments'].values()})==3, group)
     best_ms, best=min((t,k) for k,t in times.items() if t is not None)
     winner=training['learners'][best]['checkpoint_sha256']
     student=read('../distill/training-check')['checkpoint_sha256']

@@ -1,9 +1,11 @@
 // Smoke test the exported, entirely local player in Chromium on desktop and mobile.
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {chromium} from 'playwright-core';
 
+const road = JSON.parse(await readFile(new URL('../../vendor/librecorsa/public/tracks/rwanda_official_short/track_data.json',import.meta.url)));
 const browser=await chromium.launch({headless:true,executablePath:process.env.CORSA_CHROME_PATH});
 try {
   const ctx=await browser.newContext({offline:true,viewport:{width:1180,height:850}});
@@ -26,8 +28,12 @@ try {
       await ready();
       assert.ok(Math.abs((await dist())-before)<=5);
     }
-    await page.locator('#review button').nth(1).click();await ready();
-    assert.ok(await dist()>3900&&await dist()<4285);
+    const shortcut=page.locator('#review button').nth(1);
+    const start=(await shortcut.innerText()).split(' → ')[0];
+    const marker=start==='Start'?0:road.turns.find(t=>'T'+t.number===start).sApprox;
+    await shortcut.click();await ready();
+    // Each shortcut seeks three seconds before its own start marker.
+    assert.ok(await dist()>=Math.max(0,marker-300)&&await dist()<=marker+5);
     await page.selectOption('#turn','2');
     await ready();
     const x=await dist();
