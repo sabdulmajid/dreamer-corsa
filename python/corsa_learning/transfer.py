@@ -100,6 +100,11 @@ def authorize(args, checkpoint_hash, source):
             or args.tracks not in spec['tests'] + spec['exposed']
             or query.get('track') != [args.tracks] or query.get('research') != ['1']):
         raise ValueError('Different venue, evaluation source or frozen settings')
+    pair = record['learners']
+    if (set(pair) != set(spec['policy_roles'])
+            or pair['baseline']['checkpoint_sha256'] != spec['frozen_baseline_sha256']
+            or pair['student']['checkpoint_sha256'] == pair['baseline']['checkpoint_sha256']):
+        raise ValueError('Incorrect baseline or transfer roles')
     run = Path(args.checkpoint).resolve().parent
     selected = identity(run)
     if selected['checkpoint_sha256'] != checkpoint_hash:
@@ -107,6 +112,9 @@ def authorize(args, checkpoint_hash, source):
     role, = [k for k,v in record['learners'].items() if selected == v]
     if role not in spec['policy_roles']:
         raise ValueError('Unregistered transfer driver')
+    if role == 'student':
+        validate_data(read(run/'run.json'))
+        validate_actor(read(run/'run.json'))
     return dict(record=record, declared_protocol=spec, role=role, sha256=digest(args.heldout_protocol))
 
 

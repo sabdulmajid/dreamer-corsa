@@ -61,18 +61,25 @@ def test_no_post_freeze_substitution(tmp_path, monkeypatch):
     frozen = tmp_path/'pair.json'
     source = dict(project_has_uncommitted_changes=False, simulator_commit=TRAIN_APP_COMMIT)
     student = dict(checkpoint_sha256='student')
-    learners = dict(student=student, baseline=dict(checkpoint_sha256='other'))
+    baseline = dict(checkpoint_sha256=spec['frozen_baseline_sha256'])
+    learners = dict(student=student, baseline=baseline)
     frozen.write_text(json.dumps(dict(learners=learners, status='frozen_before_transfer',
                                       **transfer.pins(source))))
-    monkeypatch.setattr(transfer,'identity',lambda x: student)
+    monkeypatch.setattr(transfer,'identity',lambda x: baseline)
     args = SimpleNamespace(heldout_protocol=frozen, tracks='okayama_piper',
         game_url='http://localhost:3000/play?track=okayama_piper&research=1',
         game_evaluation_profile=TRANSFER_PROFILE, checkpoint=tmp_path/'ckpt', **spec['settings'])
-    assert transfer.authorize(args,'student',source)['role'] == 'student'
+    key = baseline['checkpoint_sha256']
+    assert transfer.authorize(args,key,source)['role'] == 'baseline'
     with pytest.raises(ValueError):
         transfer.authorize(args,'substituted',source)
     for field, bad in [('tracks','spielberg_inner'), ('seed',2), ('episodes',2),
                        ('action_readout','sample'), ('no_video',True), ('size',32)]:
         changed = SimpleNamespace(**{**vars(args), field: bad})
         with pytest.raises(ValueError):
-            transfer.authorize(changed,'student',source)
+            transfer.authorize(changed,key,source)
+    record = transfer.read(frozen)
+    record['learners'] = dict(baseline=student, student=baseline)
+    frozen.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match='roles'):
+        transfer.authorize(args,key,source)
