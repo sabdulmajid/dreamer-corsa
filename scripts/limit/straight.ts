@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
+import { carById, carOvertakingRules } from '../../vendor/librecorsa/src/lib/cars/car-registry';
 import { getActiveTrackData, setActiveTrack } from '../../vendor/librecorsa/src/lib/track-data';
 import { loadGlbGeometry } from '../../vendor/librecorsa/scripts/lib/glb-geometry';
 import { createLc26Sim } from '../../vendor/librecorsa/src/lib/sim/f12026-car/Lc26Sim';
@@ -38,6 +39,9 @@ const env = new TrackEnvironment(track);
 env.setConditions({...DEFAULT_SESSION_CONDITIONS,seed:1,timeScale:0});
 env.setSimRealism(FULL_REALISM);
 const car = createLc26Sim(track,root);
+const rules = carOvertakingRules(carById('lc26'));
+assert.equal(rules,'straight-mode-2026');
+car.setOvertakingRules(rules);
 Object.assign(car,{aiAutopilot:false,assistPreset:'semi_pro',gamepadAssistEnabled:false,
   autoGearbox:true,autoOvertake:false,autoClutch:true,aeroPreset:'balanced'});
 car.resetToStartGrid(false);
@@ -93,7 +97,7 @@ for(let i=1; i<=75000 && marks.length; ++i) {
 }
 assert.equal(marks.length,0);
 console.log(JSON.stringify({kind:'LC26 straight-line physics check', track_id:id, split:manifest.split,
-  base_altitude_m:altitude, librecorsa_commit:manifest.librecorsa_commit, mesh_sha256:manifest.files[id+'.glb'],
+  base_altitude_m:altitude, overtaking_rules:rules, librecorsa_commit:manifest.librecorsa_commit, mesh_sha256:manifest.files[id+'.glb'],
   road_sha256:manifest.files['track_data.json'], policy:false, timed_lap:false, throttle_request:1,
   start:'centre of straight, 180 m before line, 5 m/s', steering:'bench-only centre feedback', max_abs_requested_steer:maxSteer, brake:0, auto_gearbox:true, auto_clutch:true, aero:'balanced', automatic_overtake:false,
   requested_low_drag_when_available:requestDRS, low_drag_seconds:openTicks*.002,
