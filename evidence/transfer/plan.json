@@ -1,0 +1,56 @@
+{
+  "study": "Transfer to unseen generated circuits",
+  "question": "Does replacing the Early Brake camera estimator improve clean completion on new eight-corner parent layouts?",
+  "training": [
+    {
+      "name": "Arc Park",
+      "seed": 0,
+      "mirror": false,
+      "variant": 0,
+      "split": "train",
+      "transitions": 2983,
+      "data_sha256": "df8df0afb90627d89060a59d2f06a457181b879bd83fb8a6619b77d586ae2a5c"
+    },
+    {
+      "name": "Switchback",
+      "seed": 1,
+      "mirror": true,
+      "variant": 0,
+      "split": "train",
+      "transitions": 2380,
+      "data_sha256": "f7fe1e6050cf803d81306e9fecd3c0526b139f1076d12a06f5e08d519d111018"
+    }
+  ],
+  "test": [
+    {"name": "North Loop", "seed": 9, "mirror": false, "variant": 0, "split": "test"},
+    {"name": "South Loop", "seed": 19, "mirror": true, "variant": 0, "split": "test"}
+  ],
+  "isolation": "The split groups parents with all their variants and mirrors. Freeze the source, weights, calibration and scoring rules before generating either test road. Check all four parent IDs are distinct.",
+  "drivers": {
+    "d": "Early Brake. Use the original camera branch and the frozen DreamerV3 mean actor.",
+    "calibrated": "Road Edges. Match the road and grass in three camera rows. Fit a linear curvature estimate using the training runs. Set a conservative speed target from the training speed and estimated curvature. Retain the same projection, world model and actor weights."
+  },
+  "development": "Use only the two training roads and their reference drives to adjust the estimator and speed rule. Prefer complete clean laps over shorter partial drives. No test feedback for training or selection.",
+  "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+  "simulation": {
+    "vehicle": "LC26",
+    "camera": "tv_pod",
+    "librecorsa": "910669354127b71c3905c8cae0d31aefb695532a",
+    "policy_hz": 25,
+    "physics_hz": 500,
+    "max_actions": 6500,
+    "initial_speed_mps": 5,
+    "environment_seed": 1,
+    "policy_seed": 1,
+    "teacher": false,
+    "autopilot": false,
+    "human_input": false,
+    "auto_recovery": false,
+    "reward": 0,
+    "sensors": ["64 x 64 RGB", "speed", "yaw rate", "episode flags"]
+  },
+  "primary": "One drive per driver per test circuit. Count a native completed lap only with no off-track time or contact from reset.",
+  "secondary": "Report all four attempts. Exclude the approach from timed progress. Record peak speed from reset. Compare lap times only for valid laps.",
+  "verification": "Audit the native ticks, actions, timing and camera. Require exact replay of every recorded policy output. Report a technical failure separately from driving failure.",
+  "limitations": "Both test circuits share a road style and generator with training. Two runs cannot establish transfer to other game assets, weather or cars."
+}

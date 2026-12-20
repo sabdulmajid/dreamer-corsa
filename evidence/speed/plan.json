@@ -1,0 +1,59 @@
+{
+  "track": "rwanda_official_short",
+  "vehicle": "lc26",
+  "training_circuit_only": true,
+  "reference_student_ms": 108464,
+  "selection": "Exploratory RISE training study. Each driver has one WATcloud attempt. Retain both. Compare native timed laps only when the whole run from reset is free of contact and time off track. No test circuits in tuning.",
+  "sensor_inputs": [
+    "64x64 game RGB",
+    "speed",
+    "yaw rate",
+    "Dreamer state built from observations and previous actions"
+  ],
+  "training_seed": 367,
+  "evaluation_seed": 1,
+  "initial_speed_mps": 5,
+  "actions_per_second": 25,
+  "max_actions": 9000,
+  "output": "mean",
+  "camera_updates": 11500,
+  "actor_updates": 9500,
+  "world_checkpoint_sha256": "d5aa5143efb6bab2ad094830573b81bd55f205a29a414271847627eb45204c2f",
+  "profiles": {
+    "exit6": {
+      "fraction": 0.994,
+      "ceiling": 85,
+      "lateral": 21.5,
+      "braking": 14,
+      "acceleration": 14,
+      "reserve": 11,
+      "lookahead": 0.4,
+      "bend_accel": 26,
+      "throttle_gain": 0.35
+    },
+    "sprint6": {
+      "fraction": 1,
+      "ceiling": 85,
+      "lateral": 24,
+      "braking": 14,
+      "acceleration": 16,
+      "reserve": 11,
+      "lookahead": 0.4,
+      "bend_accel": 25,
+      "throttle_gain": 0.26
+    }
+  },
+  "training_files_sha256": {
+    "scripts/distill/fit_camera.py": "209642c81aa35ef6ca8e5247eb3712564b07a378edeab9ad6f13768c1f9b9248",
+    "scripts/distill/fit_actor.py": "9cfe1fbed06cf52af1fd35c482c668ab9afd46ab5909d361307608fdd6712464",
+    "scripts/pace/fit_pace_camera.py": "c8c5a3e4bc7ca8865a1de61bf6bc83933932d9af98ccb272840310f0bab33249",
+    "scripts/pace/fit_pace_actor.py": "e7a6b5239dbe92296989b6e2063bff92131d2891b850ca6f7eec632c46631003"
+  },
+  "names": {
+    "exit6": "Corner Exit",
+    "sprint6": "Sprint"
+  },
+  "reuse_camera_sha256": {
+    "exit6": "d866e77b1ea9753e5494b9fef3c6f162fa0d0f7916aafff4f43c000bab026415"
+  }
+}
