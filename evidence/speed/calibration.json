@@ -1,0 +1,39 @@
+{
+  "gain": 1.04,
+  "pivot_mps": 20,
+  "source_checkpoint": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+  "original_camera_sha256": "d866e77b1ea9753e5494b9fef3c6f162fa0d0f7916aafff4f43c000bab026415",
+  "script_sha256": "e09166a29dd94be99d656f61dd54d9728e6fc20a1274b34b480ce916ca847bec",
+  "additional_updates": 0,
+  "checkpoint_sha256": "3486cd8764f546276d34cbb4f9aeaac1b5538e39d8566032de4c6ccc3c8f7530",
+  "camera_sha256": "af53f5ced3b4aa1ce879666225ca6d0f00b556e892cab5d855fd28360f35fc57",
+  "training_run_sha256": "c02a3724eeeb0d99517401cbc13409f52b62c5c3a7b96b9e6baf3c1ed957c6d5",
+  "config_sha256": "045d02fe671b7fccd2947ea1ee4a54984712a3e83757baebe5d9ebfa26963d8c",
+  "settings": {
+    "ceiling": 85.0,
+    "fraction": 0.994,
+    "lateral": 21.5,
+    "braking": 14.0,
+    "acceleration": 14.0,
+    "reserve": 11.0,
+    "lookahead": 0.4,
+    "bend_accel": 23.0,
+    "throttle_gain": 0.23
+  },
+  "actor_updates": 9500,
+  "camera_updates": 11500,
+  "actor_sha256": "167ac759d4bf0615b41dec6a633c60263b13ad35ee0803d871d290934e35acd0",
+  "frozen_digest": "af97788ed43b17e737892651229de1f71770c8b3c0e06ca17ca96b6654826013",
+  "source": {
+    "source_kind": "git_worktree",
+    "project_commit": "55f28a1600c3b66f2c4d12edaa554c23e55ad8d7",
+    "project_has_uncommitted_changes": true,
+    "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c"
+  },
+  "name": "Higher Target",
+  "id": "gain6",
+  "stage": "Exploratory follow-up after Corner Exit returned 108926 ms. Use the same WATcloud setup and scoring rule. Keep this result separate from the first two profiles.",
+  "evaluation_plan_sha256": "4aae21cec010177f5bcffeb3f810073a2f00b0fa1185ef229d5a6ea192bcb45f",
+  "smoke": "On 111 RISE images sampled every 26 frames from Early Brake, the curvature output was unchanged. The maximum deviation from a 1.04 multiple of the speed residual was under 0.000008 m/s."
+}

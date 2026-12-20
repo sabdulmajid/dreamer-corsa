@@ -159,3 +159,24 @@ def test_action_ablation_preserves_each_complete_command_window():
     np.testing.assert_array_equal(shifted[np.argsort(shifted[:,0,0])],commands)
     with pytest.raises(ValueError,match='two windows'):
         displace(commands[:1])
+
+
+def test_named_pace_profiles(tmp_path):
+    def options(name):
+        return fit_fresh.recipe(SimpleNamespace(
+            source_run='worldmodel', runs='runs', dataset=['a','b','c','d'],
+            logdir=tmp_path, smoke=False, pace=name))
+
+    for legacy, label in zip('abcd', ('balanced', 'late-brake', 'attack', 'early-brake')):
+        assert options(legacy) == options(label)
+    early = options('early-brake')
+    exit_fit = options('corner-exit')
+    sprint = options('sprint')
+    assert exit_fit['camera'] == early['camera']
+    assert exit_fit['student'] != early['student']
+    assert sprint['camera'] != early['camera']
+    for stage in ('camera', 'student'):
+        assert '--updates' in sprint[stage]
+        assert sprint[stage].count('--seed') == 1
+    assert '--bend-accel' not in sprint['camera']
+    assert '--braking' not in sprint['student']

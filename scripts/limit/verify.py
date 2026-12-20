@@ -22,9 +22,11 @@ def check(ok, name):
         raise ValueError(f'Inconsistent evidence for {name}')
 
 
-def attempt(key, learner, plan, videos):
+def attempt(key, learner, plan, videos, folder=None):
     def get(name):
-        return read(f'{key}/{name}')
+        if folder is None:
+            return read(f'{key}/{name}')
+        return json.loads((folder / (name + '.json')).read_bytes())
     audit, replay, result, compact = map(get, ('audit','policy-replay-audit','results','compact'))
     ep, = audit['episodes']
     run, = result['attempts']
@@ -50,7 +52,7 @@ def attempt(key, learner, plan, videos):
           and run['steps']==ep['actions']==compact['steps']<=plan['max_actions']
           and ep['native_ticks']==run['steps']*20
           and run['steps']+1==ep['policy_rgb_hashes_verified']==ep['native_video_frames_verified']
-          and compact['audit_sha256']==result['audit_sha256']==digest(DATA/key/'audit.json')
+          and compact['audit_sha256']==result['audit_sha256']==digest((folder or DATA/key)/'audit.json')
           and compact['native_video_sha256']==ep['native_video_sha256']
           and compact['clean_lap']==run['valid_lap']==ep['native_valid_lap']==audit['lap_claim_ready']
           and compact['terminated']==ep['termination_reason']==run['termination_reason'], key+' audit')

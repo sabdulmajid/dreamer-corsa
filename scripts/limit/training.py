@@ -25,8 +25,10 @@ def load(run):
         return meta, pickle.load(f)
 
 
-def check(world,folder,followup=False):
+def check(world,folder,followup=False,speed=False):
     path=STUDY/('followup.json' if followup else 'plan.json')
+    if speed:
+        path=ROOT/'evidence/speed/plan.json'
     plan=read(path)
     original=read(ROOT/'evidence/distill/training-check.json')
     wm, base=load(world)
@@ -53,6 +55,9 @@ def check(world,folder,followup=False):
             lookahead=profile['lookahead_s'], bend_accel=actor['bend_accel_mps2'],
             throttle_gain=actor['throttle_gain'])
         camera_file=root/'camera/camera.npz'
+        reused=plan.get('reuse_camera_sha256',{}).get(k)
+        if reused is not None and reused!=camera['camera_sha256']:
+            raise ValueError('Expected a fixed camera for '+k)
         adapter=saved['visual_adapter']
         validate_adapter(adapter,640)
         with np.load(camera_file,allow_pickle=False) as data:
@@ -89,6 +94,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('world',type=Path)
     p.add_argument('folder',type=Path)
-    p.add_argument('--followup',action='store_true',help='Verify exploratory pace D separately')
+    study=p.add_mutually_exclusive_group()
+    study.add_argument('--followup',action='store_true',help='Verify exploratory pace D separately')
+    study.add_argument('--speed',action='store_true',help='Verify Corner Exit and Sprint')
     a=p.parse_args()
-    print(json.dumps(check(a.world,a.folder,a.followup),indent=2,allow_nan=False))
+    print(json.dumps(check(a.world,a.folder,a.followup,a.speed),indent=2,allow_nan=False))

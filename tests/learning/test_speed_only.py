@@ -1,3 +1,4 @@
+import jax
 import numpy as np
 import pytest
 
@@ -5,6 +6,14 @@ from corsa_learning import visual_actor
 from scripts.controls.speed_only import ROADS, replace_speed, speed_only
 from scripts.transfer6.camera import estimate
 from scripts.transfer6.fit import DATA
+
+
+@pytest.fixture(autouse=True)
+def local_arrays():
+    # Other Dreamer tests enable a global host-transfer guard. These unit tests
+    # use tiny NumPy inputs and compare outputs on the host.
+    with jax.transfer_guard("allow"):
+        yield
 
 
 def test_target_matches_road_edges_for_same_curve(monkeypatch):

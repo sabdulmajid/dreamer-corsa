@@ -27,7 +27,9 @@ The fit command rechecks four new recordings with independent policy replay, clo
 
 ## Train the faster profiles
 
-To repeat the [v0.5 pace comparison](../../evidence/limit/README.md), add `--pace a`, `--pace b` or `--pace c` to the fit command. Save each fit and its evaluation in a separate directory. Use the same four verified motion runs and reference sets. The extra `--pace d` option is the follow-up after two failed drives. The options change the training targets and numbers of updates. With no pace option, the commands above still use v0.4 settings. Before a full run, use both `--smoke` and the pace option.
+To repeat the [v0.5 pace comparison](../../evidence/limit/README.md), add `--pace balanced`, `--pace late-brake` or `--pace attack` to the fit command. Save each fit and its evaluation in a separate directory. Use the same four verified motion runs and reference sets. The extra `--pace early-brake` option is the follow-up after two failed drives. The options change the training targets and numbers of updates. With no pace option, the commands above still use v0.4 settings. Before a full run, use both `--smoke` and the pace option.
+
+For the [second speed experiment](../../evidence/speed/plan.json), use `--pace corner-exit` or `--pace sprint`. Corner Exit keeps Early Brake’s camera settings and changes the actor’s response to speed errors and bends. The measured experiment reused the Early Brake camera weights. A fresh fit rebuilds the camera and can differ. Sprint changes both the camera targets and actor feedback. Each profile makes 11,500 camera updates and 9,500 actor updates. The legacy IDs `a`, `b`, `c` and `d` remain available for archived scripts.
 
 ## What changed in v0.4
 

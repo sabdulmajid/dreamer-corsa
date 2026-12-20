@@ -50,6 +50,18 @@ def _worker(name, snapshot, args):
     module.main()
 
 
+PROFILES = {
+    'balanced': ('limit/plan.json', 'a'),
+    'late-brake': ('limit/plan.json', 'b'),
+    'attack': ('limit/plan.json', 'c'),
+    'early-brake': ('limit/followup.json', 'd'),
+    'corner-exit': ('speed/plan.json', 'exit6'),
+    'sprint': ('speed/plan.json', 'sprint6'),
+}
+# Continue to accept the four profile IDs used in archived recipes.
+LEGACY = {key: name for name, (_, key) in PROFILES.items() if len(key) == 1}
+
+
 def recipe(args):
     out = args.logdir
     motion = ['--motion', out/'data']
@@ -63,9 +75,9 @@ def recipe(args):
                                        '--logdir',out/'student'] + short,
         probe=motion + ['--before',args.source_run,'--after',out/'world','--output',out/'probe.json'])
     if getattr(args,'pace',None):
-        record = 'followup.json' if args.pace == 'd' else 'plan.json'
-        plan = json.loads((Path(__file__).resolve().parents[2]/'evidence/limit'/record).read_bytes())
-        profile = plan['profiles'][args.pace]
+        record, key = PROFILES[LEGACY.get(args.pace, args.pace)]
+        plan = json.loads((Path(__file__).resolve().parents[2]/'evidence'/record).read_bytes())
+        profile = plan['profiles'][key]
         for key, value in profile.items():
             stage = 'student' if key in ('throttle_gain','bend_accel') else 'camera'
             stages[stage] += ['--'+key.replace('_','-'), str(value)]
@@ -84,7 +96,7 @@ def main():
     parser.add_argument('--source-run', type=Path, required=True)
     parser.add_argument('--dataset', type=Path, required=True, action='append')
     parser.add_argument('--logdir', type=Path, required=True)
-    parser.add_argument('--pace',choices=('a','b','c','d'),help='Use a v0.5 RISE training profile')
+    parser.add_argument('--pace', choices=(*PROFILES, *LEGACY), help='RISE training profile')
     parser.add_argument('--smoke', action='store_true', help='One dynamics pass and four camera and actor updates')
     args = parser.parse_args()
     if len(args.dataset) != 4:

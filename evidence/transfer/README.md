@@ -10,6 +10,8 @@ The maps use [LibreCorsa road samples at one scale](../../scripts/showcase/roads
 
 ## Test results
 
+Both on-screen driver names identify [checkpoint `fbcb61adffb3`](https://github.com/sabdulmajid/dreamer-corsa/blob/7b7d830/evidence/transfer/freeze.json). Early Brake uses its original camera. Road Edges uses camera calibration `931e64ceca94`.
+
 Each link opens a complete MP4 with controls and engine audio. The simulator measures lap time between consecutive crossings of the timing line. Both runs on each circuit use the same approach from 5 m/s. Peak speed includes the approach. Distance counts valid progress after the line. A crash has no lap time.
 
 | Test road | Driver and full video | Game result | Valid distance | Peak km/h |
