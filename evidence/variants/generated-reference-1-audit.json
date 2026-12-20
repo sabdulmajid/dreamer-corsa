@@ -1,0 +1,32 @@
+{
+  "track_id": "dc_arc_fce3902a4cd7464d",
+  "parent_id": "b776a352b12a60f1a8d8a8efaa9f8a4a2e861f8d3a5ddac4110612dd70208160",
+  "split": "train",
+  "controller": "native_reference",
+  "learned_policy": false,
+  "video_frames": 1190,
+  "transitions": 2380,
+  "seconds": 95.2,
+  "teacher_enabled": true,
+  "data_sha256": "f7fe1e6050cf803d81306e9fecd3c0526b139f1076d12a06f5e08d519d111018",
+  "summary_sha256": "a11b912ac6dcf47afae4dddde5bc2c2c8156309ccd7cb6f444b6683b73604319",
+  "video_sha256": "62ca0434f1b926b069c02d595aac6968a91e8676c30a590319ac0052bdba8152",
+  "shapes": {
+    "image": [
+      2381,
+      64,
+      64,
+      3
+    ],
+    "proprio": [
+      2381,
+      2
+    ],
+    "action": [
+      2380,
+      2
+    ]
+  },
+  "indexing": "image[i], proprio[i] precede action[i]. Observation i+1 follows 20 ticks.",
+  "units": "RGB uint8. Speed m/s and yaw rad/s. Requested steering and signed pedal."
+}

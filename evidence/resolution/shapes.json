@@ -1,0 +1,49 @@
+{
+  "source": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+  "model": "size1m",
+  "results": [
+    {
+      "input_width": 32,
+      "rejected_encoder_shape": "(1, 2, 2, 16)"
+    },
+    {
+      "input_width": 64,
+      "token_width": 320,
+      "parameters": {
+        "enc": 23008,
+        "dyn": 380544,
+        "dec": 130261
+      }
+    },
+    {
+      "input_width": 96,
+      "token_width": 640,
+      "parameters": {
+        "enc": 23008,
+        "dyn": 401024,
+        "dec": 192341
+      }
+    },
+    {
+      "input_width": 128,
+      "token_width": 1088,
+      "parameters": {
+        "enc": 23008,
+        "dyn": 429696,
+        "dec": 279253
+      }
+    }
+  ],
+  "alternative_32": {
+    "input_width": 32,
+    "token_width": 320,
+    "parameters": {
+      "enc": 23008,
+      "dyn": 380544,
+      "dec": 130261
+    },
+    "encoder_outer": true,
+    "decoder_outer": true,
+    "same_world_parameter_names_and_shapes_as_64": true
+  }
+}

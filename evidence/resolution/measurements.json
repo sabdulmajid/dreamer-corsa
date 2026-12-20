@@ -1,0 +1,495 @@
+{
+  "scope": "Offline RISE camera regression only. No actor evaluation or lap claim.",
+  "script_sha256": "fb2e9d23639695737b74f50f6b76369e0f114dc2b8f3cf70f5d537c0e6afb835",
+  "platform": "arm64",
+  "jax": "0.4.33",
+  "backend": "cpu",
+  "av": "13.1.0",
+  "numpy": "1.26.4",
+  "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+  "smoke": false,
+  "updates": 600,
+  "stride": 3,
+  "seeds": [
+    367,
+    368,
+    369
+  ],
+  "batch_size": 32,
+  "train": [
+    "race02",
+    "race03",
+    "race04"
+  ],
+  "test": [
+    "race01",
+    "dreamer-55"
+  ],
+  "hidden_m": [
+    1600,
+    3000
+  ],
+  "buffer_m": 300,
+  "lookahead_m": 35,
+  "constant_training_median": {
+    "race01_known": {
+      "bearing_mae_deg": 6.878597259521484,
+      "pace_mae_kmh": 41.31101608276367,
+      "bend_sign_accuracy": 0.5458715596330275,
+      "bends": 218
+    },
+    "race01_hidden": {
+      "bearing_mae_deg": 7.1756463050842285,
+      "pace_mae_kmh": 57.13825225830078,
+      "bend_sign_accuracy": 0.8,
+      "bends": 90
+    },
+    "dreamer-55_known": {
+      "bearing_mae_deg": 7.5387187004089355,
+      "pace_mae_kmh": 39.98065185546875,
+      "bend_sign_accuracy": 0.551622418879056,
+      "bends": 339
+    },
+    "dreamer-55_hidden": {
+      "bearing_mae_deg": 6.320539951324463,
+      "pace_mae_kmh": 56.86272430419922,
+      "bend_sign_accuracy": 0.631578947368421,
+      "bends": 76
+    }
+  },
+  "parameters": 44652,
+  "inputs": {
+    "race02": {
+      "video_sha256": "598059f573ec28804f8a0eeea5b242e51db3c9270a1e92bb9299e6a1b32abcf7",
+      "log_sha256": "13aec38bbeb95e21c751c652bf18aa539a9056030a5c0ce124f12f262c78ed1c",
+      "known": 490,
+      "hidden": 0,
+      "crop_64_rgb_mae": 2.5623224029195013
+    },
+    "race03": {
+      "video_sha256": "785876a1671fcc534dae3b8ebc2a0fab8eba2d610e33c14ce804e32739c2443a",
+      "log_sha256": "1c63e1312f6007a61caa51b1f5315dafe8819124cae73c71464f1eca8c2ef2b4",
+      "known": 487,
+      "hidden": 0,
+      "crop_64_rgb_mae": 2.561574905886379
+    },
+    "race04": {
+      "video_sha256": "e5512618d019bc93fd1b334fc7d746d26d85e4da90fa01678238f8664d1e4d22",
+      "log_sha256": "9bd514c08b682ce902658ac1fa086ad59e2cc7bcd55cb72dcac82bb1d713477d",
+      "known": 487,
+      "hidden": 0,
+      "crop_64_rgb_mae": 2.5636251746805843
+    },
+    "race01": {
+      "video_sha256": "e07bd71616f869c05cf30df29f552aa935742b19574d918cd4f109593636e9a0",
+      "log_sha256": "05daaf1b43eb1acf7408bad2f5b89c07a34300bf89018dc58e19deafa930463b",
+      "known": 496,
+      "hidden": 189,
+      "crop_64_rgb_mae": 2.5263914233576643
+    },
+    "dreamer-55": {
+      "video_sha256": "8f2979aaaeb0f8cd5c2394518a4ab7ca149667ac069d43bac9edba0c2b726159",
+      "log_sha256": "69ba5a823876c078c58cb5e4a235d805a687f3be632e7f34890a79e1fe887edc",
+      "known": 739,
+      "hidden": 269
+    }
+  },
+  "results": [
+    {
+      "seed": 367,
+      "width": 32,
+      "rgb_bytes": 3072,
+      "step_ms": 9.927763913129183,
+      "camera_ms": 0.501667003845796,
+      "scores": {
+        "race01_known": {
+          "bearing_mae_deg": 2.10296893119812,
+          "pace_mae_kmh": 9.116053581237793,
+          "bend_sign_accuracy": 0.9908256880733946,
+          "bends": 218
+        },
+        "race01_hidden": {
+          "bearing_mae_deg": 6.3554511070251465,
+          "pace_mae_kmh": 37.596675872802734,
+          "bend_sign_accuracy": 0.8666666666666667,
+          "bends": 90
+        },
+        "dreamer-55_known": {
+          "bearing_mae_deg": 4.50141716003418,
+          "pace_mae_kmh": 16.12752342224121,
+          "bend_sign_accuracy": 0.9321533923303835,
+          "bends": 339
+        },
+        "dreamer-55_hidden": {
+          "bearing_mae_deg": 5.754878044128418,
+          "pace_mae_kmh": 30.85891342163086,
+          "bend_sign_accuracy": 0.8026315789473685,
+          "bends": 76
+        }
+      }
+    },
+    {
+      "seed": 367,
+      "width": 64,
+      "rgb_bytes": 12288,
+      "step_ms": 49.50185141902035,
+      "camera_ms": 0.40027048089541495,
+      "scores": {
+        "race01_known": {
+          "bearing_mae_deg": 1.822959542274475,
+          "pace_mae_kmh": 6.752170085906982,
+          "bend_sign_accuracy": 1.0,
+          "bends": 218
+        },
+        "race01_hidden": {
+          "bearing_mae_deg": 5.645600318908691,
+          "pace_mae_kmh": 35.87472152709961,
+          "bend_sign_accuracy": 0.8888888888888888,
+          "bends": 90
+        },
+        "dreamer-55_known": {
+          "bearing_mae_deg": 3.9754273891448975,
+          "pace_mae_kmh": 14.411942481994629,
+          "bend_sign_accuracy": 0.9616519174041298,
+          "bends": 339
+        },
+        "dreamer-55_hidden": {
+          "bearing_mae_deg": 4.4104838371276855,
+          "pace_mae_kmh": 27.790681838989258,
+          "bend_sign_accuracy": 0.9078947368421053,
+          "bends": 76
+        }
+      }
+    },
+    {
+      "seed": 367,
+      "width": 96,
+      "rgb_bytes": 27648,
+      "step_ms": 134.24076697330855,
+      "camera_ms": 2.49864551005885,
+      "scores": {
+        "race01_known": {
+          "bearing_mae_deg": 2.023397922515869,
+          "pace_mae_kmh": 7.326666355133057,
+          "bend_sign_accuracy": 1.0,
+          "bends": 218
+        },
+        "race01_hidden": {
+          "bearing_mae_deg": 5.420258522033691,
+          "pace_mae_kmh": 42.03012466430664,
+          "bend_sign_accuracy": 0.8888888888888888,
+          "bends": 90
+        },
+        "dreamer-55_known": {
+          "bearing_mae_deg": 3.8181376457214355,
+          "pace_mae_kmh": 15.101316452026367,
+          "bend_sign_accuracy": 0.9852507374631269,
+          "bends": 339
+        },
+        "dreamer-55_hidden": {
+          "bearing_mae_deg": 4.863247394561768,
+          "pace_mae_kmh": 29.079641342163086,
+          "bend_sign_accuracy": 0.9210526315789473,
+          "bends": 76
+        }
+      }
+    },
+    {
+      "seed": 367,
+      "width": 128,
+      "rgb_bytes": 49152,
+      "step_ms": 243.22438487642754,
+      "camera_ms": 2.1675419702660292,
+      "scores": {
+        "race01_known": {
+          "bearing_mae_deg": 2.249593734741211,
+          "pace_mae_kmh": 7.674498558044434,
+          "bend_sign_accuracy": 0.9954128440366973,
+          "bends": 218
+        },
+        "race01_hidden": {
+          "bearing_mae_deg": 6.09346342086792,
+          "pace_mae_kmh": 41.57437515258789,
+          "bend_sign_accuracy": 0.9,
+          "bends": 90
+        },
+        "dreamer-55_known": {
+          "bearing_mae_deg": 4.089354038238525,
+          "pace_mae_kmh": 14.612316131591797,
+          "bend_sign_accuracy": 0.9616519174041298,
+          "bends": 339
+        },
+        "dreamer-55_hidden": {
+          "bearing_mae_deg": 5.48971700668335,
+          "pace_mae_kmh": 29.205718994140625,
+          "bend_sign_accuracy": 0.9736842105263158,
+          "bends": 76
+        }
+      }
+    },
+    {
+      "seed": 368,
+      "width": 64,
+      "rgb_bytes": 12288,
+      "step_ms": 53.22515671953826,
+      "camera_ms": 0.9822089923545718,
+      "scores": {
+        "race01_known": {
+          "bearing_mae_deg": 1.6772342920303345,
+          "pace_mae_kmh": 7.188910961151123,
+          "bend_sign_accuracy": 1.0,
+          "bends": 218
+        },
+        "race01_hidden": {
+          "bearing_mae_deg": 4.848386764526367,
+          "pace_mae_kmh": 35.16489028930664,
+          "bend_sign_accuracy": 0.9777777777777777,
+          "bends": 90
+        },
+        "dreamer-55_known": {
+          "bearing_mae_deg": 3.810603380203247,
+          "pace_mae_kmh": 14.535118103027344,
+          "bend_sign_accuracy": 0.9705014749262537,
+          "bends": 339
+        },
+        "dreamer-55_hidden": {
+          "bearing_mae_deg": 4.618407726287842,
+          "pace_mae_kmh": 29.189916610717773,
+          "bend_sign_accuracy": 0.868421052631579,
+          "bends": 76
+        }
+      }
+    },
+    {
+      "seed": 368,
+      "width": 96,
+      "rgb_bytes": 27648,
+      "step_ms": 91.85895436903608,
+      "camera_ms": 2.118124975822866,
+      "scores": {
+        "race01_known": {
+          "bearing_mae_deg": 1.8725520372390747,
+          "pace_mae_kmh": 8.168259620666504,
+          "bend_sign_accuracy": 1.0,
+          "bends": 218
+        },
+        "race01_hidden": {
+          "bearing_mae_deg": 5.160938262939453,
+          "pace_mae_kmh": 42.101741790771484,
+          "bend_sign_accuracy": 0.9,
+          "bends": 90
+        },
+        "dreamer-55_known": {
+          "bearing_mae_deg": 3.4986231327056885,
+          "pace_mae_kmh": 14.590631484985352,
+          "bend_sign_accuracy": 0.967551622418879,
+          "bends": 339
+        },
+        "dreamer-55_hidden": {
+          "bearing_mae_deg": 4.8871893882751465,
+          "pace_mae_kmh": 30.294267654418945,
+          "bend_sign_accuracy": 0.9868421052631579,
+          "bends": 76
+        }
+      }
+    },
+    {
+      "seed": 368,
+      "width": 128,
+      "rgb_bytes": 49152,
+      "step_ms": 159.4121375208439,
+      "camera_ms": 3.8784380012657493,
+      "scores": {
+        "race01_known": {
+          "bearing_mae_deg": 1.8251153230667114,
+          "pace_mae_kmh": 8.388654708862305,
+          "bend_sign_accuracy": 1.0,
+          "bends": 218
+        },
+        "race01_hidden": {
+          "bearing_mae_deg": 4.713350296020508,
+          "pace_mae_kmh": 38.700416564941406,
+          "bend_sign_accuracy": 0.9111111111111111,
+          "bends": 90
+        },
+        "dreamer-55_known": {
+          "bearing_mae_deg": 3.370821952819824,
+          "pace_mae_kmh": 13.186537742614746,
+          "bend_sign_accuracy": 0.9705014749262537,
+          "bends": 339
+        },
+        "dreamer-55_hidden": {
+          "bearing_mae_deg": 4.975985050201416,
+          "pace_mae_kmh": 31.641122817993164,
+          "bend_sign_accuracy": 0.9342105263157895,
+          "bends": 76
+        }
+      }
+    },
+    {
+      "seed": 368,
+      "width": 32,
+      "rgb_bytes": 3072,
+      "step_ms": 10.580465706175687,
+      "camera_ms": 0.33772949245758355,
+      "scores": {
+        "race01_known": {
+          "bearing_mae_deg": 1.8992183208465576,
+          "pace_mae_kmh": 8.607622146606445,
+          "bend_sign_accuracy": 1.0,
+          "bends": 218
+        },
+        "race01_hidden": {
+          "bearing_mae_deg": 6.500779628753662,
+          "pace_mae_kmh": 38.88016128540039,
+          "bend_sign_accuracy": 0.8444444444444444,
+          "bends": 90
+        },
+        "dreamer-55_known": {
+          "bearing_mae_deg": 4.1211466789245605,
+          "pace_mae_kmh": 15.064462661743164,
+          "bend_sign_accuracy": 0.9351032448377581,
+          "bends": 339
+        },
+        "dreamer-55_hidden": {
+          "bearing_mae_deg": 5.033657073974609,
+          "pace_mae_kmh": 34.50654983520508,
+          "bend_sign_accuracy": 0.868421052631579,
+          "bends": 76
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "width": 96,
+      "rgb_bytes": 27648,
+      "step_ms": 97.63401307840793,
+      "camera_ms": 1.4247085200622678,
+      "scores": {
+        "race01_known": {
+          "bearing_mae_deg": 1.759423017501831,
+          "pace_mae_kmh": 7.259673595428467,
+          "bend_sign_accuracy": 1.0,
+          "bends": 218
+        },
+        "race01_hidden": {
+          "bearing_mae_deg": 4.741500377655029,
+          "pace_mae_kmh": 30.28777313232422,
+          "bend_sign_accuracy": 0.9111111111111111,
+          "bends": 90
+        },
+        "dreamer-55_known": {
+          "bearing_mae_deg": 3.63346529006958,
+          "pace_mae_kmh": 13.458415031433105,
+          "bend_sign_accuracy": 0.9587020648967551,
+          "bends": 339
+        },
+        "dreamer-55_hidden": {
+          "bearing_mae_deg": 4.170550346374512,
+          "pace_mae_kmh": 23.22093963623047,
+          "bend_sign_accuracy": 0.9736842105263158,
+          "bends": 76
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "width": 128,
+      "rgb_bytes": 49152,
+      "step_ms": 120.56487082629674,
+      "camera_ms": 1.2574789870996028,
+      "scores": {
+        "race01_known": {
+          "bearing_mae_deg": 1.9329501390457153,
+          "pace_mae_kmh": 8.000350952148438,
+          "bend_sign_accuracy": 0.9954128440366973,
+          "bends": 218
+        },
+        "race01_hidden": {
+          "bearing_mae_deg": 5.2498393058776855,
+          "pace_mae_kmh": 34.275394439697266,
+          "bend_sign_accuracy": 0.9111111111111111,
+          "bends": 90
+        },
+        "dreamer-55_known": {
+          "bearing_mae_deg": 3.7619121074676514,
+          "pace_mae_kmh": 13.998479843139648,
+          "bend_sign_accuracy": 0.967551622418879,
+          "bends": 339
+        },
+        "dreamer-55_hidden": {
+          "bearing_mae_deg": 4.764152526855469,
+          "pace_mae_kmh": 28.88821792602539,
+          "bend_sign_accuracy": 0.9868421052631579,
+          "bends": 76
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "width": 32,
+      "rgb_bytes": 3072,
+      "step_ms": 4.9455568998218675,
+      "camera_ms": 0.11187503696419299,
+      "scores": {
+        "race01_known": {
+          "bearing_mae_deg": 2.295334815979004,
+          "pace_mae_kmh": 8.383544921875,
+          "bend_sign_accuracy": 0.9908256880733946,
+          "bends": 218
+        },
+        "race01_hidden": {
+          "bearing_mae_deg": 5.506852626800537,
+          "pace_mae_kmh": 37.0037727355957,
+          "bend_sign_accuracy": 0.9222222222222223,
+          "bends": 90
+        },
+        "dreamer-55_known": {
+          "bearing_mae_deg": 4.702489852905273,
+          "pace_mae_kmh": 17.528648376464844,
+          "bend_sign_accuracy": 0.9292035398230089,
+          "bends": 339
+        },
+        "dreamer-55_hidden": {
+          "bearing_mae_deg": 4.826848983764648,
+          "pace_mae_kmh": 30.886137008666992,
+          "bend_sign_accuracy": 0.9736842105263158,
+          "bends": 76
+        }
+      }
+    },
+    {
+      "seed": 369,
+      "width": 64,
+      "rgb_bytes": 12288,
+      "step_ms": 21.109699360534194,
+      "camera_ms": 0.31585400574840605,
+      "scores": {
+        "race01_known": {
+          "bearing_mae_deg": 1.6746610403060913,
+          "pace_mae_kmh": 6.942193508148193,
+          "bend_sign_accuracy": 1.0,
+          "bends": 218
+        },
+        "race01_hidden": {
+          "bearing_mae_deg": 5.6781392097473145,
+          "pace_mae_kmh": 34.56407928466797,
+          "bend_sign_accuracy": 0.9444444444444444,
+          "bends": 90
+        },
+        "dreamer-55_known": {
+          "bearing_mae_deg": 3.8604276180267334,
+          "pace_mae_kmh": 15.16895580291748,
+          "bend_sign_accuracy": 0.976401179941003,
+          "bends": 339
+        },
+        "dreamer-55_hidden": {
+          "bearing_mae_deg": 4.686391353607178,
+          "pace_mae_kmh": 29.33361053466797,
+          "bend_sign_accuracy": 0.8947368421052632,
+          "bends": 76
+        }
+      }
+    }
+  ]
+}

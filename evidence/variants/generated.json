@@ -1,0 +1,45 @@
+{
+  "output_sha256": "67d35cea8176f02991c7cdf4c55b6d2ca5b2f9e5c50b04c6d51424aeda83cae6",
+  "fps": 25,
+  "frames": 433,
+  "duration_s": 17.32,
+  "scope": "Exposed training circuits. Development only. Frozen v0.4 student.",
+  "timing": "1x from reset including approach. Hold the last frame until the longer run plus 2 seconds.",
+  "controls": "Last applied native tick before the displayed observation. Neutral at reset.",
+  "sources": [
+    {
+      "name": "Seed 0",
+      "track_id": "dc_arc_b929ad63d39b0c50",
+      "parent_id": "33a5a82448460b8151b54e88fa5e70acbe0d57d7b15583ecc0157b6360a6a2c6",
+      "checkpoint_sha256": "21a481479e127b31b033328e898454280537324145f93b42627d77ded9f31887",
+      "track_length_m": 2706.54,
+      "native_video_sha256": "da735212e4e4684e991d0f25a4500788eb7faa2a6fd24f29ed586b03a07fd69e",
+      "audit_sha256": "f54a94e16a159c5b0d05445c555f6f36303a3004d75db2c64969dce4162fc680",
+      "outcome": "collision",
+      "source_frames": 383,
+      "timed_pct": 10.039,
+      "held_frames": 50
+    },
+    {
+      "name": "Seed 1   /   mirrored",
+      "track_id": "dc_arc_fce3902a4cd7464d",
+      "parent_id": "b776a352b12a60f1a8d8a8efaa9f8a4a2e861f8d3a5ddac4110612dd70208160",
+      "checkpoint_sha256": "21a481479e127b31b033328e898454280537324145f93b42627d77ded9f31887",
+      "track_length_m": 2227.17,
+      "native_video_sha256": "5d158fc7625b4eb5710a78d4ec1875e471830c5d008a2abe42ef99e24ee68cbc",
+      "audit_sha256": "798907c546653dfab518588e97d4e1c72b7ef0441e5ad77d3b87b68b83415769",
+      "outcome": "collision",
+      "source_frames": 250,
+      "timed_pct": 8.86,
+      "held_frames": 183
+    }
+  ],
+  "verification": {
+    "checked_frames": 433,
+    "max_frame_luma_mae_2px_grid": {
+      "header": 0.4267241379310345,
+      "camera": 0.8653993055555556,
+      "instruments": 0.46798155737704916
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "track_id": "dc_arc_fce3902a4cd7464d",
+  "teacher_blocked": true,
+  "manifest": {
+    "track_id": "dc_arc_fce3902a4cd7464d",
+    "parent_id": "b776a352b12a60f1a8d8a8efaa9f8a4a2e861f8d3a5ddac4110612dd70208160",
+    "split": "train",
+    "specification_sha256": "fce3902a4cd7464de20ba7c45c7e5bf6166d4f691496cc49ad8c4c8b61defb0e",
+    "librecorsa_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "generator_sha256": "0d9f161654f9f7ccba246306cadf8dabb2d884bfeb8e7641aaa2be19ccf23b78",
+    "xml_writer_sha256": "759c228892c24e61e0259838d85fa58eaa2114b3b1e16b6f4ebd8a685cda0106",
+    "family": "arc5",
+    "seed": 1,
+    "variant": 0,
+    "mirror": true,
+    "geometry": {
+      "length_m": 2227.615300984959,
+      "closure_m": 1.2447949920758783e-11,
+      "samples": 2245,
+      "left_arcs": 6,
+      "right_arcs": 11
+    },
+    "game_length_m": 2227.17,
+    "files": {
+      "circuit.json": "9b03a039d9527c6d080aebfd1cf337b38be1d03588ea8d627a6c1c334a3c72f1",
+      "dc_arc_fce3902a4cd7464d.glb": "52997dab98dc8cb3090f7f53baa526990e04528a7e7b3a08c0352c166605e077",
+      "source/layout.json": "807a161ca9b3bb0fc7ea33d0a1c3183b65c30755abd2348f47ba4784f221213b",
+      "source/settings.json": "30a5bb151d507af4a74db706c90366cf683596f70122be3e0f05f932a72590de",
+      "source/track.xml": "aa62f9fa0aeb129e9a6a618022ae543ade23f5fefbf0daf55e0d112bcc16cf54",
+      "track_data.json": "e519d8dc27dc25a194555630aa65715502a8aeadd9f203dfc1b193d8fe3663d1"
+    }
+  },
+  "bundle_sha256": "ff3790e7fac1bf491f918c514673fd282126577114fee5065e06bf8049240a2c",
+  "worker_sha256": "8426704e10a130c150afbc031446df3051dae0425971baf5f11e13032b42e0e5",
+  "checkpoint": {
+    "checkpoint_id": "20261214T034857F289628-000000000623-motion-student",
+    "checkpoint_sha256": "21a481479e127b31b033328e898454280537324145f93b42627d77ded9f31887",
+    "training_sha256": "853f3fabd601277f996c754739938216aa90a8768523a573faa60dddc19e6375",
+    "config_sha256": "981a355fba25d23eba1b3b4388c673314fc366a9ade9143160f2e6cf906a6654"
+  },
+  "action_readout": "mean",
+  "evaluation_source": {
+    "source_kind": "git_worktree",
+    "project_commit": "26b7750f746ed290e7f42ca39ce9dd1c07a9240d",
+    "project_has_uncommitted_changes": true,
+    "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c"
+  },
+  "seed": 1,
+  "mode": "drive",
+  "policy_runtime": {
+    "schema_version": 1,
+    "python": "3.11.12",
+    "jax": "0.4.33",
+    "jaxlib": "0.4.33",
+    "numpy": "1.26.4",
+    "ninjax": "3.5.1",
+    "policy_devices": [
+      {
+        "platform": "cpu",
+        "kind": "cpu"
+      }
+    ],
+    "backend_runtime": "<unknown>",
+    "compute_dtype": "float32",
+    "jax_enable_x64": false,
+    "jax_default_matmul_precision": null,
+    "jax_default_prng_impl": "threefry2x32",
+    "xla_flags_sha256": "1285569071a98fa98e01264d565abaef38f64712a99442d203184d05dc0e768f",
+    "dreamer_upstream_sha": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+    "policy_source_sha256": {
+      "python/corsa_learning/policy.py": "0a79408ccabfdc01bb13de7e8c791666bcd289189901e8b33f187236ef541a5b",
+      "python/corsa_learning/visual_actor.py": "0224d3771c83f0e3ac92306eb7beac9d949faa2e290bcac841f991bc251d1190",
+      "vendor/dreamerv3/embodied/jax/agent.py": "8b89eb35f974f9d311b3b2f3de9e0b432d277bd1db814c18fc940a23746b0c0d",
+      "vendor/dreamerv3/dreamerv3/agent.py": "adce8e4274bc098c218bf9a20fd3327545f0ad7d850b5fe328597382e91b5269",
+      "vendor/dreamerv3/dreamerv3/rssm.py": "d6d50166914e94fb8bd17a5d5dbda9d42cdd37b85819bb1e9fff3a64d4ad2eb6"
+    }
+  },
+  "scripts": {
+    "development.py": "29739e771f3d174c304f20b7fed1d20ac8866ccc5e673275f11370556abe16ff",
+    "development.mjs": "25c30275cb4b85f5de8abcc1e6c0f2efae2a57de61afa663640fd33048b9c002",
+    "track.mjs": "c50a601e740b232f75bb79e3a92fe693cf229377b985748aa39b0c6035d088ab",
+    "launch.mjs": "27a66918ee541f2f8f04d454fccee4ce9b917a529509176dd5642475b3e30a5b",
+    "session.ts": "83516c7b9f3be338054b1ce0cbbba87937200ed53d46932163647c158a4ee302"
+  }
+}
