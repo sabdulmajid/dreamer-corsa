@@ -22,6 +22,10 @@
       "bytes": 126423276,
       "sha256": "bf8e0c5b6c77ce189a99762d604d495819f6137a94e2bc6f7b270a2b89dd9f8b"
     },
+    "futures-d.mp4": {
+      "bytes": 14677267,
+      "sha256": "1c0847399f15aa4b1fa8b0a6a400582b76eee77023dab91fca5cb8a8d6983cb8"
+    },
     "futures.mp4": {
       "bytes": 13855972,
       "sha256": "960ea130ccc17509994d4c1db645ce9dc5061bc75bdfd510170c2d17a4b32243"
@@ -30,9 +34,17 @@
       "bytes": 1755281,
       "sha256": "5a3041cd80d9307a9fadc3c11b30ad130a2e031ba678c0258563e7485b7651c3"
     },
+    "generated-d.mp4": {
+      "bytes": 1750551,
+      "sha256": "132b5534de1577c0a5f676effe0f6d982da9155eeed4846a57ad29dccc07891c"
+    },
     "generated.mp4": {
       "bytes": 2082653,
       "sha256": "67d35cea8176f02991c7cdf4c55b6d2ca5b2f9e5c50b04c6d51424aeda83cae6"
+    },
+    "pace-d.mp4": {
+      "bytes": 123812521,
+      "sha256": "899c2a90252b08685856f5a22240662ff76ca865217288193cb99180006dc24d"
     },
     "rise-a.mp4": {
       "bytes": 137474859,
@@ -45,6 +57,10 @@
     "rise-c.mp4": {
       "bytes": 80514517,
       "sha256": "1abb572242cd406d4198d4d5590dbe15cac566b7334463916f31bdf9c030f2fd"
+    },
+    "rise-d.mp4": {
+      "bytes": 134271396,
+      "sha256": "f2f8f138fe809df74a60a7254efa0d8bce1ed22f7ffc1476ffc0cd9f24440835"
     }
   }
 }

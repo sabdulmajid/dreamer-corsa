@@ -126,3 +126,32 @@ def test_straight_modes_keep_same_synthetic_road():
         assert r['milestones'][0]['battery_kj']==4000
         assert r['milestones'][-1]['m']>=6000
         assert r['peak']['speed_kmh']>=max(s['speed_kmh'] for s in r['milestones'])
+
+
+def test_published_comparison_and_attempt_integrity(monkeypatch):
+    import pytest
+    from scripts.limit import verify
+    verify.verify()
+    original=verify.read
+    def incorrect(name):
+        result=original(name)
+        if name=='b/compact':
+            result['clean_lap']=True
+        return result
+    monkeypatch.setattr(verify,'read',incorrect)
+    with pytest.raises(ValueError,match='b audit'):
+        verify.verify()
+
+
+def test_published_comparison_rejects_relabelled_replay(monkeypatch):
+    import pytest
+    from scripts.limit import verify
+    original=verify.read
+    def incorrect(name):
+        result=original(name)
+        if name=='d/policy-replay-audit':
+            result['input_sha256'][0]['sha256']='0'*64
+        return result
+    monkeypatch.setattr(verify,'read',incorrect)
+    with pytest.raises(ValueError,match='d replay inputs'):
+        verify.verify()

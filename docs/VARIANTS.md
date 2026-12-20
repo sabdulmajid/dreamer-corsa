@@ -153,6 +153,23 @@ Rechecking a recorded drive compares the results with the previous audit. The or
 
 Pace D was a [follow-up](../evidence/limit/followup.json) after B and C left the road near turn 7 on RISE. The [D training record](../evidence/limit/d-training.json) identifies its weights. D saw the same training inputs as the other pace drivers. We repeated the two exposed development courses with the same reset and sensors. For the commands above, set `pace=d` and point the actor path to the original D fit.
 
+Both attempts ended in collisions. A fresh process reproduced all 534 executed commands exactly. D reached higher speeds than A. It lost 3.273 m of on-road progress on seed 0 and gained 1.541 m on the mirrored course. Neither change demonstrates better transfer.
+
+| Layout | Pace D on-road metres from reset | After line | Timed distance | Peak from reset |
+| --- | ---: | ---: | ---: | ---: |
+| Seed 0 | 527.242 | 272.238 m | 10.059% | 188.16 km/h |
+| Seed 1, mirrored | 317.935 | 192.932 m | 8.663% | 194.09 km/h |
+
+D applied more than 5% brake for 360 ms on seed 0 before the last on-road observation. On the mirrored approach, it exceeded 5% for only 40 ms and peaked near 5.7% during that interval. It was still doing 193.12 km/h at the last on-road observation. This points to a specific training need. Include more demonstrations of braking before both left and right turns at high approach speeds.
+
+To reproduce the durations, use the state-log example above with `pace-d-0` and `pace-d-1`. Count only complete observation intervals before the first recorded departure. Each physics tick takes 2 ms.
+
+```python
+off = next(i for i, r in enumerate(rows) if r["info"]["off_track_time_s"] > 0)
+brake = [t["brake"] for r in rows[1:off] for t in r["info"]["applied_controls_per_tick"]]
+print(2 * sum(b > 0.05 for b in brake), max(brake), rows[off - 1]["state"]["speed_mps"] * 3.6)
+```
+
 ## Isolate a top-speed measurement
 
 The same converter can build a flat oval with 350 m of straight road immediately before the line and 6,000 m immediately after it. The separate `bench` split excludes that fixture from training and controlled tests of new venues.

@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "comparison_mode": "exact",
+  "comparison_definition": "Elementwise numeric equality with zero tolerance; checkpoint identity uses file bytes",
+  "status": "exact_reproduction_passed",
+  "matched_runtime": true,
+  "exact_reproduction_passed": true,
+  "all_recorded_outputs_exact": true,
+  "checkpoint_sha256": "bc71a5e0f52e4cca3bc55f74588a2ce2c79e8100643c498eab80a3d95620d26c",
+  "checkpoint_id": "20261214T034857F289628-000000000623-motion-student",
+  "action_readout": "mean",
+  "visual_actor_variant": "dreamerv3_actor_visual_skip_v1",
+  "recorded_runtime": {
+    "schema_version": 1,
+    "python": "3.11.12",
+    "jax": "0.4.33",
+    "jaxlib": "0.4.33",
+    "numpy": "1.26.4",
+    "ninjax": "3.5.1",
+    "policy_devices": [
+      {
+        "platform": "cpu",
+        "kind": "cpu"
+      }
+    ],
+    "backend_runtime": "<unknown>",
+    "compute_dtype": "float32",
+    "jax_enable_x64": false,
+    "jax_default_matmul_precision": null,
+    "jax_default_prng_impl": "threefry2x32",
+    "xla_flags_sha256": "1285569071a98fa98e01264d565abaef38f64712a99442d203184d05dc0e768f",
+    "dreamer_upstream_sha": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+    "policy_source_sha256": {
+      "python/corsa_learning/policy.py": "0a79408ccabfdc01bb13de7e8c791666bcd289189901e8b33f187236ef541a5b",
+      "python/corsa_learning/visual_actor.py": "0224d3771c83f0e3ac92306eb7beac9d949faa2e290bcac841f991bc251d1190",
+      "vendor/dreamerv3/embodied/jax/agent.py": "8b89eb35f974f9d311b3b2f3de9e0b432d277bd1db814c18fc940a23746b0c0d",
+      "vendor/dreamerv3/dreamerv3/agent.py": "adce8e4274bc098c218bf9a20fd3327545f0ad7d850b5fe328597382e91b5269",
+      "vendor/dreamerv3/dreamerv3/rssm.py": "d6d50166914e94fb8bd17a5d5dbda9d42cdd37b85819bb1e9fff3a64d4ad2eb6"
+    }
+  },
+  "replay_runtime": {
+    "schema_version": 1,
+    "python": "3.11.12",
+    "jax": "0.4.33",
+    "jaxlib": "0.4.33",
+    "numpy": "1.26.4",
+    "ninjax": "3.5.1",
+    "policy_devices": [
+      {
+        "platform": "cpu",
+        "kind": "cpu"
+      }
+    ],
+    "backend_runtime": "<unknown>",
+    "compute_dtype": "float32",
+    "jax_enable_x64": false,
+    "jax_default_matmul_precision": null,
+    "jax_default_prng_impl": "threefry2x32",
+    "xla_flags_sha256": "1285569071a98fa98e01264d565abaef38f64712a99442d203184d05dc0e768f",
+    "dreamer_upstream_sha": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+    "policy_source_sha256": {
+      "python/corsa_learning/policy.py": "0a79408ccabfdc01bb13de7e8c791666bcd289189901e8b33f187236ef541a5b",
+      "python/corsa_learning/visual_actor.py": "0224d3771c83f0e3ac92306eb7beac9d949faa2e290bcac841f991bc251d1190",
+      "vendor/dreamerv3/embodied/jax/agent.py": "8b89eb35f974f9d311b3b2f3de9e0b432d277bd1db814c18fc940a23746b0c0d",
+      "vendor/dreamerv3/dreamerv3/agent.py": "adce8e4274bc098c218bf9a20fd3327545f0ad7d850b5fe328597382e91b5269",
+      "vendor/dreamerv3/dreamerv3/rssm.py": "d6d50166914e94fb8bd17a5d5dbda9d42cdd37b85819bb1e9fff3a64d4ad2eb6"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": "episode-000",
+      "recorded_status": "complete",
+      "recorded_extra_calls_without_transition": 0,
+      "executed_control_alignment_passed": true,
+      "comparisons": {
+        "action": {
+          "values": 5882,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        },
+        "dyn/deter": {
+          "values": 1505792,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        },
+        "dyn/stoch": {
+          "values": 376448,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        }
+      },
+      "all_recorded_outputs_exact": true,
+      "recurrent_entry_keys": [
+        "dyn/deter",
+        "dyn/stoch"
+      ],
+      "recurrent_entries_available": true,
+      "previous_proposals_replayed_exactly": true,
+      "selected_action_carry_matches": true,
+      "replayed_observations": 2941,
+      "policy_counter_end": 2941
+    }
+  ],
+  "input_files_unchanged": true,
+  "frozen_heldout_replay": null,
+  "final_evaluation_summary_available": true,
+  "pending_attempts_not_replayed": [],
+  "input_sha256": [
+    {
+      "name": "evaluation.json",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "e552b13ef6dd934cf37c17099e3e1c4e636622121aae810d525c77625f33fd51"
+    },
+    {
+      "name": "run.json",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "375a3c3aed5a21208dcb0456eb19d7548b7f8e639b8df1c73fb0792b5523e802"
+    },
+    {
+      "name": "config.yaml",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "29973b9806f5074fa057a1f315839ef15be6a49078734f44e15f1a99fad1cb54"
+    },
+    {
+      "name": "agent.pkl",
+      "scope": "source",
+      "attempt": null,
+      "sha256": "bc71a5e0f52e4cca3bc55f74588a2ce2c79e8100643c498eab80a3d95620d26c"
+    },
+    {
+      "name": "result.json",
+      "scope": "attempt",
+      "attempt": "episode-000",
+      "sha256": "c5c4fcaaac3b8a3af4ad2a284a2b297eedbf2d91237ed4a59cfabf83cf7d0906"
+    },
+    {
+      "name": "trajectory.npz",
+      "scope": "attempt",
+      "attempt": "episode-000",
+      "sha256": "cb247ffde36aad52fb908749035478e2f66989e0d26b0a4714c6e1f8b53af319"
+    },
+    {
+      "name": "states.json",
+      "scope": "attempt",
+      "attempt": "episode-000",
+      "sha256": "c573be9c2c81556d6b09df59531c1994cd5fb63b7465450cb431efdd1dfb2648"
+    }
+  ],
+  "notes": [
+    "No simulator connection, teacher call, training update, or checkpoint selection performed.",
+    "Replay uses saved observations and the previous recorded raw action proposal. Native RSSM clips its action input.",
+    "Each proposed action is compared before the recorded action replaces the carry for the next step.",
+    "Different devices or numerical precision can change categorical latent draws; diagnostic mismatches are not policy failures.",
+    "Matching runtime fields does not guarantee deterministic GPU kernels. An exact replay mismatch is a reproducibility finding, not proof of a different controller.",
+    "Matching outputs supports policy provenance; this audit does not establish a valid lap.",
+    "Use the separate native trace audit for every applied_controls_per_tick entry and strict lap validity."
+  ]
+}

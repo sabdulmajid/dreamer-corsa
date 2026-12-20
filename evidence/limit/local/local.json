@@ -1,0 +1,32 @@
+{
+  "scope": "Local launcher check. Different device and seed. No source archive verification. Excluded from the registered GPU comparison.",
+  "checkpoint_sha256": "bc71a5e0f52e4cca3bc55f74588a2ce2c79e8100643c498eab80a3d95620d26c",
+  "policy_seed": 2,
+  "platform": "cpu",
+  "off_track_s": 0,
+  "wall_contact_s": 0,
+  "valid_progress_from_reset_m": 5540.674,
+  "peak_from_reset_kmh": 272.67,
+  "replay_sha256": "b51f3b8a8947b2e4a0c6a280d6baef26e4e9d75c384396622e9d2f6582cace07",
+  "replay_exact": true,
+  "actions": 2940,
+  "native_ticks": 58800,
+  "simulation_seconds": 117.60000000000001,
+  "native_valid_lap": true,
+  "native_lap_ms": 111474,
+  "termination_reason": "lap_complete",
+  "legacy_sky_profile": false,
+  "current_fidelity_verified": true,
+  "track_id": "rwanda_official_short",
+  "episode_id": 1,
+  "native_run_id": 1,
+  "policy_rgb_hashes_verified": 2941,
+  "lossless_native_snapshots_verified": [
+    "native-start",
+    "native-midlap",
+    "native-end"
+  ],
+  "native_video_frames_verified": 2941,
+  "native_video_sha256": "48cd7e58c94c33891205f107ef6c8995d28ad5c92c7e3cb74141a63d1159b805",
+  "unretained_full_resolution_rgb_hashes_recomputed": false
+}

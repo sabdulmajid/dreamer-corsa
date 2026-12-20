@@ -1,50 +1,49 @@
 # Dreamer Corsa
 
-**Can a camera driver learn a racing line from fast laps and use it on a new circuit?** A DreamerV3 driver trained in LibreCorsa's built-in LC26 cut **5.900 seconds** from the previous driver's RISE lap and reached **232.7 km/h**. It went farther on both new circuits. It finished neither.
+**Can a racing agent learn to brake later without memorizing a circuit?** We trained a camera driver in [LibreCorsa](https://github.com/librecorsa/librecorsa) with its built-in LC26. On RISE Short, the fastest clean camera lap improved from 2:10.354 to **1:48.464**, a 16.8% cut in time. The same driver hit a wall on both generated roads.
 
-**[Watch the full lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/rise-student.mp4)** · [Compare teacher and student](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/rise-compare.mp4) · [Two unseen circuits](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/transfer.mp4) · [Predicted vs. actual](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/futures.mp4) · [Study and evidence](evidence/distill/README.md)
+**[Watch the full lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/pace-d.mp4)** · [Watch two drivers enter the same hairpin](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/corner.mp4) · [Compare v0.4 with Pace A](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/compare.mp4) · [Predicted vs. actual](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/futures-d.mp4) · [Study and evidence](evidence/limit/README.md)
 
-[![The student braking into a corner in LibreCorsa. Instruments show the speed, steering, brake and throttle.](evidence/distill/student.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/rise-student.mp4)
+[![The built-in LC26 brakes into the West Hill Hairpin on RISE. Instruments show the actual controls and game clock.](evidence/limit/d/pace-d.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/pace-d.mp4)
 
-In the clip, the student slows from 191 to 81 km/h in three seconds. The [original game recording](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/rise-original.mp4) shows the full drive without added instruments. LibreCorsa supplied the graphics, physics and timing.
+At 46.08 seconds in the video, D enters the braking zone at 256.9 km/h. Three seconds later it is at 97.9 km/h. LibreCorsa rendered the camera and ran the physics. We added instruments outside the game view. [Original video](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/rise-d.mp4)
 
-## What changed on RISE?
+## How fast did it go?
 
-| Driver | Clean lap | Peak speed | How it drove |
+| Driver | RISE Short | Peak speed | What changed |
 | --- | ---: | ---: | --- |
-| [Dreamer 55](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/dreamer-55.mp4) | 2:16.254 | 195.0 km/h | Previous camera driver |
-| [Distilled Dreamer](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/rise-student.mp4) | **2:10.354** | **232.7 km/h** | Updated world model, camera network and actor |
-| [Motion 04](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/motion-04.mp4) | 1:32.820 | 299.5 km/h | Teacher fitted to this circuit |
+| [v0.4](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/rise-student.mp4) | 2:10.354 | 232.7 km/h | Previous DreamerV3 driver |
+| [Pace A](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/fastest.mp4) | 1:51.480 | 271.1 km/h | Higher speed targets and later braking |
+| [B](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/rise-b.mp4) and [C](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/rise-c.mp4) | Off track | 284.0 and 285.0 km/h | Both left the road near Turn 7 |
+| [Pace D](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/pace-d.mp4) | **1:48.464** | **284.9 km/h** | Earlier braking with fast straight targets |
+| [Motion 04](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/motion-04.mp4) | 1:32.820 | 299.5 km/h | Teacher fitted to the circuit |
+| [Public V2 leader](evidence/limit/leader.json) | 1:25.688 | 325.5 km/h | Recorded reference |
 
-The student improved in every sector. It had **zero wall contact and zero time off track**. Both camera drivers had one timed run under matching settings on a WATcloud RTX 3090. The student still trailed the teacher by 37.534 seconds. The fastest recorded teacher lap sets a comparison point. The optimal lap time remains unknown.
+We tested each new camera driver from the same start on WATcloud. **A** won the [planned three-driver comparison](evidence/limit/plan.json). It saved 18.874 seconds with no contact or time off track. At Turn 6, B and C carried about 15 km/h more speed than A. Both applied near-full throttle before the second bend. We used these failures to design **D**. It gained a further 3.016 seconds and finished cleanly.
 
-## How the driver learned
+D is **22.776 seconds behind** the public lap. The [speed study](evidence/limit/README.md#how-fast-can-the-lc26-go) also tested the car on a 6 km straight. With full throttle at RISE altitude it peaked at 316.3 km/h. With the low-drag button it reached 345.8 km/h. That button is unavailable to the driver. Neither test establishes an optimal lap.
 
-1. **Collect fast laps.** A [motion controller](docs/RISE_PACE.md) learned the sequence of steering, throttle and braking commands for RISE. Three of its runs supplied 7,439 transitions. Each transition links the current camera view and motion to one command and the next observation. A fourth lap stayed separate for prediction tests.
-2. **Teach the world model.** A world model predicts how the next observations will change after an action. The fast laps trained DreamerV3's encoder, recurrent dynamics and decoder. The student predicted speed more accurately on the excluded RISE lap. [Holding the last speed fixed still did better](evidence/distill/README.md#did-the-world-model-improve).
-3. **Teach the actor.** The actor chooses the controls. It learned from teacher commands and examples of how to correct speed and steering. During a drive it reads a 64 × 64 camera image, speed, turn rate and Dreamer's memory. It chooses steering and a pedal command 25 times per second. This is supervised distillation. No new reinforcement learning step ran.
-4. **Check what it uses.** An offline test repeated 3,414 decisions with one input changed at a time. Raising the speed input reduced the pedal command in 99.15% of comparisons. Changing the direct camera view affected steering much more than swapping memory. The [input tests](evidence/distill/README.md#did-the-student-copy-the-teachers-behavior) leave open how much of the gain required Dreamer's memory.
+## How did it learn?
 
-## Did it transfer?
+1. **Record fast laps.** Three teacher laps supplied 7,439 examples of racing at speed. Four sets of slower laps and recoveries added 44,202 examples.
+2. **Learn motion and controls.** A world model predicts what happens after a command. The actor chooses the next command. We kept the RISE-trained DreamerV3 world fixed for the pace comparison and retrained each camera network and actor. Training used road geometry to label bends, speed and braking points.
+3. **Drive from sensors.** Every 40 ms the actor uses a 64 × 64 image, speed, turn rate and Dreamer's memory. It has no map, position, lap clock, track ID or teacher during the drive. Visual landmarks can still reveal location.
+4. **Check the results.** We checked game timing and replayed each recorded decision. [Turn-by-turn results and limits](evidence/limit/README.md) include the failed runs. Replay checks whether the saved driver produces the recorded command. It does not prove that the next lap will be clean.
 
-Both [driver identities and test settings](https://github.com/sabdulmajid/dreamer-corsa/commit/1d0ec22) were fixed before the first driving test at either new venue. No map, track ID, position, clock or teacher command entered the driver. Both used one fixed start per circuit. Visual landmarks can still reveal location.
+## Does it work on different roads?
 
-| Circuit | Dreamer 55 from reset | Student from reset | Student past the start line |
-| --- | ---: | ---: | ---: |
-| Sachsenring Short | 58.6 m | 67.4 m | 12.4 m before contact |
-| Okayama Piper | 103.5 m | 519.4 m | 239.4 m before leaving the road |
+[![Two procedurally generated training layouts with the reference driver's braking locations](evidence/limit/circuits.png)](docs/VARIANTS.md)
 
-**Both scored 0/2 clean laps.** The approach to Okayama's timing line accounts for 280 m. The student covered 12.18% of the timed route. On the same short clips from the new venues, speed prediction error increased. The next experiment needs more varied training circuits and fresh test venues.
+The [generator](docs/VARIANTS.md) changes turn radii, adds left-right combinations and rebuilds the road and collision surfaces. [Reference laps on seed 0](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/arc0-reference.mp4) and [seed 1](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/arc1-reference.mp4) produced **5,363 new transitions**. [Pace D](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/generated-d.mp4), [Pace A](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/generated-a.mp4) and [the previous driver](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.5.0/generated.mp4) each collided on both courses. These are development roads. We kept the reserved test families closed. [Watch the two earlier tests on official venues](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/transfer.mp4).
 
-[![Camera comparison on Okayama Piper. The baseline has stopped while the student continues.](evidence/distill/transfer.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/transfer.mp4)
+- **More roads helped some predictions.** Replacing 46 of 114 training clips with generated data reduced speed prediction error on a second generated circuit from 94.0 to 44.6 km/h. It hurt RISE accuracy. A constant-speed guess still won. These [separate world model fits](evidence/limit/adapt.json) never controlled a timed lap.
+- **More pixels did not fix the problem.** In [12 matched camera fits](evidence/resolution/README.md), 64 × 64 gave the lowest target-speed error. Larger inputs helped some steering measures. Only the 64 × 64 driver ran full laps.
 
-[Watch every attempt](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.4.0) · [Check the frozen test protocol](docs/protocols/transfer-v4.json) · [Read the forecast results and limits](evidence/distill/README.md) · [Earlier experiments](docs/HISTORY.md)
+## Try it
 
-## Reproduce the study
-
-- **Check the results.** Run `python3 scripts/distill/verify_release.py` in a checkout with Python 3.11 or later. Add the directory containing all 11 downloaded MP4s to verify their hashes. This check needs no GPU or external packages.
-- **Train a student.** Follow the [data and training guide](scripts/distill/fit.md). It starts from game recordings and includes a small end-to-end check. The release includes the recipe and [data manifest](evidence/pace/high-speed-data.json). Original model weights and per-step training records stay local.
-- **Run a benchmark.** See [GPU jobs](scripts/compute/README.md), [test venue setup](scripts/distill/venues.md) and the [next experiment](docs/TRANSFER_STUDY.md). A fresh model needs its own test registration. Keep the published results separate.
+- **Verify the results.** Run `python3 scripts/limit/verify.py` with Python 3.11 or newer. Add a folder containing all [release videos](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.5.0) to verify their hashes. No GPU or external packages are required for this check.
+- **Train a driver.** Use the [training guide](scripts/distill/fit.md), [data manifest](evidence/pace/high-speed-data.json) and [GPU jobs](scripts/compute/README.md). Start with `--smoke --pace a`. The repository provides code, measurements and videos. Original model weights and per-step training data stay local.
+- **Build a circuit.** Follow the [generator guide](docs/VARIANTS.md) to create the mesh, validate the road, drive the LC26 and import the resulting arrays. See [earlier studies](docs/HISTORY.md) for the first new-venue tests.
 
 ## Run the original game locally
 

@@ -147,12 +147,48 @@ def verify(folder=None):
               and trial['policy_replay_sha256']==digest(DATA/k/'policy-replay-audit.json')
               and trial['checkpoint_sha256']==training['learners'][k]['checkpoint_sha256'], 'corner '+k)
     videos['corner.mp4']=corner['output_sha256']
+    extra, followup = read('d-training'), read('followup')
+    check(extra['plan_sha256']==digest(DATA/'followup.json')
+          and extra['frozen_digest']==training['frozen_digest']
+          and extra['adapted_world_sha256']==training['adapted_world_sha256']
+          and all(v==plan[k] for k,v in followup.items() if k not in ('selection','profiles')),
+          'exploratory settings')
+    d=extra['learners']['d']
+    time_d=attempt('d',d,followup,videos)
+    variants('generated-d','pace-d',d['checkpoint_sha256'],videos)
+    if time_d is not None:
+        dlap,=read('d/audit')['episodes']
+        ds=read('d/splits')
+        film=read('d/pace-d')
+        driver,=film['sources']
+        check(ds['lap_ms']==time_d and ds['states_sha256']==dlap['files_sha256']['states.json']
+              ==driver['input_log_sha256'] and driver['input_video_sha256']==videos['rise-d.mp4']
+              and ds['checkpoint_sha256']==d['checkpoint_sha256']==driver['checkpoint_sha256']
+              and film['frames']==read('d/verify')['checked_frames']==dlap['actions']+1
+              and sum(r['vs_board_ms'] for r in ds['markers'][1:])==time_d-read('leader')['lap_ms'],
+              'exploratory recording')
+        videos['pace-d.mp4']=film['output_sha256']
+        reel=read('d/futures-d')
+        check(reel['checkpoint_sha256']==d['checkpoint_sha256']
+              and reel['source_sha256']==videos['rise-d.mp4']
+              and reel['available']==reel['requested']==6, 'D forecast')
+        videos['futures-d.mp4']=reel['video_sha256']
+    local, replay, probe, feedback=(read('local/'+f) for f in ('local','replay','probe','feedback'))
+    inputs={item['name']:item['sha256'] for item in replay['input_sha256']}
+    check(local['replay_sha256']==digest(DATA/'local/replay.json') and local['policy_seed']==2
+          and local['platform']=='cpu' and replay['exact_reproduction_passed'] and local['native_valid_lap']
+          and local['actions']==probe['all_decisions']==feedback['responses']['count']
+          and all(r['checkpoint_sha256']==training['learners']['a']['checkpoint_sha256']
+                  for r in (local,replay,probe,feedback))
+          and probe['trajectory_sha256']==inputs['trajectory.npz']==feedback['trajectory_sha256']
+          and max(feedback['maximum_absolute_error_steer_and_pedal'])<=.0001
+          and max(probe['batched_cpu_reconstruction']['max_absolute'])<=.0001, 'local run')
     manifest=read('videos')['files']
     check(videos=={k:v['sha256'] for k,v in manifest.items()}, 'release files')
     if folder:
         for name,h in videos.items():
             check((folder/name).stat().st_size==manifest[name]['bytes'] and digest(folder/name)==h, name)
-    print('Valid times in ms',times,'Fastest',best.upper(),best_ms,
+    print('Valid times in ms',times,'Primary winner',best.upper(),best_ms,'Exploratory D',time_d,
           'Video records',len(videos),'Files verified',len(videos) if folder else 0)
 
 

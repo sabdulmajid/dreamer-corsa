@@ -1,0 +1,21 @@
+{
+  "fps": 25,
+  "frames": 2866,
+  "mode": "full_recording",
+  "controls": "Last applied physics tick at the image. Positive steer is right.",
+  "peak": "Highest 25 Hz speed sample since reset, including the approach.",
+  "sources": [
+    {
+      "title": "Pace D  /  DreamerV3",
+      "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+      "input_video_sha256": "f2f8f138fe809df74a60a7254efa0d8bce1ed22f7ffc1476ffc0cd9f24440835",
+      "input_log_sha256": "63fc456cb05b4b818bbb673eddf100c1d2a9bd2df7cdb9829a1b7c3495e75a0c",
+      "start_frame": 0,
+      "start_lap_ms": null,
+      "valid_lap": true,
+      "reason": "lap_complete",
+      "result": "1:48.464"
+    }
+  ],
+  "output_sha256": "899c2a90252b08685856f5a22240662ff76ca865217288193cb99180006dc24d"
+}
