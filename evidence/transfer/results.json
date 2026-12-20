@@ -1,0 +1,598 @@
+[
+  {
+    "filename": "north-loop-early-brake.mp4",
+    "circuit": "North Loop",
+    "model": "Early Brake",
+    "seed": 9,
+    "bundle_sha256": "384f3ee62362878f767959ecda31be2defd87afe2e5cd0bc2f0ca9e6208a4f5d",
+    "worker_sha256": "8426704e10a130c150afbc031446df3051dae0425971baf5f11e13032b42e0e5",
+    "manifest": {
+      "track_id": "dc_arc_7d38a2f92844d770",
+      "parent_id": "049d14d6cf494a6253195302200ad50cbfd234c0be98600fc187828711da613d",
+      "split": "test",
+      "specification_sha256": "7d38a2f92844d77094581570cb930a9df0546f5d0e296e917c9a909b899e77a5",
+      "librecorsa_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+      "generator_sha256": "0d9f161654f9f7ccba246306cadf8dabb2d884bfeb8e7641aaa2be19ccf23b78",
+      "xml_writer_sha256": "759c228892c24e61e0259838d85fa58eaa2114b3b1e16b6f4ebd8a685cda0106",
+      "family": "arc8",
+      "seed": 9,
+      "variant": 0,
+      "mirror": false,
+      "geometry": {
+        "length_m": 2687.071186820505,
+        "closure_m": 1.556425904819306e-11,
+        "samples": 2700,
+        "left_arcs": 12,
+        "right_arcs": 4
+      },
+      "game_length_m": 2686.73,
+      "files": {
+        "circuit.json": "9f1195a6c8c0052f81378c0922e1796b1d3c23ef7d908d1593477d5f72889bbd",
+        "dc_arc_7d38a2f92844d770.glb": "55090c877d9262c45cc2fb3d440935e1e34c8a195c1c279c0d1b23e757ffe8d5",
+        "source/layout.json": "29505b762cbe985d1af9b9d711c1048e0bb96e1da257742a91c629662b5dc02d",
+        "source/settings.json": "bff1fca50e2e7d636b676c250c8b4cdaab7c71a0d6d670378d537b3f24694f1f",
+        "source/track.xml": "eb274674dd9b4937d11890cf6cf8705eb53b994640f2a6030ff98efde0c608cc",
+        "track_data.json": "8ae332a1e6e9ae13b76ef4a70a13910caa4ec8f1cc4cbebea91fe0dcf671d207"
+      }
+    },
+    "audit": {
+      "frozen_protocol_sha256": "0f0cd1c8b91339fd625d6c9e813862ffe8b0935bd6322754cd280c1cb6e61880",
+      "split": "test",
+      "driver": "d",
+      "parent_id": "049d14d6cf494a6253195302200ad50cbfd234c0be98600fc187828711da613d",
+      "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+      "teacher_enabled": false,
+      "zero_rewards": true,
+      "replay_exact": true,
+      "seed": 1,
+      "action_readout": "mean",
+      "raw_trajectory_sha256": "30c5518a5bbf5c64c598a77a769b9fcb8caa5cc61e3e380624283749267f6078",
+      "state_log_sha256": "cb54a3ce2587af30dfee8865becdb4ef819c76baf1a025494fc2c31e022ad721",
+      "replay_sha256": "124590bbeb87b508ae4dadf8492f627555fe0a318c1407f2e6ee17330917c052",
+      "protocol_sha256": "c5e05d5b34dffef848751640b7d70c944151211e33b3ca4f3d3f5d750e046c98",
+      "track_sha256": "8ae332a1e6e9ae13b76ef4a70a13910caa4ec8f1cc4cbebea91fe0dcf671d207",
+      "actions": 184,
+      "native_ticks": 3680,
+      "simulation_seconds": 7.36,
+      "native_valid_lap": false,
+      "native_lap_ms": null,
+      "termination_reason": "collision",
+      "legacy_sky_profile": false,
+      "current_fidelity_verified": true,
+      "track_id": "dc_arc_7d38a2f92844d770",
+      "episode_id": 1,
+      "native_run_id": 1,
+      "native_video_sha256": "f171f65593f7838469001c268d7a52a47a413f8be86cea51fb04a8e3ac1fd598",
+      "native_video_frames_verified": 185,
+      "source": "DriveSession canvas encoded live via WebCodecs H.264 at 25 Hz",
+      "track_length_m": 2686.73,
+      "approach_m": 80.003,
+      "crossed_start": true,
+      "on_road_from_reset_m": 247.295,
+      "on_road_timed_m": 167.292,
+      "timed_pct": 6.227,
+      "peak_from_reset_kmh": 188.08,
+      "first_failure_tick": 3670,
+      "off_track_s": 0.17200000000000013,
+      "contact_s": 0.008
+    },
+    "replay": {
+      "comparisons": {
+        "action": {
+          "values": 370,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        }
+      },
+      "all_recorded_outputs_exact": true,
+      "recurrent_entry_keys": [],
+      "recurrent_entries_available": false,
+      "previous_proposals_replayed_exactly": true,
+      "selected_action_carry_matches": true,
+      "replayed_observations": 185,
+      "policy_counter_end": 185
+    },
+    "video": {
+      "replay": {
+        "source_sha256": "cb54a3ce2587af30dfee8865becdb4ef819c76baf1a025494fc2c31e022ad721",
+        "track": "dc_arc_7d38a2f92844d770",
+        "reference": false,
+        "frames": 185,
+        "max_speed_error_mps": 8.100187187665142e-13,
+        "max_yaw_error_rad_s": 3.6759484345338933e-13,
+        "gear_changes": 3,
+        "max_rpm": 12178,
+        "video_sha256": "f171f65593f7838469001c268d7a52a47a413f8be86cea51fb04a8e3ac1fd598",
+        "audio_sha256": "2764a786a288c42324e9fec0e9c53e9e944ebe41197735dd59e3a7b8e46bb86f",
+        "duration_s": 7.4,
+        "lane": "single",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 185
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "relabel": {
+        "name": "North Loop",
+        "driver": "Early Brake",
+        "frames": 185,
+        "fps": 25,
+        "original_sha256": "f171f65593f7838469001c268d7a52a47a413f8be86cea51fb04a8e3ac1fd598",
+        "output_sha256": "14cf1e4650b854e0bd3438a03f8719b92b6290587ab01613bee45335770839bc",
+        "audit_sha256": "2a99e467a1763753a22e31a67d783d58c3f81e34b634007c9a12bc63d954c20e",
+        "verification": {
+          "checked_frames": 185,
+          "max_frame_luma_mae_2px_grid": {
+            "header": 0.43717105263157896,
+            "camera": 0.7089713541666667,
+            "instruments": 0.40190716911764707
+          }
+        }
+      },
+      "sha256": "dd145d5a1ac9551760448e711cb25ff84efaa536408fc173e55c365fdc8cce60",
+      "bytes": 2624432,
+      "frames": 185,
+      "duration_s": 7.4,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -17.78
+    },
+    "first_bend": {
+      "metric": "Post-hoc mean speed over camera samples from 120 m to under 160 m after the line",
+      "frames": 20,
+      "mean_kmh": 183.9
+    }
+  },
+  {
+    "filename": "north-loop-road-edges.mp4",
+    "circuit": "North Loop",
+    "model": "Road Edges",
+    "seed": 9,
+    "bundle_sha256": "384f3ee62362878f767959ecda31be2defd87afe2e5cd0bc2f0ca9e6208a4f5d",
+    "worker_sha256": "8426704e10a130c150afbc031446df3051dae0425971baf5f11e13032b42e0e5",
+    "manifest": {
+      "track_id": "dc_arc_7d38a2f92844d770",
+      "parent_id": "049d14d6cf494a6253195302200ad50cbfd234c0be98600fc187828711da613d",
+      "split": "test",
+      "specification_sha256": "7d38a2f92844d77094581570cb930a9df0546f5d0e296e917c9a909b899e77a5",
+      "librecorsa_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+      "generator_sha256": "0d9f161654f9f7ccba246306cadf8dabb2d884bfeb8e7641aaa2be19ccf23b78",
+      "xml_writer_sha256": "759c228892c24e61e0259838d85fa58eaa2114b3b1e16b6f4ebd8a685cda0106",
+      "family": "arc8",
+      "seed": 9,
+      "variant": 0,
+      "mirror": false,
+      "geometry": {
+        "length_m": 2687.071186820505,
+        "closure_m": 1.556425904819306e-11,
+        "samples": 2700,
+        "left_arcs": 12,
+        "right_arcs": 4
+      },
+      "game_length_m": 2686.73,
+      "files": {
+        "circuit.json": "9f1195a6c8c0052f81378c0922e1796b1d3c23ef7d908d1593477d5f72889bbd",
+        "dc_arc_7d38a2f92844d770.glb": "55090c877d9262c45cc2fb3d440935e1e34c8a195c1c279c0d1b23e757ffe8d5",
+        "source/layout.json": "29505b762cbe985d1af9b9d711c1048e0bb96e1da257742a91c629662b5dc02d",
+        "source/settings.json": "bff1fca50e2e7d636b676c250c8b4cdaab7c71a0d6d670378d537b3f24694f1f",
+        "source/track.xml": "eb274674dd9b4937d11890cf6cf8705eb53b994640f2a6030ff98efde0c608cc",
+        "track_data.json": "8ae332a1e6e9ae13b76ef4a70a13910caa4ec8f1cc4cbebea91fe0dcf671d207"
+      }
+    },
+    "audit": {
+      "frozen_protocol_sha256": "0f0cd1c8b91339fd625d6c9e813862ffe8b0935bd6322754cd280c1cb6e61880",
+      "split": "test",
+      "driver": "calibrated",
+      "parent_id": "049d14d6cf494a6253195302200ad50cbfd234c0be98600fc187828711da613d",
+      "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+      "teacher_enabled": false,
+      "zero_rewards": true,
+      "replay_exact": true,
+      "seed": 1,
+      "action_readout": "mean",
+      "raw_trajectory_sha256": "6445d68a36c5be64451c0b527eeeb6a45e7915516681c22087536ce2dc51de04",
+      "state_log_sha256": "5cd8f90e0e9bcb36b2217d1be1530a8d5772ac1b2e0d1a3d7363206df1dd5f7b",
+      "replay_sha256": "82b82fd6a211839d06ab8df2e08d9b7feea4da63d233b7d7d1485aa4c90e2d20",
+      "protocol_sha256": "14f8efdb05bf7964755d4a984ac518501975146ebe5064c923a5f9100b2f2ae8",
+      "track_sha256": "8ae332a1e6e9ae13b76ef4a70a13910caa4ec8f1cc4cbebea91fe0dcf671d207",
+      "actions": 2486,
+      "native_ticks": 49720,
+      "simulation_seconds": 99.44,
+      "native_valid_lap": true,
+      "native_lap_ms": 95268,
+      "termination_reason": "lap_complete",
+      "legacy_sky_profile": false,
+      "current_fidelity_verified": true,
+      "track_id": "dc_arc_7d38a2f92844d770",
+      "episode_id": 1,
+      "native_run_id": 1,
+      "native_video_sha256": "444e50e1aa0756d1736f9f197a4667b534d8996f3d5af868eed4f2529ff5d464",
+      "native_video_frames_verified": 2487,
+      "source": "DriveSession canvas encoded live via WebCodecs H.264 at 25 Hz",
+      "track_length_m": 2686.73,
+      "approach_m": 80.003,
+      "crossed_start": true,
+      "on_road_from_reset_m": 2766.976,
+      "on_road_timed_m": 2686.73,
+      "timed_pct": 100.0,
+      "peak_from_reset_kmh": 107.29,
+      "first_failure_tick": null,
+      "off_track_s": 0,
+      "contact_s": 0
+    },
+    "replay": {
+      "comparisons": {
+        "action": {
+          "values": 4974,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        }
+      },
+      "all_recorded_outputs_exact": true,
+      "recurrent_entry_keys": [],
+      "recurrent_entries_available": false,
+      "previous_proposals_replayed_exactly": true,
+      "selected_action_carry_matches": true,
+      "replayed_observations": 2487,
+      "policy_counter_end": 2487
+    },
+    "video": {
+      "replay": {
+        "source_sha256": "5cd8f90e0e9bcb36b2217d1be1530a8d5772ac1b2e0d1a3d7363206df1dd5f7b",
+        "track": "dc_arc_7d38a2f92844d770",
+        "reference": false,
+        "frames": 2487,
+        "max_speed_error_mps": 3.730349362740526e-13,
+        "max_yaw_error_rad_s": 9.509615317426778e-13,
+        "gear_changes": 0,
+        "max_rpm": 11431,
+        "video_sha256": "444e50e1aa0756d1736f9f197a4667b534d8996f3d5af868eed4f2529ff5d464",
+        "audio_sha256": "2225b049d2928dfefd46372079ebf270314c0578fd11cb33631bcb19f3335511",
+        "duration_s": 99.48,
+        "lane": "single",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 2487
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "relabel": {
+        "name": "North Loop",
+        "driver": "Road Edges",
+        "frames": 2487,
+        "fps": 25,
+        "original_sha256": "444e50e1aa0756d1736f9f197a4667b534d8996f3d5af868eed4f2529ff5d464",
+        "output_sha256": "666b473110f4aa451188e6876039e09180e65d32223a21d0b6c397c63a7872ef",
+        "audit_sha256": "2871eec94882ca9d5b6fed78d54b8e529a1432a3df1a084b55ff4b90c04cf40e",
+        "verification": {
+          "checked_frames": 2487,
+          "max_frame_luma_mae_2px_grid": {
+            "header": 0.4528371710526316,
+            "camera": 0.7296484375,
+            "instruments": 0.36233915441176473
+          }
+        }
+      },
+      "sha256": "3fad3df869d3b7bd9d039f16feef31f5924f1713c0000c2ed642aecaff836cb6",
+      "bytes": 34813252,
+      "frames": 2487,
+      "duration_s": 99.48,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -16.63
+    },
+    "first_bend": {
+      "metric": "Post-hoc mean speed over camera samples from 120 m to under 160 m after the line",
+      "frames": 37,
+      "mean_kmh": 97.5
+    }
+  },
+  {
+    "filename": "south-loop-early-brake.mp4",
+    "circuit": "South Loop",
+    "model": "Early Brake",
+    "seed": 19,
+    "bundle_sha256": "3eaf06408bbccf956cd4a06b42c7be2a8b18ab7e2cb4be452b26c72bdb46cebf",
+    "worker_sha256": "8426704e10a130c150afbc031446df3051dae0425971baf5f11e13032b42e0e5",
+    "manifest": {
+      "track_id": "dc_arc_4b01c932f7a757d3",
+      "parent_id": "c8ae556a296a1a5db391c2960261dac1f795885c1d6d3ae493a7165f62f1b1f8",
+      "split": "test",
+      "specification_sha256": "4b01c932f7a757d3c5ec31d31c9b72280b17219498a2c23a7c71798e7cee1d08",
+      "librecorsa_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+      "generator_sha256": "0d9f161654f9f7ccba246306cadf8dabb2d884bfeb8e7641aaa2be19ccf23b78",
+      "xml_writer_sha256": "759c228892c24e61e0259838d85fa58eaa2114b3b1e16b6f4ebd8a685cda0106",
+      "family": "arc8",
+      "seed": 19,
+      "variant": 0,
+      "mirror": true,
+      "geometry": {
+        "length_m": 2878.045208412807,
+        "closure_m": 9.166576138099895e-12,
+        "samples": 2888,
+        "left_arcs": 2,
+        "right_arcs": 10
+      },
+      "game_length_m": 2877.73,
+      "files": {
+        "circuit.json": "47d7c0e9748f4d2689fc1b986e3d6b083d481c166dc601e023637d831dcc4704",
+        "dc_arc_4b01c932f7a757d3.glb": "c976ad367f274abb6bf53a463706e6e2fd74f588dbfe9f115f6cd098917447f0",
+        "source/layout.json": "f5c57b0d9637bd9294a33ffc0e85d8a1308384e2b76db2e7a109c54aa5d1b86a",
+        "source/settings.json": "f908181ce704f2b616d2c547cff36818217e50120581c7ff4143a4fb0f87a200",
+        "source/track.xml": "433d48d6fa065931da98a422d82d75bba095ede0fd3ef9b6e28d3de8106daecd",
+        "track_data.json": "88300c8b236096607c21bad24e601c9f7866c5a71bfe186fb921a8e222e4feef"
+      }
+    },
+    "audit": {
+      "frozen_protocol_sha256": "0f0cd1c8b91339fd625d6c9e813862ffe8b0935bd6322754cd280c1cb6e61880",
+      "split": "test",
+      "driver": "d",
+      "parent_id": "c8ae556a296a1a5db391c2960261dac1f795885c1d6d3ae493a7165f62f1b1f8",
+      "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+      "teacher_enabled": false,
+      "zero_rewards": true,
+      "replay_exact": true,
+      "seed": 1,
+      "action_readout": "mean",
+      "raw_trajectory_sha256": "1b5939790fd2f7574f9fef54e45fc2df4a933fa11c2d4394713d9f2f9bb9a939",
+      "state_log_sha256": "0e3433cf463b2090586052dfde45eafaae51ce11533a2968c0428ca5dfa03b7a",
+      "replay_sha256": "613cf09d7d8da64630bf2263b352c53dd81fa705aa2d800aeddd649e21405ad3",
+      "protocol_sha256": "800672ea6d74562c2ae90455ca46e5dd26d5bbd1d0163e1808c5311c48290fbe",
+      "track_sha256": "88300c8b236096607c21bad24e601c9f7866c5a71bfe186fb921a8e222e4feef",
+      "actions": 198,
+      "native_ticks": 3960,
+      "simulation_seconds": 7.92,
+      "native_valid_lap": false,
+      "native_lap_ms": null,
+      "termination_reason": "collision",
+      "legacy_sky_profile": false,
+      "current_fidelity_verified": true,
+      "track_id": "dc_arc_4b01c932f7a757d3",
+      "episode_id": 1,
+      "native_run_id": 1,
+      "native_video_sha256": "df77e66d034a80d2c38738cc3ec3504cc56b6ddec721899612c2a9f07569ecc6",
+      "native_video_frames_verified": 199,
+      "source": "DriveSession canvas encoded live via WebCodecs H.264 at 25 Hz",
+      "track_length_m": 2877.73,
+      "approach_m": 100.003,
+      "crossed_start": true,
+      "on_road_from_reset_m": 279.937,
+      "on_road_timed_m": 179.934,
+      "timed_pct": 6.253,
+      "peak_from_reset_kmh": 192.54,
+      "first_failure_tick": 3945,
+      "off_track_s": 0.1580000000000001,
+      "contact_s": 0.006
+    },
+    "replay": {
+      "comparisons": {
+        "action": {
+          "values": 398,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        }
+      },
+      "all_recorded_outputs_exact": true,
+      "recurrent_entry_keys": [],
+      "recurrent_entries_available": false,
+      "previous_proposals_replayed_exactly": true,
+      "selected_action_carry_matches": true,
+      "replayed_observations": 199,
+      "policy_counter_end": 199
+    },
+    "video": {
+      "replay": {
+        "source_sha256": "0e3433cf463b2090586052dfde45eafaae51ce11533a2968c0428ca5dfa03b7a",
+        "track": "dc_arc_4b01c932f7a757d3",
+        "reference": false,
+        "frames": 199,
+        "max_speed_error_mps": 1.4210854715202004e-12,
+        "max_yaw_error_rad_s": 1.2146950112423838e-12,
+        "gear_changes": 3,
+        "max_rpm": 12168,
+        "video_sha256": "df77e66d034a80d2c38738cc3ec3504cc56b6ddec721899612c2a9f07569ecc6",
+        "audio_sha256": "662e3a0d2a64c7acc8a18de3f57ba5cd88df7d05621bd0af0a1bbeddb916d5af",
+        "duration_s": 7.96,
+        "lane": "single",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 199
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "relabel": {
+        "name": "South Loop",
+        "driver": "Early Brake",
+        "frames": 199,
+        "fps": 25,
+        "original_sha256": "df77e66d034a80d2c38738cc3ec3504cc56b6ddec721899612c2a9f07569ecc6",
+        "output_sha256": "9ed416e7988d4e39be55873769d96538a8f5996bdd75e688fbc758decbe3656b",
+        "audit_sha256": "505e75fe6242f8d30bb2ab9416f62cb41ec8e38a14dc5e1b75941028627e81c1",
+        "verification": {
+          "checked_frames": 199,
+          "max_frame_luma_mae_2px_grid": {
+            "header": 0.44342105263157894,
+            "camera": 0.7291753472222222,
+            "instruments": 0.4053998161764706
+          }
+        }
+      },
+      "sha256": "829d99daefc543dee54cba95958ca978153799c9c6153697eb41bc78eaeb1633",
+      "bytes": 3004621,
+      "frames": 199,
+      "duration_s": 7.96,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -17.51
+    },
+    "first_bend": {
+      "metric": "Post-hoc mean speed over camera samples from 120 m to under 160 m after the line",
+      "frames": 19,
+      "mean_kmh": 187.8
+    }
+  },
+  {
+    "filename": "south-loop-road-edges.mp4",
+    "circuit": "South Loop",
+    "model": "Road Edges",
+    "seed": 19,
+    "bundle_sha256": "3eaf06408bbccf956cd4a06b42c7be2a8b18ab7e2cb4be452b26c72bdb46cebf",
+    "worker_sha256": "8426704e10a130c150afbc031446df3051dae0425971baf5f11e13032b42e0e5",
+    "manifest": {
+      "track_id": "dc_arc_4b01c932f7a757d3",
+      "parent_id": "c8ae556a296a1a5db391c2960261dac1f795885c1d6d3ae493a7165f62f1b1f8",
+      "split": "test",
+      "specification_sha256": "4b01c932f7a757d3c5ec31d31c9b72280b17219498a2c23a7c71798e7cee1d08",
+      "librecorsa_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+      "generator_sha256": "0d9f161654f9f7ccba246306cadf8dabb2d884bfeb8e7641aaa2be19ccf23b78",
+      "xml_writer_sha256": "759c228892c24e61e0259838d85fa58eaa2114b3b1e16b6f4ebd8a685cda0106",
+      "family": "arc8",
+      "seed": 19,
+      "variant": 0,
+      "mirror": true,
+      "geometry": {
+        "length_m": 2878.045208412807,
+        "closure_m": 9.166576138099895e-12,
+        "samples": 2888,
+        "left_arcs": 2,
+        "right_arcs": 10
+      },
+      "game_length_m": 2877.73,
+      "files": {
+        "circuit.json": "47d7c0e9748f4d2689fc1b986e3d6b083d481c166dc601e023637d831dcc4704",
+        "dc_arc_4b01c932f7a757d3.glb": "c976ad367f274abb6bf53a463706e6e2fd74f588dbfe9f115f6cd098917447f0",
+        "source/layout.json": "f5c57b0d9637bd9294a33ffc0e85d8a1308384e2b76db2e7a109c54aa5d1b86a",
+        "source/settings.json": "f908181ce704f2b616d2c547cff36818217e50120581c7ff4143a4fb0f87a200",
+        "source/track.xml": "433d48d6fa065931da98a422d82d75bba095ede0fd3ef9b6e28d3de8106daecd",
+        "track_data.json": "88300c8b236096607c21bad24e601c9f7866c5a71bfe186fb921a8e222e4feef"
+      }
+    },
+    "audit": {
+      "frozen_protocol_sha256": "0f0cd1c8b91339fd625d6c9e813862ffe8b0935bd6322754cd280c1cb6e61880",
+      "split": "test",
+      "driver": "calibrated",
+      "parent_id": "c8ae556a296a1a5db391c2960261dac1f795885c1d6d3ae493a7165f62f1b1f8",
+      "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+      "teacher_enabled": false,
+      "zero_rewards": true,
+      "replay_exact": true,
+      "seed": 1,
+      "action_readout": "mean",
+      "raw_trajectory_sha256": "b5852af7ac1ae803d137c79c5c239c9bbc7d821f2704b1441420f496bf4cab9c",
+      "state_log_sha256": "465cb71eb40a0fffb8a57466fb07ea5abc989b37f1e83ceb8caf1221caf66423",
+      "replay_sha256": "16ca498333a9493544747bf13ee00d3b6df625635361dd739f5921c3e92feba2",
+      "protocol_sha256": "673ae76d4b4cce01a5827f936ddb3928d3d08067b0d3de7ee6e3604089b4b2dc",
+      "track_sha256": "88300c8b236096607c21bad24e601c9f7866c5a71bfe186fb921a8e222e4feef",
+      "actions": 2631,
+      "native_ticks": 52620,
+      "simulation_seconds": 105.24000000000001,
+      "native_valid_lap": true,
+      "native_lap_ms": 100386,
+      "termination_reason": "lap_complete",
+      "legacy_sky_profile": false,
+      "current_fidelity_verified": true,
+      "track_id": "dc_arc_4b01c932f7a757d3",
+      "episode_id": 1,
+      "native_run_id": 1,
+      "native_video_sha256": "dda040762481f9904afa70d2c18ddbd977ae4710a1ff71d2c3b18f1b7f4c46b3",
+      "native_video_frames_verified": 2632,
+      "source": "DriveSession canvas encoded live via WebCodecs H.264 at 25 Hz",
+      "track_length_m": 2877.73,
+      "approach_m": 100.003,
+      "crossed_start": true,
+      "on_road_from_reset_m": 2978.133,
+      "on_road_timed_m": 2877.73,
+      "timed_pct": 100.0,
+      "peak_from_reset_kmh": 107.28,
+      "first_failure_tick": null,
+      "off_track_s": 0,
+      "contact_s": 0
+    },
+    "replay": {
+      "comparisons": {
+        "action": {
+          "values": 5264,
+          "unequal_values": 0,
+          "max_absolute_error": 0.0,
+          "first_unequal_observation": null,
+          "mean_absolute_error": 0.0,
+          "exact_equal": true
+        }
+      },
+      "all_recorded_outputs_exact": true,
+      "recurrent_entry_keys": [],
+      "recurrent_entries_available": false,
+      "previous_proposals_replayed_exactly": true,
+      "selected_action_carry_matches": true,
+      "replayed_observations": 2632,
+      "policy_counter_end": 2632
+    },
+    "video": {
+      "replay": {
+        "source_sha256": "465cb71eb40a0fffb8a57466fb07ea5abc989b37f1e83ceb8caf1221caf66423",
+        "track": "dc_arc_4b01c932f7a757d3",
+        "reference": false,
+        "frames": 2632,
+        "max_speed_error_mps": 2.433608869978343e-12,
+        "max_yaw_error_rad_s": 1.2534417948018017e-11,
+        "gear_changes": 0,
+        "max_rpm": 11429,
+        "video_sha256": "dda040762481f9904afa70d2c18ddbd977ae4710a1ff71d2c3b18f1b7f4c46b3",
+        "audio_sha256": "de52fcfe0ce798c307f0d2cd44ebacb8ab360743660f6b2ddc3ba0157ea57466",
+        "duration_s": 105.28,
+        "lane": "single",
+        "windows": [
+          {
+            "start": 0,
+            "frames": 2632
+          }
+        ],
+        "silent_tail_s": 0
+      },
+      "relabel": {
+        "name": "South Loop",
+        "driver": "Road Edges",
+        "frames": 2632,
+        "fps": 25,
+        "original_sha256": "dda040762481f9904afa70d2c18ddbd977ae4710a1ff71d2c3b18f1b7f4c46b3",
+        "output_sha256": "403d5cabfb8f1acdec501e82189e9475a96e82b41246a1c76f379609e0613bbc",
+        "audit_sha256": "fb9518859c6643ef386321b3bbe48cb31997ecbc20112b98cae592645b89d12b",
+        "verification": {
+          "checked_frames": 2632,
+          "max_frame_luma_mae_2px_grid": {
+            "header": 0.4615953947368421,
+            "camera": 0.7208984375,
+            "instruments": 0.36714154411764705
+          }
+        }
+      },
+      "sha256": "7d245f120533d6f4538336d2fba2d9815be65e0e29d6f539480dfc1d9cca8f8e",
+      "bytes": 36142806,
+      "frames": 2632,
+      "duration_s": 105.28,
+      "audio_hz": 48000,
+      "channels": 2,
+      "mono_rms_db": -16.84
+    },
+    "first_bend": {
+      "metric": "Post-hoc mean speed over camera samples from 120 m to under 160 m after the line",
+      "frames": 36,
+      "mean_kmh": 100.0
+    }
+  }
+]

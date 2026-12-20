@@ -1,0 +1,19 @@
+{
+  "comparisons": {
+    "action": {
+      "values": 628,
+      "unequal_values": 0,
+      "max_absolute_error": 0.0,
+      "first_unequal_observation": null,
+      "mean_absolute_error": 0.0,
+      "exact_equal": true
+    }
+  },
+  "all_recorded_outputs_exact": true,
+  "recurrent_entry_keys": [],
+  "recurrent_entries_available": false,
+  "previous_proposals_replayed_exactly": true,
+  "selected_action_carry_matches": true,
+  "replayed_observations": 314,
+  "policy_counter_end": 314
+}

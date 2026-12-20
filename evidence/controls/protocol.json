@@ -1,0 +1,32 @@
+{
+  "base_commit": "7b7d8301ca21f867cd450880ffc479137293fc2b",
+  "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "base_protocol_sha256": "0f0cd1c8b91339fd625d6c9e813862ffe8b0935bd6322754cd280c1cb6e61880",
+  "script_sha256": "ad0f225c3062c93facbf2e01a37e4b5a418efefcc65006ebf19937114720741f",
+  "inputs": [
+    "64x64 RGB",
+    "speed_mps",
+    "yaw_rate",
+    "episode flags"
+  ],
+  "initial_speed_mps": 5,
+  "policy_seed": 1,
+  "environment_seed": 1,
+  "action_readout": "mean",
+  "max_actions": 6500,
+  "driver": "speed-only",
+  "split": "train",
+  "roads": {
+    "arc-park": "dc_arc_b929ad63d39b0c50",
+    "switchback": "dc_arc_fce3902a4cd7464d"
+  },
+  "checkpoint": {
+    "checkpoint_id": "20261214T034857F289628-000000000623-motion-student",
+    "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+    "training_sha256": "70385eeaaeb732b68e1295e994f07e162d07d41c85d274f1cfb6ebe3dcac1429",
+    "config_sha256": "045d02fe671b7fccd2947ea1ee4a54984712a3e83757baebe5d9ebfa26963d8c"
+  },
+  "attempts_per_road": 1,
+  "difference": "Use the Road Edges target speed rule with Early Brake curvature.",
+  "measurements": "One development drive per training road. No native video in pilot mode."
+}

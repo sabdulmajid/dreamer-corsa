@@ -1,0 +1,90 @@
+{
+  "sha256": "dfc2416d39c0fb149cfe077ea7ef34445de082487af89917a521e20bd3799e62",
+  "bytes": 4988383,
+  "frames": 750,
+  "duration_s": 30.0,
+  "audio_hz": 48000,
+  "channels": 2,
+  "mono_rms_db": -16.74,
+  "sound": "Right view at normal speed",
+  "chapters": [
+    {
+      "title": "North Loop",
+      "caption": "Early Brake covered 167 m on track before a collision.",
+      "note": "Same start   /   Left view holds after contact",
+      "start": 0,
+      "frames": 300,
+      "sources": [
+        {
+          "file": "north-loop-early-brake.mp4",
+          "sha256": "dd145d5a1ac9551760448e711cb25ff84efaa536408fc173e55c365fdc8cce60",
+          "start": 0,
+          "end_exclusive": 185,
+          "hold_frames": 115,
+          "max_luma_mae": 1.126
+        },
+        {
+          "file": "north-loop-road-edges.mp4",
+          "sha256": "3fad3df869d3b7bd9d039f16feef31f5924f1713c0000c2ed642aecaff836cb6",
+          "start": 0,
+          "end_exclusive": 300,
+          "hold_frames": 0,
+          "max_luma_mae": 1.171
+        }
+      ],
+      "stereo_cosine": 0.99817
+    },
+    {
+      "title": "South Loop",
+      "caption": "Early Brake covered 180 m on track before a collision.",
+      "note": "Same start   /   Left view holds after contact",
+      "start": 300,
+      "frames": 300,
+      "sources": [
+        {
+          "file": "south-loop-early-brake.mp4",
+          "sha256": "829d99daefc543dee54cba95958ca978153799c9c6153697eb41bc78eaeb1633",
+          "start": 0,
+          "end_exclusive": 199,
+          "hold_frames": 101,
+          "max_luma_mae": 1.096
+        },
+        {
+          "file": "south-loop-road-edges.mp4",
+          "sha256": "7d245f120533d6f4538336d2fba2d9815be65e0e29d6f539480dfc1d9cca8f8e",
+          "start": 0,
+          "end_exclusive": 300,
+          "hold_frames": 0,
+          "max_luma_mae": 1.145
+        }
+      ],
+      "stereo_cosine": 0.99837
+    },
+    {
+      "title": "Road Edges",
+      "caption": "North Loop   1:35.268       /       South Loop   1:40.386",
+      "note": "Last six seconds of each run",
+      "start": 600,
+      "frames": 150,
+      "sources": [
+        {
+          "file": "north-loop-road-edges.mp4",
+          "sha256": "3fad3df869d3b7bd9d039f16feef31f5924f1713c0000c2ed642aecaff836cb6",
+          "start": 2337,
+          "end_exclusive": 2487,
+          "hold_frames": 0,
+          "max_luma_mae": 1.123
+        },
+        {
+          "file": "south-loop-road-edges.mp4",
+          "sha256": "7d245f120533d6f4538336d2fba2d9815be65e0e29d6f539480dfc1d9cca8f8e",
+          "start": 2482,
+          "end_exclusive": 2632,
+          "hold_frames": 0,
+          "max_luma_mae": 1.094
+        }
+      ],
+      "stereo_cosine": 0.99829
+    }
+  ]
+}
