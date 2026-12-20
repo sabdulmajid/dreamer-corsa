@@ -82,7 +82,7 @@ The video starts at reset. The approach to the timing line accounts for about 25
 
 The [actor](../scripts/variants/development.py) receives a 64 × 64 RGB image, speed, yaw rate and episode flags. It retains recurrent state. Reward stays zero. Track ID, geometry, position and elapsed time stay outside the policy. The [browser controller](../scripts/variants/development.mjs) checks that the reference driver cannot start. It disables autopilot. Each drive starts from 5 m/s and stops at termination or 3,000 commands. The layout seed controls geometry. The separate reset seed is 0 for reference collection and 1 for the student.
 
-**Reproduction limit.** This driver check requires the original private v0.4 student. It verifies the checkpoint, configuration and training record against [the frozen pair](../evidence/distill/frozen-pair.json). Load only trusted checkpoints. The [training guide](../scripts/distill/fit.md) explains how to train a new student. A new fit needs a separate protocol and results.
+**Reproduction limit.** The default check requires the original private v0.4 student. It verifies the checkpoint, configuration and training record against [the frozen pair](../evidence/distill/frozen-pair.json). Load only trusted checkpoints. The [training guide](../scripts/distill/fit.md) explains how to train a new student. A new fit needs a separate protocol and results.
 
 Use the environment and seed 0 course above. Give the second course a fresh output directory if it already exists.
 
@@ -103,6 +103,52 @@ done
 
 The check replays the saved observations through a fresh policy process. All 631 executed command pairs matched exactly. This establishes the policy output for those observations. It does not repeat the physics run. The [comparison](../scripts/variants/compare.py) shows the original game views at 25 frames per second. Controls show the last applied physics tick before each observation. The first view to stop holds its final frame while the second finishes.
 
+## Check pace A on the same courses
+
+We chose pace A from the [RISE comparison](../evidence/limit/plan.json) before driving it on the two courses. The RISE time comparison and this development check answer different questions. A faster RISE lap need not transfer to different bends. The [identity check](../scripts/variants/drivers.py) matches the checkpoint, configuration and training record against [the three trained drivers](../evidence/limit/training.json). Each uses the same checkpoint directory name. The file hashes distinguish them.
+
+Both pace A drives ended in a collision. Both reached higher speeds. The change in on-road distance had a different sign on each course. All 549 applied commands matched a fresh replay. Course files, browser code, rendering worker and reset settings matched the original study.
+
+| Layout | Pace A on-road metres from reset | After line | Timed distance | Peak from reset | Peak gain over v0.4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Seed 0 | 530.515 | 275.511 m | 10.179% | 183.37 km/h | +33.32 km/h |
+| Seed 1, mirrored | 316.394 | 191.392 m | 8.593% | 184.77 km/h | +28.07 km/h |
+
+The mirrored course shows one concrete failure. The first observation with time off the road arrived at tick 4,360 (8.720 s). Applied braking first exceeded 5% at tick 4,361 (8.722 s). This order shows late braking on that approach. It cannot tell us whether earlier braking alone would have saved the turn.
+
+Pass `--pace a`, `--pace b` or `--pace c` to each command. Keep the same two layouts, observations, reset and 3,000-command limit as the v0.4 development runs. Keep all failures separate from reference data. The example uses profile A and its original actor directory.
+
+```sh
+pace=a
+actor="/path/to/pace-fits/$pace/actor"
+for i in 0 1
+do
+  track="$course"
+  if [ "$i" = 1 ]; then track="$other"; fi
+  output="runs/generated/pace-$pace-$i"
+  .venv/bin/python scripts/variants/development.py preflight "$actor" "$track" "$output-check" --pace "$pace" || exit 1
+  .venv/bin/python scripts/variants/development.py drive "$actor" "$track" "$output" --pace "$pace" || exit 1
+  .venv/bin/python scripts/variants/development.py verify "$actor" "$track" "$output" --pace "$pace" || exit 1
+done
+.venv/bin/python scripts/variants/compare.py "runs/generated/pace-$pace-0" "runs/generated/pace-$pace-1" \
+  "runs/generated/pace-$pace.mp4" --pace "$pace"
+```
+
+To check the braking order, inspect the private state log after verification. The first observation after a departure can lag the event by up to one camera interval (40 ms).
+
+```python
+import json
+from pathlib import Path
+
+log = Path("runs/generated/pace-a-1/states.jsonl")
+rows = [json.loads(line) for line in log.read_text().splitlines()]
+print(next(r["state"]["tick"] for r in rows if r["info"]["off_track_time_s"] > 0))
+print(next(t["tick"] for r in rows[1:] for t in r["info"]["applied_controls_per_tick"]
+           if t["brake"] > 0.05))
+```
+
+Rechecking a recorded drive compares the results with the previous audit. The original v0.4 files remain valid under the launcher hash from commit `0fc57ce`. A pace run must match the new launcher.
+
 ## Isolate a top-speed measurement
 
 The same converter can build a flat oval with 350 m of straight road immediately before the line and 6,000 m immediately after it. The separate `bench` split excludes that fixture from training and controlled tests of new venues.
@@ -110,6 +156,16 @@ The same converter can build a flat oval with 350 m of straight road immediately
 ```sh
 bench=$(.venv-tracks/bin/python scripts/variants/generate.py --out runs/generated --straight-m 6000)
 node --import tsx scripts/limit/straight.ts "$bench"
+node --import tsx scripts/limit/straight.ts "$bench" --rise-altitude
+node --import tsx scripts/limit/straight.ts "$bench" --low-drag
+node --import tsx scripts/limit/straight.ts "$bench" --rise-altitude --low-drag
 ```
 
-This measures one full-throttle run under the chosen conditions. It gives no minimum lap time.
+The fixture starts 180 m before the line at 5 m/s. It holds full throttle and uses position feedback to stay on the straight. The actor never receives this feedback. The altitude option changes the air density calculation without changing the road geometry. The low-drag option presses the wing control when the game permits it. The research actor has no such button.
+
+| Air density setting | Normal wings | Low drag when available |
+| --- | ---: | ---: |
+| Sea level | [305.162 km/h](../evidence/limit/straight.json) | [337.959 km/h](../evidence/limit/straight-x.json) |
+| RISE altitude, 1,328 m | [316.264 km/h](../evidence/limit/straight-rise.json) | [345.776 km/h](../evidence/limit/straight-rise-x.json) |
+
+These peaks are temporary. At sea level with normal wings, the car peaked after 756 m with 652 kJ left in its energy store. By 6 km it had 20 kJ left and its speed had fallen to 235.251 km/h. The electric drive reduces power as the store drains. The straight cannot establish a hard speed limit or a minimum lap time.

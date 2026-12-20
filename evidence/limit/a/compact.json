@@ -1,0 +1,23 @@
+{
+  "job_id": "808382",
+  "checkpoint_sha256": "bc71a5e0f52e4cca3bc55f74588a2ce2c79e8100643c498eab80a3d95620d26c",
+  "steps": 2940,
+  "sim_seconds": 117.60000000000001,
+  "valid_progress_m": 5540.274938335492,
+  "terminated": "lap_complete",
+  "clean_lap": true,
+  "native_ms": 111480,
+  "sectors_ms": [
+    29142,
+    40486,
+    41852
+  ],
+  "peak_whole_attempt_kmh": 271.083,
+  "peak_timed_kmh": 271.1,
+  "mean_timed_kmh": 172.44,
+  "off_track_s": 0,
+  "wall_contact_s": 0,
+  "exact_replay": true,
+  "native_video_sha256": "952aba95aaf0301328f82af07aedcce3e92a05bf5ee449d1dfea923dca3043a1",
+  "audit_sha256": "5408ed61ea10538435b071a2982a9740fad9e9fb1dbe1f836c8b759d0550c97c"
+}

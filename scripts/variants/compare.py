@@ -5,16 +5,19 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from scripts.variants.drivers import PACES, checked_driver, label
 from scripts.distill.compare import Drive, chapter_frames, readings
 from scripts.evidence.audit_game import read_json, require
 from scripts.pace.overlay import (AMBER, BG, BLUE, FPS, LIME, MUTE, RULE, TEXT,
     clock, compose, decode, digest, encode, inputs, text, verify)
 
 
-def load(folder):
+def load(folder,pace=None):
     record=read_json(folder/'protocol.json')
     proof=read_json(folder/'audit.json')
     replay=read_json(folder/'replay.json')
+    checked_driver(record['checkpoint'],pace)
+    require(record.get('pace')==proof.get('pace')==pace, 'Wrong pace profile')
     video=folder/'native-canvas.mp4'
     require(proof['native_video_sha256']==digest(video)
             and proof['state_log_sha256']==digest(folder/'states.jsonl')
@@ -38,7 +41,7 @@ def load(folder):
         outcome=proof['termination_reason'],source_frames=len(rows),timed_pct=proof['timed_pct']))
 
 
-def panel(pair,i):
+def panel(pair,i,pace=None):
     pic=Image.new('RGB',(1280,360),BG)
     d=ImageDraw.Draw(pic)
     text(d,24,28,'DreamerV3   /   Generated circuits',25)
@@ -64,23 +67,24 @@ def panel(pair,i):
         d.line((640,y,640,bottom),RULE,2)
     d.line((0,307,1279,307),RULE,2)
     checkpoint=pair[0].evidence['checkpoint_sha256'][:10]
-    text(d,24,333,'Fixed student   /   '+checkpoint+'   /   No teacher',18,MUTE)
+    driver='Fixed student' if pace is None else label(pace)
+    text(d,24,333,driver+'   /   '+checkpoint+'   /   No teacher',18,MUTE,limit=560)
     text(d,1256,333,'Time and progress start at reset. Stopped views hold the final frame.',18,TEXT,'rm')
     return pic
 
 
-def render(pair):
+def render(pair,pace=None):
     streams=[decode(d,0,len(d.frames)) for d in pair]
     cameras=[None,None]
     for i in range(chapter_frames(pair)):
         for j,d in enumerate(pair):
             if i < len(d.frames):
                 cameras[j]=next(streams[j]).reformat(width=640,height=360)
-        yield compose(cameras,panel(pair,i),116)
+        yield compose(cameras,panel(pair,i,pace),116)
 
 
-def compare(left,right,video):
-    pair=load(left),load(right)
+def compare(left,right,video,pace=None):
+    pair=load(left,pace),load(right,pace)
     a,b=[d.evidence for d in pair]
     require(a['parent_id']!=b['parent_id'] and a['checkpoint_sha256']==b['checkpoint_sha256'],
             'Expected the same student on two distinct parents')
@@ -88,13 +92,15 @@ def compare(left,right,video):
     if video.exists() or json_file.exists() or video.suffix!='.mp4':
         raise ValueError('Expected a new MP4 output')
     count=chapter_frames(pair)
-    encode(video,render(pair))
+    encode(video,render(pair,pace))
     report=dict(output_sha256=digest(video),fps=FPS,frames=count,duration_s=count/FPS,
-                scope='Exposed training circuits. Development only. Frozen v0.4 student.',
+                scope=f'Exposed training circuits. Development only. Frozen {label(pace)}.',
                 timing='1x from reset including approach. Hold the last frame until the longer run plus 2 seconds.',
                 controls='Last applied native tick before the displayed observation. Neutral at reset.',
                 sources=[dict(**d.evidence,held_frames=count-len(d.frames)) for d in pair],
-                verification=verify(video,render(pair),count,comparison=True))
+                verification=verify(video,render(pair,pace),count,comparison=True))
+    if pace is not None:
+        report['pace']=pace
     json_file.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     print(report['output_sha256'],count)
 
@@ -103,5 +109,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('left','right','video'):
         p.add_argument(key,type=Path)
+    p.add_argument('--pace', choices=PACES, help='Select a frozen v0.5 actor. Default is the v0.4 student.')
     a=p.parse_args()
-    compare(a.left,a.right,a.video)
+    compare(a.left,a.right,a.video,a.pace)
