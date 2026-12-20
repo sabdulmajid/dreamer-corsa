@@ -1,0 +1,135 @@
+{
+  "output_sha256": "e19a6cc2bd24ad1baf2deaf3091d6ecc715e643fd7361237230d41a2a3d31f7a",
+  "fps": 25,
+  "frames": 554,
+  "duration_s": 22.16,
+  "frozen_test_protocol_sha256": "7145b17f72f1bbb12c5929f99cc741aee07e61ac8485f83230e1ae3a3eb75ee8",
+  "physics_reexecuted": false,
+  "timing": "1x simulator time from reset. Hold the last frame to the end of each chapter.",
+  "controls": "Last applied tick per observation. Neutral at reset.",
+  "progress": "On-road progress from reset including approach.",
+  "chapters": [
+    {
+      "track_id": "sachsenring_short",
+      "title": "Sachsenring Short",
+      "length_m": 1520.29,
+      "start_frame": 0,
+      "end_exclusive": 146,
+      "sources": [
+        {
+          "role": "baseline",
+          "driver": "Dreamer 55",
+          "checkpoint_sha256": "aa8c46c718237d52a5b86bcc2a84b77983ddeafcc272a18eac80b53573e65b46",
+          "evaluation_sha256": "f925ce4cd32a2432823c323bfe609188f55c9a53dcfc2164f03245322f94b151",
+          "states_sha256": "8920a75932580ea1af7931dcb17a33a3d207015cd7fa06e02aeaaf3cdbeb80ed",
+          "capture_index_sha256": "bd3e04bbb2420420f09d69edbb3b8bbbb66369fadf90fc82cce075a0ea675cb6",
+          "policy_rgb_hashes_verified": 90,
+          "lossless_native_snapshots_verified": [
+            "native-start",
+            "native-end"
+          ],
+          "native_video_frames_verified": 90,
+          "native_video_sha256": "0abb877016c0d84b3b127585e4cb4cbe75a6f2cf344d245c07db4fd916a0d470",
+          "unretained_full_resolution_rgb_hashes_recomputed": false,
+          "frames": 90,
+          "end_time_ms": 3560,
+          "peak_kmh": 115.17299815913394,
+          "on_road_progress_m": 58.618343075792154,
+          "reason": "collision",
+          "valid_lap": false,
+          "lap_ms": null,
+          "held_frames": 56
+        },
+        {
+          "role": "student",
+          "driver": "Distilled Dreamer",
+          "checkpoint_sha256": "21a481479e127b31b033328e898454280537324145f93b42627d77ded9f31887",
+          "evaluation_sha256": "87a83fc66608a16b818ece9cffce1b880612320e46ecd2d49133e338b0b01d66",
+          "states_sha256": "b6127e9c461ec737d0aaa089ac57dba3b2812f612961dc23213e89547d24630e",
+          "capture_index_sha256": "fc04be83fffe85f5012eab6b4647c83db0ea9fdf6e91619aee2c7f674f4bc449",
+          "policy_rgb_hashes_verified": 96,
+          "lossless_native_snapshots_verified": [
+            "native-start",
+            "native-end"
+          ],
+          "native_video_frames_verified": 96,
+          "native_video_sha256": "0d0c03e7326758f2d582716d294d197f475e509b666f1656d98a5ae1b3dbc7c1",
+          "unretained_full_resolution_rgb_hashes_recomputed": false,
+          "frames": 96,
+          "end_time_ms": 3800,
+          "peak_kmh": 124.91999390098103,
+          "on_road_progress_m": 67.36375865712739,
+          "reason": "collision",
+          "valid_lap": false,
+          "lap_ms": null,
+          "held_frames": 50
+        }
+      ]
+    },
+    {
+      "track_id": "okayama_piper",
+      "title": "Okayama Piper",
+      "length_m": 1966.13,
+      "start_frame": 146,
+      "end_exclusive": 554,
+      "sources": [
+        {
+          "role": "baseline",
+          "driver": "Dreamer 55",
+          "checkpoint_sha256": "aa8c46c718237d52a5b86bcc2a84b77983ddeafcc272a18eac80b53573e65b46",
+          "evaluation_sha256": "670635832ead47772b70cf25c05d1e9e788cbb7afd78e6e25024e2106f83d68d",
+          "states_sha256": "8b00bbf9fd77b5e09b624c6e662a28ea821def9de10dbbff6a1736cc6dc0c620",
+          "capture_index_sha256": "5db7457a674e50fccf70d6e1dce9cd214b4f2c660b5d070c086f4bfea5c2d009",
+          "policy_rgb_hashes_verified": 111,
+          "lossless_native_snapshots_verified": [
+            "native-start",
+            "native-end"
+          ],
+          "native_video_frames_verified": 111,
+          "native_video_sha256": "36d0a1205f814651260a8aea4a49c6111bcf0ba801b79cdf8724ca793ac63ab1",
+          "unretained_full_resolution_rgb_hashes_recomputed": false,
+          "frames": 111,
+          "end_time_ms": 4400,
+          "peak_kmh": 177.2287187429843,
+          "on_road_progress_m": 103.48000342540809,
+          "reason": "collision",
+          "valid_lap": false,
+          "lap_ms": null,
+          "held_frames": 297
+        },
+        {
+          "role": "student",
+          "driver": "Distilled Dreamer",
+          "checkpoint_sha256": "21a481479e127b31b033328e898454280537324145f93b42627d77ded9f31887",
+          "evaluation_sha256": "f53cf71a658086e5f27f86b728b2cb09fa48c3785963f1a4ee4a1d2e2b78a50e",
+          "states_sha256": "8fd712d4e5f2705eecf0b82f9d84d92feb304598fb9987ed684c7fb1d5066693",
+          "capture_index_sha256": "7ea4932bf8efb30779a35f044894b651c88dc1cb575db7e862746a623a714ca8",
+          "policy_rgb_hashes_verified": 358,
+          "lossless_native_snapshots_verified": [
+            "native-start",
+            "native-end"
+          ],
+          "native_video_frames_verified": 358,
+          "native_video_sha256": "a57952f69edcb0245020d1a412c35f2ccd58936f161f5195884be33cf3fbe099",
+          "unretained_full_resolution_rgb_hashes_recomputed": false,
+          "frames": 358,
+          "end_time_ms": 14280,
+          "peak_kmh": 187.55400386269773,
+          "on_road_progress_m": 519.4493553498583,
+          "reason": "off_track",
+          "valid_lap": false,
+          "lap_ms": null,
+          "held_frames": 50
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "checked_frames": 554,
+    "max_frame_luma_mae_2px_grid": {
+      "header": 0.43644935344827585,
+      "camera": 1.5234722222222221,
+      "instruments": 0.45204918032786884
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "scope": "Post-test diagnostic. Frozen models. Disjoint 32-frame contexts and 32-frame futures. Recorded actions only after the context. Average over posterior seeds, then weight all windows equally. Includes approaches. Samples from the same recording are correlated. Excludes Spielberg.",
+  "seeds": [
+    678,
+    679,
+    680
+  ],
+  "decision_s": 0.04,
+  "groups": [
+    {
+      "recording": "baseline-sachsenring_short",
+      "windows": 1
+    },
+    {
+      "recording": "baseline-okayama_piper",
+      "windows": 1
+    },
+    {
+      "recording": "student-sachsenring_short",
+      "windows": 1
+    },
+    {
+      "recording": "student-okayama_piper",
+      "windows": 5
+    }
+  ],
+  "audit_sha256": "f766b404732b4f725d145532a2d2f57e8414c27a900e5c83cd419489cd049834",
+  "repeat_last": {
+    "mean": {
+      "rgb_mae_0_255": 18.602888107299805,
+      "speed_mae_kmh": 19.951520919799805,
+      "yaw_rate_mae_rad_s": 0.1595134288072586
+    },
+    "steps": {
+      "1": {
+        "rgb_mae_0_255": 6.496053218841553,
+        "speed_mae_kmh": 1.3763469457626343,
+        "yaw_rate_mae_rad_s": 0.06223023682832718
+      },
+      "8": {
+        "rgb_mae_0_255": 16.914541244506836,
+        "speed_mae_kmh": 9.683655738830566,
+        "yaw_rate_mae_rad_s": 0.11021004617214203
+      },
+      "16": {
+        "rgb_mae_0_255": 20.657989501953125,
+        "speed_mae_kmh": 20.671754837036133,
+        "yaw_rate_mae_rad_s": 0.18114516139030457
+      },
+      "32": {
+        "rgb_mae_0_255": 22.782217025756836,
+        "speed_mae_kmh": 36.37968444824219,
+        "yaw_rate_mae_rad_s": 0.2344847321510315
+      }
+    },
+    "recordings": {
+      "baseline-sachsenring_short": {
+        "rgb_mae_0_255": 17.10546875,
+        "speed_mae_kmh": 23.98625373840332,
+        "yaw_rate_mae_rad_s": 0.1136385127902031
+      },
+      "baseline-okayama_piper": {
+        "rgb_mae_0_255": 25.569089889526367,
+        "speed_mae_kmh": 25.73564910888672,
+        "yaw_rate_mae_rad_s": 0.09134410321712494
+      },
+      "student-sachsenring_short": {
+        "rgb_mae_0_255": 14.360511779785156,
+        "speed_mae_kmh": 23.860559463500977,
+        "yaw_rate_mae_rad_s": 0.14047572016716003
+      },
+      "student-okayama_piper": {
+        "rgb_mae_0_255": 18.357606887817383,
+        "speed_mae_kmh": 17.20594024658203,
+        "yaw_rate_mae_rad_s": 0.1861298382282257
+      }
+    }
+  },
+  "baseline": {
+    "mean": {
+      "rgb_mae_0_255": 38.027099609375,
+      "speed_mae_kmh": 52.01299285888672,
+      "yaw_rate_mae_rad_s": 0.1274421662092209
+    },
+    "steps": {
+      "1": {
+        "rgb_mae_0_255": 37.10404586791992,
+        "speed_mae_kmh": 57.12419509887695,
+        "yaw_rate_mae_rad_s": 0.14219467341899872
+      },
+      "8": {
+        "rgb_mae_0_255": 38.1489372253418,
+        "speed_mae_kmh": 55.137603759765625,
+        "yaw_rate_mae_rad_s": 0.11469753831624985
+      },
+      "16": {
+        "rgb_mae_0_255": 38.46004104614258,
+        "speed_mae_kmh": 54.2106819152832,
+        "yaw_rate_mae_rad_s": 0.15102346241474152
+      },
+      "32": {
+        "rgb_mae_0_255": 37.41160202026367,
+        "speed_mae_kmh": 43.58942794799805,
+        "yaw_rate_mae_rad_s": 0.18946976959705353
+      }
+    },
+    "recordings": {
+      "baseline-sachsenring_short": {
+        "rgb_mae_0_255": 45.52037048339844,
+        "speed_mae_kmh": 23.537553787231445,
+        "yaw_rate_mae_rad_s": 0.10137654840946198
+      },
+      "baseline-okayama_piper": {
+        "rgb_mae_0_255": 33.60194396972656,
+        "speed_mae_kmh": 24.96501922607422,
+        "yaw_rate_mae_rad_s": 0.06829580664634705
+      },
+      "student-sachsenring_short": {
+        "rgb_mae_0_255": 45.877716064453125,
+        "speed_mae_kmh": 26.621734619140625,
+        "yaw_rate_mae_rad_s": 0.08022543042898178
+      },
+      "student-okayama_piper": {
+        "rgb_mae_0_255": 35.84334945678711,
+        "speed_mae_kmh": 68.19595336914062,
+        "yaw_rate_mae_rad_s": 0.15392787754535675
+      }
+    }
+  },
+  "student": {
+    "mean": {
+      "rgb_mae_0_255": 37.219261169433594,
+      "speed_mae_kmh": 82.03787994384766,
+      "yaw_rate_mae_rad_s": 0.12135562300682068
+    },
+    "steps": {
+      "1": {
+        "rgb_mae_0_255": 36.649051666259766,
+        "speed_mae_kmh": 94.76790618896484,
+        "yaw_rate_mae_rad_s": 0.1426125168800354
+      },
+      "8": {
+        "rgb_mae_0_255": 36.991729736328125,
+        "speed_mae_kmh": 80.37225341796875,
+        "yaw_rate_mae_rad_s": 0.10349158197641373
+      },
+      "16": {
+        "rgb_mae_0_255": 36.89347839355469,
+        "speed_mae_kmh": 81.7164535522461,
+        "yaw_rate_mae_rad_s": 0.08995997905731201
+      },
+      "32": {
+        "rgb_mae_0_255": 38.410675048828125,
+        "speed_mae_kmh": 65.40608215332031,
+        "yaw_rate_mae_rad_s": 0.16807134449481964
+      }
+    },
+    "recordings": {
+      "baseline-sachsenring_short": {
+        "rgb_mae_0_255": 43.79229736328125,
+        "speed_mae_kmh": 125.03732299804688,
+        "yaw_rate_mae_rad_s": 0.12323947995901108
+      },
+      "baseline-okayama_piper": {
+        "rgb_mae_0_255": 34.59807586669922,
+        "speed_mae_kmh": 133.7210693359375,
+        "yaw_rate_mae_rad_s": 0.0871027261018753
+      },
+      "student-sachsenring_short": {
+        "rgb_mae_0_255": 42.806339263916016,
+        "speed_mae_kmh": 128.73085021972656,
+        "yaw_rate_mae_rad_s": 0.09996932744979858
+      },
+      "student-okayama_piper": {
+        "rgb_mae_0_255": 35.31147384643555,
+        "speed_mae_kmh": 53.76276397705078,
+        "yaw_rate_mae_rad_s": 0.1321067065000534
+      }
+    }
+  }
+}

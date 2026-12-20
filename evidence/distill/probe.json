@@ -1,0 +1,145 @@
+{
+  "track": "rwanda_official_short",
+  "split": "train",
+  "episode": "race01.npz",
+  "archive_sha256": "b3207dc4650d235af0a7b697e6273d398a89e6569b46604404b58e8bd11d7570",
+  "windows": 39,
+  "seeds": [
+    678,
+    679,
+    680
+  ],
+  "step_seconds": 0.04,
+  "scope": "Offline test of dynamics on an excluded recording of the training circuit. No new venue.",
+  "protocol": "Consecutive non-overlapping 64-frame blocks. Zero initial state, 32 observed steps, 32 predicted steps conditioned on recorded commands. Both models share posterior seeds. Each prediction uses no future image or speed input. Discard the final incomplete block.",
+  "windows_start_steps": [
+    0,
+    64,
+    128,
+    192,
+    256,
+    320,
+    384,
+    448,
+    512,
+    576,
+    640,
+    704,
+    768,
+    832,
+    896,
+    960,
+    1024,
+    1088,
+    1152,
+    1216,
+    1280,
+    1344,
+    1408,
+    1472,
+    1536,
+    1600,
+    1664,
+    1728,
+    1792,
+    1856,
+    1920,
+    1984,
+    2048,
+    2112,
+    2176,
+    2240,
+    2304,
+    2368,
+    2432
+  ],
+  "repeat_last": {
+    "mean": {
+      "rgb_mae_0_255": 21.261388778686523,
+      "speed_mae_kmh": 15.21792984008789,
+      "yaw_rate_mae_rad_s": 0.14206697046756744
+    },
+    "steps": {
+      "1": {
+        "rgb_mae_0_255": 7.275384426116943,
+        "speed_mae_kmh": 0.928593099117279,
+        "yaw_rate_mae_rad_s": 0.04179217666387558
+      },
+      "8": {
+        "rgb_mae_0_255": 16.540496826171875,
+        "speed_mae_kmh": 6.948998928070068,
+        "yaw_rate_mae_rad_s": 0.09113044291734695
+      },
+      "16": {
+        "rgb_mae_0_255": 21.86199188232422,
+        "speed_mae_kmh": 14.696728706359863,
+        "yaw_rate_mae_rad_s": 0.1386825293302536
+      },
+      "32": {
+        "rgb_mae_0_255": 29.576793670654297,
+        "speed_mae_kmh": 29.664623260498047,
+        "yaw_rate_mae_rad_s": 0.2015644609928131
+      }
+    }
+  },
+  "before": {
+    "checkpoint_sha256": "75b81fee47eda44bee5dde73f9f2bcd86a0e704fc3e1955716891de6192ba7f0",
+    "mean": {
+      "rgb_mae_0_255": 37.6693000793457,
+      "speed_mae_kmh": 124.34201049804688,
+      "yaw_rate_mae_rad_s": 0.245181143283844
+    },
+    "steps": {
+      "1": {
+        "rgb_mae_0_255": 36.497188568115234,
+        "speed_mae_kmh": 121.9090805053711,
+        "yaw_rate_mae_rad_s": 0.24000518023967743
+      },
+      "8": {
+        "rgb_mae_0_255": 36.84456253051758,
+        "speed_mae_kmh": 121.98404693603516,
+        "yaw_rate_mae_rad_s": 0.24889357388019562
+      },
+      "16": {
+        "rgb_mae_0_255": 37.82902145385742,
+        "speed_mae_kmh": 124.77163696289062,
+        "yaw_rate_mae_rad_s": 0.23693455755710602
+      },
+      "32": {
+        "rgb_mae_0_255": 38.598751068115234,
+        "speed_mae_kmh": 123.77975463867188,
+        "yaw_rate_mae_rad_s": 0.2469852715730667
+      }
+    }
+  },
+  "after": {
+    "checkpoint_sha256": "d5aa5143efb6bab2ad094830573b81bd55f205a29a414271847627eb45204c2f",
+    "mean": {
+      "rgb_mae_0_255": 39.357948303222656,
+      "speed_mae_kmh": 51.08452224731445,
+      "yaw_rate_mae_rad_s": 0.22838632762432098
+    },
+    "steps": {
+      "1": {
+        "rgb_mae_0_255": 36.401611328125,
+        "speed_mae_kmh": 55.122039794921875,
+        "yaw_rate_mae_rad_s": 0.21982550621032715
+      },
+      "8": {
+        "rgb_mae_0_255": 37.62505340576172,
+        "speed_mae_kmh": 51.42428207397461,
+        "yaw_rate_mae_rad_s": 0.2513402998447418
+      },
+      "16": {
+        "rgb_mae_0_255": 39.25027847290039,
+        "speed_mae_kmh": 53.60585403442383,
+        "yaw_rate_mae_rad_s": 0.22902746498584747
+      },
+      "32": {
+        "rgb_mae_0_255": 42.68388366699219,
+        "speed_mae_kmh": 47.632991790771484,
+        "yaw_rate_mae_rad_s": 0.2201276272535324
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "checkpoint_sha256": "21a481479e127b31b033328e898454280537324145f93b42627d77ded9f31887",
+  "base_checkpoint_sha256": "75b81fee47eda44bee5dde73f9f2bcd86a0e704fc3e1955716891de6192ba7f0",
+  "world_checkpoint_sha256": "d5aa5143efb6bab2ad094830573b81bd55f205a29a414271847627eb45204c2f",
+  "training_source": {
+    "source_kind": "git_worktree",
+    "project_commit": "9768db8241037e5d1d2524ae510b6184ec854250",
+    "project_has_uncommitted_changes": true,
+    "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c"
+  },
+  "world_updates": 156,
+  "rl_updates": 1003,
+  "camera_updates": 9500,
+  "actor_updates": 8500,
+  "world_training_data": [
+    {
+      "file": "race02.npz",
+      "sha256": "233ce4155ce04819340b77110baf4662b355852bf52f14764d5f9e250e605463",
+      "audit_sha256": "9c97ec469225bef1d7662750014963c18133846a323196e7d0277956d66a8353",
+      "checkpoint_sha256": "2c984a072f8319d4b42bf7206614db03acd743731e4aa3af42a8050e08942d99",
+      "drive_sha256": "13aec38bbeb95e21c751c652bf18aa539a9056030a5c0ce124f12f262c78ed1c",
+      "camera_sha256": "096b277a53e18353d88b0acc08c250a912fc6245b94afe727146596585228ad7",
+      "native_lap_ms": 93148,
+      "transitions": 2485,
+      "observations": 2486,
+      "applied_ticks": 49700
+    },
+    {
+      "file": "race03.npz",
+      "sha256": "9e9ea8e8161f7ea1eabbc3b6a3a29bae280044d9e247ef050c6636c775616dde",
+      "audit_sha256": "5c41610a699c3724f13d57df28672558cd84c67a64c1d48a43bbd6c34e019787",
+      "checkpoint_sha256": "4cde457e90e69d26177f3742a5960acacb263b8825da710a7983ca0c470ee076",
+      "drive_sha256": "1c63e1312f6007a61caa51b1f5315dafe8819124cae73c71464f1eca8c2ef2b4",
+      "camera_sha256": "951b6aba8ee236954c8dac90e7057efea03fb4cd1ea6abf008c91d3790eaa64b",
+      "native_lap_ms": 92824,
+      "transitions": 2477,
+      "observations": 2478,
+      "applied_ticks": 49540
+    },
+    {
+      "file": "race04.npz",
+      "sha256": "ca677faf7204e9dd98e0b9fed69430f49c3ecbec2570263b445c739268473870",
+      "audit_sha256": "8973b700d03ed1fa9b48b3389f2776728a3a0bbda1d34c60bdf3acb28b92f51a",
+      "checkpoint_sha256": "7ca436bf8ca7a44e9b8dc7017666fede20fe70ec707a43eb0ef53194afc5612d",
+      "drive_sha256": "9bd514c08b682ce902658ac1fa086ad59e2cc7bcd55cb72dcac82bb1d713477d",
+      "camera_sha256": "49c436e8914f06dbf85bf2e5ba59813e855bf37e84f97d9dab9a9143fa6bd789",
+      "native_lap_ms": 92820,
+      "transitions": 2477,
+      "observations": 2478,
+      "applied_ticks": 49540
+    }
+  ],
+  "world_transition_count": 7439,
+  "actor_inputs": [
+    "camera_rgb_64x64",
+    "speed_mps",
+    "yaw_rate_rad_s",
+    "native_recurrent_state"
+  ],
+  "world_before": {
+    "enc/": "01254348b9d4187542c7d935048fe5177c7f5f396a3b07bf185a7e7fd195eae2",
+    "dyn/": "24e096047ffe8ecf2c1268659f307f0da211e4ac080aa4d66dd7e7750ae70efc",
+    "dec/": "d8c7a8e4f038248021b2191ba9cd31dc1e6edf131fd676197f88b0807fdacd24"
+  },
+  "world_after": {
+    "enc/": "2ca4132031c79e57398bb9f6f9a165eb4aab253f6f6f6b974a98527c202eda81",
+    "dyn/": "8a7d9b37b68b8797b64035de4ee1c4bae8d064c48b2479bdb7c46816716dd5be",
+    "dec/": "d2b9df67564520ec4ea0f5caf5d0d1cdc23d649c83a5fe439268bc98ed70c932"
+  },
+  "actor_changes_only_policy_and_visual_adapter": true,
+  "rl_counters_unchanged": true,
+  "camera_profile": {
+    "max_speed_mps": 66.0,
+    "lateral_accel_mps2": 14.0,
+    "brake_mps2": 9.5,
+    "acceleration_mps2": 9.5,
+    "reserve_m": 14.0,
+    "lookahead_s": 0.4
+  },
+  "camera_sha256": "58c8646e542ba1b6ef6ecb69b6c6828cc86323c4c72b0b388997358883a91a80",
+  "reference_datasets": [
+    "804720aa27ebc1bf5e424ccd9534ec91f3e0ad3444d9ff7236aebb879145fc40",
+    "5e925c4623204f56f1df3e6af540f354d6edb6bf236c2a4b6811f06ea13f62e7",
+    "2a439a84025369d7596ad486f6f91be859eba85b6a87a893d9b9c77ddf61a0d2",
+    "5a51469e1372e58bb8dfcc3d7c037631adcf0c5b02f7c666d66b54d68f9ac076"
+  ],
+  "camera_images": 51641,
+  "training_examples": 51641,
+  "seed": 367,
+  "actor_sampling": "144 uniform + 96 bends. Vary speed and yaw at 180 actor inputs. 16 additional uniform motion rows.",
+  "actor_labels": "16 direct teacher commands plus 240 feedback targets on camera estimates per batch",
+  "scripts": {
+    "fit_actor.py": "21e3cf10d9edec21efcf16a56337b4dc39a68fa0cbfe215526df3bd7d1f480e6",
+    "fit_camera.py": "50607bb451fcb8b6b3da4874ab8cefa8c0012e809b3fd4d84f2552c08aed2435",
+    "fit_probe.py": "ebabef9b3537b963c7ecfe1bb3dc92f042acecc1792a994b815334dc86983f96",
+    "fit_world.py": "1da25819701787af397a98a07cba4167c3f070d5e1afc220d4ab08ed26bab94f"
+  },
+  "disclosure": "Training began in a working tree with uncommitted edits. Script hashes identify the fitting code. World losses use native encoder, dynamics and decoder. Native reinforcement updates and counters remain unchanged."
+}

@@ -1,0 +1,193 @@
+{
+  "source": {
+    "source_kind": "git_worktree",
+    "project_commit": "9768db8241037e5d1d2524ae510b6184ec854250",
+    "project_has_uncommitted_changes": true,
+    "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c"
+  },
+  "training_script_sha256": "50607bb451fcb8b6b3da4874ab8cefa8c0012e809b3fd4d84f2552c08aed2435",
+  "training_track": "rwanda_official_short",
+  "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+  "dataset_manifest_sha256": [
+    "804720aa27ebc1bf5e424ccd9534ec91f3e0ad3444d9ff7236aebb879145fc40",
+    "5e925c4623204f56f1df3e6af540f354d6edb6bf236c2a4b6811f06ea13f62e7",
+    "2a439a84025369d7596ad486f6f91be859eba85b6a87a893d9b9c77ddf61a0d2",
+    "5a51469e1372e58bb8dfcc3d7c037631adcf0c5b02f7c666d66b54d68f9ac076"
+  ],
+  "images": 51641,
+  "motion_sha256": [
+    "233ce4155ce04819340b77110baf4662b355852bf52f14764d5f9e250e605463",
+    "9e9ea8e8161f7ea1eabbc3b6a3a29bae280044d9e247ef050c6636c775616dde",
+    "ca677faf7204e9dd98e0b9fed69430f49c3ecbec2570263b445c739268473870"
+  ],
+  "motion_targets": "100 times curvature recovered from steering, yaw and speed",
+  "reference_targets": "100 times pursuit curvature for recovery",
+  "speed_targets": "Median timed teacher speed times fraction, constrained by corner, braking and acceleration bounds",
+  "speed_fraction": 0.84,
+  "speed_percentiles_mps_0_25_50_75_100": [
+    14.05124016741928,
+    36.62541889250277,
+    48.4483434711463,
+    58.31278672470696,
+    66.0
+  ],
+  "profile": {
+    "max_speed_mps": 66.0,
+    "lateral_accel_mps2": 14.0,
+    "brake_mps2": 9.5,
+    "acceleration_mps2": 9.5,
+    "reserve_m": 14.0,
+    "lookahead_s": 0.4
+  },
+  "camera_input": "rows 12:36 of original image",
+  "actor_controls_supplied": false,
+  "inference_inputs": [
+    "image"
+  ],
+  "camera_updates": 9500,
+  "seed": 367,
+  "camera_sha256": "58c8646e542ba1b6ef6ecb69b6c6828cc86323c4c72b0b388997358883a91a80",
+  "metrics": [
+    {
+      "update": 1,
+      "batch_mae": [
+        1.169400930404663,
+        22.686981201171875
+      ]
+    },
+    {
+      "update": 500,
+      "batch_mae": [
+        0.6218488216400146,
+        3.206357955932617
+      ]
+    },
+    {
+      "update": 1000,
+      "batch_mae": [
+        0.4725217819213867,
+        2.9699764251708984
+      ]
+    },
+    {
+      "update": 1500,
+      "batch_mae": [
+        0.4380137324333191,
+        1.921288251876831
+      ]
+    },
+    {
+      "update": 2000,
+      "batch_mae": [
+        0.2695552408695221,
+        1.4066530466079712
+      ]
+    },
+    {
+      "update": 2500,
+      "batch_mae": [
+        0.2976776361465454,
+        1.7126004695892334
+      ]
+    },
+    {
+      "update": 3000,
+      "batch_mae": [
+        0.23816126585006714,
+        1.5189719200134277
+      ]
+    },
+    {
+      "update": 3500,
+      "batch_mae": [
+        0.2831357717514038,
+        1.5649547576904297
+      ]
+    },
+    {
+      "update": 4000,
+      "batch_mae": [
+        0.2439388930797577,
+        1.3444746732711792
+      ]
+    },
+    {
+      "update": 4500,
+      "batch_mae": [
+        0.2473665475845337,
+        1.155714750289917
+      ]
+    },
+    {
+      "update": 5000,
+      "batch_mae": [
+        0.2058609426021576,
+        0.9944508671760559
+      ]
+    },
+    {
+      "update": 5500,
+      "batch_mae": [
+        0.18799284100532532,
+        0.8993253111839294
+      ]
+    },
+    {
+      "update": 6000,
+      "batch_mae": [
+        0.2034209966659546,
+        1.1165735721588135
+      ]
+    },
+    {
+      "update": 6500,
+      "batch_mae": [
+        0.2252851128578186,
+        0.9969848394393921
+      ]
+    },
+    {
+      "update": 7000,
+      "batch_mae": [
+        0.23398220539093018,
+        1.056553602218628
+      ]
+    },
+    {
+      "update": 7500,
+      "batch_mae": [
+        0.20388227701187134,
+        1.0454082489013672
+      ]
+    },
+    {
+      "update": 8000,
+      "batch_mae": [
+        0.1613176316022873,
+        0.8240441083908081
+      ]
+    },
+    {
+      "update": 8500,
+      "batch_mae": [
+        0.2220669835805893,
+        0.8449089527130127
+      ]
+    },
+    {
+      "update": 9000,
+      "batch_mae": [
+        0.1543494015932083,
+        0.9599035382270813
+      ]
+    },
+    {
+      "update": 9500,
+      "batch_mae": [
+        0.21592330932617188,
+        1.017391562461853
+      ]
+    }
+  ]
+}

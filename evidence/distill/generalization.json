@@ -1,0 +1,93 @@
+{
+  "checkpoint_sha256": "d5aa5143efb6bab2ad094830573b81bd55f205a29a414271847627eb45204c2f",
+  "track": "rwanda_official_short",
+  "scope": "All four drives share one training circuit. Only race01 was excluded from fitting.",
+  "method": "Disjoint 32-frame contexts predict 32 steps with the observed commands or a fixed rotation of the command windows. Same recurrent seeds. The rotation measures sensitivity. It cannot recover counterfactual trajectories.",
+  "seeds": [
+    678,
+    679,
+    680
+  ],
+  "episodes": [
+    {
+      "episode": "race01.npz",
+      "used_for_fit": false,
+      "windows": 39,
+      "repeat_last": {
+        "rgb_mae_0_255": 21.261388778686523,
+        "speed_mae_kmh": 15.21792984008789,
+        "yaw_rate_mae_rad_s": 0.14206697046756744
+      },
+      "recorded": {
+        "rgb_mae_0_255": 39.357948303222656,
+        "speed_mae_kmh": 51.08452224731445,
+        "yaw_rate_mae_rad_s": 0.22838632762432098
+      },
+      "displaced": {
+        "rgb_mae_0_255": 39.64909362792969,
+        "speed_mae_kmh": 55.7684440612793,
+        "yaw_rate_mae_rad_s": 0.2733543813228607
+      }
+    },
+    {
+      "episode": "race02.npz",
+      "used_for_fit": true,
+      "windows": 38,
+      "repeat_last": {
+        "rgb_mae_0_255": 21.339284896850586,
+        "speed_mae_kmh": 16.64139175415039,
+        "yaw_rate_mae_rad_s": 0.12593688070774078
+      },
+      "recorded": {
+        "rgb_mae_0_255": 39.025238037109375,
+        "speed_mae_kmh": 50.6558952331543,
+        "yaw_rate_mae_rad_s": 0.2207982987165451
+      },
+      "displaced": {
+        "rgb_mae_0_255": 39.230430603027344,
+        "speed_mae_kmh": 54.98305130004883,
+        "yaw_rate_mae_rad_s": 0.2789658308029175
+      }
+    },
+    {
+      "episode": "race03.npz",
+      "used_for_fit": true,
+      "windows": 38,
+      "repeat_last": {
+        "rgb_mae_0_255": 21.565147399902344,
+        "speed_mae_kmh": 16.850561141967773,
+        "yaw_rate_mae_rad_s": 0.13119694590568542
+      },
+      "recorded": {
+        "rgb_mae_0_255": 39.25505065917969,
+        "speed_mae_kmh": 51.08738327026367,
+        "yaw_rate_mae_rad_s": 0.22001682221889496
+      },
+      "displaced": {
+        "rgb_mae_0_255": 39.5194206237793,
+        "speed_mae_kmh": 55.235694885253906,
+        "yaw_rate_mae_rad_s": 0.273765504360199
+      }
+    },
+    {
+      "episode": "race04.npz",
+      "used_for_fit": true,
+      "windows": 38,
+      "repeat_last": {
+        "rgb_mae_0_255": 21.425447463989258,
+        "speed_mae_kmh": 16.7977237701416,
+        "yaw_rate_mae_rad_s": 0.12731309235095978
+      },
+      "recorded": {
+        "rgb_mae_0_255": 39.03131103515625,
+        "speed_mae_kmh": 50.902225494384766,
+        "yaw_rate_mae_rad_s": 0.22037868201732635
+      },
+      "displaced": {
+        "rgb_mae_0_255": 39.25680160522461,
+        "speed_mae_kmh": 55.18699264526367,
+        "yaw_rate_mae_rad_s": 0.27793610095977783
+      }
+    }
+  ]
+}
