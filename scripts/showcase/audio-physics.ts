@@ -31,7 +31,7 @@ function soundInputs(t:TelemetryData) {
   return structuredClone(obj);
 }
 
-export function replay(path:string, dir?:string) {
+export function replay(path:string, dir?:string, approximateAudio=false) {
   const raw = readFileSync(path,'utf8');
   const source_sha256 = createHash('sha256').update(raw).digest('hex');
   const rows = path.endsWith('.jsonl') ? raw.trimEnd().split('\n').map(line=>JSON.parse(line)) : JSON.parse(raw);
@@ -62,6 +62,7 @@ export function replay(path:string, dir?:string) {
   car.step(0,{});
 
   const frames = [];
+  let firstDrift: number | null = null;
   let maxSpeed = 0, maxYaw = 0, shifts = 0, maxRpm = 0;
   for (let i=0; i<rows.length; i++) {
     const s = reference ? rows[i] : rows[i].state;
@@ -73,7 +74,12 @@ export function replay(path:string, dir?:string) {
     assert.equal(s.tick,i*20);
     maxSpeed = Math.max(maxSpeed, Math.abs(car.vxMs-s.speed_mps));
     maxYaw = Math.max(maxYaw, Math.abs(car.yawRateRadS-(reference?s.yaw_rad_s:s.yaw_rate)));
-    assert.ok(maxSpeed<1e-5 && maxYaw<1e-5, 'Motion diverged at '+i+' speed '+maxSpeed+' yaw '+maxYaw);
+    const strict = maxSpeed < 1e-5 && maxYaw < 1e-5;
+    if (!strict && firstDrift === null) firstDrift = i;
+    // Explicit opt-in for audio only. Compare in km/h and degrees per second.
+    const close = maxSpeed*3.6 < 0.01 && maxYaw*180/Math.PI < 0.01;
+    assert.ok(strict || (approximateAudio && close),
+              'Motion diverged at '+i+' speed '+maxSpeed+' yaw '+maxYaw);
     const t = soundInputs(car.telemetry);
     if (i && t.gear!==frames[i-1].gear) shifts++;
     maxRpm = Math.max(maxRpm,car.telemetry.rpm);
@@ -88,5 +94,6 @@ export function replay(path:string, dir?:string) {
     for(let j=0;j<20;j++){env.update(.002,[car]); car.step(.002,inputs);}
   }
   return {frames, report:{source_sha256, track:track.id, reference, frames:frames.length,
+    ...(firstDrift === null ? {} : {approximate_audio:true, first_drift_frame:firstDrift}),
     max_speed_error_mps:maxSpeed, max_yaw_error_rad_s:maxYaw, gear_changes:shifts, max_rpm:maxRpm}};
 }

@@ -1,0 +1,32 @@
+{
+  "source_sha256": "26e4ce3f0a227a4f6bf536833f77ac38c38ade79f34bad48b562abe43ef7a518",
+  "source": "Timed lap only. Speed sampled at 25 Hz. Applied inputs at 500 Hz.",
+  "lap_ms": 107380,
+  "sector_ms": [
+    27960,
+    39208,
+    40212
+  ],
+  "nominal_average_kmh": 179.03,
+  "first_timed_sample_kmh": 233.4,
+  "maximum_sample_kmh": 290.7,
+  "minimum_sample_kmh": 57.7,
+  "throttle_at_least_95pct_time_share_pct": 41.65,
+  "braking_at_least_5pct_time_share_pct": 17.69,
+  "speed_kmh_nearest_turn_markers_1_to_14": [
+    231.7,
+    106.1,
+    58.3,
+    85.7,
+    223.1,
+    139.0,
+    86.1,
+    139.9,
+    141.3,
+    156.7,
+    115.7,
+    166.3,
+    140.5,
+    75.1
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "replay": {
+    "source_sha256": "88d1a8cf9f4ebdbe616121e8b7bfa471ba486b35ae1d28431986395bcdd86ac5",
+    "track": "rwanda_official_short",
+    "reference": false,
+    "frames": 2503,
+    "approximate_audio": true,
+    "first_drift_frame": 2439,
+    "max_speed_error_mps": 0.0011595995555904182,
+    "max_yaw_error_rad_s": 5.814864205022641e-05,
+    "gear_changes": 52,
+    "max_rpm": 12198,
+    "video_sha256": "647dda366247814c2d9ddf5280659369e550ed3eba5e11f41415d296e04eb3de",
+    "audio_sha256": "38c7e1525267092392dd9c0ab0dc599386be3e9e2162df28f0e205127de1967f",
+    "duration_s": 100.12,
+    "lane": "single",
+    "windows": [
+      {
+        "start": 0,
+        "frames": 2503
+      }
+    ],
+    "silent_tail_s": 0
+  },
+  "relabel": {
+    "name": "Sprint",
+    "checkpoint_sha256": "94fa6b539c04f6c6cb678c5b7ccd7a1fef0e2bf0ad3be4ddd2233cb42e4ea700",
+    "original_sha256": "647dda366247814c2d9ddf5280659369e550ed3eba5e11f41415d296e04eb3de",
+    "output_sha256": "9dfb87acdb19b26d7ca320d853cad4d3e751fab1c032cef6fe31df25287a075b",
+    "frames": 2503,
+    "fps": 25,
+    "audit_sha256": "662977f7b4ed1b93087510f421983138a71a8be5dbdf7ef0e4dfbbc0b11740ad",
+    "verification": {
+      "checked_frames": 2503,
+      "max_frame_luma_mae_2px_grid": {
+        "header": 0.5501233552631579,
+        "camera": 1.6515928819444445,
+        "instruments": 0.38375459558823527
+      }
+    }
+  },
+  "sha256": "d2509b1bd34a2f48177a587e202550e6817488718bb17e1e9e1a1b00180b8e3b",
+  "bytes": 111722927,
+  "frames": 2503,
+  "duration_s": 100.12,
+  "audio_hz": 48000,
+  "channels": 2,
+  "mono_rms_db": -16.98
+}

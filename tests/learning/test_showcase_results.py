@@ -50,3 +50,16 @@ def test_comparison_uses_actual_starts_and_finishes():
         assert left[2] == films[left[0]]["frames"] < right[2]
     for name, first, last in cuts[2][4]:
         assert last == films[name]["frames"] == first + 150
+
+
+def test_approximate_audio_requires_opt_in_and_separate_bounds():
+    from scripts.showcase.mux import synchronized
+
+    sample = dict(max_speed_error_mps=0.00116, max_yaw_error_rad_s=0.0000582,
+                  approximate_audio=True, first_drift_frame=2439, frames=2503)
+    assert not synchronized(sample)
+    assert synchronized(sample, approximate=True)
+    assert not synchronized({**sample, 'max_speed_error_mps': .01}, approximate=True)
+    assert not synchronized({**sample, 'max_yaw_error_rad_s': .001}, approximate=True)
+    assert not synchronized({**sample, 'first_drift_frame': 2503}, approximate=True)
+    assert not synchronized({**sample, 'approximate_audio': False}, approximate=True)

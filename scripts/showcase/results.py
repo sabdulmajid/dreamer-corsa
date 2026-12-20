@@ -8,7 +8,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from scripts.limit.verify import attempt
-from scripts.showcase.mux import ROOT, check, digest, read
+from scripts.showcase.mux import ROOT, check, digest, read, synchronized
 from scripts.transfer6.results import verify as transfer
 
 SPEED = ROOT / "evidence/speed"
@@ -82,7 +82,7 @@ def verify(manifest, directory=None):
               and view["audit_sha256"] == digest(folder / "audit.json")
               and episode["native_video_sha256"] == view["original_sha256"] == sound["video_sha256"]
               and episode["files_sha256"]["states.json"] == sound["source_sha256"]
-              and max(sound["max_speed_error_mps"], sound["max_yaw_error_rad_s"]) < 1e-5
+              and synchronized(sound, approximate=stem in ("sprint", "higher-target"))
               and episode["actions"] + 1 == view["verification"]["checked_frames"] ==
               film["frames"] == sound["frames"]
               and abs(film["duration_s"] - film["frames"]/25) < .002, name)

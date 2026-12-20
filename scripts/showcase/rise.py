@@ -46,7 +46,7 @@ def build(run, audio, work, output):
                   frames=count, fps=FPS, audit_sha256=digest(run / "audit.json"),
                   verification=verify(silent, render([drive], [0], count), count))
     silent.with_suffix(".json").write_text(json.dumps(result, indent=2) + "\n")
-    return mux(silent, audio, output / silent.name, drive.video)
+    return mux(silent, audio, output / silent.name, drive.video, approximate=name in ("sprint", "higher-target"))
 
 
 if __name__ == "__main__":

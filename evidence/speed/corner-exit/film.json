@@ -1,0 +1,47 @@
+{
+  "replay": {
+    "source_sha256": "5e8ee7b544645e7a36f1e9b3e3ac5131969997b8a63cb9a262047310e86f18f4",
+    "track": "rwanda_official_short",
+    "reference": false,
+    "frames": 2878,
+    "max_speed_error_mps": 1.0670059680251143e-07,
+    "max_yaw_error_rad_s": 3.723954516976491e-08,
+    "gear_changes": 63,
+    "max_rpm": 12208,
+    "video_sha256": "26c3133792ad4cd1ef3c5c0e611e41c10a4970fc8ef3460b05f0a6d735d89f24",
+    "audio_sha256": "460a8e093dd7f2ed421d91d1493110b793222fe249caa1ee0ea7a45476517fd7",
+    "duration_s": 115.12,
+    "lane": "single",
+    "windows": [
+      {
+        "start": 0,
+        "frames": 2878
+      }
+    ],
+    "silent_tail_s": 0
+  },
+  "relabel": {
+    "name": "Corner Exit",
+    "checkpoint_sha256": "98832e0a972ea3e18cd377340b1b7477a2d934a867797a926fa9ab2803121b5b",
+    "original_sha256": "26c3133792ad4cd1ef3c5c0e611e41c10a4970fc8ef3460b05f0a6d735d89f24",
+    "output_sha256": "2eb84848efb39aa2ffb1dde3b99eacabc00af4c33e43d21416276e90f786f87a",
+    "frames": 2878,
+    "fps": 25,
+    "audit_sha256": "307130b084eef7e9c8388843578765ea57239b1bc9998316bd93876bdc669162",
+    "verification": {
+      "checked_frames": 2878,
+      "max_frame_luma_mae_2px_grid": {
+        "header": 0.5103618421052631,
+        "camera": 1.5692664930555555,
+        "instruments": 0.42238051470588234
+      }
+    }
+  },
+  "sha256": "0e3bf6c10958fa17b96bb3bd4ffceffd60d252cb6285d6896040b68808ff9ac3",
+  "bytes": 126547134,
+  "frames": 2878,
+  "duration_s": 115.12,
+  "audio_hz": 48000,
+  "channels": 2,
+  "mono_rms_db": -17.07
+}

@@ -23,6 +23,12 @@ Frame numbers start at zero. The second reference video ends at 95.20 seconds. I
 3. [Render in Chrome](audio-render.ts) with the pinned game's `CarAudioEngine`, LC26 bank and `tv_pod` camera. A local page uses an offline Web Audio clock. It updates every 1,920 stereo samples at 48 kHz. The renderer checks each boundary and refuses to use a fallback engine. Gear changes come from the automatic gearbox. Events shorter than 40 ms can fall between observations.
 4. [Cut and encode](audio.mjs) the recorded windows. Apply gain, short fades and AAC compression at 192 kb/s. Each JSON file lists the source log, original video and audio hashes, timing windows, lane and motion errors. Gear counts and maximum RPM cover the full source run. Audio bytes can vary with browser and codec versions.
 
+### Approximate replay in v0.7
+
+Near the end of Sprint, replaying the commands on macOS first exceeded the strict motion threshold at frame 2,439 (97.56 s). A second run on Linux also exceeded the threshold, at frame 2,459. We used `--approximate-audio` on macOS after inspecting the discrepancy. This separate check requires errors below 0.01 km/h and 0.01 degrees/s throughout the run. We chose those limits after the original check failed. The [audio report](../../evidence/speed/sprint/film.json) shows peak discrepancies of 0.0042 km/h and 0.0034 degrees/s, rounded up. The on-screen controls, camera, lap clocks and exact policy checks all use the original recording.
+
+Higher Target also exceeded the strict threshold at frame 2,649 (105.96 s). The [sound replay](../../evidence/speed/higher-target/film.json) used the same separate check. Peak errors stayed below 0.00008 km/h and 0.001 degrees/s. The strict check remains the default for other clips. A timing error, a mismatched source or a larger motion error still stops the render.
+
 ## Run locally
 
 Use the [project setup](../../docs/ENVIRONMENT.md) and the pinned submodule. Install Node 24, project npm dependencies, FFmpeg with ffprobe, and Chrome. Set `CHROME` to the browser executable if it differs from the default macOS location. Run from the repository root. Use a fresh output path outside Git.

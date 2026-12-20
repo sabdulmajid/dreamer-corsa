@@ -1,6 +1,8 @@
 """Make two compact, silent GIF previews directly from verified native cameras.
 
-PYTHONPATH=python:. python scripts/showcase/visual_previews.py runs docs/media
+For both archived v0.6 previews, pass the archive root and a fresh output folder.
+For the v0.7 record lap, pass the Higher Target episode folder, a fresh output
+folder and --speed higher-target. Add --verify to check the result.
 The archive layout is the same as visual.py. FFmpeg must be on PATH.
 """
 from argparse import ArgumentParser
@@ -81,10 +83,14 @@ def record_preview(root):
             or drive.checkpoint!=source['checkpoint_sha256'] or drive.log_sha!=source['input_log_sha256']
             or drive.result!=source['result'] or BRAKING[-1]>=report['frames']):
         raise ValueError('Expected the audited fastest camera lap')
-    for camera,f,_ in sample(drive,BRAKING):
+    yield from lap_preview(drive, NAMES['d'], BRAKING)
+
+
+def lap_preview(drive, name, offsets):
+    for camera,f,_ in sample(drive,offsets):
         pic = Image.new('RGB',(736,534),BG)
         d = ImageDraw.Draw(pic)
-        text(d,18,24,NAMES['d'],22,LIME)
+        text(d,18,24,name,22,LIME,limit=146)
         text(d,168,24,'LC26    /    RISE Short',19,TEXT)
         text(d,555,25,'Clean lap',17,MUTE,'rm')
         text(d,718,24,drive.result,26,LIME,'rm')
@@ -133,13 +139,42 @@ def write_gif(path, images):
             raise RuntimeError('GIF encoding failed')
 
 
+def speed_preview(episode, name, folder, verify):
+    """Select a three-second braking interval in the West Hill approach."""
+    archive = Path(__file__).resolve().parents[2] / 'evidence/speed'
+    report = json.loads((archive / name / 'compact.json').read_bytes())
+    drive = load_drive(episode)
+    if (not drive.valid or drive.checkpoint != report['checkpoint_sha256']
+            or drive.video_sha != report['native_video_sha256']
+            or drive.frames[-1].ms != report['native_ms']):
+        raise ValueError('Expected a verified lap and matching checkpoint')
+    frames = drive.frames
+    start = max(range(38 * FPS, 49 * FPS),
+                key=lambda i: frames[i].speed - frames[i+3*FPS].speed)
+    end = start + 3*FPS
+    offsets = range(start-15, start-15+len(BRAKING)*STRIDE, STRIDE)
+    images = list(lap_preview(drive, name.replace('-', ' ').title(), offsets))
+    path = folder / 'record-lap.gif'
+    if not verify:
+        write_gif(path, images)
+    return dict(driver=name, source_sha256=drive.video_sha, first_frame=offsets[0],
+                stride=STRIDE, interval_s=[start/FPS,end/FPS],
+                speed_kmh=[round(frames[i].speed,1) for i in (start,end)],
+                **verify_gif(path,images))
+
+
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     p.add_argument('archive',type=Path)
     p.add_argument('out',type=Path)
     p.add_argument('--verify',action='store_true')
+    p.add_argument('--speed', choices=('corner-exit', 'sprint', 'higher-target'),
+                   help='Create only a speed-study GIF. Pass the episode as archive.')
     a=p.parse_args()
     a.out.mkdir(exist_ok=True,parents=True)
+    if a.speed:
+        print(json.dumps(speed_preview(a.archive,a.speed,a.out,a.verify),indent=2))
+        raise SystemExit
     for name,render in [('south-hairpin',hairpin_preview),('record-lap',record_preview)]:
         images=list(render(a.archive))
         path=a.out/(name+'.gif')

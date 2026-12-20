@@ -1,0 +1,19 @@
+{
+  "driver": "higher-target",
+  "source_sha256": "b4d90dfead14d7d50fce31aeead7eaa63ee7f629a9a1d7da3c85e3dd6424fb8d",
+  "first_frame": 1118,
+  "stride": 3,
+  "interval_s": [
+    45.32,
+    48.32
+  ],
+  "speed_kmh": [
+    266.1,
+    97.2
+  ],
+  "sha256": "874e5c453a1e4a521a9b2682513dc70261e94b0f580dbdcc54a2b9e3de41d72a",
+  "bytes": 4873564,
+  "frames": 38,
+  "duration_ms": 4560,
+  "max_frame_rgb_mae": 2.7209415540357162
+}

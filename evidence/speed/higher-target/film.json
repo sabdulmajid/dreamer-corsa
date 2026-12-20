@@ -1,0 +1,49 @@
+{
+  "replay": {
+    "source_sha256": "26e4ce3f0a227a4f6bf536833f77ac38c38ade79f34bad48b562abe43ef7a518",
+    "track": "rwanda_official_short",
+    "reference": false,
+    "frames": 2839,
+    "approximate_audio": true,
+    "first_drift_frame": 2649,
+    "max_speed_error_mps": 1.9509536606676647e-05,
+    "max_yaw_error_rad_s": 1.7167970778358965e-05,
+    "gear_changes": 61,
+    "max_rpm": 12206,
+    "video_sha256": "b4d90dfead14d7d50fce31aeead7eaa63ee7f629a9a1d7da3c85e3dd6424fb8d",
+    "audio_sha256": "0659f4aac7d2ce98f82d570d0861e33110c5ec10c867856e5fa3f522f2f92b24",
+    "duration_s": 113.56,
+    "lane": "single",
+    "windows": [
+      {
+        "start": 0,
+        "frames": 2839
+      }
+    ],
+    "silent_tail_s": 0
+  },
+  "relabel": {
+    "name": "Higher Target",
+    "checkpoint_sha256": "3486cd8764f546276d34cbb4f9aeaac1b5538e39d8566032de4c6ccc3c8f7530",
+    "original_sha256": "b4d90dfead14d7d50fce31aeead7eaa63ee7f629a9a1d7da3c85e3dd6424fb8d",
+    "output_sha256": "45e336f04415a98257e7fc7e1a4321afaf1c274e97b342d6b8bdf6d82bc0e7e8",
+    "frames": 2839,
+    "fps": 25,
+    "audit_sha256": "33097cb69a37deb1d1b5fa6267307f6420ebc1e143e1f96d4b0a2fe5ea92f307",
+    "verification": {
+      "checked_frames": 2839,
+      "max_frame_luma_mae_2px_grid": {
+        "header": 0.5165707236842105,
+        "camera": 1.6052039930555555,
+        "instruments": 0.3846277573529412
+      }
+    }
+  },
+  "sha256": "c8e4769f7f5a799d1563576598e05880f45f77fad2b5c5d4237f03fa40ee6834",
+  "bytes": 125982010,
+  "frames": 2839,
+  "duration_s": 113.56,
+  "audio_hz": 48000,
+  "channels": 2,
+  "mono_rms_db": -17.08
+}

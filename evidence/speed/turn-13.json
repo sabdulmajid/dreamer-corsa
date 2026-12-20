@@ -1,0 +1,72 @@
+{
+  "method": "First 25 Hz sample at or past each marker. Last applied control. Positive steer is right.",
+  "early_brake": {
+    "states_sha256": "63fc456cb05b4b818bbb673eddf100c1d2a9bd2df7cdb9829a1b7c3495e75a0c",
+    "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+    "first_recorded_departure": null,
+    "markers": {
+      "4515": {
+        "video_seconds": 96.28,
+        "distance_m": 4515.7,
+        "speed_kmh": 163.33,
+        "steer_pct": -14.1,
+        "throttle_pct": 92.0,
+        "brake_pct": 0
+      },
+      "4629": {
+        "video_seconds": 98.88,
+        "distance_m": 4630.14,
+        "speed_kmh": 140.48,
+        "steer_pct": 16.6,
+        "throttle_pct": 45.0,
+        "brake_pct": 0
+      },
+      "4680": {
+        "video_seconds": 100.12,
+        "distance_m": 4680.08,
+        "speed_kmh": 165.72,
+        "steer_pct": -0.9,
+        "throttle_pct": 99.9,
+        "brake_pct": 0
+      }
+    }
+  },
+  "sprint": {
+    "states_sha256": "88d1a8cf9f4ebdbe616121e8b7bfa471ba486b35ae1d28431986395bcdd86ac5",
+    "checkpoint_sha256": "94fa6b539c04f6c6cb678c5b7ccd7a1fef0e2bf0ad3be4ddd2233cb42e4ea700",
+    "first_recorded_departure": {
+      "video_seconds": 99.68,
+      "distance_m": 4700.37,
+      "speed_kmh": 51.64,
+      "steer_pct": -32.2,
+      "throttle_pct": 99.8,
+      "brake_pct": 0
+    },
+    "markers": {
+      "4515": {
+        "video_seconds": 94.96,
+        "distance_m": 4516.86,
+        "speed_kmh": 175.38,
+        "steer_pct": -14.2,
+        "throttle_pct": 92.3,
+        "brake_pct": 0
+      },
+      "4629": {
+        "video_seconds": 97.4,
+        "distance_m": 4629.62,
+        "speed_kmh": 140.67,
+        "steer_pct": 27.5,
+        "throttle_pct": 0,
+        "brake_pct": 20.8
+      },
+      "4680": {
+        "video_seconds": 98.8,
+        "distance_m": 4680.29,
+        "speed_kmh": 82.7,
+        "steer_pct": -98.8,
+        "throttle_pct": 0,
+        "brake_pct": 76.9
+      }
+    }
+  }
+}

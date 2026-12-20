@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Dreamer Corsa · LC26 films</title>
+<style>
+:root{color-scheme:dark;--bg:#090e15;--ink:#f4f7fa;--muted:#b0bfce;--edge:#293643;--lime:#d4fa65;--sky:#83d7ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1540px,94%);margin:auto}
+header,footer,.line,.chapters{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer,.line{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--edge);margin-bottom:28px}
+h1{font-size:clamp(20px,2.2vw,28px);line-height:1.15;letter-spacing:-.04em;margin:0;display:flex;align-items:center;gap:12px}
+h1 svg{color:var(--lime);width:36px}
+a{color:var(--sky);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--ink)}
+header a,.line a,footer a{font-size:14px;font-weight:550}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,28vw,398px);gap:32px;align-items:start}
+.stage{min-width:0;scroll-margin-top:16px}
+.screen{display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;width:100%;aspect-ratio:1.52;background:#020405;border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+video{display:block;width:100%;height:100%;max-height:100%;min-height:0;object-fit:contain}
+.line{margin-top:20px;gap:8px}
+#location{font-size:13px;font-weight:650;color:var(--lime);letter-spacing:.02em}
+h2{font-size:clamp(23px,2.1vw,34px);line-height:1.22;letter-spacing:-.03em;margin:9px 0}
+p{margin:0;color:var(--muted);max-width:75ch}
+button,summary{font:inherit;color:inherit;cursor:pointer}
+button,a,summary{touch-action:manipulation}
+button{appearance:none;background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.chapters{margin:20px 0 0;gap:0 18px}
+.chapters:empty{display:none}
+.chapters button{font-size:14px;min-height:42px;padding:0 4px;border-bottom:1px solid var(--edge)}
+.chapters span{color:var(--sky);margin-right:6px}
+.chapters button:hover{color:var(--sky);border-bottom-color:var(--sky)}
+aside{min-width:0}
+aside h2{margin:0 0 14px;font-size:21px}
+aside details{border-top:1px solid var(--edge);padding:0 0 4px}
+aside details:last-child{border-bottom:1px solid var(--edge)}
+summary{display:flex;align-items:center;min-height:54px;font-weight:600;gap:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";border-top:1.8px solid currentColor;border-right:1.8px solid currentColor;transform:rotate(45deg);width:7px;height:7px;margin:0 4px}
+details[open]>summary::before{transform:translateY(-2px) rotate(135deg)}
+summary span{margin-left:auto;color:var(--muted);font-size:14px;font-weight:500}
+summary:hover{color:var(--sky)}
+.film{display:grid;align-items:center;grid-template-columns:16px minmax(0,1fr) auto;gap:14px;min-height:64px;width:100%;padding:11px 13px;margin-bottom:3px;border-radius:5px}
+.film svg{width:16px;color:var(--muted)}
+.film:hover{background:#15202d}
+.film b,.film small{display:block}
+.film b{font-size:15px;line-height:1.3}
+.film small,.film time{font-size:13px;color:var(--muted)}
+.film[aria-current=true]{background:#1b271c;box-shadow:inset 3px 0 var(--lime)}
+.film[aria-current=true] b,.film[aria-current=true] svg{color:var(--lime)}
+#status{font-size:14px;color:#ffd197}
+#status:not(:empty){margin-top:12px}
+footer{font-size:14px;color:var(--muted);padding:24px 0 34px;border-top:1px solid var(--edge);margin-top:32px}
+footer p{max-width:86ch}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+@media(min-width:901px){.stage{position:sticky;top:16px}.screen{max-height:68vh}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);gap:26px}.wrap{width:92%}header{margin-bottom:20px;padding:18px 0}.line{margin-top:15px}footer{margin-top:24px}}
+@media(max-width:540px){h1 svg{width:26px}h1{gap:8px}.chapters{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:0 8px}.chapters button{min-height:46px}header a{font-size:13px}.film{padding:11px;gap:10px}header{gap:10px}.line{align-items:baseline}#location{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1><svg viewBox="0 0 42 28" aria-hidden="true" fill="currentColor"><path d="M0 27 10 1h8L8 27zm12 0L22 1h8L20 27zm12 0L34 1h8L32 27z"/></svg>Dreamer Corsa</h1>
+<a href="https://github.com/sabdulmajid/dreamer-corsa" target="_blank" rel="noopener">GitHub ↗</a>
+</header>
+<main>
+<section class="stage" aria-label="Film player">
+<div class="screen"><video id="video" controls playsinline preload="auto" aria-labelledby="title" aria-describedby="caption status"></video></div>
+<p id="status" role="status"></p>
+<div aria-live="polite" aria-atomic="true">
+<div class="line"><span id="location"></span><a id="source" href="#" target="_blank" rel="noopener">Open MP4 ↗</a></div>
+<h2 id="title">Inside the LC26</h2>
+<p id="caption"></p>
+</div>
+<nav class="chapters" aria-label="Play a chapter"></nav>
+</section>
+<aside aria-labelledby="library"><h2 id="library">Film library</h2><noscript>Turn on JavaScript to use this player. You can also open the MP4 files in the adjacent folders.</noscript></aside>
+</main>
+<footer>
+<p>LibreCorsa rendered the LC26. We replayed the recorded controls to reconstruct the engine sound. Lap times exclude the approach to the timing line.</p>
+<nav aria-label="Project information">
+<a href="https://github.com/sabdulmajid/dreamer-corsa/tree/v0.7.0/evidence/showcase" target="_blank" rel="noopener">Training data</a>
+<a href="https://github.com/sabdulmajid/dreamer-corsa/tree/v0.6.0/evidence/showcase#credits" target="_blank" rel="noopener">Credits</a>
+</nav>
+</footer>
+</div>
+<script>
+"use strict";
+const films=[
+ ["Start here",[
+  ["higher-target","Fastest lap in 1:47.380","Higher Target · RISE Short","RISE Short","A global speed calibration saved 1.084 seconds. The LC26 reached 290.7 km/h. Its engine sound is reconstructed. The peak speed discrepancy was below 0.00008 km/h.",114,[[45.32,"West Hill Hairpin"],[108,"Finish"]]],
+  ["highlights","Inside the LC26","Four moments in 41 seconds","RISE Short and training roads","Watch a clean hairpin, a missed turn, Dreamer’s predictions and two collisions. Choose a moment below to jump directly to it.",41,[[0,"Braking"],[11.20,"Turn 7"],[20.24,"Prediction"],[30.48,"Collisions"]]],
+  ["early-brake","A clean lap in 1:48.464","Early Brake · RISE Short","RISE Short","Early Brake reached 284.9 km/h. At the West Hill Hairpin, the car slowed from 257 to 98 km/h in three seconds.",115,[[42.32,"Peak speed"],[46.08,"Hairpin"]]],
+  ["turn-seven","What went wrong at Turn 7?","Balanced vs. Attack","RISE Short","At 3,400 m, Attack used 99.7% throttle. Balanced used 1.7%. Attack ran wide about 27 m later. The cars also took different lines. The sound follows Attack.",9],
+  ["new-roads","Two unseen circuits","Early Brake vs. Road Edges","North Loop and South Loop","Early Brake hit a wall on each circuit. Road Edges finished both laps at lower speeds. The left view holds after each collision. The sound follows the right view.",30,[[0,"North Loop"],[12,"South Loop"],[24,"Finishes"]]],
+  ["forecast","What did Dreamer predict?","Early Brake · Half speed","RISE Short","Dreamer used the recorded commands to predict the next 1.28 seconds. Repeating the last image gave a lower average pixel error. The sound follows the recorded drive.",31]
+ ]],
+ ["Unseen circuits",[
+  ["north-loop-road-edges","North Loop · Road Edges","Clean lap · 1:35.268","North Loop","Road Edges finished its first attempt without wall contact or time off the road. Its camera estimates bends from the grass and asphalt.",99],
+  ["north-loop-early-brake","North Loop · Early Brake","Collision · 167 m after the line","North Loop","The RISE driver hit the wall after 167 m of valid lap progress. A failed attempt has no lap time.",7],
+  ["south-loop-road-edges","South Loop · Road Edges","Clean lap · 1:40.386","South Loop","The same driver finished this mirrored layout with no wall contact and no time off the road. Neither test layout supplied training examples.",105],
+  ["south-loop-early-brake","South Loop · Early Brake","Collision · 180 m after the line","South Loop","Early Brake reached 192.5 km/h on this attempt. It hit the wall after 180 m of valid lap progress.",8]
+ ]],
+ ["RISE Short experiments",[
+  ["corner-exit","Corner Exit","Clean lap · 1:48.926","RISE Short","Corner Exit kept the Early Brake camera and changed the actor’s response to bends and speed errors. It finished 0.462 seconds slower.",115],
+  ["sprint","Sprint","Off track after Turn 13","RISE Short","Sprint was ahead by 0.938 seconds after two sectors. Watch how the car loses control after Turn 13. The reconstructed engine sound is approximate.",100,[[94,"Turn 12"],[97.4,"Turn 13"],[99.68,"Off track"]]],
+  ["balanced","Balanced · Complete lap","Clean lap · 1:51.480","RISE Short","Balanced reached 271.1 km/h. Early Brake later saved 3.016 seconds on the same circuit.",118],
+  ["comparison","First 40 seconds","Original vs. Balanced","RISE Short","Compare the earlier camera driver with Balanced from the timing line. The sound follows Balanced.",40],
+  ["balanced-forecast","Predicted and actual views","Balanced · Half speed","RISE Short","The world model predicts future camera images from the observed history and recorded commands. The actual car supplies the sound.",31]
+ ]],
+ ["RISE Short onboard recordings",[
+  ["onboard-early-brake","Early Brake","Clean lap · 1:48.464","RISE Short","The complete game view includes the approach to the timing line. The car finished with no wall contact or time off track.",115],
+  ["onboard-balanced","Balanced","Clean lap · 1:51.480","RISE Short","Balanced completed the lap with a 9 m braking margin in its training targets.",118],
+  ["onboard-late-brake","Late Brake","Off track · Turn 7","RISE Short","Late Brake reached 284.0 km/h but left the track near the South Hairpin. The car avoided the wall.",70],
+  ["onboard-attack","Attack","Off track · Turn 7","RISE Short","Attack reached 285.0 km/h and went off the road near the South Hairpin. This continuous recording includes the approach to the missed turn.",68]
+ ]],
+ ["Training roads",[
+  ["training-roads","Early Brake on both layouts","Two collisions","Arc Park and Switchback","Early Brake hit walls on both training layouts. Each view holds at the end of its run. The sound follows Arc Park.",15],
+  ["balanced-training-roads","Balanced on both layouts","Two collisions","Arc Park and Switchback","Balanced also hit the wall on both training roads. The sound follows Arc Park.",15],
+  ["original-training-roads","Original on both layouts","Two collisions","Arc Park and Switchback","The earlier camera driver hit a wall on both roads. The sound follows Arc Park.",17],
+  ["arc-park-reference","Arc Park · Reference lap","2,983 training examples","Arc Park","The reference controller had access to the route. Its recording provided one part of the training data for Road Edges.",119],
+  ["switchback-reference","Switchback · Reference lap","2,380 training examples","Switchback","The reference controller supplied examples from this mirrored road. Road Edges used 5,363 examples across the two training layouts.",95]
+ ]]
+];
+const one=selector=>document.querySelector(selector);
+const video=one("#video"),stage=one(".stage"),statusLine=one("#status"),chapters=one(".chapters");
+const catalog=new Map();
+const clock=seconds=>Math.floor(seconds/60)+":"+String(Math.floor(seconds%60)).padStart(2,"0");
+const icon='<svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1 15 8 3 15Z"/></svg>';
+const newer=name=>/^(new-roads|north-loop-|south-loop-|corner-exit|sprint|higher-target)/.test(name);
+let current;
+function start(seconds=0){
+  video.currentTime=seconds;
+  video.play().catch(error=>{
+    if(error.name!=="AbortError"&&!video.error)statusLine.textContent="Select Play in the video controls to start the film.";
+  });
+}
+function select(name,play=false){
+  const item=catalog.get(name)||catalog.get("highlights");
+  const [slug,title,subtitle,place,caption,length,cues=[]]=item.row;
+  if(current)current.button.removeAttribute("aria-current");
+  current=item;
+  current.button.setAttribute("aria-current","true");
+  current.group.open=true;
+  statusLine.textContent="";
+  one("#title").textContent=title;
+  one("#location").textContent="LC26   /   "+place;
+  document.title = title+" · Dreamer Corsa";
+  one("#caption").textContent=caption;
+  chapters.replaceChildren();
+  for(const [seconds,label] of cues){
+    const button=document.createElement("button");
+    button.type="button";
+    const time=document.createElement("span");
+    time.textContent=clock(seconds);
+    button.append(time,label);
+    button.setAttribute("aria-label","Play "+label+" from "+time.textContent);
+    button.onclick=()=>start(seconds);
+    chapters.append(button);
+  }
+  const src="../lc26-"+(newer(slug)?"experiments":"showcase")+"/"+slug+".mp4";
+  video.pause();
+  one("#source").href=src;
+  video.src=src;
+  if(play){
+    history.replaceState(null,"","#"+slug);
+    start();
+    if(stage.getBoundingClientRect().top<0)stage.scrollIntoView({block:"start"});
+    video.focus({preventScroll:true});
+  }
+}
+video.addEventListener("error",()=>{
+  statusLine.textContent="The local MP4 could not play. Check the adjacent video folders or download the film from GitHub.";
+  const link=one("#source");
+  link.href="https://github.com/sabdulmajid/dreamer-corsa/releases/download/"+(newer(current.row[0])?"v0.7.0":"v0.6.0")+"/"+current.row[0]+".mp4";
+  link.textContent="Download MP4 ↗";
+});
+video.addEventListener("loadedmetadata",()=>{
+  one("#source").textContent="Open MP4 ↗";
+  current.duration.textContent=clock(Math.round(video.duration));
+});
+for(const [title,rows] of films){
+  const group=document.createElement("details");
+  const head=document.createElement("summary"),count=document.createElement("span");
+  count.textContent=String(rows.length);
+  head.append(title,count);
+  group.append(head);
+  for(const row of rows){
+    const [name,title,subtitle,,,seconds]=row;
+    const button=document.createElement("button"),duration=document.createElement("time");
+    button.type="button";
+    button.className="film";
+    button.dataset.film=name;
+    button.innerHTML=icon+"<span><b></b><small></small></span>";
+    button.querySelector("b").textContent=title;
+    button.querySelector("small").textContent=subtitle;
+    if(seconds)duration.textContent=clock(seconds);
+    button.append(duration);
+    button.setAttribute("aria-label","Play "+title+". "+subtitle);
+    button.onclick=()=>select(name,true);
+    catalog.set(name,{button,duration,group,row});
+    group.append(button);
+  }
+  one("aside").append(group);
+}
+select(location.hash.slice(1));
+addEventListener("hashchange",()=>select(location.hash.slice(1)));
+</script>
+</body>
+</html>

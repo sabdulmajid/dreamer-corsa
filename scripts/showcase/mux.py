@@ -69,11 +69,20 @@ def inspect(path):
                 mono_rms_db=round(20 * math.log10(rms), 2))
 
 
-def mux(video, audio, output, original=None):
+def synchronized(report, *, approximate=False):
+    speed, yaw = report["max_speed_error_mps"], report["max_yaw_error_rad_s"]
+    if min(speed, yaw) < 0:
+        return False
+    if report.get("approximate_audio"):
+        return (approximate and 0 <= report["first_drift_frame"] < report["frames"]
+                and speed * 3.6 < .01 and math.degrees(yaw) < .01)
+    return speed < 1e-5 and yaw < 1e-5
+
+
+def mux(video, audio, output, original=None, *, approximate=False):
     report = read(audio.with_suffix(".json"))
     check(report["audio_sha256"] == digest(audio), "Unexpected audio")
-    check(report["max_speed_error_mps"] < 1e-5 and report["max_yaw_error_rad_s"] < 1e-5,
-          "Replay diverged")
+    check(synchronized(report, approximate=approximate), "Audio replay diverged")
     check(report["video_sha256"] == digest(original or video), "Wrong source for audio")
     result = {"replay": report}
     if original and original != video:

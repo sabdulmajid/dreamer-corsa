@@ -1,6 +1,30 @@
 # Inside the LC26
 
-[Play the highlights MP4](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/highlights.mp4) · [All 16 downloads](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.6.0) · [Project overview](../../README.md)
+**[Current fastest lap · 1:47.380](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4)** · [Latest speed study](../speed/README.md) · [Two new circuits](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/new-roads.mp4) · [All four test drives](../transfer/README.md#test-results)
+
+All MP4s in [v0.7](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.7.0) and [v0.6](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.6.0) include reconstructed engine sound. [Sprint and Higher Target](../../scripts/showcase/AUDIO.md#approximate-replay-in-v07) used an approximate sound replay. The speed discrepancies stayed below 0.0042 and 0.00008 km/h respectively. Video, timing and recorded actions are unchanged.
+
+<details>
+<summary>Play all 24 films offline with chapter controls (1.23 GB)</summary>
+
+From a local clone, use GitHub CLI and Python 3.11 or newer. The project’s [player](../../scripts/showcase/player.html) opens as a local file and needs no server.
+
+```sh
+mkdir -p runs/lc26-films
+cp scripts/showcase/player.html runs/lc26-films/index.html
+gh release download v0.6.0 --repo sabdulmajid/dreamer-corsa --pattern '*.mp4' --dir runs/lc26-showcase
+gh release download v0.7.0 --repo sabdulmajid/dreamer-corsa --pattern '*.mp4' --dir runs/lc26-experiments
+python3 scripts/showcase/verify.py runs/lc26-showcase
+python3 scripts/showcase/results.py runs/lc26-experiments
+```
+
+Open `runs/lc26-films/index.html` in Chrome. The player reads the two adjacent film folders. Keep both names unchanged.
+
+</details>
+
+## First speed study and highlights
+
+[Play the highlights MP4](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/highlights.mp4) · [16 films from the first study](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.6.0) · [Project overview](../../README.md)
 
 **At 0:00**, Early Brake reaches 284.9 km/h and brakes for the West Hill Hairpin. **At 0:11**, compare two different ways to take Turn 7. **At 0:20**, watch Dreamer predict the next 1.28 seconds. **At 0:30**, see what happens when the scenery changes. The [edit list](highlights.json) gives the exact source frames. Only the full runs below can establish a lap time.
 
@@ -56,7 +80,7 @@ All 10 training recordings came from the built-in LC26 on RISE Short. Each examp
 
 ## Verification
 
-The [original silent recordings](../limit/videos.json) remain available. We updated display names on seven films. The [new manifest](videos.json) links every sound film to its original. The engine sound comes from [replaying commands in LibreCorsa](../../scripts/showcase/AUDIO.md). It follows Attack at Turn 7, Balanced against Original, Arc Park for the paired roads and the actual car during forecasts. The last image can hold after a failure. The engine stops with the recording.
+The [original silent recordings](../limit/videos.json) remain available. We updated display names on seven films. The [v0.6 manifest](videos.json) links every sound film to its original. The engine sound comes from [replaying commands in LibreCorsa](../../scripts/showcase/AUDIO.md). It follows Attack at Turn 7, Balanced against Original, Arc Park for the paired roads and the actual car during forecasts. The last image can hold after a failure. The engine stops with the recording.
 
 Run these commands at the project root with Python 3.11 or later. Add a directory with the 16 MP4s to the second command to check the downloaded bytes. The repository includes code, aggregate results and checksums. Training recordings, step logs and weights stay local.
 

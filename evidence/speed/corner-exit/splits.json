@@ -1,0 +1,322 @@
+{
+  "states_sha256": "5e8ee7b544645e7a36f1e9b3e3ac5131969997b8a63cb9a262047310e86f18f4",
+  "checkpoint_sha256": "98832e0a972ea3e18cd377340b1b7477a2d934a867797a926fa9ab2803121b5b",
+  "lap_ms": 108926,
+  "sector_ms": [
+    28574,
+    39656,
+    40696
+  ],
+  "peak_kmh": 281.3,
+  "lap_pedals_pct": [
+    44.33,
+    16.64
+  ],
+  "markers": [
+    {
+      "marker": "Start",
+      "elapsed_ms": 0,
+      "speed_kmh": 232.5,
+      "v4_kmh": 204.9,
+      "board_kmh": 274.1
+    },
+    {
+      "marker": "T1",
+      "elapsed_ms": 6102,
+      "speed_kmh": 210.9,
+      "first_half_pct": [
+        67.21,
+        5.25
+      ],
+      "second_half_pct": [
+        63.3,
+        22.28
+      ],
+      "interval_ms": 6102,
+      "vs_v4_ms": -1140,
+      "vs_board_ms": 1100,
+      "v4_kmh": 190.5,
+      "board_kmh": 320.4
+    },
+    {
+      "marker": "T2",
+      "elapsed_ms": 14711,
+      "speed_kmh": 105.5,
+      "first_half_pct": [
+        62.78,
+        19.56
+      ],
+      "second_half_pct": [
+        3.39,
+        28.76
+      ],
+      "interval_ms": 8609,
+      "vs_v4_ms": -1869,
+      "vs_board_ms": 2518,
+      "v4_kmh": 89.5,
+      "board_kmh": 194.0
+    },
+    {
+      "marker": "T3",
+      "elapsed_ms": 25982,
+      "speed_kmh": 58.3,
+      "first_half_pct": [
+        59.55,
+        19.16
+      ],
+      "second_half_pct": [
+        32.26,
+        35.1
+      ],
+      "interval_ms": 11271,
+      "vs_v4_ms": -2303,
+      "vs_board_ms": 2944,
+      "v4_kmh": 48.7,
+      "board_kmh": 74.3
+    },
+    {
+      "marker": "T4",
+      "elapsed_ms": 44606,
+      "speed_kmh": 85.7,
+      "first_half_pct": [
+        71.84,
+        2.81
+      ],
+      "second_half_pct": [
+        36.83,
+        23.63
+      ],
+      "interval_ms": 18624,
+      "vs_v4_ms": -3558,
+      "vs_board_ms": 2636,
+      "v4_kmh": 72.7,
+      "board_kmh": 92.6
+    },
+    {
+      "marker": "T5",
+      "elapsed_ms": 52973,
+      "speed_kmh": 218.6,
+      "first_half_pct": [
+        39.79,
+        6.7
+      ],
+      "second_half_pct": [
+        33.84,
+        1.91
+      ],
+      "interval_ms": 8367,
+      "vs_v4_ms": -1482,
+      "vs_board_ms": 1184,
+      "v4_kmh": 173.9,
+      "board_kmh": 260.2
+    },
+    {
+      "marker": "T6",
+      "elapsed_ms": 64459,
+      "speed_kmh": 130.0,
+      "first_half_pct": [
+        59.74,
+        19.51
+      ],
+      "second_half_pct": [
+        44.05,
+        22.53
+      ],
+      "interval_ms": 11486,
+      "vs_v4_ms": -1969,
+      "vs_board_ms": 1858,
+      "v4_kmh": 101.6,
+      "board_kmh": 146.6
+    },
+    {
+      "marker": "T7",
+      "elapsed_ms": 66085,
+      "speed_kmh": 91.6,
+      "first_half_pct": [
+        4.93,
+        47.54
+      ],
+      "second_half_pct": [
+        0.0,
+        24.57
+      ],
+      "interval_ms": 1626,
+      "vs_v4_ms": -380,
+      "vs_board_ms": 473,
+      "v4_kmh": 76.0,
+      "board_kmh": 129.9
+    },
+    {
+      "marker": "T8",
+      "elapsed_ms": 74525,
+      "speed_kmh": 137.2,
+      "first_half_pct": [
+        59.72,
+        0.0
+      ],
+      "second_half_pct": [
+        22.75,
+        28.44
+      ],
+      "interval_ms": 8440,
+      "vs_v4_ms": -1721,
+      "vs_board_ms": 1595,
+      "v4_kmh": 109.1,
+      "board_kmh": 223.8
+    },
+    {
+      "marker": "T9",
+      "elapsed_ms": 80169,
+      "speed_kmh": 152.3,
+      "first_half_pct": [
+        54.64,
+        2.83
+      ],
+      "second_half_pct": [
+        24.73,
+        21.26
+      ],
+      "interval_ms": 5644,
+      "vs_v4_ms": -1105,
+      "vs_board_ms": 1354,
+      "v4_kmh": 128.3,
+      "board_kmh": 239.8
+    },
+    {
+      "marker": "T10",
+      "elapsed_ms": 82023,
+      "speed_kmh": 157.0,
+      "first_half_pct": [
+        34.56,
+        0.0
+      ],
+      "second_half_pct": [
+        0.0,
+        8.62
+      ],
+      "interval_ms": 1854,
+      "vs_v4_ms": -402,
+      "vs_board_ms": 674,
+      "v4_kmh": 129.8,
+      "board_kmh": 243.0
+    },
+    {
+      "marker": "T11",
+      "elapsed_ms": 85344,
+      "speed_kmh": 114.3,
+      "first_half_pct": [
+        26.39,
+        9.64
+      ],
+      "second_half_pct": [
+        9.75,
+        45.73
+      ],
+      "interval_ms": 3321,
+      "vs_v4_ms": -738,
+      "vs_board_ms": 1382,
+      "v4_kmh": 96.9,
+      "board_kmh": 224.4
+    },
+    {
+      "marker": "T12",
+      "elapsed_ms": 90620,
+      "speed_kmh": 162.7,
+      "first_half_pct": [
+        78.85,
+        0.0
+      ],
+      "second_half_pct": [
+        17.29,
+        16.68
+      ],
+      "interval_ms": 5276,
+      "vs_v4_ms": -1034,
+      "vs_board_ms": 1778,
+      "v4_kmh": 133.7,
+      "board_kmh": 241.8
+    },
+    {
+      "marker": "T13",
+      "elapsed_ms": 93243,
+      "speed_kmh": 140.9,
+      "first_half_pct": [
+        53.74,
+        9.16
+      ],
+      "second_half_pct": [
+        0.0,
+        42.68
+      ],
+      "interval_ms": 2623,
+      "vs_v4_ms": -564,
+      "vs_board_ms": 961,
+      "v4_kmh": 114.3,
+      "board_kmh": 241.1
+    },
+    {
+      "marker": "T14",
+      "elapsed_ms": 101296,
+      "speed_kmh": 75.2,
+      "first_half_pct": [
+        63.59,
+        0.99
+      ],
+      "second_half_pct": [
+        0.0,
+        51.94
+      ],
+      "interval_ms": 8053,
+      "vs_v4_ms": -1727,
+      "vs_board_ms": 1714,
+      "v4_kmh": 60.8,
+      "board_kmh": 103.8
+    },
+    {
+      "marker": "Finish",
+      "elapsed_ms": 108926,
+      "speed_kmh": 243.1,
+      "first_half_pct": [
+        53.12,
+        0.73
+      ],
+      "second_half_pct": [
+        68.5,
+        4.19
+      ],
+      "interval_ms": 7630,
+      "vs_v4_ms": -1436,
+      "vs_board_ms": 1067,
+      "v4_kmh": 202.8,
+      "board_kmh": 268.2
+    }
+  ],
+  "v4_lap_ms": 130354,
+  "board_lap_ms": 85688,
+  "board": "https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1&assists=semi_pro&realism=full&surface=dry",
+  "board_recorded_utc": "2026-11-26T03:42:54.919000+00:00",
+  "v4_pedals_pct": [
+    7.58,
+    17.06
+  ],
+  "board_pedals_pct": [
+    80.03,
+    7.53
+  ],
+  "gap_to_v4_ms": -21428,
+  "gap_to_board_ms": 23238,
+  "largest_board_losses_ms": {
+    "T2 to T3": 2944,
+    "T3 to T4": 2636,
+    "T1 to T2": 2518
+  },
+  "largest_v4_losses_ms": {},
+  "largest_v4_gains_ms": {
+    "T3 to T4": -3558,
+    "T2 to T3": -2303,
+    "T5 to T6": -1969
+  },
+  "timing": "All times in ms. Positive interval differences mean slower since the previous marker. Use the official line clocks and linear interpolation by track distance at the 14 turn markers.",
+  "controls": "Each percentage pair gives throttle at least 95%, then brake at least 5%. Split each interval into equal time halves using applied 2 ms ticks. Board shares use a coarser trace.",
+  "limits": "Local samples are 40 ms apart. The saved V2 board samples are 40 to 60 ms apart. Markers need not coincide with apexes. Setup, approach and driving lines can differ. Differences cannot establish the cause or the optimum."
+}
