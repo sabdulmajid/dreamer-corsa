@@ -28,7 +28,7 @@ from corsa_learning.sequence_data import load_episodes
 from corsa_learning.visual_actor import VARIANT, actor_input, validate_adapter
 
 
-def control_labels(vision, motion, ceiling):
+def control_labels(vision, motion, ceiling, bend_accel=15., throttle_gain=.2):
     """Offline training targets only. The evaluator never runs this function."""
     speed, yaw = motion.T
     demand = vision[:, 0] / 100
@@ -38,13 +38,13 @@ def control_labels(vision, motion, ceiling):
              + 1.7 * (demand - yaw / np.maximum(speed, 10.)))
     steer = angle / np.deg2rad(270 / 14)
     # An apparent very sharp turn also limits the target if braking was late.
-    bend_limit = np.sqrt(15. / np.maximum(.0001, np.abs(demand)))
+    bend_limit = np.sqrt(bend_accel / np.maximum(.0001, np.abs(demand)))
     target = np.clip(np.minimum(vision[:, 1] + 20., bend_limit), 13., ceiling)
-    pedal = np.maximum(.08, .12 + .003 * (speed - 20.)) + .2 * (target - speed)
+    pedal = np.maximum(.08, .12 + .003 * (speed - 20.)) + throttle_gain * (target - speed)
     return np.clip(np.stack([steer, pedal], axis=-1), -1., 1.).astype(np.float32)
 
 
-def examples(features, rng, idx, ceiling):
+def examples(features, rng, idx, ceiling, bend_accel=15., throttle_gain=.2):
     """A full minibatch combines observed and alternative motion features."""
     latent, camera, proprio = features
     motion = proprio[idx].copy()
@@ -58,7 +58,7 @@ def examples(features, rng, idx, ceiling):
     speed = np.clip(base + scale * rng.normal(size=count), 5., ceiling + 5.)
     yaw = np.clip(speed * demand * rng.random(count) + .15 * rng.normal(size=count), -1.5, 1.5)
     motion[:count] = np.stack([speed, yaw], axis=-1)
-    target = control_labels(vision, motion, ceiling)
+    target = control_labels(vision, motion, ceiling, bend_accel, throttle_gain)
     return latent[idx], vision, motion, target
 
 

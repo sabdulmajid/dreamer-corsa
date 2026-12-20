@@ -72,12 +72,18 @@ def main():
     parser.add_argument('--seed', type=int, default=367)
     parser.add_argument('--fraction', type=float, default=.84)
     parser.add_argument('--ceiling', type=float, default=66.)
+    parser.add_argument('--lateral', type=float, default=14., help='Corner speed label, m/s²')
+    parser.add_argument('--braking', type=float, default=9.5, help='Braking envelope, m/s²')
+    parser.add_argument('--acceleration', type=float, default=9.5, help='Acceleration envelope, m/s²')
+    parser.add_argument('--reserve', type=float, default=14., help='Earlier braking allowance in metres')
+    parser.add_argument('--lookahead', type=float, default=.4)
     args = parser.parse_args()
     if not .5 <= args.fraction <= 1 or args.updates < 4:
         parser.error('Invalid speed fraction or updates')
+    cfg = Pace(max_speed_mps=args.ceiling, lateral_accel_mps2=args.lateral,
+               brake_mps2=args.braking, acceleration_mps2=args.acceleration,
+               reserve_m=args.reserve, lookahead_s=args.lookahead)
     args.output.mkdir(parents=True, exist_ok=False)
-    cfg = Pace(max_speed_mps=args.ceiling, lateral_accel_mps2=14.,
-               brake_mps2=9.5, acceleration_mps2=9.5, reserve_m=14.)
     road = CenterlineTeacher()
     episodes, imports = load_motion(args.motion)
     profiles, distance = [], []

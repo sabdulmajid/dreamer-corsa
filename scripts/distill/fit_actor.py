@@ -30,18 +30,18 @@ from scripts.distill.fit_world import load_motion
 from scripts.pace.fit_pace_actor import examples
 
 
-def student_batch(features, controls, rng, corners, ceiling):
+def student_batch(features, controls, rng, corners, ceiling, bend_accel=15., throttle_gain=.2):
     """Reserve 16 of 256 examples for direct imitation at measured motion."""
     idx = np.concatenate([rng.integers(len(features[1]), size=144), rng.choice(corners, 96)])
     rng.shuffle(idx)
-    batch = examples(features, rng, idx, ceiling)
+    batch = examples(features, rng, idx, ceiling, bend_accel, throttle_gain)
     # The fast runs form the suffix of the feature arrays.
     row = rng.integers(len(controls), size=16)
     teacher = (*(x[row-len(controls)] for x in features), controls[row])
     return tuple(np.concatenate([a, b]) for a,b in zip(batch, teacher, strict=True))
 
 
-def fit(agent, features, controls, ceiling, updates, seed):
+def fit(agent, features, controls, ceiling, updates, seed, bend_accel=15., throttle_gain=.2):
     model = agent.model
     rng = np.random.default_rng(seed)
     actor = {k:v for k,v in agent.params.items() if k.startswith('pol/')}
@@ -69,7 +69,7 @@ def fit(agent, features, controls, ceiling, updates, seed):
     corners = np.flatnonzero((np.abs(vision[:, 0]) > 1.5) | (vision[:, 1] < 3.))
     history = []
     for step in range(1, updates+1):
-        batch = student_batch(features, controls, rng, corners, ceiling)
+        batch = student_batch(features, controls, rng, corners, ceiling, bend_accel, throttle_gain)
         params, state, error = update(params, state, *jax.device_put(batch))
         if step in (1, updates) or step % 500 == 0:
             history.append({'step':step, 'batch_mae_feedback_and_direct':jax.device_get(error).tolist()})
@@ -89,7 +89,11 @@ def main():
     parser.add_argument('--logdir', type=Path, required=True)
     parser.add_argument('--updates', type=int, default=8500)
     parser.add_argument('--seed', type=int, default=367)
+    parser.add_argument('--bend-accel', type=float, default=15.)
+    parser.add_argument('--throttle-gain', type=float, default=.2)
     args = parser.parse_args()
+    if not (0 < args.bend_accel <= 65 and 0 < args.throttle_gain <= 1):
+        parser.error('Invalid feedback targets')
     if args.updates < 4:
         parser.error('At least four updates required')
     root, out = args.source_run.resolve(), args.logdir.resolve()
@@ -129,7 +133,8 @@ def main():
     controls = np.concatenate([ep.data['action'][:-1] for ep in fast])
     print('Extracted posterior, camera and motion', [a.shape for a in features], flush=True)
     ceiling = settings['profile']['max_speed_mps']
-    actor, projection, metrics = fit(agent, features, controls, ceiling, args.updates, args.seed)
+    actor, projection, metrics = fit(agent, features, controls, ceiling, args.updates, args.seed,
+                                     args.bend_accel, args.throttle_gain)
     adapter = dict(variant=VARIANT, camera=weights, projection=projection)
     validate_adapter(adapter, features[0].shape[1])
     saved['params'].update(actor)
@@ -153,6 +158,7 @@ def main():
                                     'episodes':fast_imports}}))
     history.append(dict(stage_type=VARIANT, source=source, source_checkpoint_sha256=digest,
         camera=settings, seed=args.seed, actor_updates=args.updates, training_script_sha256=sha256(__file__),
+        bend_accel_mps2=args.bend_accel, throttle_gain=args.throttle_gain,
         trained=['pol/* mean path','continuous camera projection'], speed_limit_mps=ceiling,
         frozen='Adapted encoder, RSSM, decoder, critic, optimizer state and counters',
         labels='16 direct teacher commands plus 240 feedback targets on camera estimates per batch',
