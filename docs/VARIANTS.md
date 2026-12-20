@@ -116,7 +116,7 @@ Both pace A drives ended in a collision. Both reached higher speeds. The change 
 
 The mirrored course shows one concrete failure. The first observation with time off the road arrived at tick 4,360 (8.720 s). Applied braking first exceeded 5% at tick 4,361 (8.722 s). This order shows late braking on that approach. It cannot tell us whether earlier braking alone would have saved the turn.
 
-Pass `--pace a`, `--pace b` or `--pace c` to each command. Keep the same two layouts, observations, reset and 3,000-command limit as the v0.4 development runs. Keep all failures separate from reference data. The example uses profile A and its original actor directory.
+Pass `--pace a`, `--pace b`, `--pace c` or `--pace d` to each command. Keep the same two layouts, observations, reset and 3,000-command limit as the v0.4 development runs. Keep all failures separate from reference data. The example uses profile A and its original actor directory.
 
 ```sh
 pace=a
@@ -147,7 +147,11 @@ print(next(t["tick"] for r in rows[1:] for t in r["info"]["applied_controls_per_
            if t["brake"] > 0.05))
 ```
 
-Rechecking a recorded drive compares the results with the previous audit. The original v0.4 files remain valid under the launcher hash from commit `0fc57ce`. A pace run must match the new launcher.
+Rechecking a recorded drive compares the results with the previous audit. The original v0.4 files remain valid under the launcher hash from commit `0fc57ce`. The original pace A recordings must match the launcher and driver registry from `f17a444`. Pace D requires the newer launcher and registry.
+
+## Explore pace D separately
+
+Pace D was a [follow-up](../evidence/limit/followup.json) after B and C left the road near turn 7 on RISE. The [D training record](../evidence/limit/d-training.json) identifies its weights. D saw the same training inputs as the other pace drivers. We repeated the two exposed development courses with the same reset and sensors. For the commands above, set `pace=d` and point the actor path to the original D fit.
 
 ## Isolate a top-speed measurement
 

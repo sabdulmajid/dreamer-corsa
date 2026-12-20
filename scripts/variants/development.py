@@ -28,6 +28,13 @@ SCRIPTS = ('development.py','development.mjs','track.mjs','launch.mjs','session.
 V4_LAUNCHER = '29739e771f3d174c304f20b7fed1d20ac8866ccc5e673275f11370556abe16ff'
 
 
+# Commit f17a444 recorded pace A with the first three profiles registered.
+ABC_SCRIPTS = {
+    'development.py':'ac7d40c6f2c604b50ef8ccb7e8bd0a5186f07ffc59f3aac251d5b2ed79f89ef6',
+    'drivers.py':'aa32b1bd9ee449195d88e1c4c191d1c826b9833c31e1c91c57bd1cc2137ac28f',
+}
+
+
 def scripts():
     return {name:digest(Path(__file__).with_name(name)) for name in SCRIPTS}
 
@@ -38,6 +45,8 @@ def matched_source(record, pace):
         return False
     if record['scripts']==current:
         return True
+    if pace in (None,'a','b','c') and 'pace' in record:
+        return record['scripts']=={**current,**ABC_SCRIPTS}
     if pace is not None or 'pace' in record:
         return False
     current.pop('drivers.py')

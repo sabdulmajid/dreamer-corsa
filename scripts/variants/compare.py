@@ -68,6 +68,8 @@ def panel(pair,i,pace=None):
     d.line((0,307,1279,307),RULE,2)
     checkpoint=pair[0].evidence['checkpoint_sha256'][:10]
     driver='Fixed student' if pace is None else label(pace)
+    if pace=='d':
+        driver+=' (exploratory)'
     text(d,24,333,driver+'   /   '+checkpoint+'   /   No teacher',18,MUTE,limit=560)
     text(d,1256,333,'Time and progress start at reset. Stopped views hold the final frame.',18,TEXT,'rm')
     return pic
@@ -101,6 +103,8 @@ def compare(left,right,video,pace=None):
                 verification=verify(video,render(pair,pace),count,comparison=True))
     if pace is not None:
         report['pace']=pace
+    if pace=='d':
+        report['scope']+=' Exploratory follow-up.'
     json_file.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     print(report['output_sha256'],count)
 

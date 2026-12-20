@@ -25,7 +25,11 @@ Use a new output folder each time. For an initial pipeline check, add `--smoke` 
 
 The fit command rechecks four new recordings with independent policy replay, clock, frame and control checks. It rebuilds the arrays from those recordings. Each stage runs in a separate process using a snapshot of the newly verified manifest. Direct invocation of the individual fitting scripts requires the [archived data identities](../../evidence/pace/high-speed-data.json). A fresh fit has different provenance and needs its own evaluation. The original frozen test protocol cannot certify new inputs.
 
-## What changed
+## Train the faster profiles
+
+To repeat the [v0.5 pace comparison](../../evidence/limit/README.md), add `--pace a`, `--pace b` or `--pace c` to the fit command. Save each fit and its evaluation in a separate directory. Use the same four verified motion runs and reference sets. The extra `--pace d` option is the follow-up after two failed drives. The options change the training targets and numbers of updates. With no pace option, the commands above still use v0.4 settings. Before a full run, use both `--smoke` and the pace option.
+
+## What changed in v0.4
 
 1. **World model.** On the recorded experiment, runs 02–04 supplied 7,439 transitions. The [dynamics fit](fit_world.py) made two passes in chunks of 32 observations, one lap per batch lane. Each image follows the command that led to it. The three model components that changed were the encoder, the recurrent state-space model and the decoder. The 156 supervised updates are separate from 1,003 earlier native Dreamer updates. The critic, reward head and reinforcement learning optimizer stayed fixed.
 2. **Camera.** The [camera fit](fit_camera.py) used 51,641 images. It combined the fast runs with 44,202 slower reference and recovery examples. During training only, track distance aligned teacher speeds with other images. The target used 84% of the median teacher speed at that location, with a 66 m/s ceiling and limits for turning, braking and acceleration. Teacher steering, speed and yaw provided a curvature label. Slower examples used a road-center target. A small convolutional network learned to estimate both signals from an image crop over 9,500 updates.

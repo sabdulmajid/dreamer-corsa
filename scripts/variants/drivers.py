@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parents[2] / 'evidence'
-PACES = ('a', 'b', 'c')
+PACES = ('a', 'b', 'c', 'd')
 
 
 def checked_driver(checkpoint, pace):
@@ -13,7 +13,7 @@ def checked_driver(checkpoint, pace):
     else:
         if pace not in PACES:
             raise ValueError('Unknown pace profile')
-        path = EVIDENCE / 'limit/training.json'
+        path = EVIDENCE / 'limit' / ('d-training.json' if pace == 'd' else 'training.json')
         item = json.loads(path.read_text())['learners'][pace]
         # The pace fits reuse a checkpoint directory name. Match the contents.
         wanted = dict(checkpoint_id=checkpoint['checkpoint_id'],

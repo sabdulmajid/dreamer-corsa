@@ -2,6 +2,48 @@
 
 [Current study and videos](../README.md)
 
+## Distillation and new venues (v0.4.0)
+
+**Can a camera driver learn a racing line from fast laps and use it on a new circuit?** A DreamerV3 driver trained in LibreCorsa's built-in LC26 cut **5.900 seconds** from the previous driver's RISE lap and reached **232.7 km/h**. It went farther on both new circuits. It finished neither.
+
+**[Watch the full lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/rise-student.mp4)** · [Compare teacher and student](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/rise-compare.mp4) · [Two unseen circuits](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/transfer.mp4) · [Predicted vs. actual](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/futures.mp4) · [Study and evidence](../evidence/distill/README.md)
+
+[![The student braking into a corner in LibreCorsa. Instruments show the speed, steering, brake and throttle.](../evidence/distill/student.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/rise-student.mp4)
+
+In the clip, the student slows from 191 to 81 km/h in three seconds. The [original game recording](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/rise-original.mp4) shows the full drive without added instruments. LibreCorsa supplied the graphics, physics and timing.
+
+### What changed on RISE?
+
+| Driver | Clean lap | Peak speed | How it drove |
+| --- | ---: | ---: | --- |
+| [Dreamer 55](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/dreamer-55.mp4) | 2:16.254 | 195.0 km/h | Previous camera driver |
+| [Distilled Dreamer](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/rise-student.mp4) | **2:10.354** | **232.7 km/h** | Updated world model, camera network and actor |
+| [Motion 04](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.3.0/motion-04.mp4) | 1:32.820 | 299.5 km/h | Teacher fitted to this circuit |
+
+The student improved in every sector. It had **zero wall contact and zero time off track**. Both camera drivers had one timed run under matching settings on a WATcloud RTX 3090. The student still trailed the teacher by 37.534 seconds. The fastest recorded teacher lap sets a comparison point. The optimal lap time remains unknown.
+
+### How the driver learned
+
+1. **Collect fast laps.** A [motion controller](RISE_PACE.md) learned the sequence of steering, throttle and braking commands for RISE. Three of its runs supplied 7,439 transitions. Each transition links the current camera view and motion to one command and the next observation. A fourth lap stayed separate for prediction tests.
+2. **Teach the world model.** A world model predicts how the next observations will change after an action. The fast laps trained DreamerV3's encoder, recurrent dynamics and decoder. The student predicted speed more accurately on the excluded RISE lap. [Holding the last speed fixed still did better](../evidence/distill/README.md#did-the-world-model-improve).
+3. **Teach the actor.** The actor chooses the controls. It learned from teacher commands and examples of how to correct speed and steering. During a drive it reads a 64 × 64 camera image, speed, turn rate and Dreamer's memory. It chooses steering and a pedal command 25 times per second. This is supervised distillation. No new reinforcement learning step ran.
+4. **Check what it uses.** An offline test repeated 3,414 decisions with one input changed at a time. Raising the speed input reduced the pedal command in 99.15% of comparisons. Changing the direct camera view affected steering much more than swapping memory. The [input tests](../evidence/distill/README.md#did-the-student-copy-the-teachers-behavior) leave open how much of the gain required Dreamer's memory.
+
+### Did it transfer?
+
+Both [driver identities and test settings](https://github.com/sabdulmajid/dreamer-corsa/commit/1d0ec22) were fixed before the first driving test at either new venue. No map, track ID, position, clock or teacher command entered the driver. Both used one fixed start per circuit. Visual landmarks can still reveal location.
+
+| Circuit | Dreamer 55 from reset | Student from reset | Student past the start line |
+| --- | ---: | ---: | ---: |
+| Sachsenring Short | 58.6 m | 67.4 m | 12.4 m before contact |
+| Okayama Piper | 103.5 m | 519.4 m | 239.4 m before leaving the road |
+
+**Both scored 0/2 clean laps.** The approach to Okayama's timing line accounts for 280 m. The student covered 12.18% of the timed route. On the same short clips from the new venues, speed prediction error increased. The next experiment needs more varied training circuits and fresh test venues.
+
+[![Camera comparison on Okayama Piper. The baseline has stopped while the student continues.](../evidence/distill/transfer.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/transfer.mp4)
+
+[Watch every attempt](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.4.0) · [Check the frozen test protocol](protocols/transfer-v4.json) · [Read the forecast results and limits](../evidence/distill/README.md)
+
 ## RISE pace study (v0.3.0)
 
 **Dreamer drove the built-in LibreCorsa LC26 around RISE Motordrome Short in 2:16.254.** The original camera driver took 4:28.162 on the same GPU setup. A separate driver fitted to the motion of this one circuit reached **1:32.820**. The [matching public leader](https://librecorsa.org/api/laps?track=rwanda_official_short&vehicle=lc26&physics=538&limit=1&assists=semi_pro&realism=full&surface=dry) recorded 1:25.688.
