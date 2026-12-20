@@ -1,0 +1,44 @@
+{
+  "kind": "rise_distance_aligned_trajectory_comparison",
+  "motion04": {
+    "checkpoint_sha256": "7ca436bf8ca7a44e9b8dc7017666fede20fe70ec707a43eb0ef53194afc5612d",
+    "state_log_sha256": "9bd514c08b682ce902658ac1fa086ad59e2cc7bcd55cb72dcac82bb1d713477d",
+    "valid_lap": true,
+    "native_ms": 92820,
+    "reason": "lap_complete"
+  },
+  "original55": {
+    "checkpoint_sha256": "aa8c46c718237d52a5b86bcc2a84b77983ddeafcc272a18eac80b53573e65b46",
+    "state_log_sha256": "69ba5a823876c078c58cb5e4a235d805a687f3be632e7f34890a79e1fe887edc",
+    "valid_lap": true,
+    "native_ms": 136254,
+    "reason": "lap_complete"
+  },
+  "student": {
+    "checkpoint_sha256": "21a481479e127b31b033328e898454280537324145f93b42627d77ded9f31887",
+    "state_log_sha256": "7e4f152a285eedd01636783850922bed89e99e84e37f6ea5749ce03d3880422c",
+    "valid_lap": true,
+    "native_ms": 130354,
+    "reason": "lap_complete"
+  },
+  "method": "Exclude the approach and terminal observation. Pair each observation with the request at the next physics block. Linearly interpolate onto 5 m stations along the track centerline. Stop at the shortest continuously forward trace. All stations have equal weight.",
+  "limits": "Each policy drove its own line. Differences describe realized trajectories. They are not errors on identical inputs. A partial attempt can only be compared over the common prefix. Geometry only enters this analysis after driving.",
+  "stations": 1067,
+  "last_station_m": 5335,
+  "mean_absolute_difference_from_motion04": {
+    "original55": {
+      "speed_kmh": 71.79456044258217,
+      "yaw_rate_rad_s": 0.10861886363836258,
+      "lateral_offset_m": 2.211945640961179,
+      "steering": 0.028440465735974942,
+      "signed_pedal": 0.5497729837231559
+    },
+    "student": {
+      "speed_kmh": 61.96033046430938,
+      "yaw_rate_rad_s": 0.11072010677211008,
+      "lateral_offset_m": 2.1999132992348196,
+      "steering": 0.030299053127697637,
+      "signed_pedal": 0.5115552261498258
+    }
+  }
+}

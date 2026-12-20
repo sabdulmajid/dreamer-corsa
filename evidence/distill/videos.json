@@ -1,0 +1,50 @@
+{
+  "release": "v0.4.0",
+  "base_url": "https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.4.0/",
+  "files": {
+    "baseline-okayama.mp4": {
+      "bytes": 6725482,
+      "sha256": "36d0a1205f814651260a8aea4a49c6111bcf0ba801b79cdf8724ca793ac63ab1"
+    },
+    "baseline-sachsenring.mp4": {
+      "bytes": 2243478,
+      "sha256": "0abb877016c0d84b3b127585e4cb4cbe75a6f2cf344d245c07db4fd916a0d470"
+    },
+    "baseline-spielberg.mp4": {
+      "bytes": 2002368,
+      "sha256": "fc3db82e633290960fb3e10b842b838283905d4333f87a980c746aec3d1e203c"
+    },
+    "futures.mp4": {
+      "bytes": 14497644,
+      "sha256": "889dea1a9757f42566fc60fc39fd36a6e8788393d548bcb815d862dad307e236"
+    },
+    "rise-compare.mp4": {
+      "bytes": 12666558,
+      "sha256": "0122e9265b4a4ed6f7c49adfd42fbb94e3ac810446ddd2472de911c33d9cf38c"
+    },
+    "rise-original.mp4": {
+      "bytes": 155507910,
+      "sha256": "e18a00a761ef1011a4e6e3177fd0888578a8f007fa67f55cb21d15b42a922209"
+    },
+    "rise-student.mp4": {
+      "bytes": 142954772,
+      "sha256": "08715573d5f87af379083a37134416a6f3998f08026cc75a13d77347292b0aab"
+    },
+    "student-okayama.mp4": {
+      "bytes": 20901172,
+      "sha256": "a57952f69edcb0245020d1a412c35f2ccd58936f161f5195884be33cf3fbe099"
+    },
+    "student-sachsenring.mp4": {
+      "bytes": 2418675,
+      "sha256": "0d0c03e7326758f2d582716d294d197f475e509b666f1656d98a5ae1b3dbc7c1"
+    },
+    "student-spielberg.mp4": {
+      "bytes": 1974030,
+      "sha256": "e40f7b61041f46f4966d757d1f1ddec3a5b6f61d5d2278ae3b6c44dd679bb013"
+    },
+    "transfer.mp4": {
+      "bytes": 6333618,
+      "sha256": "e19a6cc2bd24ad1baf2deaf3091d6ecc715e643fd7361237230d41a2a3d31f7a"
+    }
+  }
+}

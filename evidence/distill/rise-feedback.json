@@ -1,0 +1,31 @@
+{
+  "kind": "offline_actor_motion_input_sensitivity",
+  "checkpoint_sha256": "21a481479e127b31b033328e898454280537324145f93b42627d77ded9f31887",
+  "trajectory_sha256": "72a0a7549b798478f74bfb541bb9852e9d17a4131db7b5c49ef9eb79b0d49a52",
+  "maximum_absolute_error_steer_and_pedal": [
+    0.0011101365089416504,
+    0.008321702480316162
+  ],
+  "batched_cpu_reconstruction_tolerance": 0.01,
+  "gpu_to_cpu_diagnostic": true,
+  "perturbations": {
+    "speed_mps": [
+      -2.0,
+      2.0
+    ],
+    "right_yaw_rate_rad_s": [
+      -0.1,
+      0.1
+    ]
+  },
+  "responses": {
+    "count": 3414,
+    "mean_pedal_difference_faster_minus_slower": -0.6776240468025208,
+    "fraction_lower_pedal_at_higher_speed": 0.9915055653192736,
+    "fraction_braking_faster": 0.492091388400703,
+    "fraction_braking_slower": 0.025190392501464556,
+    "mean_steer_difference_rightward_minus_leftward": -0.028160566464066505,
+    "fraction_less_right_steer_at_higher_right_yaw": 1.0
+  },
+  "interpretation": "Each comparison changes one direct motion input. Image and Dreamer state are fixed. These are individual decisions, not alternative laps."
+}

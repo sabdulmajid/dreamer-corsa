@@ -1,0 +1,21 @@
+{
+  "fps": 25,
+  "frames": 3415,
+  "mode": "full_recording",
+  "controls": "Last applied physics tick at the image. Positive steer is right.",
+  "peak": "Highest 25 Hz speed sample since reset, including the approach.",
+  "sources": [
+    {
+      "title": "DreamerV3 + visual actor",
+      "checkpoint_sha256": "21a481479e127b31b033328e898454280537324145f93b42627d77ded9f31887",
+      "input_video_sha256": "e18a00a761ef1011a4e6e3177fd0888578a8f007fa67f55cb21d15b42a922209",
+      "input_log_sha256": "7e4f152a285eedd01636783850922bed89e99e84e37f6ea5749ce03d3880422c",
+      "start_frame": 0,
+      "start_lap_ms": null,
+      "valid_lap": true,
+      "reason": "lap_complete",
+      "result": "2:10.354"
+    }
+  ],
+  "output_sha256": "08715573d5f87af379083a37134416a6f3998f08026cc75a13d77347292b0aab"
+}

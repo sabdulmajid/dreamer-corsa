@@ -27,3 +27,5 @@ For the original-game `v0.2.0` release, the [public records](../evidence/actual-
 For [the RISE speed study](../evidence/pace/README.md), keep the two model classes separate. A physics-only search can select candidates. Only the browser lap and recorded game timer can establish a filmed result. Verify the chosen commands from the permitted sensor inputs. Identify the game version and filters for public comparisons. Do not submit benchmark runs to the public board.
 
 The README must state the current result. If a lap fails, report the failure. If geometry transfer fails, publish the trained-track result with that limit. Do not claim that an engineering target was measured.
+
+For [the distillation study](../evidence/distill/README.md), separate prediction on another lap of RISE from driving at another venue. Report the distance from reset and the distance past the timing line. Preserve the frozen pair and every failed attempt. The full checkpoint, observations and per-step control logs stay local. Use `python3 scripts/distill/verify_release.py` for public consistency checks. Pass the folder of MP4s to verify all video hashes.

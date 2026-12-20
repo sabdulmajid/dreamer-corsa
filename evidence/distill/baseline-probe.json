@@ -1,0 +1,110 @@
+{
+  "kind": "rise_visual_actor_one_step_probe",
+  "checkpoint_sha256": "aa8c46c718237d52a5b86bcc2a84b77983ddeafcc272a18eac80b53573e65b46",
+  "trajectory_sha256": "10dce59abec0fcf743114b09fbe554745e7df22827b6355625fdd2efef3d95c7",
+  "all_decisions": 3564,
+  "order": [
+    "steering",
+    "signed_pedal"
+  ],
+  "range": [
+    -1,
+    1
+  ],
+  "batched_cpu_reconstruction": {
+    "mean_absolute": [
+      8.945408584812643e-05,
+      0.0023724449560407856
+    ],
+    "p95_absolute": [
+      0.0003129750490188599,
+      0.004527145624160766
+    ],
+    "max_absolute": [
+      0.001025855541229248,
+      0.005668133497238159
+    ],
+    "fraction_above_0_01": [
+      0.0,
+      0.0
+    ]
+  },
+  "maximum_allowed_reconstruction_error": 0.01,
+  "changes_vs_reconstructed": {
+    "mean_rgb": {
+      "mean_absolute": [
+        0.1171649669876307,
+        0.6573856030699032
+      ],
+      "p95_absolute": [
+        0.4856537267565725,
+        1.423056598007679
+      ],
+      "max_absolute": [
+        1.3601456880569458,
+        1.9647905826568604
+      ],
+      "fraction_above_0_01": [
+        0.7637485970819304,
+        0.9663299663299664
+      ]
+    },
+    "other_posterior": {
+      "mean_absolute": [
+        0.003325462810187308,
+        0.013011485544355026
+      ],
+      "p95_absolute": [
+        0.008197553828358649,
+        0.036617335118353356
+      ],
+      "max_absolute": [
+        0.026819929480552673,
+        0.2438338464125991
+      ],
+      "fraction_above_0_01": [
+        0.018799102132435467,
+        0.4887766554433221
+      ]
+    },
+    "shift_left": {
+      "mean_absolute": [
+        0.12843761364845757,
+        0.6342871718830174
+      ],
+      "p95_absolute": [
+        0.22561852633953092,
+        1.392904749512672
+      ],
+      "max_absolute": [
+        0.8169176392257214,
+        1.8943703174591064
+      ],
+      "fraction_above_0_01": [
+        0.9842873176206509,
+        0.9553872053872053
+      ]
+    },
+    "shift_right": {
+      "mean_absolute": [
+        0.1253135086218309,
+        0.6385888296064283
+      ],
+      "p95_absolute": [
+        0.21273226155899463,
+        1.437600365281105
+      ],
+      "max_absolute": [
+        0.4310828596353531,
+        1.9057060480117798
+      ],
+      "fraction_above_0_01": [
+        0.9884960718294051,
+        0.9635241301907969
+      ]
+    }
+  },
+  "fraction_steering_more_right_for_right_vs_left_shift": 0.9750280583613917,
+  "method": "All decisions including approach. Hold motion fixed. For the direct camera branch, retain the recorded posterior and shift the image 3 pixels horizontally with edge padding, or replace rows 12\u201335 with their per-frame mean RGB. For other_posterior, retain the original image and replace the entire recurrent state with one from half a recording away, wrapping the index.",
+  "limit": "These combinations may be unrealistic. Changes measure sensitivity of a single action. They cannot establish lap performance, necessity of memory, or transfer to an unseen circuit."
+}

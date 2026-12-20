@@ -1,5 +1,7 @@
 # Can a world model learn to drive a new circuit?
 
+The [v0.4 study](../evidence/distill/README.md) tested a different question. It measured whether training on faster laps of one circuit helped on two new venues. Both drivers failed to finish both venues. The proposal below would vary the number of training venues.
+
 The [first LC26 experiment](../evidence/actual-game-v2/README.md) answers two different questions. The driver can finish its training circuit. It failed at the first bend on another circuit. The next useful experiment is to change the **diversity of training situations** while holding the number of recorded actions fixed. This is a proposal. It has no measured transfer result yet.
 
 ## What runs where
@@ -13,7 +15,7 @@ At the measured probe rates of 16.5 collection steps/s and 5.1 full-video steps/
 ## Separate the tests
 
 1. **Control on familiar roads.** Preserve the current RISE run as a regression check. Record valid laps, failures and sector times. Score speed only for valid laps. Driving slowly to avoid contact is a trade-off. A stopped car cannot win.
-2. **Transfer to different road geometry.** Treat Spielberg as exposed from now on. Group every layout of a venue together. RISE Short and Grand Prix share geometry. They cannot be independent train and test venues. Before adding other venues, verify each official asset, record its hash and confirm its original camera and physics. The present bridge accepts only RISE Short and the reserved Spielberg profile. Other circuits require a new versioned profile.
+2. **Transfer to different road geometry.** Treat Spielberg as exposed from now on. Group every layout of a venue together. RISE Short and Grand Prix share geometry. They cannot be independent train and test venues. Before adding other venues, verify each official asset, record its hash and confirm its original camera and physics. The [v0.4 profile](../scripts/distill/venues.md) added Sachsenring Short and Okayama Piper to the tested circuits. Count both venues as exposed in any follow-up. Reserve fresh venues before changing the models.
 3. **Predictive accuracy.** Test forecasts on identical saved action sequences. Report reconstruction error, 40 ms through 1.28 s forecast error and a repeated-frame baseline. Compare performance on straights and corners. Hold out complete episodes. Adjacent frames from a single lap are too similar to form separate train and validation examples.
 4. **Does memory help?** Compare a camera and motion policy, a recurrent Dreamer policy and the combined policy. Use the same demonstrations, control targets and action budget. Train each architecture separately. Removing a network input after training can detect sensitivity but cannot measure how a properly trained smaller model would drive.
 
