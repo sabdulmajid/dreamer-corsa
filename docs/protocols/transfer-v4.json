@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "profile": "lc26_transfer_v1",
+  "training_track": "rwanda_official_short",
+  "motion_training": [
+    "race02",
+    "race03",
+    "race04"
+  ],
+  "prediction_probe": "race01",
+  "exposed": [
+    "spielberg_inner"
+  ],
+  "tests": [
+    "sachsenring_short",
+    "okayama_piper"
+  ],
+  "policy_roles": [
+    "baseline",
+    "student"
+  ],
+  "frozen_baseline_sha256": "aa8c46c718237d52a5b86bcc2a84b77983ddeafcc272a18eac80b53573e65b46",
+  "selection": "Select one student from RISE training only. Freeze both drivers before any cross-venue policy call. No track-specific retuning. Retain every attempt. Exclude Spielberg from the unseen score.",
+  "settings": {
+    "backend": "game",
+    "episodes": 1,
+    "action_readout": "mean",
+    "platform": "cpu",
+    "seed": 1,
+    "max_episode_steps": 6000,
+    "initial_speed_mps": 5,
+    "predictions": true,
+    "prediction_start_steps": [
+      0,
+      400,
+      800,
+      1200
+    ],
+    "no_video": false,
+    "size": 64
+  },
+  "observations": [
+    "image",
+    "proprio",
+    "is_first",
+    "is_last",
+    "is_terminal",
+    "reward"
+  ],
+  "observation_scope": "64 x 64 RGB, speed, yaw rate, episode flags, zero reward. Previous actions enter recurrent inference. No route, game state, pose, clock, track identity, reference commands or motion spline.",
+  "score": "One fixed start per venue per checkpoint. Count valid clean native laps first, then compare on-road progress from reset. Separately measure distance on the timed route without approach. Report lap time only on clean laps. Speeds on failed drives are descriptive.",
+  "failures": "Do not replace driving failures. Preserve partial attempts after technical failures. A new launch is permitted only if no driving action was applied. Do not tune from final-track results."
+}

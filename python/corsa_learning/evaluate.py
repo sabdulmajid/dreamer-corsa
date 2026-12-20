@@ -14,7 +14,7 @@ from .video import encode_video, observed_frames, prediction_frames
 from .policy import PolicyReadout
 from corsa_env import ROOT
 from corsa_env.game_profiles import (HELDOUT_PROFILE, HELDOUT_TRACK, HELDOUT_APP_COMMIT,
-    TRAIN_APP_COMMIT, ALLOWED_VENUE_DIFFERENCES, validate_evaluation_profile)
+    TRAIN_APP_COMMIT, TRANSFER_PROFILE, ALLOWED_VENUE_DIFFERENCES, validate_evaluation_profile)
 
 
 class EvaluationStopped(RuntimeError):
@@ -305,13 +305,14 @@ def run_evaluation(argv=None):
     p.add_argument('--no-video', action='store_true')
     p.add_argument('--action-readout', choices=['sample', 'mean'], default='sample',
                    help='Mean is a separate actor readout; latent posterior remains stochastic')
-    p.add_argument('--game-evaluation-profile', choices=['training', HELDOUT_PROFILE], default='training')
+    p.add_argument('--game-evaluation-profile', choices=['training', HELDOUT_PROFILE, TRANSFER_PROFILE], default='training')
     p.add_argument('--game-app-root', help='Separate pinned held-out app source and downloaded assets')
-    p.add_argument('--heldout-protocol', help='Frozen checkpoint record for the predeclared Spielberg test')
+    p.add_argument('--heldout-protocol', help='Frozen checkpoint record for the specified evaluation profile')
     args = p.parse_args(argv)
     if args.episodes <= 0:
         p.error('episodes must be positive')
-    heldout = args.game_evaluation_profile == HELDOUT_PROFILE
+    transfer = args.game_evaluation_profile == TRANSFER_PROFILE
+    heldout = transfer or args.game_evaluation_profile == HELDOUT_PROFILE
     if heldout and (args.backend != 'game' or not args.heldout_protocol or not args.game_app_root):
         p.error('Held-out profile requires backend game, --heldout-protocol and --game-app-root')
     if not heldout and args.heldout_protocol:
@@ -344,9 +345,14 @@ def run_evaluation(argv=None):
     checkpoint.load(checkpoint_path, keys=['agent'])
     digest = checkpoint_digest(checkpoint_path)
     evaluation_source = source_provenance()
-    frozen_test = (validate_frozen_test(args, training_run, digest, checkpoint_path.name,
-                    int(agent.n_updates), evaluation_source) if heldout else None)
-    if frozen_test:
+    frozen_test = None
+    if transfer:
+        from .transfer import authorize
+        frozen_test = authorize(args, digest, evaluation_source)
+    elif heldout:
+        frozen_test = validate_frozen_test(args, training_run, digest, checkpoint_path.name,
+                                           int(agent.n_updates), evaluation_source)
+    if frozen_test and not transfer:
         selected = frozen_test['record']['selected_rise_development_result']
         selected_bytes = (Path(args.heldout_protocol).parent / selected['path']).read_bytes()
         if hashlib.sha256(selected_bytes).hexdigest() != selected['sha256']:
@@ -354,6 +360,7 @@ def run_evaluation(argv=None):
         (outdir / 'selected-rise-evaluation.json').write_bytes(selected_bytes)
         frozen_test['selected_development_artifact'] = {
             'path': 'selected-rise-evaluation.json', 'sha256': selected['sha256']}
+    if frozen_test:
         write_json(outdir / 'frozen-test-protocol.json', frozen_test)
         write_json(outdir / 'heldout-app-source.json', app_source)
     visual_adapter = None
@@ -500,7 +507,7 @@ def run_evaluation(argv=None):
     if heldout:
         if checkpoint_digest(checkpoint_path) != digest:
             raise RuntimeError('Held-out evaluation changed its source checkpoint')
-        summary.update(game_evaluation_profile=HELDOUT_PROFILE, heldout_app_source=app_source,
+        summary.update(game_evaluation_profile=args.game_evaluation_profile, heldout_app_source=app_source,
             frozen_test_protocol_sha256=frozen_test['sha256'], checkpoint_unchanged=True,
             allowed_training_profile_differences=list(ALLOWED_VENUE_DIFFERENCES))
     write_json(outdir / 'evaluation.json', summary)

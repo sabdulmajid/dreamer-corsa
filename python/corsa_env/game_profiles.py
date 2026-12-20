@@ -1,5 +1,8 @@
 """Pinned actual-game test assets and the small allowed venue-only difference."""
 import copy
+import json
+from functools import lru_cache
+from . import ROOT
 import hashlib
 import subprocess
 from pathlib import Path
@@ -24,6 +27,44 @@ HELDOUT_FILES = {
     'public/tracks/spielberg/spielberg.shared.1502e47b.glb': '9fbd960f93d449698da11cb5762529cdfe722e9c12cab5cefa78ccf83f4b3065',
     'public/tracks/spielberg_inner/spielberg_inner.layout.1502e47b.glb': 'd7fcb32c72a8c6f7b7431755a509eafbf541a5128f8d2449da3bee0375338395',
 }
+
+
+TRANSFER_PROFILE = 'lc26_transfer_v1'
+VENUE_MANIFEST = ROOT / 'scripts/distill/venues.json'
+TRANSFER_TRACKS = ('spielberg_inner', 'sachsenring_short', 'okayama_piper')
+
+
+@lru_cache(maxsize=1)
+def transfer_venues():
+    manifest = json.loads(VENUE_MANIFEST.read_bytes())
+    tracks = manifest['tracks']
+    if (manifest['source_commit'] != TRAIN_APP_COMMIT or set(tracks) != set(TRANSFER_TRACKS)
+            or len({row['venue_id'] for row in tracks.values()}) != 3
+            or any(row['role'] != ('exposed' if key == HELDOUT_TRACK else 'test')
+                   for key, row in tracks.items())):
+        raise ValueError('Unexpected transfer venue manifest')
+    return manifest
+
+
+def verify_transfer_app(app_root, track):
+    if not app_root or track not in TRANSFER_TRACKS:
+        raise ValueError('Expected isolated transfer app and declared course')
+    manifest = transfer_venues()
+    root = Path(app_root).resolve()
+    if root == (ROOT / 'vendor/librecorsa').resolve():
+        raise ValueError('Use the isolated transfer app')
+    for name, expected in manifest['files_sha256'].items():
+        path = (root / name).resolve()
+        if not path.is_relative_to(root):
+            raise ValueError('Unexpected asset location')
+        with path.open('rb') as stream:
+            if hashlib.file_digest(stream, 'sha256').hexdigest() != expected:
+                raise ValueError(f'Changed transfer source or asset: {name}')
+    row = manifest['tracks'][track]
+    return dict(base_commit=TRAIN_APP_COMMIT, files_sha256=manifest['files_sha256'],
+                track_profile=dict(venue_id=row['venue_id'], layout_id=track, split='test',
+                                   native_reference_allowed=False),
+                length_m=row['length_m'], role=row['role'])
 
 
 def verify_heldout_app(app_root):
@@ -54,15 +95,16 @@ def validate_evaluation_profile(training, observed, evaluation_profile='training
     if not training or not observed:
         raise ValueError('Actual-game evaluation requires its saved training profile')
     expected = copy.deepcopy(training)
-    if evaluation_profile == HELDOUT_PROFILE:
-        if (training.get('track_id') != 'rwanda_official_short'
-                or observed.get('track_id') != HELDOUT_TRACK
+    if evaluation_profile in (HELDOUT_PROFILE, TRANSFER_PROFILE):
+        venue = observed.get('track_id') if evaluation_profile == TRANSFER_PROFILE else HELDOUT_TRACK
+        if (venue not in TRANSFER_TRACKS or training.get('track_id') != 'rwanda_official_short'
+                or observed.get('track_id') != venue
                 or training.get('fidelity', {}).get('actual_track_id') != 'rwanda_official_short'
-                or observed.get('fidelity', {}).get('actual_track_id') != HELDOUT_TRACK
+                or observed.get('fidelity', {}).get('actual_track_id') != venue
                 or observed.get('fidelity', {}).get('authored_track_children', 0) <= 0):
-            raise ValueError('Expected RISE training and declared Spielberg test profiles')
-        expected['track_id'] = HELDOUT_TRACK
-        expected['fidelity']['actual_track_id'] = HELDOUT_TRACK
+            raise ValueError('Expected RISE training and declared test profiles')
+        expected['track_id'] = venue
+        expected['fidelity']['actual_track_id'] = venue
         expected['fidelity']['authored_track_children'] = observed['fidelity']['authored_track_children']
     elif evaluation_profile != 'training':
         raise ValueError('Unknown actual-game evaluation profile')

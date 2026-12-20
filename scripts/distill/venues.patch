@@ -1,0 +1,20 @@
+--- a/src/lib/research/bridge.ts
++++ b/src/lib/research/bridge.ts
+@@ -10,0 +11,10 @@
++/** Split labels apply to this research experiment, not to the normal game's track registry. */
++const TRACK_PROFILES = {
++  rwanda_official_short: { venue_id: 'rwanda_official', layout_id: 'rwanda_official_short', split: 'train', native_reference_allowed: true },
++  spielberg_inner: { venue_id: 'spielberg', layout_id: 'spielberg_inner', split: 'test', native_reference_allowed: false },
++  sachsenring_short: { venue_id: 'sachsenring', layout_id: 'sachsenring_short', split: 'test', native_reference_allowed: false },
++  okayama_piper: { venue_id: 'okayama', layout_id: 'okayama_piper', split: 'test', native_reference_allowed: false },
++} as const;
++const trackProfile = (trackId: string) => Object.hasOwn(TRACK_PROFILES, trackId)
++  ? { ...TRACK_PROFILES[trackId as keyof typeof TRACK_PROFILES] } : null;
++
+@@ -63,0 +74 @@
++        track_profile: trackProfile(hooks.trackId), assets_ready: hooks.ready(),
+@@ -92 +103,3 @@
+-      if (hooks.carId() !== 'lc26' || hooks.trackId !== 'rwanda_official_short') throw new Error('Initial profile requires bundled LC26 and RISE Short');
++      const profile = trackProfile(hooks.trackId);
++      if (hooks.carId() !== 'lc26' || !profile) throw new Error('Research profile requires LC26 on a declared track');
++      if (params.mode === 'native_reference' && !profile.native_reference_allowed) throw new Error('Native reference mode is disabled for the held-out test venue');

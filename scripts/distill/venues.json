@@ -1,0 +1,71 @@
+{
+  "source_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "tracks": {
+    "spielberg_inner": {
+      "venue_id": "spielberg",
+      "length_m": 931.91,
+      "title": "Red Bull Ring — Inner skill course",
+      "role": "exposed",
+      "assets": [
+        "public/tracks/spielberg_inner/track_data.json",
+        "public/tracks/spielberg_inner/spielberg_inner.layout.1502e47b.glb",
+        "public/tracks/spielberg/spielberg.shared.1502e47b.glb"
+      ]
+    },
+    "sachsenring_short": {
+      "venue_id": "sachsenring",
+      "length_m": 1520.29,
+      "title": "Sachsenring — Short course",
+      "role": "test",
+      "assets": [
+        "public/tracks/sachsenring_short/track_data.json",
+        "public/tracks/sachsenring_short/sachsenring_short.layout.3a03dbca.glb",
+        "public/tracks/sachsenring/sachsenring.shared.3a03dbca.glb"
+      ]
+    },
+    "okayama_piper": {
+      "venue_id": "okayama",
+      "length_m": 1966.13,
+      "title": "Okayama International Circuit — Piper course",
+      "role": "test",
+      "assets": [
+        "public/tracks/okayama_piper/track_data.json",
+        "public/tracks/okayama_piper/okayama_piper.layout.7c5a1d41.glb",
+        "public/tracks/okayama/okayama.shared.7c5a1d41.glb"
+      ]
+    }
+  },
+  "files_sha256": {
+    "src/lib/drive-session.ts": "f504a31376d9005652c08f2c50d13f4a94abc4fad94767c95bfec5cbe95f630b",
+    "src/lib/render/physical-sky.ts": "a61dc36c3daf3c90e219fb9d1587ee36c40a713b6b9ad760adcadf561c48f16b",
+    "src/lib/sim/f12026-car/F12026CarSim.ts": "fb3ca214c112a8947fc472a817e0240cbeadcf03c413d7c8a7a7111817436b14",
+    "src/lib/sim/f12026-car/VehiclePhysics.ts": "c1e0c46657ac92009e9f3a40703cb84402a9f9b5296684f7c72c77356adcb9c5",
+    "public/cars/f12026/model/f12026.glb": "573d77d7f511e5c32bf55d82c1f8b98a2d1f197349c7f4f2fecce5b78328d553",
+    "public/tracks/index.json": "558278dd0e1b049e03100f738283557bfc2b902889d8983a14da0968b22d7de9",
+    "src/lib/venue-models.ts": "2f0c2add1cc91145f877a15df96719c8c0599b2a7c22437a8456cef171933d2b",
+    "src/lib/track-data.ts": "e1604d369cb0c46f4745b80e2605a5df74efabbe676b333974dcb970a6331331",
+    "package-lock.json": "01d059022049f9acf12cca442a0a071a754de8e71aea13e69e263273e792ddca",
+    "next.config.ts": "9d99dfcaea35ab6cbee0b30cec44fba8575ad5cd2fb2e4cdd115a9a26d2090d0",
+    "src/lib/research/bridge.ts": "5eec0de68f67fba716b76d681ac71017ee5972cb08f2daa95aaff4a9b0852273",
+    "public/tracks/spielberg_inner/track_data.json": "ceef64e2f4e431223e5827453b3f6bc4e02a39983f0836500e15c62b8c947b76",
+    "public/tracks/spielberg_inner/spielberg_inner.layout.1502e47b.glb": "d7fcb32c72a8c6f7b7431755a509eafbf541a5128f8d2449da3bee0375338395",
+    "public/tracks/spielberg/spielberg.shared.1502e47b.glb": "9fbd960f93d449698da11cb5762529cdfe722e9c12cab5cefa78ccf83f4b3065",
+    "public/tracks/sachsenring_short/track_data.json": "e2df2085c98b3a7443f272fde90beb193e7de0ce2c0a2978dab00e5dab6a09db",
+    "public/tracks/sachsenring_short/sachsenring_short.layout.3a03dbca.glb": "9e85af3ecb6ae9fccc8c71c16a822eb5c333c4083fe7b8c6c955381511b44169",
+    "public/tracks/sachsenring/sachsenring.shared.3a03dbca.glb": "eb67f168d16d979b305fc71d5a2f5c872dc6cd53899831c0499925660d3cc587",
+    "public/tracks/okayama_piper/track_data.json": "80efcceea6783e00aa456236ac66b38f1455283ada9e66c9aef85e55e2f6e30b",
+    "public/tracks/okayama_piper/okayama_piper.layout.7c5a1d41.glb": "38faa5064404320cb18c74974adbae95aa859ed6d70ac8af6a2975a6ed17cbec",
+    "public/tracks/okayama/okayama.shared.7c5a1d41.glb": "7c5a1d41f01efb1978caf9846d17c2c83668d96b84eaf34a09752919bc64e46b"
+  },
+  "asset_bytes": {
+    "public/tracks/spielberg_inner/track_data.json": 85856,
+    "public/tracks/spielberg_inner/spielberg_inner.layout.1502e47b.glb": 1877256,
+    "public/tracks/spielberg/spielberg.shared.1502e47b.glb": 27079444,
+    "public/tracks/sachsenring_short/track_data.json": 143260,
+    "public/tracks/sachsenring_short/sachsenring_short.layout.3a03dbca.glb": 1245536,
+    "public/tracks/sachsenring/sachsenring.shared.3a03dbca.glb": 19452240,
+    "public/tracks/okayama_piper/track_data.json": 171282,
+    "public/tracks/okayama_piper/okayama_piper.layout.7c5a1d41.glb": 2711904,
+    "public/tracks/okayama/okayama.shared.7c5a1d41.glb": 19315748
+  }
+}

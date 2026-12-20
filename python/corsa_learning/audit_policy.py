@@ -210,7 +210,11 @@ def load_attempt(folder, expected_track=RISE):
         raise ValueError('Replay must begin at the actual reset and contain one episode')
     if data['is_last'][:-1].any() or np.any(data['is_terminal'] & ~data['is_last']):
         raise ValueError('Invalid recorded episode boundaries')
-    if expected_track not in (RISE, HELDOUT) or result.get('track_id') != expected_track:
+    from corsa_env.game_profiles import TRANSFER_PROFILE, TRANSFER_TRACKS
+    allowed = (RISE, HELDOUT)
+    if result.get('game_evaluation_profile') == TRANSFER_PROFILE:
+        allowed = TRANSFER_TRACKS
+    if expected_track not in allowed or result.get('track_id') != expected_track:
         raise ValueError('Stored track differs from the allowed replay scope')
     if result.get('action_readout') not in ('mean', 'sample'):
         raise ValueError('Missing or unsupported action readout')

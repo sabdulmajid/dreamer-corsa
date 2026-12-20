@@ -3,6 +3,7 @@ import base64
 import os
 import numpy as np
 from . import ROOT
+from .game_profiles import TRANSFER_PROFILE, TRANSFER_TRACKS, verify_transfer_app
 from .env import CorsaEnv
 from .transport import JsonProcess, node_binary
 from .game_profiles import HELDOUT_PROFILE, HELDOUT_TRACK, HELDOUT_TRACK_PROFILE, EXPECTED_SKY, verify_heldout_app
@@ -16,11 +17,16 @@ class GameEnv(CorsaEnv):
                  game_url=None, mode='agent', bridge=None, root=ROOT,
                  random_start=False, initial_speed_mps=5., evaluation_profile='training',
                  game_app_root=None, allow_test_actions=False, **kwargs):
-        if evaluation_profile not in ('training', HELDOUT_PROFILE):
+        if evaluation_profile not in ('training', HELDOUT_PROFILE, TRANSFER_PROFILE):
             raise ValueError('Unknown actual-game evaluation profile')
         self.evaluation_profile = evaluation_profile
-        self.is_heldout = evaluation_profile == HELDOUT_PROFILE
+        self.transfer = evaluation_profile == TRANSFER_PROFILE
+        self.is_heldout = self.transfer or evaluation_profile == HELDOUT_PROFILE
         track = HELDOUT_TRACK if self.is_heldout else GAME_TRACK
+        if self.transfer:
+            if len(tracks) != 1 or tracks[0] not in TRANSFER_TRACKS:
+                raise ValueError('Expected a single declared transfer track')
+            track = tracks[0]
         if tuple(tracks) != (track,) or size != 64 or random_start:
             raise ValueError('Actual-game profile requires its declared track, 64px RGB, and native fixed resets')
         if mode not in ('agent', 'native_reference'):
@@ -30,7 +36,9 @@ class GameEnv(CorsaEnv):
         if allow_test_actions and not self.is_heldout:
             raise ValueError('Test action permission only applies to the declared held-out profile')
         self.allow_test_actions = bool(allow_test_actions)
-        self.app_source = verify_heldout_app(game_app_root) if self.is_heldout else None
+        self.app_source = (verify_transfer_app(game_app_root, track) if self.transfer else
+                           verify_heldout_app(game_app_root) if self.is_heldout else None)
+        self.track_profile = self.app_source['track_profile'] if self.transfer else HELDOUT_TRACK_PROFILE
         if kwargs.get('renderer_url'):
             raise ValueError('Actual game cannot use the separate synthetic renderer')
         super().__init__(seed=seed, tracks=tracks, size=size, max_steps=max_steps,
@@ -63,9 +71,11 @@ class GameEnv(CorsaEnv):
                 or info.get('renderer') != 'original_DriveSession_WebGL_postFX'
                 or info.get('camera') != 'tv_pod'):
             raise RuntimeError('Observation is not from the declared native game profile')
-        if self.is_heldout and (info.get('track_profile') != HELDOUT_TRACK_PROFILE
+        if self.is_heldout and (info.get('track_profile') != self.track_profile
                 or info.get('assets_ready') is not True):
             raise RuntimeError('Held-out venue, layout, split or native asset readiness mismatch')
+        if self.transfer and abs(info['track_length_m'] - self.app_source['length_m']) > .01:
+            raise RuntimeError('Course length differs from transfer manifest')
         required_false = ('ai_autopilot', 'auto_recovery_enabled', 'native_ai_execution_enabled', 'human_input_enabled')
         if any(info.get(key) is not False for key in required_false):
             raise RuntimeError('An undeclared controller, recovery feature, or racing line is active')
@@ -172,13 +182,14 @@ class GameEnv(CorsaEnv):
         terminated = bool(result['terminated']) and not reset
         truncated = bool(result['truncated'])
         self.done = terminated or truncated
-        self.info = {**self.info, 'backend': 'game', 'track_split': 'test' if self.is_heldout else 'train',
-            'venue_id': 'spielberg' if self.is_heldout else 'rise_motordrome', 'reset_index': self.episode,
+        self.info = {**self.info, 'backend': 'game', 'track_split': (
+            self.app_source['role'] if self.transfer else 'test' if self.is_heldout else 'train'),
+            'venue_id': self.track_profile['venue_id'] if self.is_heldout else 'rise_motordrome', 'reset_index': self.episode,
             'reset_seed': self.reset_seed, 'reset_seed_method': 'native_full_reset_v1',
             'adapter_time_limit': False}
         obs = {'image': image,
             'proprio': np.asarray([self.state['speed_mps'], self.state['yaw_rate']], np.float32),
-            'reward': np.float32(0 if reset else result['reward']),
+            'reward': np.float32(0 if reset or self.transfer else result['reward']),
             'is_first': np.bool_(reset), 'is_last': np.bool_(self.done),
             'is_terminal': np.bool_(terminated)}
         if any(not np.isfinite(value).all() for value in obs.values()):
