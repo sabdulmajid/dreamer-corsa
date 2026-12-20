@@ -2,7 +2,7 @@
 
 ## Measured result
 
-The [camera-assisted Dreamer driver](VISUAL_ACTOR.md) completed a verified **268.160-second** timed lap in the LC26 on RISE Motordrome Short. The same frozen driver hit the barrier in three attempts on Spielberg Inner. See the [recordings, audits and forecast errors](../evidence/actual-game-v2/README.md).
+The [camera-assisted Dreamer driver](VISUAL_ACTOR.md) completed two verified LC26 laps on RISE Motordrome Short. LibreCorsa timed **268.160 s** on the Mac and **268.162 s** on a WATcloud RTX 3090. The same frozen driver hit the barrier in three attempts on Spielberg Inner. See the [recordings, audits and forecast errors](../evidence/actual-game-v2/README.md).
 
 The game runs in Chromium. [The fork](https://github.com/sabdulmajid/librecorsa/tree/910669354127b71c3905c8cae0d31aefb695532a) adds an opt-in [research bridge](https://github.com/sabdulmajid/librecorsa/blob/910669354127b71c3905c8cae0d31aefb695532a/src/lib/research/bridge.ts). The [Python environment](../python/corsa_env/game.py) steps the game and reads its camera and motion. [The policy](../python/corsa_learning/policy.py) supplies each steering and pedal command.
 

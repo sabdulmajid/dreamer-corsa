@@ -1,0 +1,101 @@
+{
+  "tag": "v0.2.0",
+  "url": "https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.2.0",
+  "files": [
+    {
+      "file": "rise-01-baseline-annotated.mp4",
+      "bytes": 9453318,
+      "sha256": "05c58c7e0fb8d22dc250b3a88e343084a59a065617187c484836cb70ad54056b"
+    },
+    {
+      "file": "rise-01-baseline-futures.mp4",
+      "bytes": 2208703,
+      "sha256": "18640b6281a3493bbba3526bf77130606500357d8b74c082b71b8f4578dfb677"
+    },
+    {
+      "file": "rise-01-baseline.mp4",
+      "bytes": 9785322,
+      "sha256": "8e6e37eccf62dd78e5cbba3298834f41fc21b638d94de24d3e5604382e155e4d"
+    },
+    {
+      "file": "rise-joint-annotated.mp4",
+      "bytes": 25408124,
+      "sha256": "560a38b075b0173a90f61b3284015eac36631dc54966674326f873311bcc3f88"
+    },
+    {
+      "file": "rise-joint-futures.mp4",
+      "bytes": 4201191,
+      "sha256": "55ff07548de9bbe2ccdf356cb28fdfb7b32aa50035ad5ccf2414f3781a0db08f"
+    },
+    {
+      "file": "rise-joint.mp4",
+      "bytes": 26276728,
+      "sha256": "bb1914b5be0255acd916ebfd3608b85a7d79c5cfc140fe227dff3b3f249135f7"
+    },
+    {
+      "file": "rise-replication-annotated.mp4",
+      "bytes": 291531479,
+      "sha256": "018ca6f87186a41e38b79b7182b53ad6a1d9488e612c376974e2fd9fd8c776f6"
+    },
+    {
+      "file": "rise-replication-futures.mp4",
+      "bytes": 12853863,
+      "sha256": "d5271c7c031b20ad66ab80888a27d951ea911b52c89c3c879ce43e60528fb2a2"
+    },
+    {
+      "file": "rise-replication.mp4",
+      "bytes": 298001733,
+      "sha256": "05128fd13060b78f55c432aa2c1ea00b6eb3b33eb2bfad158a5bd093e8a2335f"
+    },
+    {
+      "file": "rise-visual-annotated.mp4",
+      "bytes": 304704849,
+      "sha256": "6719be8deb55d64520c5d04c64e47a2be77e42796457f136cfab781036d01334"
+    },
+    {
+      "file": "rise-visual-futures.mp4",
+      "bytes": 13243465,
+      "sha256": "1e45037984730b03429de8c5438bd592a268d4115c5d770ede01e0f6370bb353"
+    },
+    {
+      "file": "rise-visual.mp4",
+      "bytes": 310941702,
+      "sha256": "3ec58f24f5fed81e2ad1597e84fc0e2b1983a73755a7f8efca4f85a8a1dcfbc2"
+    },
+    {
+      "file": "spielberg-1-annotated.mp4",
+      "bytes": 1938984,
+      "sha256": "a980af3e9be8aca36191fe2d207c3d1e7bdb6459454d8d92f78559ce76c7dd60"
+    },
+    {
+      "file": "spielberg-1.mp4",
+      "bytes": 1982086,
+      "sha256": "9f7b1562f1de0c14904e61a738b51743bb6c4d5a4628d1a2f663afd53f42bd56"
+    },
+    {
+      "file": "spielberg-2-annotated.mp4",
+      "bytes": 1921039,
+      "sha256": "1bfc1b98bf3691eb527af8bca24bc1ea6d7b393c30c7045d1c809b74a09d2ad2"
+    },
+    {
+      "file": "spielberg-2.mp4",
+      "bytes": 1962153,
+      "sha256": "9b199e29f9c7f011856f118d907233967bd71d0a14d408770acc20560e6681c1"
+    },
+    {
+      "file": "spielberg-3-annotated.mp4",
+      "bytes": 1935727,
+      "sha256": "526b1101b7fdaf7a165b813597e4cf82d94d1dff70b3907ff6607b704776070a"
+    },
+    {
+      "file": "spielberg-3.mp4",
+      "bytes": 1977611,
+      "sha256": "ee645c8030a330a9363ca1ca7673ff96d92d65a85066d2785657fe1bfe9e78e7"
+    },
+    {
+      "file": "spielberg-diagnostic.mp4",
+      "bytes": 6015459,
+      "sha256": "245e5f65149a1d7c05f120e00be70beaca30aa83d8e0bc19f4d03c870999bee4"
+    }
+  ]
+}

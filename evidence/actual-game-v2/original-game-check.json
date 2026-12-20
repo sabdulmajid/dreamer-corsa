@@ -1,0 +1,19 @@
+{
+  "upstream": "db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580",
+  "train": "910669354127b71c3905c8cae0d31aefb695532a",
+  "heldout": "47db3940edf4cdb6ff3582a185070c948f8a32ac",
+  "identical_files_sha256": {
+    "public/cars/f12026/model/f12026.glb": "573d77d7f511e5c32bf55d82c1f8b98a2d1f197349c7f4f2fecce5b78328d553",
+    "public/tracks/rwanda_official/rwanda_official.glb": "afdb3df31ce06556395d7863c6fac27b97681f8c49de2ad1136fc1c3145a7ec5",
+    "public/tracks/rwanda_official_short/track_data.json": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+    "public/tracks/rwanda_official/scenery/foliage.glb": "6ef5fc0193b12936d519f0faf9e3873f1027d0c218e530dfe4b50edc08fac6aa",
+    "src/lib/sim/f12026-car/VehiclePhysics.ts": "c1e0c46657ac92009e9f3a40703cb84402a9f9b5296684f7c72c77356adcb9c5"
+  },
+  "compared_decisions": 6984,
+  "decisions_with_different_commands": 6984,
+  "mean_absolute_difference_steering_and_signed_pedal": [
+    0.017930563040116778,
+    0.004339285536952165
+  ],
+  "comparison": "Mac seed 0 versus RTX 3090 seed 1. Compare action pairs by index at 25 Hz and exclude the terminal row."
+}

@@ -19,6 +19,8 @@ Use continuous video for a full-lap claim. Show track, checkpoint, simulation ti
 
 Predicted images must come from Dreamer's decoder. Label context, reconstruction, predicted future, and actual future separately. Record the conditioning actions and prediction origin. A future camera render from known simulator poses is not a learned prediction.
 
-Release assets include a machine-readable manifest with SHA256 hashes, episode metadata, scalar metrics, videos, prediction arrays, and a compatible checkpoint. Keep large replay buffers, private compute paths, credentials, and private conversations out of public files.
+Keep a full evidence package for each release. Include a machine-readable manifest with SHA256 hashes, episode metadata, scalar metrics, videos, prediction arrays and a compatible checkpoint. Keep large replay buffers, private compute paths, credentials and private conversations out of public files.
+
+For the original-game `v0.2.0` release, the [public records](../evidence/actual-game-v2/README.md) include the source, episode summaries, forecast errors, file hashes and videos. The exact weights, training archives, prediction arrays and per-step records stay in the local package. Anyone can check the public video hashes. Recomputing these exact predictions or replaying the saved actions requires the local files.
 
 The README must state the current result. If a lap fails, report the failure. If geometry transfer fails, publish the trained-track result with that limit. Do not claim that an engineering target was measured.

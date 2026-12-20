@@ -1,10 +1,14 @@
 # Dreamer Corsa
 
-**A camera-assisted DreamerV3 driver completed a 4:28.160 lap in LibreCorsa’s built-in LC26.** It learned on RISE Motordrome Short. On a new circuit, Spielberg Inner, it hit the barrier in all three attempts.
+**A camera-assisted DreamerV3 driver completed two timed laps in LibreCorsa’s built-in LC26.** It drove RISE Motordrome Short in **4:28.160** on a Mac and **4:28.162** on an RTX 3090. On a new circuit, Spielberg Inner, it hit the barrier in all three attempts.
 
-![Eight continuous seconds of the LC26 braking and turning at RISE](evidence/actual-game-v2/rise-hairpin.gif)
+[![Eight continuous seconds of the LC26 braking and turning at RISE](evidence/actual-game-v2/rise-hairpin.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.2.0/rise-visual-annotated.mp4)
 
-This is an eight-second excerpt from the original game camera. The full recording starts before the timing line. The game recorded three sectors of 70.322, 105.328 and 92.510 seconds. The driver stayed on track with zero recorded wall contact.
+**[Full lap with timing and controls](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.2.0/rise-visual-annotated.mp4)** · [Original game camera](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.2.0/rise-visual.mp4) · [GPU repeat](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.2.0/rise-replication-annotated.mp4) · [All videos](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.2.0)
+
+This is an eight-second excerpt from the original game camera on the Mac. Each recording starts before the timing line. The same frozen driver stayed on track with zero recorded wall contact on both RISE laps.
+
+The [LC26 model, vehicle physics and RISE files](evidence/actual-game-v2/original-game-check.json) match the original LibreCorsa checkout byte for byte. The [research bridge](https://github.com/sabdulmajid/librecorsa/blob/910669354127b71c3905c8cae0d31aefb695532a/src/lib/research/bridge.ts) passes the driver’s commands to the game and reads the camera and lap clock.
 
 [Review the measurements](evidence/actual-game-v2/README.md) · [Run LibreCorsa and collect data](docs/RUN_GAME.md) · [Train the driver](docs/VISUAL_ACTOR.md) · [Watch a new drive](docs/RUN_GAME.md#watch-a-new-local-drive) · [Inspect the game integration](docs/ACTUAL_GAME.md)
 
@@ -16,7 +20,9 @@ The driver combines Dreamer’s recurrent state with a learned estimate of the u
 
 ## Could it predict what came next?
 
-![Recorded LC26 camera and one 1.28-second Dreamer forecast at half speed](evidence/actual-game-v2/rise-future.gif)
+[![Recorded LC26 camera and one 1.28-second Dreamer forecast at half speed](evidence/actual-game-v2/rise-future.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.2.0/rise-visual-futures.mp4)
+
+[Watch the six RISE forecasts](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.2.0/rise-visual-futures.mp4) · [See the first Spielberg collision](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.2.0/spielberg-1-annotated.mp4) · [Inspect the shorter Spielberg forecasts](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.2.0/spielberg-diagnostic.mp4)
 
 After the drive, Dreamer received the recorded actions and predicted 32 future camera frames. The large image is the game recording. The smaller images compare model input, decoded output and the last observed frame. The actor did not search these videos while driving.
 
