@@ -60,3 +60,22 @@ def test_one_stream_resets_on_first_without_track_information(monkeypatch):
     assert policy.stats() == dict(camera_frames=1, edge_frames=0, switches=0)
     with pytest.raises(ValueError):
         policy(carry, dict(image=road(), is_first=np.array([True, True])))
+
+
+def test_all_five_camera_trials_have_matching_timing_and_guidance():
+    import hashlib
+    import json
+    from scripts.guidance8.verify import HERE, read, verify
+
+    study = read(HERE / 'results.json')
+    assert verify(study) == (5, 12726)
+    trial = study['attempts']['arc-park']
+    trial['result']['guidance']['edge_frames'] -= 1
+    # Even a matching file digest must fail if the terminal observation is missing.
+    data = (json.dumps(trial['result'], indent=2) + '\n').encode()
+    trial['result_sha256'] = hashlib.sha256(data).hexdigest()
+    with pytest.raises(ValueError, match='Camera count'):
+        verify(study)
+    del study['attempts']['arc-park']
+    with pytest.raises(ValueError, match='missing trial'):
+        verify(study)
