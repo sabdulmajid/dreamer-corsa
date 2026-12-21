@@ -8,7 +8,16 @@ import numpy as np
 import pytest
 import requests
 
-from scripts.driver import run
+from scripts.driver import run, setup
+
+
+def test_reject_edited_game_even_at_pinned_commit(tmp_path, monkeypatch):
+    (tmp_path / '.git').touch()
+    monkeypatch.setattr(setup, 'APP', tmp_path)
+    git = Mock(side_effect=[setup.GAME_REV, ' M src/engine.ts\n'])
+    monkeypatch.setattr(setup.subprocess, 'check_output', git)
+    with pytest.raises(SystemExit, match='local edits'):
+        setup.check_game()
 
 
 def download(monkeypatch, data):

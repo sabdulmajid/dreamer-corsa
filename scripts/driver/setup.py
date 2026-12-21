@@ -29,6 +29,10 @@ def check_game():
     rev = subprocess.check_output(['git', '-C', APP, 'rev-parse', 'HEAD'], text=True).strip()
     if rev != GAME_REV:
         raise SystemExit('Game version mismatch. Use a clean recursive clone of Dreamer Corsa.')
+    edits = subprocess.check_output(
+        ['git', '-C', APP, 'status', '--porcelain', '--untracked-files=no'], text=True)
+    if edits:
+        raise SystemExit('The game has local edits. Use a clean checkout to run the published driver.')
 
 
 def main():
