@@ -1,0 +1,25 @@
+{
+  "question": "Does raising the road-edge cruise target improve lap times on the existing roads?",
+  "phase": "Follow-up after both test roads had already been used. No new unseen layouts.",
+  "camera": "evidence/transfer/calibration.json",
+  "camera_sha256": "931e64ceca94fe643f74e855b4de343885ab0351c2965db08fef6088f0ab7b2f",
+  "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+  "only_change": "Replace cruise=29.85 with 31.85 m/s before subtracting 4 times the absolute bend estimate. Keep the target clipped to 21–32 m/s.",
+  "new_cruise_mps": 31.85,
+  "training": false,
+  "attempts_per_pair": 1,
+  "policy_seed": 1,
+  "environment_seed": 1,
+  "initial_speed_mps": 5,
+  "max_actions": 6500,
+  "training_roads": [
+    {"name":"Arc Park", "seed":0, "mirror":false, "beat_ms":94910},
+    {"name":"Switchback", "seed":1, "mirror":true, "beat_ms":80512}
+  ],
+  "gate": "Each training road must finish a valid faster lap with zero contact, zero time off track and exact action replay. Otherwise stop before repeats. Report both attempts.",
+  "repeat_roads": [
+    {"name":"North Loop","seed":9,"mirror":false},
+    {"name":"South Loop","seed":19,"mirror":true}
+  ],
+  "repeat_rule": "Freeze code, camera, actor identity and training audits before repeats. One run each. No adjustment after viewing the repeat results."
+}
