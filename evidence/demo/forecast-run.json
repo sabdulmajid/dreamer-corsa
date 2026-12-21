@@ -1,0 +1,36 @@
+{
+  "clean_lap": false,
+  "lap_ms": null,
+  "reason": "time_limit",
+  "peak_kmh_including_approach": 92.13,
+  "actions": 64,
+  "ticks": 1280,
+  "sim_seconds": 2.56,
+  "contact_s": 0,
+  "off_track_s": 0,
+  "policy": {
+    "median_ms": 2.939,
+    "p95_ms": 4.676,
+    "over_40_ms": 0,
+    "samples": 63
+  },
+  "policy_to_next_observation": {
+    "median_ms": 47.037,
+    "p95_ms": 61.199,
+    "over_40_ms": 44,
+    "samples": 63
+  },
+  "first_policy_ms": 561.916,
+  "renderer": "Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version",
+  "driver": "adjusted",
+  "seed": 1,
+  "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+  "step_limit": 64,
+  "recording": false,
+  "track": "rwanda_official_short",
+  "show": false,
+  "device": "cpu",
+  "forecast_start": 0,
+  "forecast_complete": true
+}

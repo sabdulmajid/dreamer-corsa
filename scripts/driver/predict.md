@@ -32,6 +32,12 @@ Every sample pairs a camera image, speed and turn rate with the command issued *
 
 The forecast runs after driving and has no effect on the lap. It uses the original Dreamer decoder in the [public weights](export_report.md). The [separate motion experiment](../../evidence/forecast8/README.md) compares additional speed and turn-rate estimates across many windows.
 
+## Example from the start of RISE Short
+
+![Game, Dreamer and the repeated observation for four prediction times](../../evidence/demo/forecast.png)
+
+The [first 64 steps](../../evidence/demo/forecast-run.json) used the local 1.04 camera setting and seed 1. Over the 32 future frames, [Dreamer’s mean absolute speed error](../../evidence/demo/forecast.json) was 137.78 km/h. Holding the last speed fixed gave 24.68 km/h. The model predicted a much faster car than the game during the launch. This single example illustrates a failure. See the [longer comparison across five drives](../../evidence/forecast8/README.md) before drawing conclusions about other situations.
+
 ## Try a later section
 
 ```sh

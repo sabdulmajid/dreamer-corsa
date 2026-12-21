@@ -2,7 +2,7 @@
 
 At the West Hill Hairpin, a lighter pedal sequence over 0.32 seconds left the LC26 **10.52 km/h faster** than the recorded car. Dreamer predicted a 7.49 km/h difference. By 1.28 seconds, it predicted the wrong direction.
 
-We replayed the [fastest RISE drive](../speed/README.md) with LibreCorsa’s original LC26 physics. We tested alternate pedal commands in a separate process. The [film](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4) shows the original drive only. These are short physics experiments. They do not change the lap time or the controller.
+We replayed the [1:47.380 RISE drive](../speed/README.md) with LibreCorsa’s original LC26 physics. We tested alternate pedal commands in a separate process. The [film](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4) shows the original drive only. These are short physics experiments. They do not change the lap time or the controller.
 
 ## Change one input
 
