@@ -23,6 +23,8 @@ The short check uses Arc Park for 25 decisions. The default full attempt uses ro
 
 ```sh
 make roads DRIVER_ARGS="--road south --driver edges"
+make roads DRIVER_ARGS="--road north --driver edges-fast"
+make roads DRIVER_ARGS="--road switchback --driver adaptive"
 make roads DRIVER_ARGS="--road arc-park --driver adjusted"
 make roads DRIVER_ARGS="--road north --driver baseline"
 ```
@@ -31,6 +33,7 @@ make roads DRIVER_ARGS="--road north --driver baseline"
 - **edges-fast** raises the cruising target by 2 m/s before applying the same bend correction and speed limits. It is a [follow-up experiment](../../evidence/matrix8/pace/plan.json) on known roads.
 - **adjusted** uses the RISE speed adjustment.
 - **baseline** uses the original RISE camera settings.
+- **adaptive** checks the image for gray pavement between green shoulders. It chooses between the adjusted camera and the original road-edge settings. [Selection rule](../../evidence/guidance8/plan.json)
 
 All settings use [the same Dreamer world model and actor](../../docs/MODEL.md). Only the camera estimates and target speeds differ. A collision is a valid experimental outcome. Check the [original first attempts](../../evidence/transfer/README.md) before interpreting a repeat run.
 

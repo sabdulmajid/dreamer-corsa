@@ -130,8 +130,10 @@ def latency(values):
                 over_40_ms=sum(t > 40 for t in values[1:]), samples=len(values)-1)
 
 
-def drive(env, policy, carry, out, record=False):
+def drive(env, policy, carry, out, record=False, *, forecast_start=None, samples=None):
     from corsa_learning.native_video import NativeCanvasRecorder
+    if forecast_start is not None and samples is None:
+        raise ValueError('A forecast needs an observation buffer')
     obs = env.step(dict(reset=True, action=np.zeros(2, np.float32)))
     renderer = env.info['fidelity']['webgl_renderer']
     print('LibreCorsa ready ·', renderer, flush=True)
@@ -151,6 +153,9 @@ def drive(env, policy, carry, out, record=False):
                 carry, actions, _ = policy(carry, {k: v[None] for k, v in obs.items()})
                 cmd = np.asarray(actions['action'][0], np.float32)
                 policy_ms.append((time.perf_counter()-started)*1000)
+                if forecast_start is not None and forecast_start <= step < forecast_start + 64:
+                    samples.append(dict(image=obs['image'].copy(), proprio=obs['proprio'].copy(),
+                                        action=cmd.copy()))
                 obs = env.step(dict(reset=False, action=cmd))
                 loop_ms.append((time.perf_counter()-started)*1000)
                 log.write(json.dumps(dict(step=step, speed_kmh=speeds[-1], steer=float(cmd[0]),
@@ -184,10 +189,14 @@ def main():
     p.add_argument('--seed', type=int, default=1)
     p.add_argument('--show', action='store_true')
     p.add_argument('--record', action='store_true')
+    p.add_argument('--forecast-start', type=int, metavar='STEP',
+                   help='After driving, compare 32 predicted frames with the game after 32 context frames')
     p.add_argument('--prepare', action='store_true', help='Download and check weights only')
     args = p.parse_args()
     if not 1 <= args.steps <= 9000 or not 0 <= args.seed < 2**31:
         p.error('Use 1–9000 steps and a nonnegative 31-bit seed')
+    if args.forecast_start is not None and not 0 <= args.forecast_start <= args.steps - 64:
+        p.error('Choose a nonnegative forecast start with room for 64 decisions')
     if args.weights != WEIGHTS and not args.weights.is_file():
         p.error('The given --weights file does not exist')
     fetch(args.weights)
@@ -198,6 +207,7 @@ def main():
     out.mkdir(parents=True)
     print(f'LC26 · RISE Short · {args.driver} · seed {args.seed}\nResults in {out}', flush=True)
     portal.setup(ipv6=False)
+    samples = []
     with game_server(out, args.show) as (server, url):
         env = GameEnv(seed=args.seed, max_steps=args.steps, game_url=url)
         try:
@@ -205,7 +215,8 @@ def main():
             policy, carry = load_driver(env, args, out)
             if server.poll() is not None:
                 raise SystemExit(f'Game server stopped. Run one RISE demo per checkout. See {out / "server.log"}')
-            result = drive(env, policy, carry, out, args.record)
+            result = drive(env, policy, carry, out, args.record,
+                           forecast_start=args.forecast_start, samples=samples)
             if args.driver == 'adaptive':
                 result['guidance'] = policy.stats()
         finally:
@@ -215,6 +226,15 @@ def main():
                   track=env.track_id, show=args.show, device='cpu')
     write_json(out / 'result.json', result)
     print(json.dumps(result, indent=2))
+    if args.forecast_start is not None:
+        if len(samples) == 64:
+            from scripts.driver.predict import predict
+            predict(args.weights, samples, out, args.seed)
+            print('Forecast comparison saved to', out / 'forecast.png')
+        else:
+            print('The game ended before the prediction window was complete.')
+        result.update(forecast_start=args.forecast_start, forecast_complete=len(samples) == 64)
+        write_json(out / 'result.json', result)
     if result['clean_lap']:
         minutes, ms = divmod(result['lap_ms'], 60000)
         print(f'Clean lap · {minutes}:{ms/1000:06.3f}')

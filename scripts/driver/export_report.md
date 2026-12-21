@@ -10,7 +10,9 @@ The [loader](../../python/corsa_learning/portable.py) checks the SHA-256 digest 
 
 The RISE baseline and speed adjustment share the encoder, recurrent dynamics, decoder, actor, visual projection and all but one camera matrix. The file stores both versions of that matrix so each setting retains the exact trained values. Road-edge guidance uses the baseline with the [original three bend coefficients and cruise speed](../../evidence/transfer/calibration.json). Their digest matches the [pre-test record](../../evidence/transfer/freeze.json).
 
-The package excludes the optimizer, critic, reward predictor, recordings, logs and Python pickles. It supports driving. Resuming the original training run requires a full private checkpoint.
+The package excludes the optimizer, critic, reward predictor, recordings, logs and Python pickles. It supports driving and [predictions from recorded controls](predict.md). Resuming the original training run requires a full private checkpoint.
+
+The release provides project-trained parameters for this demonstration. The [source and asset licenses](../../README.md#source-and-licenses) describe the code, game and generated roads. The NPZ contains no game assets or training images. It has no separate license notice.
 
 ## Check the download without starting LibreCorsa
 

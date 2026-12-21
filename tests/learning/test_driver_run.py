@@ -76,3 +76,30 @@ def test_no_actions_sent_after_termination(tmp_path):
     assert not summary['clean_lap']
     commands = [json.loads(row) for row in (tmp_path / 'controls.jsonl').read_text().splitlines()]
     assert len(commands) == 25 and commands[0]['pedal'] == -.75
+
+
+def test_forecast_window_uses_the_frame_before_each_command(tmp_path):
+    image = np.zeros((64, 64, 3), dtype=np.uint8)
+    env = SimpleNamespace(state={'step_id': -1}, info=dict(
+        fidelity={'webgl_renderer': 'test'}, wall_contact_time_s=0,
+        off_track_time_s=0, termination_reason='time_limit'))
+
+    def step(action):
+        index = env.state['step_id'] + 1
+        env.state.update(step_id=index, tick=20*index, sim_time=index*.04)
+        image.fill(index)
+        return dict(image=image, proprio=np.array([index, 0.], np.float32),
+                    is_terminal=np.bool_(False), is_last=np.bool_(index == 70))
+
+    def policy(carry, obs):
+        return carry, dict(action=obs['proprio'] / 100), None
+
+    env.step = step
+    samples = []
+    run.drive(env, policy, None, tmp_path, forecast_start=3, samples=samples)
+    assert len(samples) == 64
+    for index, sample in enumerate(samples, start=3):
+        assert set(sample) == {'image', 'proprio', 'action'}
+        assert (sample['image'] == index).all()
+        assert sample['proprio'][0] == index
+        assert sample['action'][0] == pytest.approx(index / 100)
