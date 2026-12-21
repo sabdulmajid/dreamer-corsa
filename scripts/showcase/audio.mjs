@@ -44,12 +44,12 @@ async function render(frames) {
   }
 }
 
-export async function capture(states,track,approximateAudio=false) {
+export async function capture(states,track,approximateAudio=false,recordedPose=false) {
   const {replay} = await import('./audio-physics.ts');
   const previous = process.cwd();
   process.chdir(vendor);
   let result;
-  try { result = replay(states,track,approximateAudio); }
+  try { result = replay(states,track,approximateAudio,recordedPose); }
   finally {process.chdir(previous);}
   console.log(result.report);
   return {report:result.report,...await render(result.frames)};
@@ -156,11 +156,15 @@ if (process.argv[1]===fileURLToPath(import.meta.url)) {
   const {values:v}=parseArgs({options:{
     ...Object.fromEntries(['states','track','video','output','archive','runs']
       .map(name=>[name,{type:'string'}])),
-    'approximate-audio': {type:'boolean',default:false}
+    'approximate-audio': {type:'boolean',default:false},
+    'recorded-pose': {type:'boolean',default:false}
   }});
   if(!v.output || (v.archive ? !v.runs : !v.states || !v.video)) {
     throw Error('Use --states LOG --video MP4 [--track DIR] --output FILE.m4a or --archive MP4_DIR --runs RUN_DIR --output DIR');
   }
+  if (v['recorded-pose'] && (v.archive || v['approximate-audio']))
+    throw Error('Use recorded poses only for a single strict replay');
   if(v.archive) await archive(resolve(v.archive),resolve(v.output),resolve(v.runs));
-  else encode(await capture(resolve(v.states),v.track&&resolve(v.track),v['approximate-audio']),resolve(v.video),resolve(v.output));
+  else encode(await capture(resolve(v.states),v.track&&resolve(v.track),v['approximate-audio'],
+                            v['recorded-pose']),resolve(v.video),resolve(v.output));
 }

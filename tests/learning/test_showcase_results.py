@@ -52,6 +52,19 @@ def test_comparison_uses_actual_starts_and_finishes():
         assert last == films[name]["frames"] == first + 150
 
 
+def test_pose_replay_requires_strict_checks_before_all_corrections():
+    from scripts.showcase.mux import synchronized
+
+    sample = dict(recorded_pose=True, reference=False, frames=10, corrections=8,
+                  max_position_error_m=1e-10, max_quaternion_delta=1e-12,
+                  max_speed_error_mps=1e-9, max_yaw_error_rad_s=1e-9)
+    assert synchronized(sample)
+    for field, invalid in [('corrections', 9), ('max_position_error_m', 1e-6),
+                           ('max_quaternion_delta', 1e-6), ('max_yaw_error_rad_s', 1e-5),
+                           ('approximate_audio', True), ('reference', True)]:
+        assert not synchronized({**sample, field: invalid}, approximate=True)
+
+
 def test_approximate_audio_requires_opt_in_and_separate_bounds():
     from scripts.showcase.mux import synchronized
 

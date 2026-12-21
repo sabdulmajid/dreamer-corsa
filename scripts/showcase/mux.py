@@ -73,6 +73,12 @@ def synchronized(report, *, approximate=False):
     speed, yaw = report["max_speed_error_mps"], report["max_yaw_error_rad_s"]
     if min(speed, yaw) < 0:
         return False
+    if report.get("recorded_pose"):
+        return (not report.get("approximate_audio") and not report["reference"]
+                and report["frames"] >= 2 and report["corrections"] == report["frames"] - 2
+                and 0 <= report["max_position_error_m"] < 1e-6
+                and 0 <= report["max_quaternion_delta"] < 1e-6
+                and speed < 1e-5 and yaw < 1e-5)
     if report.get("approximate_audio"):
         return (approximate and 0 <= report["first_drift_frame"] < report["frames"]
                 and speed * 3.6 < .01 and math.degrees(yaw) < .01)

@@ -31,12 +31,14 @@ function soundInputs(t:TelemetryData) {
   return structuredClone(obj);
 }
 
-export function replay(path:string, dir?:string, approximateAudio=false) {
+export function replay(path:string, dir?:string, approximateAudio=false, recordedPose=false) {
+  assert.ok(!(recordedPose && approximateAudio), 'Recorded poses require strict motion checks');
   const raw = readFileSync(path,'utf8');
   const source_sha256 = createHash('sha256').update(raw).digest('hex');
   const rows = path.endsWith('.jsonl') ? raw.trimEnd().split('\n').map(line=>JSON.parse(line)) : JSON.parse(raw);
   assert.ok(rows.length > 1);
   const reference = !rows[0].state;
+  assert.ok(!(recordedPose && reference), 'Recorded poses require LC26 game states');
   if(!reference) assert.equal(rows[0].info.vehicle,'lc26');
   if (dir) setActiveTrack(basename(dir), JSON.parse(readFileSync(join(dir,'track_data.json'),'utf8')));
   const track = getActiveTrackData(1200);
@@ -64,6 +66,7 @@ export function replay(path:string, dir?:string, approximateAudio=false) {
   const frames = [];
   let firstDrift: number | null = null;
   let maxSpeed = 0, maxYaw = 0, shifts = 0, maxRpm = 0;
+  let maxPosition = 0, maxQuaternion = 0, corrections = 0;
   for (let i=0; i<rows.length; i++) {
     const s = reference ? rows[i] : rows[i].state;
     if (!reference) {
@@ -81,6 +84,28 @@ export function replay(path:string, dir?:string, approximateAudio=false) {
     assert.ok(strict || (approximateAudio && close),
               'Motion diverged at '+i+' speed '+maxSpeed+' yaw '+maxYaw);
     const t = soundInputs(car.telemetry);
+    if (recordedPose) {
+      // Check the end of each 20-tick block BEFORE using the next recorded pose.
+      const v = car.vehicle;
+      const position = v.position.clone().fromArray(s.position);
+      const q = v.quaternion.clone().fromArray(s.quaternion);
+      maxPosition = Math.max(maxPosition, position.distanceTo(car.worldPosition));
+      const sign = q.dot(v.quaternion) < 0 ? -1 : 1;
+      maxQuaternion = Math.max(maxQuaternion, Math.hypot(...v.quaternion.toArray().map(
+        (x, k) => x - sign * s.quaternion[k])));
+      assert.ok(maxPosition < 1e-6 && maxQuaternion < 1e-6, 'Recorded pose differs at '+i);
+      if (i > 0 && i < rows.length - 1) {
+        // Preserve the offset between the recorded chassis and the rigid body's center of mass.
+        position.sub(car.worldPosition);
+        v.position.add(position);
+        v.quaternion.copy(q);
+        const axis = position.set(0,0,1).applyQuaternion(q);
+        v.velocity.addScaledVector(axis, s.speed_mps - v.velocity.dot(axis));
+        axis.set(0,1,0).applyQuaternion(q);
+        v.angularVelocity.addScaledVector(axis, -s.yaw_rate - v.angularVelocity.dot(axis));
+        corrections++;
+      }
+    }
     if (i && t.gear!==frames[i-1].gear) shifts++;
     maxRpm = Math.max(maxRpm,car.telemetry.rpm);
     frames.push(t);
@@ -94,6 +119,8 @@ export function replay(path:string, dir?:string, approximateAudio=false) {
     for(let j=0;j<20;j++){env.update(.002,[car]); car.step(.002,inputs);}
   }
   return {frames, report:{source_sha256, track:track.id, reference, frames:frames.length,
+    ...(recordedPose ? {recorded_pose:true, corrections, max_position_error_m:maxPosition,
+      max_quaternion_delta:maxQuaternion} : {}),
     ...(firstDrift === null ? {} : {approximate_audio:true, first_drift_frame:firstDrift}),
     max_speed_error_mps:maxSpeed, max_yaw_error_rad_s:maxYaw, gear_changes:shifts, max_rpm:maxRpm}};
 }
