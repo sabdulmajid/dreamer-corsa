@@ -1,0 +1,204 @@
+{
+  "camera": {
+    "gains": [
+      0.07286342978486197,
+      0.16323772647786547,
+      0.10408831011474656
+    ],
+    "cruise": 31.85,
+    "training": {
+      "dc_arc_b929ad63d39b0c50": "df8df0afb90627d89060a59d2f06a457181b879bd83fb8a6619b77d586ae2a5c",
+      "dc_arc_fce3902a4cd7464d": "f7fe1e6050cf803d81306e9fecd3c0526b139f1076d12a06f5e08d519d111018"
+    }
+  },
+  "protocol": {
+    "test": [
+      {
+        "seed": 9,
+        "mirror": false,
+        "variant": 0
+      },
+      {
+        "seed": 19,
+        "mirror": true,
+        "variant": 0
+      }
+    ],
+    "train_data_sha256": {
+      "dc_arc_b929ad63d39b0c50": "df8df0afb90627d89060a59d2f06a457181b879bd83fb8a6619b77d586ae2a5c",
+      "dc_arc_fce3902a4cd7464d": "f7fe1e6050cf803d81306e9fecd3c0526b139f1076d12a06f5e08d519d111018"
+    },
+    "source_sha256": {
+      "evidence/transfer/plan.json": "e4cbb77c737bd5f479ed2b06cb2db2c6744f95d0bfd1db8822c4d5722d911d63",
+      "scripts/transfer6/camera.py": "23ef84d072771f6d25acf0ccc1319deb7f77569a960678c345b6aafdca901cf1",
+      "scripts/transfer6/fit.py": "f456059f76146342424b69d2e07adac50515966080cb8a7f0aec12455424fe61",
+      "scripts/transfer6/labels.ts": "0193e4bd1f15cebbe94f6467b8463c8353178207df3891c61cfa5f19861de869",
+      "scripts/transfer6/drive.py": "1eb31d528d3923dc61a2e087a2b8e4cd7e359ea8be105635417a71d4dc0af403",
+      "scripts/transfer6/drive.mjs": "695dc26455ad5a708990de6af184531d65b4193aaa07321767b8dd07b22bc1c3",
+      "scripts/variants/generate.py": "0d9f161654f9f7ccba246306cadf8dabb2d884bfeb8e7641aaa2be19ccf23b78",
+      "scripts/variants/session.ts": "83516c7b9f3be338054b1ce0cbbba87937200ed53d46932163647c158a4ee302",
+      "scripts/variants/development.py": "e903469103bed5fb1b152a3123ba503147780e71eae454a83802888f3a8c8068",
+      "scripts/variants/archive.py": "c940a20ffc31c2a79053d28b41020e4f33047e6c94b7303db34e74813da4230d",
+      "python/corsa_learning/transfer.py": "493f45811d820b033c6f0c49abec2dce2aa5039807e89e607daabf5a93038dcf",
+      "python/corsa_learning/common.py": "9cc321b6d10f6526bf649f4ed9466db6c89cdd40c138edc2b400952e77dfa55b",
+      "scripts/variants/drivers.py": "01f51b8cba067b9f0af90b56ccefe19b33ae4ce436d3d9c64efcc66ec82c3dcc",
+      "scripts/variants/track.mjs": "c50a601e740b232f75bb79e3a92fe693cf229377b985748aa39b0c6035d088ab",
+      "python/corsa_learning/policy.py": "0a79408ccabfdc01bb13de7e8c791666bcd289189901e8b33f187236ef541a5b",
+      "python/corsa_learning/visual_actor.py": "0224d3771c83f0e3ac92306eb7beac9d949faa2e290bcac841f991bc251d1190",
+      "python/corsa_learning/audit_policy.py": "8d485845248574e53356be86514edddccc499455b59194ca78b3d02985c2b86c",
+      "scripts/evidence/audit_game.py": "ee2199993b7ce753e6498309981eab8d364e44d4cb2e2778df029ee3dedca1c7",
+      "scripts/distill/audit_transfer.py": "6c25d1ba723e1a2552f1725bdcb53bbdcab022316803a39fadbfd916adc50f00",
+      "tools/tracks/generate.py": "759c228892c24e61e0259838d85fa58eaa2114b3b1e16b6f4ebd8a685cda0106"
+    },
+    "checkpoint": {
+      "checkpoint_id": "20261214T034857F289628-000000000623-motion-student",
+      "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+      "training_sha256": "70385eeaaeb732b68e1295e994f07e162d07d41c85d274f1cfb6ebe3dcac1429",
+      "config_sha256": "045d02fe671b7fccd2947ea1ee4a54984712a3e83757baebe5d9ebfa26963d8c"
+    },
+    "calibration_sha256": "8b0c41727fe95460eb2e5d010ece0e07603f5fdfc8174a35c71ff60b1dedd711",
+    "drivers": [
+      "calibrated"
+    ],
+    "attempts_per_pair": 1,
+    "max_actions": 6500,
+    "initial_speed_mps": 5,
+    "policy_seed": 1,
+    "environment_seed": 1,
+    "action_readout": "mean",
+    "reward": 0,
+    "inputs": [
+      "64x64 RGB",
+      "speed_mps",
+      "yaw_rate",
+      "episode flags"
+    ],
+    "primary": "Native lap_complete with no off-track or wall contact from reset.",
+    "secondary": "On-road timed progress excluding approach. Compare lap times only for valid laps.",
+    "reporting": "Higher cruise speed. Development and repeat trials only.",
+    "plan_sha256": "4be891c9745e9d140a190a43057392d85431b5385e685d5b471b6a005a78de6d",
+    "launcher_sha256": "6585f9a088c9c0c1b92fffcf0e51b1c1d5f189043985d39ab958f33582787114"
+  },
+  "attempts": {
+    "park": {
+      "bundle_sha256": "c71411fb109ebf59e4c838a41a9abc7e7eaf5641aaa4f81ed4e6a4346eecc0ac",
+      "audit": {
+        "frozen_protocol_sha256": "5fcb55c5bfb86dc4d431c16fdac33b6672479281e296431e79ee022654d35c8a",
+        "split": "train",
+        "driver": "calibrated",
+        "parent_id": "33a5a82448460b8151b54e88fa5e70acbe0d57d7b15583ecc0157b6360a6a2c6",
+        "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+        "teacher_enabled": false,
+        "zero_rewards": true,
+        "replay_exact": true,
+        "seed": 1,
+        "action_readout": "mean",
+        "raw_trajectory_sha256": "e179d5daa3a8a69e5facd9fb2513bdc9f990e6f7ac1aa3868cd843a1d918cd59",
+        "state_log_sha256": "282205736d0f2eb79da267736381905945dc44cc3861d6b421a59fb36e14c91d",
+        "replay_sha256": "c3720f3c041928e8324d85303009df8f5252a2890dcae68b28196411a50576c1",
+        "protocol_sha256": "dffc813beb637e861f5b128d5aa0e819d8189c33ca6456634c0a381037733a32",
+        "track_sha256": "70581e0950a4c2cd11a81c864eff471a60ac266c2dacb43c404a83083e71f3f1",
+        "actions": 2463,
+        "native_ticks": 49260,
+        "simulation_seconds": 98.52,
+        "native_valid_lap": true,
+        "native_lap_ms": 88896,
+        "termination_reason": "lap_complete",
+        "legacy_sky_profile": false,
+        "current_fidelity_verified": true,
+        "track_id": "dc_arc_b929ad63d39b0c50",
+        "episode_id": 1,
+        "native_run_id": 1,
+        "track_length_m": 2706.54,
+        "approach_m": 255.003,
+        "crossed_start": true,
+        "on_road_from_reset_m": 2962.312,
+        "on_road_timed_m": 2706.54,
+        "timed_pct": 100.0,
+        "peak_from_reset_kmh": 114.15,
+        "first_failure_tick": null,
+        "off_track_s": 0,
+        "contact_s": 0
+      },
+      "replay": {
+        "comparisons": {
+          "action": {
+            "values": 4928,
+            "unequal_values": 0,
+            "max_absolute_error": 0.0,
+            "first_unequal_observation": null,
+            "mean_absolute_error": 0.0,
+            "exact_equal": true
+          }
+        },
+        "all_recorded_outputs_exact": true,
+        "recurrent_entry_keys": [],
+        "recurrent_entries_available": false,
+        "previous_proposals_replayed_exactly": true,
+        "selected_action_carry_matches": true,
+        "replayed_observations": 2464,
+        "policy_counter_end": 2464
+      }
+    },
+    "switch": {
+      "bundle_sha256": "00a5e62eb494f21fbe2a83e746bdd9b7f9ad0485f55983c4a66312aec853a8e3",
+      "audit": {
+        "frozen_protocol_sha256": "5fcb55c5bfb86dc4d431c16fdac33b6672479281e296431e79ee022654d35c8a",
+        "split": "train",
+        "driver": "calibrated",
+        "parent_id": "b776a352b12a60f1a8d8a8efaa9f8a4a2e861f8d3a5ddac4110612dd70208160",
+        "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+        "teacher_enabled": false,
+        "zero_rewards": true,
+        "replay_exact": true,
+        "seed": 1,
+        "action_readout": "mean",
+        "raw_trajectory_sha256": "b35f2ca0f23b27d8813b500cec9ae71095dfc62bf30133f1adcb4ab007304327",
+        "state_log_sha256": "9389b16557f6d794941f02cc1106e1cd3daf65f37bc88423d6b4ea50147e56c9",
+        "replay_sha256": "212c6e2e1351a3661fdfc3825bb067bae4ece0b808ebff59fc094f713f08b45b",
+        "protocol_sha256": "f4f8fcb53ac5e64a2116ce0c6f887d4dab2fba5e4e35792b6e77bf651dce10ef",
+        "track_sha256": "e519d8dc27dc25a194555630aa65715502a8aeadd9f203dfc1b193d8fe3663d1",
+        "actions": 2019,
+        "native_ticks": 40380,
+        "simulation_seconds": 80.76,
+        "native_valid_lap": true,
+        "native_lap_ms": 75258,
+        "termination_reason": "lap_complete",
+        "legacy_sky_profile": false,
+        "current_fidelity_verified": true,
+        "track_id": "dc_arc_fce3902a4cd7464d",
+        "episode_id": 1,
+        "native_run_id": 1,
+        "track_length_m": 2227.17,
+        "approach_m": 125.003,
+        "crossed_start": true,
+        "on_road_from_reset_m": 2352.227,
+        "on_road_timed_m": 2227.17,
+        "timed_pct": 100.0,
+        "peak_from_reset_kmh": 114.16,
+        "first_failure_tick": null,
+        "off_track_s": 0,
+        "contact_s": 0
+      },
+      "replay": {
+        "comparisons": {
+          "action": {
+            "values": 4040,
+            "unequal_values": 0,
+            "max_absolute_error": 0.0,
+            "first_unequal_observation": null,
+            "mean_absolute_error": 0.0,
+            "exact_equal": true
+          }
+        },
+        "all_recorded_outputs_exact": true,
+        "recurrent_entry_keys": [],
+        "recurrent_entries_available": false,
+        "previous_proposals_replayed_exactly": true,
+        "selected_action_carry_matches": true,
+        "replayed_observations": 2020,
+        "policy_counter_end": 2020
+      }
+    }
+  }
+}
