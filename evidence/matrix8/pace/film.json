@@ -1,0 +1,47 @@
+{
+  "replay": {
+    "source_sha256": "522cf41b7f1ad0763cf67954c7db7a98885bbb9f1b080816cad25a27c100b179",
+    "track": "dc_arc_7d38a2f92844d770",
+    "reference": false,
+    "frames": 2332,
+    "max_speed_error_mps": 2.9700686354772188e-12,
+    "max_yaw_error_rad_s": 1.0666689753691116e-11,
+    "gear_changes": 0,
+    "max_rpm": 12170,
+    "video_sha256": "25a6f3f98b29458008f171b2715b28e1f9527b679359804393fe447df5ae9b8e",
+    "audio_sha256": "c86d3ca3163299d0fc08e2f1ea1c65defea95ff57585603b58fa3dbfaaf26520",
+    "duration_s": 93.28,
+    "lane": "single",
+    "windows": [
+      {
+        "start": 0,
+        "frames": 2332
+      }
+    ],
+    "silent_tail_s": 0
+  },
+  "relabel": {
+    "name": "North Loop",
+    "driver": "Road-edge guidance with a 2 m/s higher cruise target",
+    "frames": 2332,
+    "fps": 25,
+    "original_sha256": "25a6f3f98b29458008f171b2715b28e1f9527b679359804393fe447df5ae9b8e",
+    "output_sha256": "64c67135d712f66241648562e1504e9a51ee83c53c6a83403a0aef8088e91120",
+    "audit_sha256": "3f6ac65075b1e39d5095a9ca4581461a79466f65f5d05da5f227ee6381dac9bc",
+    "verification": {
+      "checked_frames": 2332,
+      "max_frame_luma_mae_2px_grid": {
+        "header": 0.478125,
+        "camera": 0.7241015625,
+        "instruments": 0.3586167279411765
+      }
+    }
+  },
+  "sha256": "e600fe9577bdf3ff4a5295f170120f449e72164d6575bd7e5815260cecc3cbfc",
+  "bytes": 32758290,
+  "frames": 2332,
+  "duration_s": 93.28,
+  "audio_hz": 48000,
+  "channels": 2,
+  "mono_rms_db": -15.41
+}

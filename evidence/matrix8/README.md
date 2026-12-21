@@ -16,6 +16,8 @@ Lap times are minutes and seconds. Distances show valid on-road progress after t
 | North Loop | Collision at 167.3 m | Collision at 167.4 m | **1:35.268** |
 | South Loop | Collision at 179.9 m | Collision at 179.9 m | **1:40.386** |
 
+In a [separate follow-up on the four known roads](pace/README.md), increasing the road-edge cruise target by 2 m/s saved 5.254–6.322 seconds per lap. The table preserves the original attempts.
+
 The [adjusted driver](roads.json) reached 192.5 km/h on North Loop and 196.5 km/h on South Loop. The baseline reached 188.1 and 192.5 km/h. Progress changed by less than 0.2 m on either course. Extra speed did not get the car past the first bend.
 
 On [RISE](rise.json), road-edge guidance crossed the track boundary during the approach. The game stopped the attempt after 5.28 simulated seconds. It recorded 87.623 m of valid progress from reset and 0.406 s off track. Its detector looks for asphalt between green shoulders. RISE differs visually from the generated circuits. The run alone cannot identify which feature caused the departure.
