@@ -20,7 +20,7 @@ make setup
 make demo
 ```
 
-`make demo` opens LibreCorsa and starts the LC26. Use `make evaluate` for a headless RISE run or `make roads` for North Loop. Run [`make forecast`](scripts/driver/predict.md) to compare predictions with the next 32 game frames. The demo uses the 1.04 setting. To try the filmed 1.08 setting, run `make demo DRIVER_ARGS="--driver gain-1.08"`.
+`make demo` opens LibreCorsa and starts the LC26. Use `make evaluate` for a headless RISE run or `make roads` for North Loop. Run [`make forecast`](scripts/driver/predict.md) to compare predictions with the next 32 game frames. The default demo uses the earlier 1.04 setting. Try `make demo DRIVER_ARGS="--driver adaptive-fast"` for the [same driver on all five circuits](evidence/guidance8/fast/README.md).
 
 [Setup and controls](scripts/driver/README.md) · [Download weights and circuits](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.8.0) · [Local timing](evidence/demo/README.md)
 
@@ -54,9 +54,9 @@ We used two generated circuits, Arc Park and Switchback, to fit **road-edge guid
 | North Loop | [Collision after 167 m](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/north-loop-early-brake.mp4) | [**1:35.268**](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/north-loop-road-edges.mp4) |
 | South Loop | [Collision after 180 m](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/south-loop-early-brake.mp4) | [**1:40.386**](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/south-loop-road-edges.mp4) |
 
-The [full comparison](evidence/matrix8/README.md) shows the opposite failure too. Road-edge guidance left RISE before the start line. We then [used the camera image to choose the method](evidence/guidance8/README.md). One fixed configuration finished all five known circuits in unfilmed repeat tests. It never changed methods within a drive.
+The [full comparison](evidence/matrix8/README.md) shows the opposite failure too. Road-edge guidance left RISE before the start line. We then [used the camera image to choose the method](evidence/guidance8/README.md). The first image selected the method for the whole drive.
 
-In a separate [speed test on the same four generated roads](evidence/matrix8/pace/README.md), raising the cruise target by 2 m/s saved 5.254–6.322 seconds per lap. Those repeats cannot establish performance on another new circuit.
+We combined the 1.08 camera with [a 2 m/s increase in the road-edge cruise target](evidence/matrix8/pace/README.md). [One fixed driver finished all five circuits](evidence/guidance8/fast/README.md). It saved 0.512 s on RISE and 5.248–6.324 s on the other roads against the original automatic selector. These were unfilmed repeats on familiar layouts.
 
 ## Check the results
 

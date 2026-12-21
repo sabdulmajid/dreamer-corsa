@@ -2,6 +2,8 @@
 
 The [earlier trials](../matrix8/README.md) showed why the driver needed a choice. The camera network worked on RISE. The road-edge method worked on the generated roads. Here one fixed driver chooses from the picture alone. Both methods send a bend and a target speed to the same [Dreamer actor](../../docs/MODEL.md). No weights changed.
 
+[Repeat the same selection rule with faster speed targets](fast/README.md)
+
 ## Development timing check
 
 One fixed driver completed all five attempts with zero off-track or contact time. It selected the learned camera on RISE and road edges on the four generated circuits. **The first picture determined the choice for each entire drive.** The selector made zero changes during the drives. This test shows that one configuration can cover both road styles. It leaves open whether the driver can handle a change of surface or lighting within a lap.

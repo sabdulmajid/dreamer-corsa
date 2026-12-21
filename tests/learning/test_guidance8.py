@@ -79,3 +79,22 @@ def test_all_five_camera_trials_have_matching_timing_and_guidance():
     del study['attempts']['arc-park']
     with pytest.raises(ValueError, match='missing trial'):
         verify(study)
+
+
+def test_faster_repeat_checks_both_plans_and_original_game_times():
+    from scripts.guidance8.verify import HERE, read, verify
+
+    original = read(HERE / 'results.json')
+    repeat = read(HERE / 'fast/results.json')
+    assert verify(repeat, fast=True) == (5, 12101)
+    deltas = []
+    for road, attempt in repeat['attempts'].items():
+        key = 'lap_ms' if road == 'rise' else 'native_lap_ms'
+        time = attempt['result'][key]
+        deltas.append(original['attempts'][road]['result'][key] - time if time else None)
+    assert deltas == [512, 6018, 5248, 6118, 6324]
+    with pytest.raises(ValueError, match='Different protocol'):
+        verify(original, fast=True)
+    repeat['attempts']['rise'] = original['attempts']['rise']
+    with pytest.raises(ValueError, match='Incorrect driver'):
+        verify(repeat, fast=True)

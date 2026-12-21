@@ -32,6 +32,7 @@ make demo
 | `make roads` | North Loop with the original road-edge estimate, in headless Chrome |
 | `make roads DRIVER_ARGS="--road south --driver edges-fast"` | South Loop with a 2 m/s higher cruise target |
 | `make evaluate DRIVER_ARGS="--driver adaptive"` and `make roads DRIVER_ARGS="--driver adaptive"` | The same camera selection rule in both environments |
+| `make evaluate DRIVER_ARGS="--driver adaptive-fast"` and `make roads DRIVER_ARGS="--driver adaptive-fast"` | The same image rule with the 1.08 camera and the 31.85 m/s cruise setting |
 | `make check` | Check the published records with Python 3.11. No installation, browser or model run is required. |
 
 The [RISE settings](../../evidence/speed8/plan.json) multiply the difference between the learned speed target and 72 km/h. For example, the 1.08 setting changes 252 km/h to 266.4 km/h. The multiplier does not apply directly to the throttle or the car's speed. The [road settings](roads.md) estimate bends from the boundary between pavement and grass. The [adaptive rule](../../evidence/guidance8/plan.json) uses the original 1.04 and road-edge settings.

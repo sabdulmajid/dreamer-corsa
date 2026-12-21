@@ -84,6 +84,8 @@ The following settings share the same trained world model and actor. The names i
 | Faster road-edge guidance | Start the speed rule 2 m/s higher. Keep the original limits. | [5.254–6.322 seconds saved](../evidence/matrix8/pace/README.md) on the four known roads. |
 | Automatic camera selection | Measure how well the pixels match pavement between green shoulders. Choose the original road-edge method or the 1.04 camera. | [Five clean development runs](../evidence/guidance8/README.md). Each kept its initial choice for the whole drive. |
 
+The [faster automatic setting](../evidence/guidance8/fast/README.md) keeps the same selection rule. It combines the 1.08 camera with faster road-edge guidance. The two automatic configurations each finished all five familiar roads. No trial changed the camera method within a drive.
+
 The [original visual student](../evidence/distill/README.md) took 2:10.354. Changes to the training targets, policy and speed calibration reduced that time across several revisions. The last change from 1.04 to 1.08 saved 0.862 s on the GPU without retraining. The [three original settings](../evidence/matrix8/README.md) each failed on at least one circuit. The two original test layouts each had one fixed start and shared the training roads’ appearance.
 
 ## How accurate were the predictions?

@@ -26,6 +26,7 @@ check:
 	@$(PYTHON) scripts/forecast8/verify.py
 	@$(PYTHON) scripts/driver/verify_speed.py
 	@$(PYTHON) scripts/guidance8/verify.py
+	@$(PYTHON) scripts/guidance8/verify.py --fast
 
 demo evaluate smoke forecast:
 	@test -x "$(VENV)/bin/python" || { echo "Run make setup first."; exit 1; }

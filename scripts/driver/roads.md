@@ -34,6 +34,7 @@ make roads DRIVER_ARGS="--road north --driver baseline"
 - **adjusted** uses the RISE speed adjustment.
 - **baseline** uses the original RISE camera settings.
 - **adaptive** checks the image for gray pavement between green shoulders. It chooses between the adjusted camera and the original road-edge settings. [Selection rule](../../evidence/guidance8/plan.json)
+- **adaptive-fast** uses the same image test with the 1.08 camera and the faster road-edge settings. [Test conditions](../../evidence/guidance8/fast/plan.json)
 
 All settings use [the same Dreamer world model and actor](../../docs/MODEL.md). Only the camera estimates and target speeds differ. A collision is a valid experimental outcome. Check the [original first attempts](../../evidence/transfer/README.md) before interpreting a repeat run.
 

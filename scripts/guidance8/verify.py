@@ -9,6 +9,7 @@ import struct
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / 'evidence/guidance8'
 PLAN_SHA256 = '4d3c25c45c81faa42e234646c20d7b5e37cbad8ba4ccfa7a69de59318047fa56'
+FAST_SHA256 = '9fb18037b5d76086447e38e1cfa8c92a87e8280df1326621a178cc39058156ee'
 ROADS = ('rise', 'arc-park', 'switchback', 'north', 'south')
 
 
@@ -25,12 +26,16 @@ def check(valid, message):
         raise ValueError(message)
 
 
-def development():
-    path = HERE / 'plan.json'
-    check(digest(path) == PLAN_SHA256, 'Changed camera protocol')
+def protocol(path, expected_digest):
+    check(digest(path) == expected_digest, 'Changed camera protocol')
     plan = read(path)
     for name, expected in plan['files_sha256'].items():
         check(digest(ROOT / name) == expected, f'Changed source or report {name}')
+    return plan
+
+
+def development():
+    plan = protocol(HERE / 'plan.json', PLAN_SHA256)
     report = read(HERE / 'development.json')
     check(report['weights_sha256'] == plan['weights_sha256']
           and report['gate_sha256'] == digest(ROOT / 'scripts/guidance8/camera.py')
@@ -71,17 +76,30 @@ def controls(directory):
                 controls_sha256=digest(path), applied_sha256=commands.hexdigest())
 
 
-def verify(record):
-    plan = development()
-    check(record['plan_sha256'] == PLAN_SHA256 and list(record['attempts']) == list(ROADS),
+def verify(record, *, fast=False):
+    check(record['plan_sha256'] == (FAST_SHA256 if fast else PLAN_SHA256)
+          and list(record['attempts']) == list(ROADS),
           'Different protocol or missing trial')
+    plan = development()
+    checkpoint = read(HERE.parent / 'speed/calibration.json')['checkpoint_sha256']
+    if fast:
+        repeat = protocol(HERE / 'fast/plan.json', FAST_SHA256)
+        checkpoint = read(HERE.parent / 'speed8/rise108/results.json')['checkpoint_sha256']
+        speed = read(HERE.parent / 'speed8/calibrations.json')['runs']['rise108']
+        pace = read(HERE.parent / 'matrix8/pace/freeze.json')
+        check(repeat['checkpoint_sha256'] == checkpoint and repeat['camera_speed_multiplier'] == 1.08
+              and record['profile'].get('speed_weights_sha256') == speed['speed_weights_sha256']
+              and repeat['edge_calibration_sha256'] == pace['calibration_sha256']
+              and repeat['edge_cruise_mps'] == 31.85
+              and all(repeat[k] == plan[k] for k in ('weights_sha256', 'archive_sha256')),
+              'Changed speed settings or assets')
+        plan = repeat
     transfer = HERE.parent / 'transfer'
     game = read(transfer / 'plan.json')['simulation']['librecorsa']
     profile = record['profile']
     check(profile['rise_split'] == 'train' and profile['rise_track_sha256'] == read(
               HERE.parent / 'matrix8/rise.json')['track_sha256']
-          and profile['checkpoint_sha256'] == read(
-              HERE.parent / 'speed/calibration.json')['checkpoint_sha256']
+          and profile['checkpoint_sha256'] == checkpoint
           and profile['vehicle'] == 'LC26' and profile['camera'] == 'tv_pod'
           and profile['control_hz'] == 25 and profile['physics_hz'] == 500
           and profile['action_readout'] == 'mean' and not profile['teacher_enabled'],
@@ -133,11 +151,12 @@ def verify(record):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--fast', action='store_true', help='Check the faster development repeats')
     parser.add_argument('--runs', type=Path, nargs=5,
                         help='Also check the five original local run directories in table order')
     args = parser.parse_args()
-    record = read(HERE / 'results.json')
-    clean, actions = verify(record)
+    record = read(HERE / ('fast/results.json' if args.fast else 'results.json'))
+    clean, actions = verify(record, fast=args.fast)
     if args.runs:
         for name, directory in zip(ROADS, args.runs, strict=True):
             check(controls(directory) == record['attempts'][name], f'{name} run differs')
