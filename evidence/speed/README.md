@@ -1,8 +1,8 @@
 # What made the LC26 faster on RISE Short?
 
-**Higher Target set the fastest verified camera lap in this project at 1:47.380.** It saved 1.084 seconds against Early Brake. The time fell 17.6% from the Original driver’s 2:10.354. The [circuit-fitted teacher](../pace/README.md) was still 14.560 s faster. The [public V2 replay recorded for this study](../limit/leader.json) was 21.692 s faster. Neither comparison establishes an optimum. Higher Target averaged 179.03 km/h. It gained 0.446, 0.202 and 0.436 s in sectors 1, 2 and 3.
+**Higher Target led the v0.7 speed study at 1:47.380.** It saved 1.084 seconds against Early Brake. The time fell 17.6% from the Original driver’s 2:10.354. The [circuit-fitted teacher](../pace/README.md) was still 14.560 s faster. The [public V2 replay recorded for this study](../limit/leader.json) was 21.692 s faster. Neither comparison establishes an optimum. Higher Target averaged 179.03 km/h. It gained 0.446, 0.202 and 0.436 s in sectors 1, 2 and 3.
 
-[Project overview](../../README.md) · [Unseen circuits](../transfer/README.md) · [Earlier timed runs](../limit/README.md) · [Film guide](../showcase/README.md)
+[Later speed tests](../speed8/README.md) · [Project overview](../../README.md) · [Unseen circuits](../transfer/README.md) · [Earlier timed runs](../limit/README.md) · [Film guide](../showcase/README.md)
 
 ## One GPU attempt per driver
 

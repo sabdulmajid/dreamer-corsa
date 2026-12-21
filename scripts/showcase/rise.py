@@ -31,6 +31,11 @@ def build(run, audio, work, output):
     followup = read(ROOT / "evidence/speed/calibration.json")
     names[followup["id"]] = followup["name"]
     learners[followup["id"]] = followup
+    for receipt in (ROOT / "evidence/speed8").glob("rise*/checked.json"):
+        setting = read(receipt)
+        key = receipt.parent.name
+        names[key] = f"RISE {setting['gain']:.2f}"
+        learners[key] = setting
     (key,) = [k for k, item in learners.items() if item["checkpoint_sha256"] == drive.checkpoint]
     drive.title = names[key] + "  /  DreamerV3"
     work.mkdir(parents=True, exist_ok=True)
@@ -46,7 +51,8 @@ def build(run, audio, work, output):
                   frames=count, fps=FPS, audit_sha256=digest(run / "audit.json"),
                   verification=verify(silent, render([drive], [0], count), count))
     silent.with_suffix(".json").write_text(json.dumps(result, indent=2) + "\n")
-    return mux(silent, audio, output / silent.name, drive.video, approximate=name in ("sprint", "higher-target"))
+    return mux(silent, audio, output / silent.name, drive.video,
+               approximate=name in ("sprint", "higher-target", "rise-1.08", "rise-1.12"))
 
 
 if __name__ == "__main__":

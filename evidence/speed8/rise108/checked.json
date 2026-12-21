@@ -1,0 +1,11 @@
+{
+  "gain": 1.08,
+  "source_checkpoint": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+  "checkpoint_sha256": "95b56006b217819ba6410216c6958c61f7f811f57b5045870e3be719c80e858b",
+  "frozen_digest": "af97788ed43b17e737892651229de1f71770c8b3c0e06ca17ca96b6654826013",
+  "actor_sha256": "167ac759d4bf0615b41dec6a633c60263b13ad35ee0803d871d290934e35acd0",
+  "camera_sha256": "142a89dbb5c3ec85da5cb9b66e08a0d13d1864a8cd0d752140d2a74e6f65c72b",
+  "additional_updates": 0,
+  "camera_frames_checked": 111,
+  "max_residual_error_mps": 7.62939453125e-06
+}
