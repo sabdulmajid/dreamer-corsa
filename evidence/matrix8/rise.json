@@ -1,0 +1,144 @@
+{
+  "source": {
+    "source_kind": "git_worktree",
+    "project_commit": "77d8eb4ed308a165bd04af5766ec6b8af8242f75",
+    "project_has_uncommitted_changes": true,
+    "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c"
+  },
+  "launcher": {
+    "checkpoint_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+    "calibration_sha256": "931e64ceca94fe643f74e855b4de343885ab0351c2965db08fef6088f0ab7b2f",
+    "camera_sha256": "23ef84d072771f6d25acf0ccc1319deb7f77569a960678c345b6aafdca901cf1",
+    "launcher_sha256": "80f512b35d5db6c89bdd9135298122808132dd4f387d811fe33e3446c7617b9a",
+    "platform": "cpu",
+    "action_readout": "mean",
+    "seed": 1,
+    "smoke": false,
+    "training": false,
+    "track": "rwanda_official_short",
+    "driver": "road-edge-guidance",
+    "max_steps": 9000
+  },
+  "vehicle": "lc26",
+  "camera": "tv_pod",
+  "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+  "observation": "64x64 RGB, forward speed and yaw rate",
+  "decision_ms": 40,
+  "initial_speed_mps": 5,
+  "teacher_enabled": false,
+  "policy_runtime": {
+    "schema_version": 1,
+    "python": "3.11.12",
+    "jax": "0.4.33",
+    "jaxlib": "0.4.33",
+    "numpy": "1.26.4",
+    "ninjax": "3.5.1",
+    "policy_devices": [
+      {
+        "platform": "cpu",
+        "kind": "cpu"
+      }
+    ],
+    "backend_runtime": "<unknown>",
+    "compute_dtype": "float32",
+    "jax_enable_x64": false,
+    "jax_default_matmul_precision": null,
+    "jax_default_prng_impl": "threefry2x32",
+    "xla_flags_sha256": "1285569071a98fa98e01264d565abaef38f64712a99442d203184d05dc0e768f",
+    "dreamer_upstream_sha": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+    "policy_source_sha256": {
+      "python/corsa_learning/policy.py": "0a79408ccabfdc01bb13de7e8c791666bcd289189901e8b33f187236ef541a5b",
+      "python/corsa_learning/visual_actor.py": "0224d3771c83f0e3ac92306eb7beac9d949faa2e290bcac841f991bc251d1190",
+      "vendor/dreamerv3/embodied/jax/agent.py": "8b89eb35f974f9d311b3b2f3de9e0b432d277bd1db814c18fc940a23746b0c0d",
+      "vendor/dreamerv3/dreamerv3/agent.py": "adce8e4274bc098c218bf9a20fd3327545f0ad7d850b5fe328597382e91b5269",
+      "vendor/dreamerv3/dreamerv3/rssm.py": "d6d50166914e94fb8bd17a5d5dbda9d42cdd37b85819bb1e9fff3a64d4ad2eb6"
+    }
+  },
+  "source_sha256": {
+    "python/corsa_learning/evaluate.py": "1987ca09ed5a498aa1e39544eda32d13979416028f4da7c68d0f4bd0f637ad7b",
+    "python/corsa_learning/audit_policy.py": "8d485845248574e53356be86514edddccc499455b59194ca78b3d02985c2b86c",
+    "scripts/compute/game_bridge.mjs": "475f9d1f53a0c12b11e006d56671ee42c1262206fdd1efd889d02f5db222682d",
+    "scripts/driver/run.py": "ec4f2ee004c891563da64e9acc602a7580caf5e8f2095f5c3bbfe328825d8da6",
+    "scripts/transfer6/camera.py": "23ef84d072771f6d25acf0ccc1319deb7f77569a960678c345b6aafdca901cf1",
+    "scripts/evidence/audit_game.py": "ee2199993b7ce753e6498309981eab8d364e44d4cb2e2778df029ee3dedca1c7",
+    "scripts/distill/audit_transfer.py": "6c25d1ba723e1a2552f1725bdcb53bbdcab022316803a39fadbfd916adc50f00"
+  },
+  "raw_trajectory_sha256": "17c8f723536fd7f3fbd2dbbea1e00ceaf1557d7417f2384e55cc6212ea71446a",
+  "state_log_sha256": "9f82b2559a224281acf37fbe8eaf84003c02e41510907f6d4c1de8322b063044",
+  "result_sha256": "0a51f3b7e14b6d50924cdd3131af21648d980ed2dd88386aae33acfea9d9e3c8",
+  "raw_replay_sha256": "47ac3ba6278c1ebfd3d56f435e62a788dc1d9cc7def9baa8a46d9400148a2d07",
+  "replay": {
+    "attempt": "episode-000",
+    "recorded_status": "complete",
+    "recorded_extra_calls_without_transition": 0,
+    "executed_control_alignment_passed": true,
+    "comparisons": {
+      "action": {
+        "values": 266,
+        "unequal_values": 0,
+        "max_absolute_error": 0.0,
+        "first_unequal_observation": null,
+        "mean_absolute_error": 0.0,
+        "exact_equal": true
+      },
+      "dyn/deter": {
+        "values": 68096,
+        "unequal_values": 0,
+        "max_absolute_error": 0.0,
+        "first_unequal_observation": null,
+        "mean_absolute_error": 0.0,
+        "exact_equal": true
+      },
+      "dyn/stoch": {
+        "values": 17024,
+        "unequal_values": 0,
+        "max_absolute_error": 0.0,
+        "first_unequal_observation": null,
+        "mean_absolute_error": 0.0,
+        "exact_equal": true
+      }
+    },
+    "all_recorded_outputs_exact": true,
+    "recurrent_entry_keys": [
+      "dyn/deter",
+      "dyn/stoch"
+    ],
+    "recurrent_entries_available": true,
+    "previous_proposals_replayed_exactly": true,
+    "selected_action_carry_matches": true,
+    "replayed_observations": 133,
+    "policy_counter_end": 133
+  },
+  "audited": {
+    "actions": 132,
+    "native_ticks": 2640,
+    "simulation_seconds": 5.28,
+    "native_valid_lap": false,
+    "native_lap_ms": null,
+    "termination_reason": "off_track",
+    "legacy_sky_profile": false,
+    "current_fidelity_verified": true,
+    "track_id": "rwanda_official_short",
+    "episode_id": 1,
+    "native_run_id": 1,
+    "policy_rgb_hashes_verified": 133,
+    "lossless_native_snapshots_verified": [
+      "native-start",
+      "native-end"
+    ],
+    "native_video_frames_verified": 133,
+    "native_video_sha256": "d76a22a42f3f577329294e99cd57e9d987ff29f48840ecda09a14314d5978719",
+    "unretained_full_resolution_rgb_hashes_recomputed": false,
+    "track_length_m": 5340,
+    "approach_m": 199.983,
+    "crossed_start": false,
+    "on_road_from_reset_m": 87.623,
+    "on_road_timed_m": 0.0,
+    "timed_pct": 0.0,
+    "peak_from_reset_kmh": 95.17,
+    "first_failure_tick": 2637,
+    "off_track_s": 0.4060000000000003,
+    "contact_s": 0
+  }
+}
