@@ -1,71 +1,68 @@
 # Dreamer Corsa
 
-**Can a race car learn when to brake without a map?** We connected [LibreCorsa’s LC26](https://github.com/librecorsa/librecorsa) to DreamerV3’s world model and a camera network. We taught the driver to steer and use the pedals with examples from a faster controller fitted to one circuit.
+**Can a race car learn when to brake without a map?** We built a driver for [LibreCorsa’s LC26](https://github.com/librecorsa/librecorsa) that sees a 64 × 64 camera image, speed and turn rate. It learns from a faster controller that knows one circuit.
 
-- **Speed on the training circuit.** We cut the clean lap time on RISE Short from 2:10.354 to **1:47.380** across development.
-- **Driving on new circuits.** A separate setting with road-edge detection and lower speed targets finished **both unseen layouts** on the first attempt. The RISE baseline crashed on both.
+**[Watch RISE Short with sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.08.mp4)** · [Watch North Loop](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/north-loop-faster.mp4) · [Predicted vs. actual](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/forecast.mp4) · [All films](evidence/showcase/README.md)
 
-**[How the driver works](docs/MODEL.md)** · [Training data](docs/MODEL.md#what-the-driver-learned) · [What Dreamer can predict](docs/MODEL.md#how-accurate-were-the-predictions)
+[![LibreCorsa LC26 crosses the finish line in 1:46.518. Select for the continuous lap with engine sound.](docs/media/rise-finish.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.08.mp4)
 
-**[Fastest lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4)** · [Two new circuits in 30 seconds](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/new-roads.mp4) · [41-second highlights](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/highlights.mp4) · [Film guide](evidence/showcase/README.md)
+- **Speed.** On RISE Short, the training circuit, the camera driver improved from 2:10.354 to **1:46.518** across several versions on the GPU. It reached **293.8 km/h**. [Sector times and comparison](evidence/speed8/README.md)
+- **Unfamiliar turns.** The original RISE baseline crashed on both new layouts. A version that reads road edges and requests lower speeds [finished both on its first try](evidence/transfer/README.md). Both roads shared the same visual style as the training roads.
 
-[![Higher Target brakes into the West Hill Hairpin. Select for a continuous recording with engine sound.](docs/media/record-lap.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4)
+## Run the driver
 
-*The fastest RISE driver peaked at 290.7 km/h. At the West Hill Hairpin it slowed from 266 to 97 km/h in three seconds. We reconstructed engine sound from the recorded controls with [LibreCorsa’s audio code](scripts/showcase/AUDIO.md).*
+Use Git, Make, Python 3.11, Node.js 24 with npm and Chrome with hardware acceleration. We tested the local driver on an Apple M2 Mac.
 
-## From a camera image to a braking command
+```sh
+git clone --recurse-submodules https://github.com/sabdulmajid/dreamer-corsa.git
+cd dreamer-corsa
+make setup
+make demo
+```
 
-Every 40 ms of simulated time, Dreamer updates its memory using a 64 × 64 image, speed, turn rate and the previous command. A second network reads a strip of the image to estimate the bend and target speed. The driving policy combines both paths to choose steering and either throttle or brake.
+`make demo` opens LibreCorsa and starts the LC26. Use `make evaluate` for a headless RISE run or `make roads` for North Loop. Run [`make forecast`](scripts/driver/predict.md) to compare predictions with the next 32 game frames. The demo uses the 1.04 setting. To try the filmed 1.08 setting, run `make demo DRIVER_ARGS="--driver gain-1.08"`.
 
-Training combined Dreamer’s imagined futures with later supervised learning from demonstrations and control rules. During a lap, the driver makes one decision at a time without a map, position, clock or teacher. The [forecast video](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/forecast.mp4) tests predictions after the drive. [Follow one decision through the model](docs/MODEL.md#one-driving-decision).
+[Setup and controls](scripts/driver/README.md) · [Download weights and circuits](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.8.0) · [Local timing](evidence/demo/README.md)
 
-## Why did one car miss Turn 7?
+## What did the driver learn?
+
+1. **Predict motion.** DreamerV3 learned to predict future images and motion from LC26 recordings. We adapted its world model with three fast laps by a controller fitted to RISE.
+2. **Read the road.** We used ten RISE recordings, including recovery manoeuvres, to teach a second network to estimate the bend and target speed from pixels.
+3. **Choose controls.** We trained a driving policy to imitate the controller and follow steering and speed corrections. Every 40 ms of simulated time it combines Dreamer’s memory with the road estimate to request steering and either throttle or brake.
+
+The game runs the physics. The driver gets no position, lap clock, map or teacher command. It chooses one command at a time. We test future predictions separately. At one hairpin, [braking less](evidence/forecast8/README.md) left the car 10.52 km/h faster after 0.32 s. Dreamer predicted 7.49 km/h more. At 1.28 s it predicted the wrong direction.
+
+**[Follow one decision through the model](docs/MODEL.md)** · [Training data and updates](docs/MODEL.md#what-the-driver-learned) · [Train from new recordings](scripts/distill/fit.md)
+
+## Where did the driver fail?
+
+A more aggressive [1.12 attempt on the Mac](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4) reached 295.94 km/h but went off track after Turn 13. A previous unfilmed check finished. [Why the two runs matter](evidence/speed8/README.md#why-keep-the-112-failure)
+
 
 [![Balanced on the left stays on track. Attack on the right accelerates between bends and runs wide.](docs/media/south-hairpin.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/turn-seven.mp4)
 
-At 3,400 m, Attack used 99.7% throttle at 119.6 km/h. Balanced used 1.7% at 104.2 km/h. Attack ran wide about 27 m later. The cars also took different lines. [Watch nine seconds of telemetry](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/turn-seven.mp4) or [inspect the readings](evidence/limit/corner.json).
-
-The **RISE baseline** (*Early Brake* in the films) finished in 1:48.464. The **RISE speed adjustment** (*Higher Target*) raised the targets on fast sections and saved another 1.084 s without retraining. [All lap times, failures and comparisons](evidence/speed/README.md)
+In an earlier Turn 7 comparison at 3,400 m, Attack used 99.7% throttle at 119.6 km/h. Balanced used 1.7% at 104.2 km/h. Attack ran wide about 27 m later. The cars also took different lines. [Watch nine seconds of telemetry](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/turn-seven.mp4) or [inspect the readings](evidence/limit/corner.json).
 
 ## Does it transfer?
 
 [![Arc Park and Switchback supplied training data. North Loop and South Loop were held out.](evidence/transfer/layouts.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/new-roads.mp4)
 
-We built a circuit generator and used Arc Park and Switchback to train **road-edge guidance** (*Road Edges* in the films). It uses the boundary between grass and asphalt to estimate bends and sets lower speed targets. It shares the RISE baseline’s world model and driving policy.
+We used two generated circuits, Arc Park and Switchback, to fit **road-edge guidance** (*Road Edges* in the films). It uses the boundary between grass and asphalt to estimate bends and sets lower speed targets. It shares the RISE baseline’s world model and driving policy.
 
 | First attempt | RISE baseline | Road-edge guidance |
 | --- | ---: | ---: |
 | North Loop | [Collision after 167 m](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/north-loop-early-brake.mp4) | [**1:35.268**](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/north-loop-road-edges.mp4) |
 | South Loop | [Collision after 180 m](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/south-loop-early-brake.mp4) | [**1:40.386**](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/south-loop-road-edges.mp4) |
 
-The driver with road-edge guidance peaked near **107 km/h**. [Slowing the baseline alone](evidence/controls/README.md) still led to two crashes on the training roads. Both test roads share the training roads’ appearance. We haven’t shown high-speed transfer or tested the fastest RISE driver on these roads.
+The [full comparison](evidence/matrix8/README.md) shows the opposite failure too. Road-edge guidance left RISE before the start line. We then [used the camera image to choose the method](evidence/guidance8/README.md). One fixed configuration finished all five known circuits in unfilmed repeat tests. It never changed methods within a drive.
 
-[Audit the unseen laps](evidence/transfer/README.md) · [Train a driver](scripts/distill/fit.md) · [Build a circuit](docs/VARIANTS.md) · [Camera resolution](evidence/resolution/README.md) · [Earlier studies](docs/HISTORY.md)
+In a separate [speed test on the same four generated roads](evidence/matrix8/pace/README.md), raising the cruise target by 2 m/s saved 5.254–6.322 seconds per lap. Those repeats cannot establish performance on another new circuit.
 
 ## Check the results
 
-Run `python3 scripts/showcase/results.py` from the repository root with Python 3.11 or later. This checks the published records without a GPU. Replaying the original decisions requires the private weights and per-step recordings. [Train on fresh recordings](scripts/distill/fit.md).
+Run `make check` with Python 3.11 to check the public records without starting the game. A fresh drive can differ from the films. The [public weights](scripts/driver/export_report.md) support driving and prediction. Exact replay of historical inputs requires the private per-step recordings.
 
-<details>
-<summary>Run the game locally and inspect the research interface</summary>
-
-Requires Git, npm, and Chrome. The root npm lock file installs a project-local Node 24 binary.
-
-```sh
-git clone --recurse-submodules https://github.com/sabdulmajid/dreamer-corsa.git
-cd dreamer-corsa
-npm ci
-export PATH="$PWD/node_modules/node/bin:$PATH"
-cd vendor/librecorsa
-npm ci
-NEXT_PUBLIC_HOSTED_CONTENT=0 NEXT_PUBLIC_ONLINE_API='' npm run dev -- --hostname 127.0.0.1 --port 3015
-```
-
-Open [the local game](http://127.0.0.1:3015/play?track=rwanda_official_short&car=lc26&lc26engine=rigid&sim=main). The original LC26 and RISE assets are included. The empty online API setting keeps research activity off the public leaderboard and usage service.
-
-The [actual-game contract](docs/ACTUAL_GAME.md) describes model observations and evidence. The fork's [research bridge guide](https://github.com/sabdulmajid/librecorsa/blob/910669354127b71c3905c8cae0d31aefb695532a/docs/research-bridge.md) describes fixed-step control and checks. Linux jobs must supply an installed GPU-capable Chromium executable through `CORSA_CHROME_PATH` and verify actual hardware rendering before training.
-
-</details>
+[Earlier RISE attempts](evidence/speed/README.md) · [Camera resolution](evidence/resolution/README.md) · [Build a circuit](docs/VARIANTS.md) · [Game interface](docs/ACTUAL_GAME.md) · [Earlier studies](docs/HISTORY.md)
 
 ## Source and licenses
 

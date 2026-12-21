@@ -1,6 +1,6 @@
 # How the LC26 driver works
 
-[Project overview](../README.md) · [Watch the fastest lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4) · [Training instructions](../scripts/distill/fit.md) · [Experiments](HISTORY.md)
+[Project overview](../README.md) · [Watch the 1:46.518 lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.08.mp4) · [Run it locally](../scripts/driver/README.md) · [Training instructions](../scripts/distill/fit.md) · [Experiments](HISTORY.md)
 
 **The LC26 learns to drive by imitation using a world model and a separate view of the road.** The world model learns what can happen after a command. The driving policy learns which command to send. LibreCorsa runs the physics and decides whether the car finishes a valid lap.
 
@@ -72,15 +72,19 @@ This is **supervised distillation**. We transferred aspects of a track-specific 
 
 ## Which driver appears in each film?
 
-The three settings share the same trained world model and actor. The names in parentheses match the recordings.
+The following settings share the same trained world model and actor. The names in parentheses match the recordings.
 
 | Setting | What changed | Measured result |
 | --- | --- | --- |
 | RISE baseline (*Early Brake*) | Camera targets include an 11 m braking margin during training. | [1:48.464 on RISE](../evidence/limit/README.md) |
 | RISE speed adjustment (*Higher Target*) | Scale the difference from 72 km/h by 1.04. A 252 km/h target becomes 259.2. Lower targets below 72 decrease slightly. No further training. | [1:47.380 on RISE](../evidence/speed/README.md) |
 | Road-edge guidance (*Road Edges*) | Replace the camera estimator with [road boundaries in three image rows](../scripts/transfer6/camera.py), a fitted bend estimate and a speed rule bounded to 75.6–115.2 km/h. | [North Loop and South Loop](../evidence/transfer/README.md) both finished cleanly. Peak speed was about 107 km/h. |
+| RISE 1.08 | Multiply the difference from 72 km/h by 1.08. A 252 km/h target becomes 266.4. | [1:46.518 on RISE](../evidence/speed8/README.md) on the RTX 3090. |
+| RISE 1.12 | Use 1.12 instead of 1.08 in the same calculation. | [Left the track after Turn 13](../evidence/speed8/README.md#why-keep-the-112-failure) on the Mac. The matched GPU trial is pending. |
+| Faster road-edge guidance | Start the speed rule 2 m/s higher. Keep the original limits. | [5.254–6.322 seconds saved](../evidence/matrix8/pace/README.md) on the four known roads. |
+| Automatic camera selection | Measure how well the pixels match pavement between green shoulders. Choose the original road-edge method or the 1.04 camera. | [Five clean development runs](../evidence/guidance8/README.md). Each kept its initial choice for the whole drive. |
 
-The [original visual student](../evidence/distill/README.md) took 2:10.354. The 17.6% reduction spans several revisions. The last speed adjustment saved 1.084 s. The two new layouts each had one fixed start and shared the training roads’ appearance. The fastest RISE setting has yet to run on them.
+The [original visual student](../evidence/distill/README.md) took 2:10.354. Changes to the training targets, policy and speed calibration reduced that time across several revisions. The last change from 1.04 to 1.08 saved 0.862 s on the GPU without retraining. The [three original settings](../evidence/matrix8/README.md) each failed on at least one circuit. The two original test layouts each had one fixed start and shared the training roads’ appearance.
 
 ## How accurate were the predictions?
 
@@ -94,6 +98,14 @@ On [39 clips from Motion 01](../evidence/distill/README.md#did-the-world-model-i
 
 Fine-tuning reduced speed error and increased image error. Repeating the last observation won both comparisons. These results measure prediction quality on one circuit. They leave open how much the learned state improves driving.
 
+### Could the model tell the driver to brake less?
+
+We replayed the same approach in the game and changed the pedal for eight decisions. The [braking study](../evidence/forecast8/README.md) compares the speed change in the game with the change Dreamer predicted. At West Hill, lighter braking left the LC26 9.26 km/h faster at 1.28 s. Dreamer predicted 0.32 km/h slower. Across eight changes, the average error in the predicted speed effect was 6.64 km/h. Predicting zero effect gave 6.58 km/h. We kept these forecasts out of control decisions.
+
+You can [run a prediction check](../scripts/driver/predict.md) from fresh game frames. The model sees 32 observations, then predicts 32 more from the commands alone. A command sequence from a recorded drive answers a different question from changing the pedal in the simulator.
+
+### Would more pixels help?
+
 The [camera resolution study](../evidence/resolution/README.md) asked a different question. On a reserved 1.4 km section, 64 × 64 gave the lowest target-speed error. Larger images helped some steering measures. That test used recorded frames. It did not establish the best resolution for racing.
 
 Dreamer combines information across time through its recurrent state. The separate road network sees one frame at a time. A moving road boundary can reveal how fast a bend is approaching. If a narrow marking disappears in every resized frame, a decoder can only estimate what was there.
@@ -104,4 +116,4 @@ Dreamer combines information across time through its recurrent state. The separa
 
 - [Check the public records](../README.md#check-the-results) without a GPU.
 - [Collect fresh laps and train a driver](../scripts/distill/fit.md). Use `--pace early-brake` for the RISE baseline. The default reproduces the earlier training recipe. [Speed calibration](../evidence/speed/README.md#reproduce-and-inspect) checks the archived weights and will reject a fresh fit.
-- [Inspect previous studies](HISTORY.md), including failures and earlier driver versions. The public repository includes source, manifests and summary results. The original weights, recordings of each step and training archives remain private.
+- [Inspect previous studies](HISTORY.md), including failures and earlier driver versions. The public repository includes source, manifests and summary results. The [inference package](../scripts/driver/export_report.md) includes the encoder, dynamics, decoder, camera and actor. The full training checkpoints and original per-step recordings remain private.

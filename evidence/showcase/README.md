@@ -1,11 +1,17 @@
 # Inside the LC26
 
-**[Current fastest lap · 1:47.380](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4)** · [Latest speed study](../speed/README.md) · [Two new circuits](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/new-roads.mp4) · [All four test drives](../transfer/README.md#test-results)
+**[RISE Short · 1:46.518](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.08.mp4)** · [Speed comparisons](../speed8/README.md) · **[North Loop · 1:29.150](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/north-loop-faster.mp4)** · [Four faster laps](../matrix8/pace/README.md)
+
+These [v0.8 films](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.8.0) show different camera methods. Both include the approach, the full timed lap and sound from a replay of the recorded controls. The [third recording](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4) shows a failed 1.12 attempt after Turn 13. The car leaves the road near 1:39.
+
+[![West Hill Hairpin in the 1:47.380 run. Select for the full recording.](../../docs/media/record-lap.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4)
+
+**[Previous RISE lap · 1:47.380](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4)** · [v0.7 study](../speed/README.md) · [Two new circuits](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/new-roads.mp4) · [All four test drives](../transfer/README.md#test-results)
 
 All MP4s in [v0.7](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.7.0) and [v0.6](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.6.0) include reconstructed engine sound. [Sprint and Higher Target](../../scripts/showcase/AUDIO.md#approximate-replay-in-v07) used an approximate sound replay. The speed discrepancies stayed below 0.0042 and 0.00008 km/h respectively. Video, timing and recorded actions are unchanged.
 
 <details>
-<summary>Play all 24 films offline with chapter controls (1.23 GB)</summary>
+<summary>Play the 24 films from v0.6 and v0.7 offline with chapter controls (1.23 GB)</summary>
 
 From a local clone, use GitHub CLI and Python 3.11 or newer. The project’s [player](../../scripts/showcase/player.html) opens as a local file and needs no server.
 
@@ -82,7 +88,7 @@ All 10 training recordings came from the built-in LC26 on RISE Short. Each examp
 
 The [original silent recordings](../limit/videos.json) remain available. We updated display names on seven films. The [v0.6 manifest](videos.json) links every sound film to its original. The engine sound comes from [replaying commands in LibreCorsa](../../scripts/showcase/AUDIO.md). It follows Attack at Turn 7, Balanced against Original, Arc Park for the paired roads and the actual car during forecasts. The last image can hold after a failure. The engine stops with the recording.
 
-Run these commands at the project root with Python 3.11 or later. Add a directory with the 16 MP4s to the second command to check the downloaded bytes. The repository includes code, aggregate results and checksums. Training recordings, step logs and weights stay local.
+Run these commands at the project root with Python 3.11 or later. Add a directory with the 16 MP4s to the second command to check the downloaded bytes. The repository includes code, aggregate results and checksums. Training recordings and step logs stay local. The [driver package](../../scripts/driver/export_report.md) includes weights for inference.
 
 ```sh
 python3 scripts/limit/verify.py
