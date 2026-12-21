@@ -1,0 +1,43 @@
+{
+  "purpose": "Use the existing road-edge estimate only when the camera shows pavement between two green shoulders. Test one fixed driver on all five previously used circuits.",
+  "status": "Development after earlier circuit results. No new blind test.",
+  "driver": "adaptive",
+  "vehicle": "LC26",
+  "policy_seed": 1,
+  "environment_seed": 1,
+  "teacher_enabled": false,
+  "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+  "archive_sha256": "b1fe8484d9e33efb3f85e74ef2ecc220eec6c540e565d209cd7d4faefb124033",
+  "camera_speed_multiplier": 1.04,
+  "edge_cruise_mps": 29.85,
+  "input": "Use only the current 64 x 64 RGB image and the previous filtered score and selection to choose the camera method. Reset on the first frame. Share the frozen actor and recurrent state.",
+  "support": "Smaller of the fractions of neutral pavement pixels inside and green pixels just outside the estimated edges at rows 20 to 22. Use the first score directly, then update by 2 percent of the difference.",
+  "switch_to_edges_at_or_above": 0.9,
+  "switch_to_camera_at_or_below": 0.4,
+  "development_sources": [
+    "race02.npz",
+    "race03.npz",
+    "race04.npz",
+    "rise",
+    "arc-park",
+    "arc-park-reference",
+    "switchback",
+    "switchback-reference"
+  ],
+  "evaluation_order": [
+    "rise and generated training roads (arc-park, switchback)",
+    "north",
+    "south"
+  ],
+  "evaluation": "One scored drive per circuit with the public CPU runner. Record every attempt, camera selections, clean finish and native lap time. Report failures. Do not retune after starting. No test-road frames used to choose this rule.",
+  "files_sha256": {
+    "scripts/guidance8/camera.py": "c2b47c34ec761c250dc5876dc2f24596d42148abfd2a7a9cf4835d2a1005b435",
+    "scripts/guidance8/development.py": "9315c2a67f7d95f55799d25ff58709f0930320d6e2567df78a0bde9003ef00a3",
+    "scripts/transfer6/camera.py": "23ef84d072771f6d25acf0ccc1319deb7f77569a960678c345b6aafdca901cf1",
+    "python/corsa_learning/portable.py": "04939df40eb853b99951f363398c0bdc7b7ea3ad20acb11c87c2e8e9dd60c9b5",
+    "python/corsa_learning/policy.py": "0a79408ccabfdc01bb13de7e8c791666bcd289189901e8b33f187236ef541a5b",
+    "python/corsa_learning/visual_actor.py": "0224d3771c83f0e3ac92306eb7beac9d949faa2e290bcac841f991bc251d1190",
+    "evidence/transfer/calibration.json": "931e64ceca94fe643f74e855b4de343885ab0351c2965db08fef6088f0ab7b2f",
+    "evidence/guidance8/development.json": "5ee98ce140c95f02536e67618b7d5af721f2dd4585c2282a00dfa04f080396f6"
+  }
+}

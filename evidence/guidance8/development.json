@@ -1,0 +1,105 @@
+{
+  "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+  "calibration_sha256": "931e64ceca94fe643f74e855b4de343885ab0351c2965db08fef6088f0ab7b2f",
+  "gate_sha256": "c2b47c34ec761c250dc5876dc2f24596d42148abfd2a7a9cf4835d2a1005b435",
+  "check_sha256": "9315c2a67f7d95f55799d25ff58709f0930320d6e2567df78a0bde9003ef00a3",
+  "records": {
+    "race02.npz": {
+      "sha256": "233ce4155ce04819340b77110baf4662b355852bf52f14764d5f9e250e605463",
+      "camera_frames": 2485,
+      "edge_frames": 0,
+      "switches": 0,
+      "raw_min": 0.0,
+      "raw_max": 0.95833,
+      "initial": 0.45833,
+      "filtered_min": 0.01188,
+      "filtered_max": 0.67131
+    },
+    "race03.npz": {
+      "sha256": "9e9ea8e8161f7ea1eabbc3b6a3a29bae280044d9e247ef050c6636c775616dde",
+      "camera_frames": 2477,
+      "edge_frames": 0,
+      "switches": 0,
+      "raw_min": 0.0,
+      "raw_max": 0.91667,
+      "initial": 0.45833,
+      "filtered_min": 0.01293,
+      "filtered_max": 0.63598
+    },
+    "race04.npz": {
+      "sha256": "ca677faf7204e9dd98e0b9fed69430f49c3ecbec2570263b445c739268473870",
+      "camera_frames": 2477,
+      "edge_frames": 0,
+      "switches": 0,
+      "raw_min": 0.0,
+      "raw_max": 0.91667,
+      "initial": 0.45833,
+      "filtered_min": 0.01293,
+      "filtered_max": 0.68145
+    },
+    "rise": {
+      "sha256": "848de0cedb58c3ffb2409901bd976677ff53ce9ed1a18ee5624a5ec3d1cdfa31",
+      "camera_frames": 2838,
+      "edge_frames": 0,
+      "switches": 0,
+      "raw_min": 0.0,
+      "raw_max": 0.95833,
+      "initial": 0.41667,
+      "filtered_min": 0.00437,
+      "filtered_max": 0.68008,
+      "cpu_decisions": 2838,
+      "max_cpu_delta": 0.0,
+      "cpu_action_sha256": "2f424c6061078f6bbe5f82488dce8aa34040749ce055f35759466866f879de80"
+    },
+    "arc-park": {
+      "sha256": "c31cca7c3f8a5b44427e0d43216d0b1376200dfac89fc71abc138f75de18a725",
+      "camera_frames": 0,
+      "edge_frames": 2624,
+      "switches": 0,
+      "raw_min": 0.75,
+      "raw_max": 1.0,
+      "initial": 1.0,
+      "filtered_min": 0.81698,
+      "filtered_max": 1.0,
+      "cpu_decisions": 2624,
+      "max_cpu_delta": 0.0,
+      "cpu_action_sha256": "94a193064f3fd8718e5882f5c0cbbaab03455963533e4264cd3f6de3facb02bc"
+    },
+    "arc-park-reference": {
+      "sha256": "df8df0afb90627d89060a59d2f06a457181b879bd83fb8a6619b77d586ae2a5c",
+      "camera_frames": 0,
+      "edge_frames": 2983,
+      "switches": 0,
+      "raw_min": 0.16667,
+      "raw_max": 1.0,
+      "initial": 1.0,
+      "filtered_min": 0.42692,
+      "filtered_max": 1.0
+    },
+    "switchback": {
+      "sha256": "0e6f285eb4bb2a90febfc773c06efde5573454cf0c5f4f954193905782c177be",
+      "camera_frames": 0,
+      "edge_frames": 2155,
+      "switches": 0,
+      "raw_min": 0.33333,
+      "raw_max": 1.0,
+      "initial": 1.0,
+      "filtered_min": 0.71652,
+      "filtered_max": 1.0,
+      "cpu_decisions": 2155,
+      "max_cpu_delta": 0.0,
+      "cpu_action_sha256": "71fe662fd0f8f78d478b5d6da66c96e87ef639c78930934088327a67f67f5b85"
+    },
+    "switchback-reference": {
+      "sha256": "f7fe1e6050cf803d81306e9fecd3c0526b139f1076d12a06f5e08d519d111018",
+      "camera_frames": 0,
+      "edge_frames": 2380,
+      "switches": 0,
+      "raw_min": 0.04167,
+      "raw_max": 1.0,
+      "initial": 1.0,
+      "filtered_min": 0.43107,
+      "filtered_max": 1.0
+    }
+  }
+}

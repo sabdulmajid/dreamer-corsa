@@ -26,7 +26,7 @@ from scripts.driver.setup import chrome, check_game, GAME_REV
 WEIGHTS = ROOT / 'runs/weights/lc26-rise-v1.npz'
 URL = 'https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/' + WEIGHTS.name
 RISE_GAINS = {'gain-1.08': 1.08, 'gain-1.12': 1.12}
-DRIVERS = ('adjusted', 'baseline', 'edges', 'edges-fast', *RISE_GAINS)
+DRIVERS = ('adjusted', 'baseline', 'edges', 'edges-fast', 'adaptive', *RISE_GAINS)
 
 
 def fetch(path, *, url=URL, expected=WEIGHTS_SHA256, max_bytes=4 * 1024 * 1024):
@@ -91,14 +91,14 @@ def load_driver(env, args, out):
                                         platform='cpu', batch_size=8, batch_length=64))
     with (out / 'driver.log').open('w') as log, redirect_stdout(log):
         agent = agent_for(cfg, env)
-        policy = load_policy(agent, args.weights, baseline=args.driver != 'adjusted')
+        policy = load_policy(agent, args.weights, baseline=args.driver not in ('adjusted', 'adaptive'))
         if args.driver in RISE_GAINS:
             import jax
             # These two settings start from the exact unadjusted camera.
             kernel = np.array(policy.adapter['camera']['w2'], copy=True)
             kernel[:, 1] *= RISE_GAINS[args.driver]
             policy.adapter['camera']['w2'] = jax.device_put(kernel)
-        if args.driver in ('edges', 'edges-fast'):
+        if args.driver in ('edges', 'edges-fast', 'adaptive'):
             from scripts.transfer6.camera import apply_calibration
             folder = ROOT / 'evidence/transfer'
             data = (folder / 'calibration.json').read_bytes()
@@ -113,7 +113,11 @@ def load_driver(env, args, out):
                 raw = (json.dumps(calibration, indent=2) + '\n').encode()
                 if hashlib.sha256(raw).hexdigest() != frozen['calibration_sha256']:
                     raise ValueError('Faster road-edge calibration mismatch')
-            apply_calibration(policy, calibration)
+            if args.driver == 'adaptive':
+                from scripts.guidance8.camera import GuidedPolicy
+                policy = GuidedPolicy(policy, calibration)
+            else:
+                apply_calibration(policy, calibration)
         return policy, agent.init_policy(1)
 
 
@@ -202,6 +206,8 @@ def main():
             if server.poll() is not None:
                 raise SystemExit(f'Game server stopped. Run one RISE demo per checkout. See {out / "server.log"}')
             result = drive(env, policy, carry, out, args.record)
+            if args.driver == 'adaptive':
+                result['guidance'] = policy.stats()
         finally:
             env.close()
     result.update(driver=args.driver, seed=args.seed, game_commit=GAME_REV,

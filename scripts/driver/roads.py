@@ -105,16 +105,18 @@ def drive(args, track, meta, out):
         game.stdin.close()
         require(game.wait(timeout=40) == 0, 'Generated circuit session failed')
     proof = audit_records(records, np.stack(actions))
+    guidance = {'guidance': policy.stats()} if args.driver == 'adaptive' else {}
     return dict(road=args.road, split=meta['split'], driver=args.driver, policy_seed=args.seed,
                 environment_seed=1, teacher_enabled=False, game_commit=GAME_REV,
                 weights_sha256=WEIGHTS_SHA256, archive_sha256=ARCHIVE_SHA256,
-                track_sha256=meta['files']['track_data.json'], **proof, **measure(records))
+                track_sha256=meta['files']['track_data.json'], **guidance, **proof, **measure(records))
 
 
 def arguments(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--road', choices=ROADS)
-    parser.add_argument('--driver', choices=['adjusted', 'baseline', 'edges', 'edges-fast'], default='edges')
+    parser.add_argument('--driver', choices=['adjusted', 'baseline', 'edges', 'edges-fast', 'adaptive'],
+                        default='edges')
     parser.add_argument('--weights', type=Path, default=WEIGHTS)
     parser.add_argument('--archive', type=Path, default=ARCHIVE)
     parser.add_argument('--smoke', action='store_true', help='Check 25 steps on Arc Park')
