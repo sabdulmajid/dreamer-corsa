@@ -1,0 +1,19 @@
+{
+  "device": "Apple M2",
+  "checkpoint_sha256": "0d3e99da80321b5ec39210128816a752874988573fc237860f376b61d1809921",
+  "steps": 2483,
+  "sim_seconds": 99.32000000000001,
+  "valid_progress_m": 4892.574297766689,
+  "terminated": "off_track",
+  "clean_lap": false,
+  "native_ms": null,
+  "sectors_ms": null,
+  "peak_whole_attempt_kmh": 295.94,
+  "peak_timed_kmh": null,
+  "mean_timed_kmh": null,
+  "off_track_s": 0.4280000000000003,
+  "wall_contact_s": 0,
+  "exact_replay": true,
+  "native_video_sha256": "800d4b2c9f1b775278618071c447ebe7f0d1efa280491ab23d448ee6782c73fb",
+  "audit_sha256": "571efb6754e8aee6644ed70fa0ca69ffb35c480758bcb01f4712474b0a60e3c9"
+}

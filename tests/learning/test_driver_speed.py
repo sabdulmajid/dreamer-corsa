@@ -67,3 +67,16 @@ def test_wrong_movie(tmp_path):
     video.write_bytes(b'unrelated')
     with pytest.raises(ValueError, match='MP4'):
         speed.verify(film=video)
+
+
+def test_local_cpu_failure_cannot_replace_the_gpu_attempt(tmp_path):
+    assert speed.verify_cpu() is None
+    trial = tmp_path / 'cpu'
+    shutil.copytree(speed.DATA / 'apple-m2', trial)
+    with pytest.raises(ValueError, match='Different GPU runtime'):
+        speed.check_replay(trial, 2483)
+    report = speed.read(trial / 'portable.json')
+    report['fixed_observations'] -= 1
+    (trial / 'portable.json').write_text(json.dumps(report))
+    with pytest.raises(ValueError, match='Portable CPU replay'):
+        speed.verify_cpu(trial)

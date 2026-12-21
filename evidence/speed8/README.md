@@ -28,13 +28,31 @@ The driver issues 25 commands per second. Peak speed uses samples at this rate d
 
 The [saved public replay](../limit/leader.json) finished in 1:25.688. That leaves a 20.830 s gap. The [turn estimates](rise108/splits.json) put 6.953 s of that gap between the Turn 1 and Turn 4 markers. The public car reached the line at 274.1 km/h. Our first timed sample was 233.6 km/h. The approach, setup and driving line can differ. These estimates identify where to investigate. They cannot establish the cause of the gap.
 
+## Why keep the 1.12 failure?
+
+[Watch the complete Apple M2 attempt with engine sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4) · [Game audit](apple-m2/audit.json) · [Exit telemetry](apple-m2/exit.json) · [Film checks](apple-m2/film.json)
+
+On a separate Apple M2 run, the LC26 went off track after Turn 13. It reached **295.94 km/h** earlier in the attempt and recorded **no valid lap**. This trial used CPU inference, Chrome and a local Next.js server. The table above uses the matched WATcloud configuration.
+
+| Time since reset | Track position | Speed | Requested pedal | Time off track |
+| ---: | ---: | ---: | ---: | ---: |
+| 96.92 s | 4,637 m | 125.74 km/h | 99.49% throttle | 0 s |
+| 98.92 s | 4,693 m | 34.87 km/h | 99.98% throttle | 0.028 s |
+| 99.32 s | 4,698 m | 43.78 km/h | 99.99% throttle | 0.428 s |
+
+Each row shows the request that led to that sample. The car lost speed while the driver requested nearly full throttle at the sampled points. The run ended with no wall contact. The readings alone cannot tell us whether different steering, braking or throttle would have prevented the departure.
+
+An earlier [unfilmed local check](../demo/README.md) returned 105.806 seconds on the game clock with the same setting and seed. Its controls first differed from this drive at decision index 2, counting from zero. A difference larger than 0.01 in at least one requested control appeared at index 67. We lack the earlier camera stream, so we cannot identify the cause. A single finish gives little evidence of repeatability.
+
+We separately replayed the recorded inputs through the [public weights](../../scripts/driver/export_report.md) with `--driver gain-1.12`. [All 2,484 proposed commands matched](apple-m2/portable.json), including the unused final output. The [original checkpoint replay](apple-m2/policy-replay-audit.json) also matched both recurrent state arrays. This checks the same inputs. Live drives can produce different inputs.
+
 ## Check the evidence
 
-Use Python 3.11 or newer from the repository root. The first command needs only the public files. The second also checks a downloaded copy of the film.
+Use Python 3.11 or newer from the repository root. The first command needs only the public files. The second also checks downloaded copies of both films.
 
 ```sh
 python3 scripts/driver/verify_speed.py
-python3 scripts/driver/verify_speed.py --film rise-1.08.mp4
+python3 scripts/driver/verify_speed.py --film rise-1.08.mp4 --cpu-film rise-1.12.mp4
 ```
 
 The [game audit](rise108/audit.json) checked the original circuit, LC26, image hashes and 56,320 physics updates. The [policy replay](rise108/policy-replay-audit.json) ran separately on the RTX 3090. It reproduced both control outputs and both recurrent state arrays exactly for 2,817 saved observations. The last observation has no following driving step.

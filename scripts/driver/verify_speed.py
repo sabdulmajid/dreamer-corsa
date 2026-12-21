@@ -23,11 +23,18 @@ def column_hash(original, gain):
     return hashlib.sha256(struct.pack('<16f', *(x * scale for x in original))).hexdigest()
 
 
-def check_replay(folder, steps):
+def check_replay(folder, steps, *, local_cpu=False):
     report = read(folder / 'policy-replay-audit.json')
     reference = read(CONTROL / 'policy-replay-audit.json')
     run, = report['attempts']
-    check(report['recorded_runtime'] == report['replay_runtime'] == reference['recorded_runtime']
+    runtime = report['recorded_runtime']
+    if local_cpu:
+        device, = runtime['policy_devices']
+        check(device['platform'] == 'cpu' and runtime['compute_dtype'] == 'float32',
+              'Expected the separate CPU replication')
+    else:
+        check(runtime == reference['recorded_runtime'], 'Different GPU runtime')
+    check(runtime == report['replay_runtime']
           and report['matched_runtime'] and report['input_files_unchanged']
           and report['visual_actor_variant'] == reference['visual_actor_variant']
           and report['action_readout'] == 'mean' and report['comparison_mode'] == 'exact'
@@ -44,7 +51,7 @@ def check_replay(folder, steps):
               f'{folder.name} replay mismatch in {key}')
 
 
-def check_result(folder, plan, fit, profile_key='rise'):
+def check_result(folder, plan, fit, profile_key='rise', *, local_cpu=False):
     # Share the original archive, action, timing and checkpoint checks with v0.7.
     previous = read(PREVIOUS / 'plan.json')
     previous['profiles']['rise'] = read(PREVIOUS / 'calibration.json')['settings']
@@ -69,12 +76,13 @@ def check_result(folder, plan, fit, profile_key='rise'):
           and run['vehicle'] == 'lc26' and run['policy_seed'] == plan['seed'] == 1
           and run['action_dt'] == .04 and run['physics_dt'] == .002 and run['max_steps'] == 9000
           and result['initial_speed_mps'] == plan['initial_speed_mps'] == 5
-          and row['sim_seconds'] == ep['simulation_seconds'] == run['simulation_time_s'] == run['steps'] / 25
+          and row['sim_seconds'] == ep['simulation_seconds'] == run['simulation_time_s']
+          and run['simulation_time_s'] == run['steps'] * run['action_dt']
           and row['off_track_s'] == run['off_track_time_s'] >= 0
           and row['wall_contact_s'] == run['wall_contact_time_s'] >= 0 and row['exact_replay']
           and result['lap_successes'] == audit['valid_learned_laps'] == int(lap is not None),
           f'{folder.name} game or timing')
-    check_replay(folder, run['steps'])
+    check_replay(folder, run['steps'], local_cpu=local_cpu)
     if lap is None:
         check(row['terminated'] != 'lap_complete' and ep['native_lap_ms'] is None
               and run['native_lap_time_ms'] is None and row['sectors_ms'] is None
@@ -97,12 +105,12 @@ def check_result(folder, plan, fit, profile_key='rise'):
     return lap
 
 
-def check_film(folder, path):
+def check_film(folder, path, *, name='RISE 1.08'):
     audit = read(folder / 'audit.json')
     ep, = audit['episodes']
     film = read(folder / 'film.json')
     title, sound = film['relabel'], film['replay']
-    check(title['name'] == 'RISE 1.08' and title['checkpoint_sha256'] == audit['checkpoint_sha256']
+    check(title['name'] == name and title['checkpoint_sha256'] == audit['checkpoint_sha256']
           and title['audit_sha256'] == digest(folder / 'audit.json')
           and title['original_sha256'] == sound['video_sha256'] == ep['native_video_sha256']
           and sound['source_sha256'] == ep['files_sha256']['states.json']
@@ -114,6 +122,29 @@ def check_film(folder, path):
           and -60 < film['mono_rms_db'] < 0, 'Film length or audio mismatch')
     if path is not None:
         check(path.stat().st_size == film['bytes'] and digest(path) == film['sha256'], 'Wrong MP4')
+
+
+def verify_cpu(folder=DATA / 'apple-m2', film=None):
+    """Keep this result separate from the planned GPU comparison."""
+    plan = read(DATA / 'plan.json')
+    weights = read(DATA / 'calibrations.json')['runs']['rise112']
+    settings = read(PREVIOUS / 'calibration.json')['settings']
+    build = read(folder / 'local-app.json')
+    audit = read(folder / 'audit.json')
+    check(build['app_commit'] == plan['game'] and build['kind'] == 'local_next_dev'
+          and build['archive_sha256'] == audit['verified_archives']['app_archive_sha256']
+          and build['tracked_changes'] is False and build['next_public_online_api'] == ''
+          and build['next_public_hosted_content'] == 0, 'Unexpected local game')
+    lap = check_result(folder, plan, {**weights, 'settings': settings}, local_cpu=True)
+    portable = read(folder / 'portable.json')
+    ep, = audit['episodes']
+    check(portable['driver'] == 'gain-1.12' and portable['seed'] == plan['seed']
+          and portable['fixed_observations'] == ep['actions'] + 1
+          and portable['reference_trajectory_sha256'] == ep['files_sha256']['trajectory.npz']
+          and portable['equal_outputs'] and portable['max_abs_command_error'] == 0,
+          'Portable CPU replay mismatch')
+    check_film(folder, film, name='RISE 1.12')
+    return lap
 
 
 def verify(data=DATA, film=None):
@@ -170,9 +201,12 @@ def verify(data=DATA, film=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--film', type=Path, help='Check a local copy of rise-1.08.mp4')
+    parser.add_argument('--cpu-film', type=Path, help='Check a local copy of rise-1.12.mp4')
     parser.add_argument('--require-complete', action='store_true', help='Fail if a GPU result is pending')
     args = parser.parse_args()
     times = verify(film=args.film)
+    local = verify_cpu(film=args.cpu_film)
+    print('Separate Apple M2 recording, 1.12 setting:', 'no valid lap' if local is None else f'{local} ms')
     print('Checked WATcloud records (lap ms, null for failed attempts)', json.dumps(times))
     print('Verified MP4 hash.' if args.film else 'Checked film and sound records.')
     if 'pending' in times.values():

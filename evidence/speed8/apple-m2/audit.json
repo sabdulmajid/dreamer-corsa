@@ -1,0 +1,64 @@
+{
+  "kind": "independent_actual_game_learned_evidence_audit",
+  "trace_integrity_passed": true,
+  "current_fidelity_verified": true,
+  "source_artifacts_verified": true,
+  "native_lap_successes": 0,
+  "valid_learned_laps": 0,
+  "lap_claim_ready": false,
+  "checkpoint_sha256": "0d3e99da80321b5ec39210128816a752874988573fc237860f376b61d1809921",
+  "evaluation_sha256": "fbff59093d91cf03db2c91149b04819cc0b725fb125e3f5b2f27b2469d989c8a",
+  "training_run_sha256": "1cc7698ba2099ab4b45931fa77699dfae18ccf301789836a62eaa0805c220cb1",
+  "source_manifest_sha256": "e30d86b37b0ff0cfa76fa74ed4fd191deb1550a22f0f8c3261aa08001dc166a6",
+  "source": {
+    "schema_version": 1,
+    "project_commit": "077342825d27c5825351aa0ea36586280dfc4c44",
+    "project_has_uncommitted_changes": false,
+    "simulator_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "dreamer_commit": "e01491fad6434b2245a3b8ca201dd7faedcc458c",
+    "snapshot_sha256": "ced7f53a077d4d32402deb871a24c769eb7afcfa39dffb1a6208b6e27082374b",
+    "source_kind": "staged_snapshot"
+  },
+  "executed_app_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "frozen_test": null,
+  "verified_archives": {
+    "project_archive_sha256": "ced7f53a077d4d32402deb871a24c769eb7afcfa39dffb1a6208b6e27082374b",
+    "app_archive_sha256": "8b3bba4708f434267cab768b5ef28930fa0ab1b0b5bb917c53ac598dfdaf03ee"
+  },
+  "episodes": [
+    {
+      "actions": 2483,
+      "native_ticks": 49660,
+      "simulation_seconds": 99.32000000000001,
+      "native_valid_lap": false,
+      "native_lap_ms": null,
+      "termination_reason": "off_track",
+      "legacy_sky_profile": false,
+      "current_fidelity_verified": true,
+      "track_id": "rwanda_official_short",
+      "episode_id": 1,
+      "native_run_id": 1,
+      "policy_rgb_hashes_verified": 2484,
+      "lossless_native_snapshots_verified": [
+        "native-start",
+        "native-midlap",
+        "native-end"
+      ],
+      "native_video_frames_verified": 2484,
+      "native_video_sha256": "800d4b2c9f1b775278618071c447ebe7f0d1efa280491ab23d448ee6782c73fb",
+      "unretained_full_resolution_rgb_hashes_recomputed": false,
+      "episode": 0,
+      "files_sha256": {
+        "states.json": "6593a5a8e97e0e4c745627c46fd6d32ac4f995b36ab34838988c85a186ab8de1",
+        "trajectory.npz": "9524103abd3a80568e6ef70dcde6dc99e4bf36a1abc510972424b37c5fef0cad",
+        "result.json": "344999b3372628c0884d0056fe7e07c23a53df77a592c3c019cd9ddc0245f158",
+        "native-canvas-frames.jsonl": "72d894051ef0ace9dcc418e9b13d002e75f1be5468e0399fb8189a6783ea420b",
+        "native-canvas.json": "44bde426da604410dcb550469171d4145035bc2b4602b04b9cde49be54baa372"
+      }
+    }
+  ],
+  "limitations": [
+    "Actor execution is checked from saved actions and the declared immutable source; the actor is not rerun.",
+    "Every policy RGB hash is recomputed. Full-resolution RGB hashes are recomputed only for retained lossless PNGs; lossy MP4 cannot recover the other source bytes."
+  ]
+}

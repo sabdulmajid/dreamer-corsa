@@ -1,0 +1,10 @@
+{
+  "kind": "local_next_dev",
+  "next_version": "16.4.6",
+  "app_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "archive_sha256": "8b3bba4708f434267cab768b5ef28930fa0ab1b0b5bb917c53ac598dfdaf03ee",
+  "next_public_online_api": "",
+  "next_public_hosted_content": 0,
+  "tracked_changes": false,
+  "source_check": "Compared git archive HEAD at the game checkout byte for byte with the archived source. The game ran locally in Chrome with Next.js dev."
+}

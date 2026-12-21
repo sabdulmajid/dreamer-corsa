@@ -1,0 +1,11 @@
+{
+  "driver": "gain-1.12",
+  "seed": 1,
+  "reference_trajectory_sha256": "9524103abd3a80568e6ef70dcde6dc99e4bf36a1abc510972424b37c5fef0cad",
+  "fixed_observations": 2484,
+  "max_abs_command_error": 0.0,
+  "equal_outputs": true,
+  "prior_log_sha256": "ca96432f1355d0715176395736eba81b8f4d20a37b1cfdecc1d263c4a524e6ea",
+  "first_live_difference": 2,
+  "first_live_difference_over_001": 67
+}

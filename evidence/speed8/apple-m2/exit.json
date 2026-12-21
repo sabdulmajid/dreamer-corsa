@@ -1,0 +1,60 @@
+{
+  "states_sha256": "6593a5a8e97e0e4c745627c46fd6d32ac4f995b36ab34838988c85a186ab8de1",
+  "first_sample_with_off_track_time": 2473,
+  "samples": [
+    {
+      "step": 2383,
+      "sim_seconds": 95.32,
+      "position_m": 4567.92,
+      "speed_kmh": 174.71,
+      "steering": -0.0711,
+      "pedal": 0.9974,
+      "off_track_s": 0
+    },
+    {
+      "step": 2413,
+      "sim_seconds": 96.52,
+      "position_m": 4622.98,
+      "speed_kmh": 141.74,
+      "steering": 0.3311,
+      "pedal": -0.9661,
+      "off_track_s": 0
+    },
+    {
+      "step": 2423,
+      "sim_seconds": 96.92,
+      "position_m": 4637.17,
+      "speed_kmh": 125.74,
+      "steering": 0.0653,
+      "pedal": 0.9949,
+      "off_track_s": 0
+    },
+    {
+      "step": 2453,
+      "sim_seconds": 98.12,
+      "position_m": 4675.7,
+      "speed_kmh": 62.72,
+      "steering": -0.7963,
+      "pedal": 0.9816,
+      "off_track_s": 0
+    },
+    {
+      "step": 2473,
+      "sim_seconds": 98.92,
+      "position_m": 4693.02,
+      "speed_kmh": 34.87,
+      "steering": -0.2288,
+      "pedal": 0.9998,
+      "off_track_s": 0.028
+    },
+    {
+      "step": 2483,
+      "sim_seconds": 99.32,
+      "position_m": 4697.99,
+      "speed_kmh": 43.78,
+      "steering": 0.2424,
+      "pedal": 0.9999,
+      "off_track_s": 0.428
+    }
+  ]
+}
