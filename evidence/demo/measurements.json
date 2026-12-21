@@ -1,0 +1,180 @@
+{
+  "scope": "Five unfilmed diagnostics of the public LC26 driver. No ranking or independent lap certification.",
+  "setup": {
+    "track": "rwanda_official_short",
+    "vehicle": "lc26",
+    "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+    "device": "cpu",
+    "renderer": "Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version",
+    "headless": true,
+    "recording": false,
+    "teacher_enabled": false,
+    "initial_speed_mps": 5,
+    "policy_hz": 25,
+    "physics_hz": 500,
+    "step_limit": 9000
+  },
+  "checks": {
+    "all_runs": "Step numbers consecutive from zero. Every requested control within [-1, 1]. Reported tick count equals 20 per command. Reported speed peak and latency distributions matched log samples.",
+    "game_report": "All five local results reported lap_complete with zero contact and off-track time. Full state histories and observations were not retained for replay.",
+    "observed_game_ms": "Time reported by the game. Excludes the approach to the line.",
+    "approach_max_duration_ms": "Total simulated time minus observed game time. Includes any extra time after the finish.",
+    "approach_sample_peak_upper_kmh": "Largest recorded speed through that maximum duration, rounded up to 0.01 km/h. A bound on logged samples, not on unsampled speeds.",
+    "latency": "Wall time. Exclude the first decision and corresponding step in each run. Percentiles use linear interpolation.",
+    "policy_to_next_observation": "Includes policy computation, the game step and receiving the next observation. Excludes writing the control log."
+  },
+  "pooled": {
+    "actions": 14120,
+    "ticks": 282400,
+    "policy": {
+      "median_ms": 2.665,
+      "p95_ms": 7.257,
+      "over_40_ms": 22,
+      "samples": 14115
+    },
+    "policy_to_next_observation": {
+      "median_ms": 39.77,
+      "p95_ms": 64.962,
+      "over_40_ms": 6919,
+      "samples": 14115
+    }
+  },
+  "runs": [
+    {
+      "driver": "adjusted",
+      "seed": 1,
+      "actions": 2835,
+      "ticks": 56700,
+      "peak_kmh_including_approach": 291.83,
+      "first_policy_ms": 407.645,
+      "policy": {
+        "median_ms": 2.235,
+        "p95_ms": 2.931,
+        "over_40_ms": 0,
+        "samples": 2834
+      },
+      "policy_to_next_observation": {
+        "median_ms": 34.371,
+        "p95_ms": 45.938,
+        "over_40_ms": 570,
+        "samples": 2834
+      },
+      "gain": 1.04,
+      "observed_game_ms": 107284,
+      "simulation_ms": 113400,
+      "approach_max_duration_ms": 6116,
+      "approach_sample_peak_upper_kmh": 232.57,
+      "controls_sha256": "0d238c76d74398d84e1bbc80f4018f3d5c65696f5065dadec61ca6324d8586eb",
+      "result_sha256": "8a45378002b9c82edb4addbbd502130e7b6005ecc5a1d8ef8cea53589cd4bcf6"
+    },
+    {
+      "driver": "adjusted",
+      "seed": 2,
+      "actions": 2833,
+      "ticks": 56660,
+      "peak_kmh_including_approach": 292.14,
+      "first_policy_ms": 576.241,
+      "policy": {
+        "median_ms": 2.853,
+        "p95_ms": 9.977,
+        "over_40_ms": 14,
+        "samples": 2832
+      },
+      "policy_to_next_observation": {
+        "median_ms": 42.785,
+        "p95_ms": 69.768,
+        "over_40_ms": 1652,
+        "samples": 2832
+      },
+      "gain": 1.04,
+      "observed_game_ms": 107192,
+      "simulation_ms": 113320,
+      "approach_max_duration_ms": 6128,
+      "approach_sample_peak_upper_kmh": 233.52,
+      "controls_sha256": "b99d0e3bc9ce34f15ebc1b99184291cc2dedde20822f73d263019f26b40f98da",
+      "result_sha256": "2fa30f45859c1b33eb5bfa35682149380b734746e8ab43939c7382a6ad4b732a"
+    },
+    {
+      "driver": "adjusted",
+      "seed": 3,
+      "actions": 2842,
+      "ticks": 56840,
+      "peak_kmh_including_approach": 291.99,
+      "first_policy_ms": 592.819,
+      "policy": {
+        "median_ms": 2.833,
+        "p95_ms": 5.103,
+        "over_40_ms": 1,
+        "samples": 2841
+      },
+      "policy_to_next_observation": {
+        "median_ms": 39.686,
+        "p95_ms": 56.456,
+        "over_40_ms": 1359,
+        "samples": 2841
+      },
+      "gain": 1.04,
+      "observed_game_ms": 107550,
+      "simulation_ms": 113680,
+      "approach_max_duration_ms": 6130,
+      "approach_sample_peak_upper_kmh": 233.51,
+      "controls_sha256": "4b6a5dc1345954c8f8b4d4af85c56066f19281511008da1aa2804803f8e318db",
+      "result_sha256": "a9792c8278e999a4990fc994aedec93fd9db3e625039de16465fe019653b353f"
+    },
+    {
+      "driver": "gain-1.08",
+      "seed": 1,
+      "actions": 2811,
+      "ticks": 56220,
+      "peak_kmh_including_approach": 294.44,
+      "first_policy_ms": 541.011,
+      "policy": {
+        "median_ms": 3.71,
+        "p95_ms": 9.681,
+        "over_40_ms": 7,
+        "samples": 2810
+      },
+      "policy_to_next_observation": {
+        "median_ms": 50.073,
+        "p95_ms": 76.836,
+        "over_40_ms": 2528,
+        "samples": 2810
+      },
+      "gain": 1.08,
+      "observed_game_ms": 106304,
+      "simulation_ms": 112440,
+      "approach_max_duration_ms": 6136,
+      "approach_sample_peak_upper_kmh": 233.47,
+      "controls_sha256": "3a8e090b185484042e4ebe90eba23408526831660177b9e8cae71fe32e37c99c",
+      "result_sha256": "3d7d4614ae0fac3edf680367b193615c3b7b466167742ec70c219222db712883"
+    },
+    {
+      "driver": "gain-1.12",
+      "seed": 1,
+      "actions": 2799,
+      "ticks": 55980,
+      "peak_kmh_including_approach": 294.5,
+      "first_policy_ms": 459.131,
+      "policy": {
+        "median_ms": 2.391,
+        "p95_ms": 4.325,
+        "over_40_ms": 0,
+        "samples": 2798
+      },
+      "policy_to_next_observation": {
+        "median_ms": 36.629,
+        "p95_ms": 48.441,
+        "over_40_ms": 810,
+        "samples": 2798
+      },
+      "gain": 1.12,
+      "observed_game_ms": 105806,
+      "simulation_ms": 111960,
+      "approach_max_duration_ms": 6154,
+      "approach_sample_peak_upper_kmh": 233.41,
+      "controls_sha256": "ca96432f1355d0715176395736eba81b8f4d20a37b1cfdecc1d263c4a524e6ea",
+      "result_sha256": "0f0bab7f48ae1325b65ba14092fe68a46da0bc52848f96d744f2ab493aaf203c"
+    }
+  ]
+}
