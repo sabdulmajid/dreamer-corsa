@@ -25,8 +25,10 @@ from scripts.driver.setup import chrome, check_game, GAME_REV
 
 WEIGHTS = ROOT / 'runs/weights/lc26-rise-v1.npz'
 URL = 'https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/' + WEIGHTS.name
-RISE_GAINS = {'gain-1.08': 1.08, 'gain-1.12': 1.12}
-DRIVERS = ('adjusted', 'baseline', 'edges', 'edges-fast', 'adaptive', *RISE_GAINS)
+RISE_GAINS = {'gain-1.08': 1.08, 'gain-1.12': 1.12, 'adaptive-fast': 1.08}
+ADAPTIVE = ('adaptive', 'adaptive-fast')
+ROAD_DRIVERS = ('adjusted', 'baseline', 'edges', 'edges-fast', *ADAPTIVE)
+DRIVERS = (*ROAD_DRIVERS, 'gain-1.08', 'gain-1.12')
 
 
 def fetch(path, *, url=URL, expected=WEIGHTS_SHA256, max_bytes=4 * 1024 * 1024):
@@ -94,11 +96,11 @@ def load_driver(env, args, out):
         policy = load_policy(agent, args.weights, baseline=args.driver not in ('adjusted', 'adaptive'))
         if args.driver in RISE_GAINS:
             import jax
-            # These two settings start from the exact unadjusted camera.
+            # Always start from the unadjusted camera. Never compound multipliers.
             kernel = np.array(policy.adapter['camera']['w2'], copy=True)
             kernel[:, 1] *= RISE_GAINS[args.driver]
             policy.adapter['camera']['w2'] = jax.device_put(kernel)
-        if args.driver in ('edges', 'edges-fast', 'adaptive'):
+        if args.driver in ('edges', 'edges-fast', *ADAPTIVE):
             from scripts.transfer6.camera import apply_calibration
             folder = ROOT / 'evidence/transfer'
             data = (folder / 'calibration.json').read_bytes()
@@ -106,14 +108,14 @@ def load_driver(env, args, out):
             if hashlib.sha256(data).hexdigest() != expected:
                 raise ValueError('Road-edge calibration mismatch')
             calibration = json.loads(data)
-            if args.driver == 'edges-fast':
+            if args.driver in ('edges-fast', 'adaptive-fast'):
                 plan = json.loads((ROOT / 'evidence/matrix8/pace/plan.json').read_bytes())
                 calibration['cruise'] = plan['new_cruise_mps']
                 frozen = json.loads((ROOT / 'evidence/matrix8/pace/freeze.json').read_bytes())
                 raw = (json.dumps(calibration, indent=2) + '\n').encode()
                 if hashlib.sha256(raw).hexdigest() != frozen['calibration_sha256']:
                     raise ValueError('Faster road-edge calibration mismatch')
-            if args.driver == 'adaptive':
+            if args.driver in ADAPTIVE:
                 from scripts.guidance8.camera import GuidedPolicy
                 policy = GuidedPolicy(policy, calibration)
             else:
@@ -217,7 +219,7 @@ def main():
                 raise SystemExit(f'Game server stopped. Run one RISE demo per checkout. See {out / "server.log"}')
             result = drive(env, policy, carry, out, args.record,
                            forecast_start=args.forecast_start, samples=samples)
-            if args.driver == 'adaptive':
+            if args.driver in ADAPTIVE:
                 result['guidance'] = policy.stats()
         finally:
             env.close()

@@ -20,7 +20,7 @@ from corsa_learning.audit_policy import observation_spaces
 from corsa_learning.common import write_json
 from corsa_learning.portable import WEIGHTS_SHA256
 from scripts.distill.audit_transfer import measure
-from scripts.driver.run import NODE, URL, WEIGHTS, fetch, load_driver
+from scripts.driver.run import ADAPTIVE, NODE, ROAD_DRIVERS, URL, WEIGHTS, fetch, load_driver
 from scripts.driver.setup import GAME_REV, check_game, chrome
 from scripts.evidence.audit_game import audit_records, require
 from scripts.variants.development import observation
@@ -105,7 +105,7 @@ def drive(args, track, meta, out):
         game.stdin.close()
         require(game.wait(timeout=40) == 0, 'Generated circuit session failed')
     proof = audit_records(records, np.stack(actions))
-    guidance = {'guidance': policy.stats()} if args.driver == 'adaptive' else {}
+    guidance = {'guidance': policy.stats()} if args.driver in ADAPTIVE else {}
     return dict(road=args.road, split=meta['split'], driver=args.driver, policy_seed=args.seed,
                 environment_seed=1, teacher_enabled=False, game_commit=GAME_REV,
                 weights_sha256=WEIGHTS_SHA256, archive_sha256=ARCHIVE_SHA256,
@@ -115,8 +115,7 @@ def drive(args, track, meta, out):
 def arguments(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--road', choices=ROADS)
-    parser.add_argument('--driver', choices=['adjusted', 'baseline', 'edges', 'edges-fast', 'adaptive'],
-                        default='edges')
+    parser.add_argument('--driver', choices=ROAD_DRIVERS, default='edges')
     parser.add_argument('--weights', type=Path, default=WEIGHTS)
     parser.add_argument('--archive', type=Path, default=ARCHIVE)
     parser.add_argument('--smoke', action='store_true', help='Check 25 steps on Arc Park')

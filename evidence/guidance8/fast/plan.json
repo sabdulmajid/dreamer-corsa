@@ -1,0 +1,36 @@
+{
+  "purpose": "Time the existing camera selector with two faster settings. All five circuits have previous results. Treat every drive as a development repeat.",
+  "driver": "adaptive-fast",
+  "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+  "archive_sha256": "b1fe8484d9e33efb3f85e74ef2ecc220eec6c540e565d209cd7d4faefb124033",
+  "files_sha256": {
+    "scripts/guidance8/camera.py": "c2b47c34ec761c250dc5876dc2f24596d42148abfd2a7a9cf4835d2a1005b435",
+    "evidence/guidance8/plan.json": "4d3c25c45c81faa42e234646c20d7b5e37cbad8ba4ccfa7a69de59318047fa56",
+    "evidence/guidance8/results.json": "174b8b67309b3d75cf9a1c4054649d2be8c95675cb8d51edc84b14a8b80d3380",
+    "evidence/speed8/plan.json": "d9707da9b8d2df082a004f5d51ba16c504358f80c515bd857c27f36f984d708d",
+    "evidence/matrix8/pace/plan.json": "4be891c9745e9d140a190a43057392d85431b5385e685d5b471b6a005a78de6d",
+    "evidence/matrix8/pace/freeze.json": "f2c421bdf63313ee753cc6c243d1b0e91ae658ce985c7c33c82593ab07b05fae"
+  },
+  "learned_camera": "Use 20 + 1.08 × (original target − 20) in m/s. Start from the unscaled camera. Keep the bend output unchanged.",
+  "camera_speed_multiplier": 1.08,
+  "checkpoint_sha256": "95b56006b217819ba6410216c6958c61f7f811f57b5045870e3be719c80e858b",
+  "edge_cruise_mps": 31.85,
+  "edge_calibration_sha256": "8b0c41727fe95460eb2e5d010ece0e07603f5fdfc8174a35c71ff60b1dedd711",
+  "selector": "Same pixel score, smoothing, thresholds and frozen actor. No training, retuning, track metadata or teacher input.",
+  "conditions": "LC26, CPU mean controls at 25 Hz in headless Chrome. Fixed 5 m/s start, environment and policy seed 1. Limit 9000 controls on RISE and 6500 elsewhere.",
+  "evaluation_order": [
+    [
+      "rise",
+      "arc-park",
+      "switchback"
+    ],
+    [
+      "north"
+    ],
+    [
+      "south"
+    ]
+  ],
+  "attempts_per_road": 1,
+  "criterion": "Report all attempts. Compare game times against the original selector only for clean finishes with zero contact and off-track time from reset. Report peak speed including the approach and any switches."
+}

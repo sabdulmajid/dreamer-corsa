@@ -103,3 +103,29 @@ def test_forecast_window_uses_the_frame_before_each_command(tmp_path):
         assert (sample['image'] == index).all()
         assert sample['proprio'][0] == index
         assert sample['action'][0] == pytest.approx(index / 100)
+
+
+@pytest.mark.parametrize('name,baseline,scale,cruise', [
+    ('adaptive', False, 1., 29.85),
+    ('adaptive-fast', True, 1.08, 31.85),
+])
+def test_adaptive_driver_uses_the_declared_camera_and_cruise(
+        name, baseline, scale, cruise, monkeypatch, tmp_path):
+    from scripts.guidance8 import camera
+    kernel = np.arange(32, dtype=np.float32).reshape(16, 2)
+    policy = SimpleNamespace(adapter={'camera': {'w2': kernel.copy()}})
+    agent = Mock()
+    load = Mock(return_value=policy)
+    monkeypatch.setattr(run, 'configuration', lambda cfg: cfg)
+    monkeypatch.setattr(run, 'agent_for', lambda cfg, env: agent)
+    monkeypatch.setattr(run, 'load_policy', load)
+    monkeypatch.setattr(camera, 'apply_calibration',
+                        lambda p, data: setattr(p, 'cruise', data['cruise']))
+    args = SimpleNamespace(driver=name, weights=tmp_path / 'test', seed=1)
+    wrapper, _ = run.load_driver(None, args, tmp_path)
+    load.assert_called_once_with(agent, args.weights, baseline=baseline)
+    assert wrapper.boundaries.cruise == cruise
+    assert not hasattr(wrapper.camera, 'cruise')
+    actual = np.asarray(wrapper.camera.adapter['camera']['w2'])
+    np.testing.assert_array_equal(actual[:, 0], kernel[:, 0])
+    np.testing.assert_array_equal(actual[:, 1], kernel[:, 1] * scale)
