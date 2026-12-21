@@ -147,7 +147,7 @@ def verify_cpu(folder=DATA / 'apple-m2', film=None):
     return lap
 
 
-def verify(data=DATA, film=None):
+def verify(data=DATA, film=None, gpu_film=None):
     plan = read(data / 'plan.json')
     settings = read(data / 'calibrations.json')
     control = read(PREVIOUS / 'calibration.json')
@@ -177,11 +177,6 @@ def verify(data=DATA, film=None):
               and fit['camera_frames_checked'] == 111 and 0 <= fit['max_residual_error_mps'] < .0001
               and column_hash(settings['original_speed_weights'], gain) == run['speed_weights_sha256'],
               f'{key} calibration')
-        if run['status'] == 'pending':
-            check(gain == 1.12 and {p.name for p in folder.glob('*.json')} == {'checked.json'},
-                  'Cannot omit an existing attempt')
-            results[str(gain)] = 'pending'
-            continue
         protocol = read(folder / 'evaluation-protocol.json')
         check(run['status'] == 'complete' and read(folder / 'compact.json')['job_id'] == run['job_id']
               and protocol['status'] == 'frozen_before_evaluation'
@@ -195,6 +190,25 @@ def verify(data=DATA, film=None):
               f'{key} evaluation protocol')
         results[str(gain)] = check_result(folder, plan, {**fit, **run, 'settings': original['settings']})
     check_film(data / 'rise108', film)
+    check_film(data / 'rise112', gpu_film, name='RISE 1.12')
+    check(read(data / 'rise112/film.json')['replay']['recorded_pose'] is True,
+          'GPU replay must identify recorded pose corrections')
+    traces = read(data / 'turn13.json')
+    check(set(traces) == {'rise108', 'rise112', 'apple-m2'}, 'Missing Turn 13 drive')
+    for name, trace in traces.items():
+        episode, = read(data / name / 'audit.json')['episodes']
+        check(trace['states_sha256'] == episode['files_sha256']['states.json']
+              and set(trace['marks']) == {'4623', '4650', '4670', '4693'}, 'Wrong Turn 13 trace')
+        for mark, sample in trace['marks'].items():
+            if sample is not None:
+                check(abs(sample['position_m'] - int(mark)) <= 1
+                      and 0 < sample['step'] <= episode['actions']
+                      and max(abs(sample[k]) for k in ('pedal', 'steering')) <= 1,
+                      'Invalid Turn 13 sample')
+    near = traces['rise108']['marks']['4670']
+    far = traces['apple-m2']['marks']['4670']
+    check((near['turn_deg_s'], far['turn_deg_s']) == (5.49, 66.1)
+          and (near['offset_m'], far['offset_m']) == (-2.55, -2.53), 'Changed Turn 13 comparison')
     return results
 
 
@@ -202,14 +216,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--film', type=Path, help='Check a local copy of rise-1.08.mp4')
     parser.add_argument('--cpu-film', type=Path, help='Check a local copy of rise-1.12.mp4')
-    parser.add_argument('--require-complete', action='store_true', help='Fail if a GPU result is pending')
+    parser.add_argument('--gpu-film', type=Path, help='Check a local copy of rise-1.12-gpu.mp4')
     args = parser.parse_args()
-    times = verify(film=args.film)
+    times = verify(film=args.film, gpu_film=args.gpu_film)
     local = verify_cpu(film=args.cpu_film)
     print('Separate Apple M2 recording, 1.12 setting:', 'no valid lap' if local is None else f'{local} ms')
     print('Checked WATcloud records (lap ms, null for failed attempts)', json.dumps(times))
-    print('Verified MP4 hash.' if args.film else 'Checked film and sound records.')
-    if 'pending' in times.values():
-        print('The comparison is incomplete.')
-        if args.require_complete:
-            sys.exit(1)
+    count = sum(bool(x) for x in (args.film, args.gpu_film, args.cpu_film))
+    print('Checked public film and sound records.')
+    if count:
+        print(f'Local MP4 files verified: {count}')

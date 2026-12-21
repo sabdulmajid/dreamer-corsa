@@ -11,7 +11,7 @@ def test_recorded_laps():
     times = speed.verify()
     assert times['1.04'] == 107380
     assert times['1.08'] == 106518
-    assert times['1.12'] == 'pending'
+    assert times['1.12'] == 105766
 
 
 def test_off_track_has_no_time():
@@ -25,6 +25,9 @@ def test_off_track_has_no_time():
     ('plan', 'new_gains', [1.08]),
     ('calibrations', 'runs.rise112.speed_weights_sha256', '0' * 64),
     ('calibrations', 'runs.rise108.status', 'pending'),
+    ('calibrations', 'runs.rise112.status', 'pending'),
+    ('rise112/film', 'replay.video_sha256', '0' * 64),
+    ('rise112/evaluation-protocol', 'teacher_enabled', True),
     ('rise112/checked', 'gain', 1.08),
     ('rise108/checked', 'source_checkpoint', '0' * 64),
     ('rise108/checked', 'actor_sha256', '0' * 64),
@@ -55,10 +58,10 @@ def test_inconsistent_record(tmp_path, file, field, value):
         speed.verify(folder)
 
 
-def test_pending_cannot_hide_a_result(tmp_path):
+def test_reject_mislabeled_gpu_result(tmp_path):
     folder = shutil.copytree(speed.DATA, tmp_path / 'speed8')
     shutil.copyfile(folder / 'rise108/compact.json', folder / 'rise112/compact.json')
-    with pytest.raises(ValueError, match='omit an existing attempt'):
+    with pytest.raises(ValueError):
         speed.verify(folder)
 
 

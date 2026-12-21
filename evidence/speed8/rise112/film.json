@@ -1,0 +1,51 @@
+{
+  "replay": {
+    "source_sha256": "b1a0d57e696c4265709660aa3a4c3f0d2455003c26a59f990d858dbcf69ac015",
+    "track": "rwanda_official_short",
+    "reference": false,
+    "frames": 2798,
+    "recorded_pose": true,
+    "corrections": 2796,
+    "max_position_error_m": 1.1462664279023953e-13,
+    "max_quaternion_delta": 2.756210813291173e-14,
+    "max_speed_error_mps": 2.453148795211746e-12,
+    "max_yaw_error_rad_s": 1.1481926520673369e-12,
+    "gear_changes": 66,
+    "max_rpm": 12197,
+    "video_sha256": "12c7f0dad1be023e7b2f526c45d99de9a0ebe558785146a796712826ca7f1907",
+    "audio_sha256": "65b54873a9dbfa1416062491415f6c85c08ceb5104e28de67aae2e22451e459e",
+    "duration_s": 111.92,
+    "lane": "single",
+    "windows": [
+      {
+        "start": 0,
+        "frames": 2798
+      }
+    ],
+    "silent_tail_s": 0
+  },
+  "relabel": {
+    "name": "RISE 1.12",
+    "checkpoint_sha256": "0d3e99da80321b5ec39210128816a752874988573fc237860f376b61d1809921",
+    "original_sha256": "12c7f0dad1be023e7b2f526c45d99de9a0ebe558785146a796712826ca7f1907",
+    "output_sha256": "2aa77a3337531e148311a2e6856973445b9a70695f35ab36bbad3c9c9802e3b1",
+    "frames": 2798,
+    "fps": 25,
+    "audit_sha256": "3013dbaca2bc12d45f86c714fc4d5b382c58f9c9236d97be472698055ae71204",
+    "verification": {
+      "checked_frames": 2798,
+      "max_frame_luma_mae_2px_grid": {
+        "header": 0.5134046052631579,
+        "camera": 1.7505208333333333,
+        "instruments": 0.3869255514705882
+      }
+    }
+  },
+  "sha256": "2d59f27187e0a51c65f363107cde6f2cc8d3ecea46e835c36c1e0a9c8c2653f0",
+  "bytes": 124654107,
+  "frames": 2798,
+  "duration_s": 111.92,
+  "audio_hz": 48000,
+  "channels": 2,
+  "mono_rms_db": -17.09
+}

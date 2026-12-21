@@ -29,6 +29,14 @@ Near the end of Sprint, replaying the commands on macOS first exceeded the stric
 
 Higher Target also exceeded the strict threshold at frame 2,649 (105.96 s). The [sound replay](../../evidence/speed/higher-target/film.json) used the same separate check. Peak errors stayed below 0.00008 km/h and 0.001 degrees/s. The strict check remains the default for other clips. A timing error, a mismatched source or a larger motion error still stops the render.
 
+## Sound for the 1:45.766 lap
+
+The 1.12 GPU film uses the game’s sound engine with a separate physics replay. A replay from controls alone on the Mac exceeded the allowed yaw difference at frame 2,496. We stopped it. The published film uses `--recorded-pose`. This option works only with original game logs and strict checks.
+
+For each 40 ms block the audio process runs 20 LC26 physics ticks with the recorded command. Before it applies any correction, it checks the resulting position, orientation, forward speed and turn rate against the log. It collects the sound inputs at that point. It then uses the recorded position, orientation, forward speed and turn rate to start the next block. Wheel, engine and tire state continue between blocks.
+
+The [audio report](../../evidence/speed8/rise112/film.json) records 2,796 corrections between 2,798 frames. The largest errors before correction were below 0.000001 m in position, 0.000001 in quaternion distance, 0.00001 m/s in forward speed and 0.00001 rad/s in turn rate. This measures one block at a time. The audio process never writes to the original recording. The game timer and independent policy replay establish the lap result.
+
 ## Run locally
 
 Use the [project setup](../../docs/ENVIRONMENT.md) and the pinned submodule. Install Node 24, project npm dependencies, FFmpeg with ffprobe, and Chrome. Set `CHROME` to the browser executable if it differs from the default macOS location. Run from the repository root. Use a fresh output path outside Git.

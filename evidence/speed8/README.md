@@ -1,16 +1,16 @@
 # How much faster can the LC26 go on RISE Short?
 
-[Watch the 1:46.518 lap with engine sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.08.mp4) · [Project overview](../../README.md) · [Earlier runs and failures](../speed/README.md)
+[Watch 1:45.766 with engine sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4) · [Watch 1:46.518](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.08.mp4) · [Project overview](../../README.md) · [Earlier runs and failures](../speed/README.md)
 
-The **1.08 setting saved 0.862 s** against the previous camera driver. The biggest gain was in sector 2. Both runs used the same trained driver. We changed how it interprets the camera’s speed estimate.
+The **1.12 setting saved 1.614 s** against the 1.04 camera setting. It improved all three sectors on the RTX 3090. We changed how the driver interprets the camera’s speed estimate. A second recording of 1.12 on a Mac ended off track.
 
 | Speed setting | Sector 1 (s) | Sector 2 (s) | Sector 3 (s) | Game time | Peak km/h | Time at ≥95% throttle |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [1.04 · previous](../speed/higher-target/profile.json) | 27.960 | 39.208 | 40.212 | 1:47.380 | 290.7 | 41.65% |
-| [1.08](rise108/profile.json) | 27.694 | 38.702 | 40.122 | **1:46.518** | **293.8** | 48.94% |
-| [1.12](rise112/checked.json) | — | — | — | GPU result pending | — | — |
+| [1.08](rise108/profile.json) | 27.694 | 38.702 | 40.122 | 1:46.518 | 293.8 | 48.94% |
+| [1.12](rise112/profile.json) | 27.372 | 38.586 | 39.808 | **1:45.766** | 290.7 | 52.95% |
 
-The [plan](plan.json) calls for one WATcloud attempt per new setting. The comparison is incomplete. RISE Short was a training circuit. A single fixed start on this track cannot establish repeatability, performance on new roads or an optimal lap.
+We ran one WATcloud attempt per new setting under the [published plan](plan.json). RISE Short was a training circuit. A single fixed start on this track cannot establish repeatability, performance on new roads or an optimal lap.
 
 ## What changed
 
@@ -22,11 +22,13 @@ The [calibration records](calibrations.json) identify the original 16 speed weig
 
 ## How to read the lap
 
-The LC26 starts at 5 m/s before the line. The recording includes the approach. The 1.08 lap starts about six seconds into the video. The game requires two line crossings for this time. We also require zero off-track time and zero wall contact from reset. Both completed GPU runs passed.
+The LC26 starts at 5 m/s before the line. The recording includes the approach. The 1.08 lap starts about six seconds into the video. The game requires two line crossings for this time. We also require zero off-track time and zero wall contact from reset. All three GPU runs passed.
 
-The driver issues 25 commands per second. Peak speed uses samples at this rate during the timed lap. The throttle percentage uses the game’s 500 physics updates per second. Average speed over the nominal 5.34 km course rose from 179.03 to 180.48 km/h.
+The quickest time came with a lower peak speed than 1.08. The 1.12 driver spent more time at or above 95% throttle and improved all three sector times.
 
-The [saved public replay](../limit/leader.json) finished in 1:25.688. That leaves a 20.830 s gap. The [turn estimates](rise108/splits.json) put 6.953 s of that gap between the Turn 1 and Turn 4 markers. The public car reached the line at 274.1 km/h. Our first timed sample was 233.6 km/h. The approach, setup and driving line can differ. These estimates identify where to investigate. They cannot establish the cause of the gap.
+The driver issues 25 commands per second. Peak speed uses samples at this rate during the timed lap. The throttle percentage uses the game’s 500 physics updates per second. Average speed over the nominal 5.34 km course rose from 179.03 to 181.76 km/h.
+
+The [saved public replay](../limit/leader.json) finished in 1:25.688. That leaves the 1.12 run 20.078 s behind. The [circuit-specific teacher](../pace/README.md) finished in 1:32.820, 12.946 s ahead. For the 1.08 run, [turn estimates](rise108/splits.json) put 6.953 s of its 20.830 s gap between the Turn 1 and Turn 4 markers. The public car reached the line at 274.1 km/h. The first timed sample at 1.08 was 233.6 km/h. The approach, setup and driving line can differ. These estimates identify where to investigate. They cannot establish the cause of the gap.
 
 ## Why keep the 1.12 failure?
 
@@ -34,7 +36,7 @@ The [saved public replay](../limit/leader.json) finished in 1:25.688. That leave
 
 On a separate Apple M2 run, the LC26 went off track after Turn 13. It reached **295.94 km/h** earlier in the attempt and recorded **no valid lap**. This trial used CPU inference, Chrome and a local Next.js server. The table above uses the matched WATcloud configuration.
 
-| Time since reset | Track position | Speed | Requested pedal | Time off track |
+| Time since reset | Track position | Forward speed | Requested pedal | Time off track |
 | ---: | ---: | ---: | ---: | ---: |
 | 96.92 s | 4,637 m | 125.74 km/h | 99.49% throttle | 0 s |
 | 98.92 s | 4,693 m | 34.87 km/h | 99.98% throttle | 0.028 s |
@@ -46,17 +48,34 @@ An earlier [unfilmed local check](../demo/README.md) returned 105.806 seconds on
 
 We separately replayed the recorded inputs through the [public weights](../../scripts/driver/export_report.md) with `--driver gain-1.12`. [All 2,484 proposed commands matched](apple-m2/portable.json), including the unused final output. The [original checkpoint replay](apple-m2/policy-replay-audit.json) also matched both recurrent state arrays. This checks the same inputs. Live drives can produce different inputs.
 
+## Did the car just brake too late?
+
+Near 4,623 m, the Mac driver requested **96.6% braking**. The same 1.12 setting on the GPU requested 20.1% braking. Near 4,650 m all three attempts requested at least 98.9% throttle. By 4,670 m the Mac car was still turning right while the 1.12 GPU car had started turning left.
+
+| Marker | 1.08 on GPU | 1.12 on GPU | 1.12 on Mac |
+| --- | ---: | ---: | ---: |
+| 4,650 m · turn rate | +30.43°/s | +37.90°/s | +68.15°/s |
+| 4,670 m · turn rate | +5.49°/s | −15.38°/s | +66.10°/s |
+| 4,670 m · offset | −2.55 m | −1.91 m | −2.53 m |
+| 4,693 m · offset | −1.21 m | −0.37 m | +6.31 m, off track |
+
+Positive turn rate means [turning right](https://github.com/sabdulmajid/librecorsa/blob/910669354127b71c3905c8cae0d31aefb695532a/src/lib/sim/f12026-car/F12026CarSim.ts#L3631-L3634). Offset is the signed distance from the road centerline. At the last marker, the failed car had crossed to the other side of the road. The game reports [velocity along the car’s forward axis](https://github.com/sabdulmajid/librecorsa/blob/910669354127b71c3905c8cae0d31aefb695532a/src/lib/sim/f12026-car/F12026CarSim.ts#L1895-L1897). In a slide, the car can move sideways even when its forward speed drops.
+
+The [comparison code](../../scripts/driver/turn13.py) takes the closest sample on the timed lap within one metre of each marker. It leaves missing points empty. We selected these positions after the failure. The [three traces](turn13.json) cover two platforms and two settings. They show where the cars diverged. They cannot isolate the cause.
+
 ## Check the evidence
 
-Use Python 3.11 or newer from the repository root. The first command needs only the public files. The second also checks downloaded copies of both films.
+Use Python 3.11 or newer from the repository root. The first command needs only the public files. The second also checks downloaded copies of the three new films.
 
 ```sh
 python3 scripts/driver/verify_speed.py
-python3 scripts/driver/verify_speed.py --film rise-1.08.mp4 --cpu-film rise-1.12.mp4
+python3 scripts/driver/verify_speed.py --film rise-1.08.mp4 --cpu-film rise-1.12.mp4 --gpu-film rise-1.12-gpu.mp4
 ```
 
-The [game audit](rise108/audit.json) checked the original circuit, LC26, image hashes and 56,320 physics updates. The [policy replay](rise108/policy-replay-audit.json) ran separately on the RTX 3090. It reproduced both control outputs and both recurrent state arrays exactly for 2,817 saved observations. The last observation has no following driving step.
+The [1.12 game audit](rise112/audit.json) checked 55,940 physics ticks. The [replay](rise112/policy-replay-audit.json) reproduced 2,798 outputs exactly. The [film report](rise112/film.json) covers every frame and the [audio reconstructed with recorded poses](../../scripts/showcase/AUDIO.md#sound-for-the-145766-lap).
 
-The public verifier checks those reports against the [protocol](rise108/evaluation-protocol.json), [game result](rise108/results.json), [film record](rise108/film.json) and original calibration. It recomputes the 16 adjusted weights and checks their hashes. The raw trajectories and training checkpoints remain outside this folder. Checking the reports does not repeat the GPU run. Add `--require-complete` to fail if a GPU result is pending.
+The [1.08 game audit](rise108/audit.json) checked the original circuit, LC26, image hashes and 56,320 physics updates. The [policy replay](rise108/policy-replay-audit.json) ran separately on the RTX 3090. It reproduced both control outputs and both recurrent state arrays exactly for 2,817 saved observations. The last observation has no following driving step.
+
+The public verifier checks those reports against the [protocol](rise108/evaluation-protocol.json), [game result](rise108/results.json), [film record](rise108/film.json) and original calibration. It recomputes the 16 adjusted weights and checks their hashes. The raw trajectories and training checkpoints remain outside this folder. Checking the reports does not repeat the GPU run.
 
 To try this setting after [local setup](../../README.md), run `make demo DRIVER_ARGS="--driver gain-1.08"`. This drives a fresh lap. Hardware and numerical differences can change the result.

@@ -1,0 +1,24 @@
+{
+  "kind": "frozen_checkpoint_RISE_device_replication",
+  "status": "frozen_before_evaluation",
+  "checkpoint_sha256": "0d3e99da80321b5ec39210128816a752874988573fc237860f376b61d1809921",
+  "track_id": "rwanda_official_short",
+  "episodes": 1,
+  "policy_seed": 1,
+  "action_readout": "mean",
+  "initial_speed_mps": 5,
+  "max_episode_steps": 9000,
+  "policy_hz": 25,
+  "training_enabled": false,
+  "teacher_enabled": false,
+  "test_venue_exposed": false,
+  "prediction_start_steps": [
+    0,
+    400,
+    800,
+    1200,
+    1600,
+    2000
+  ],
+  "success_selected_retry": false
+}

@@ -1,0 +1,137 @@
+{
+  "rise108": {
+    "states_sha256": "8b53be1eccb15fb14dbcca6fb2cbc993f16ca49c486a0ddb334fb2c02f9e3081",
+    "marks": {
+      "4623": {
+        "step": 2427,
+        "position_m": 4622.66,
+        "forward_kmh": 144.49,
+        "turn_deg_s": 29.6,
+        "offset_m": -0.24,
+        "steering": 0.1998,
+        "pedal": 0.5818,
+        "off_track_s": 0
+      },
+      "4650": {
+        "step": 2445,
+        "position_m": 4650.36,
+        "forward_kmh": 145.36,
+        "turn_deg_s": 30.43,
+        "offset_m": -2.13,
+        "steering": 0.101,
+        "pedal": 0.9892,
+        "off_track_s": 0
+      },
+      "4670": {
+        "step": 2457,
+        "position_m": 4670.01,
+        "forward_kmh": 156.71,
+        "turn_deg_s": 5.49,
+        "offset_m": -2.55,
+        "steering": -0.0272,
+        "pedal": 0.9994,
+        "off_track_s": 0
+      },
+      "4693": {
+        "step": 2469,
+        "position_m": 4692.49,
+        "forward_kmh": 181.31,
+        "turn_deg_s": -6.37,
+        "offset_m": -1.21,
+        "steering": -0.0292,
+        "pedal": 0.9982,
+        "off_track_s": 0
+      }
+    }
+  },
+  "rise112": {
+    "states_sha256": "b1a0d57e696c4265709660aa3a4c3f0d2455003c26a59f990d858dbcf69ac015",
+    "marks": {
+      "4623": {
+        "step": 2410,
+        "position_m": 4623.37,
+        "forward_kmh": 145.95,
+        "turn_deg_s": 26.51,
+        "offset_m": -0.24,
+        "steering": 0.2427,
+        "pedal": -0.2007,
+        "off_track_s": 0
+      },
+      "4650": {
+        "step": 2427,
+        "position_m": 4649.74,
+        "forward_kmh": 144.46,
+        "turn_deg_s": 37.9,
+        "offset_m": -1.89,
+        "steering": 0.0799,
+        "pedal": 0.9908,
+        "off_track_s": 0
+      },
+      "4670": {
+        "step": 2440,
+        "position_m": 4670.69,
+        "forward_kmh": 151.2,
+        "turn_deg_s": -15.38,
+        "offset_m": -1.91,
+        "steering": -0.1464,
+        "pedal": 0.9949,
+        "off_track_s": 0
+      },
+      "4693": {
+        "step": 2452,
+        "position_m": 4692.46,
+        "forward_kmh": 176.2,
+        "turn_deg_s": -5.76,
+        "offset_m": -0.37,
+        "steering": -0.026,
+        "pedal": 0.9992,
+        "off_track_s": 0
+      }
+    }
+  },
+  "apple-m2": {
+    "states_sha256": "6593a5a8e97e0e4c745627c46fd6d32ac4f995b36ab34838988c85a186ab8de1",
+    "marks": {
+      "4623": {
+        "step": 2413,
+        "position_m": 4622.98,
+        "forward_kmh": 141.74,
+        "turn_deg_s": 23.88,
+        "offset_m": -0.44,
+        "steering": 0.3311,
+        "pedal": -0.9661,
+        "off_track_s": 0
+      },
+      "4650": {
+        "step": 2433,
+        "position_m": 4650.66,
+        "forward_kmh": 117.07,
+        "turn_deg_s": 68.15,
+        "offset_m": -3.23,
+        "steering": -0.3579,
+        "pedal": 0.9995,
+        "off_track_s": 0
+      },
+      "4670": {
+        "step": 2448,
+        "position_m": 4669.9,
+        "forward_kmh": 76.95,
+        "turn_deg_s": 66.1,
+        "offset_m": -2.53,
+        "steering": -0.9811,
+        "pedal": 0.3862,
+        "off_track_s": 0
+      },
+      "4693": {
+        "step": 2473,
+        "position_m": 4693.02,
+        "forward_kmh": 34.87,
+        "turn_deg_s": -0.97,
+        "offset_m": 6.31,
+        "steering": -0.2288,
+        "pedal": 0.9998,
+        "off_track_s": 0.028
+      }
+    }
+  }
+}

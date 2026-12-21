@@ -31,7 +31,7 @@
       "camera_updates": 11500
     },
     "rise112": {
-      "status": "pending",
+      "status": "complete",
       "job_id": "810620",
       "checkpoint_sha256": "0d3e99da80321b5ec39210128816a752874988573fc237860f376b61d1809921",
       "camera_sha256": "ebb7f3447e89a385e495d4deb4253324a1cf7a30cc38b0993c31c01d5ba498e2",
