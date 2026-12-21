@@ -1,5 +1,7 @@
 # Inside the LC26
 
+**[RISE Short · 1:45.766 on the RTX 3090](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4)** · [Same setting, off track on the Mac](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4) · [Turn 13 comparison](../speed8/README.md#did-the-car-just-brake-too-late)
+
 **[RISE Short · 1:46.518](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.08.mp4)** · [Speed comparisons](../speed8/README.md) · **[North Loop · 1:29.150](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/north-loop-faster.mp4)** · [Four faster laps](../matrix8/pace/README.md)
 
 These [v0.8 films](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.8.0) show different camera methods. Both include the approach, the full timed lap and sound from a replay of the recorded controls. The [third recording](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4) shows a failed 1.12 attempt after Turn 13. The car leaves the road near 1:39.

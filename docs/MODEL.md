@@ -1,6 +1,6 @@
 # How the LC26 driver works
 
-[Project overview](../README.md) · [Watch the 1:46.518 lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.08.mp4) · [Run it locally](../scripts/driver/README.md) · [Training instructions](../scripts/distill/fit.md) · [Experiments](HISTORY.md)
+[Project overview](../README.md) · [Watch the 1:45.766 lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4) · [Run it locally](../scripts/driver/README.md) · [Training instructions](../scripts/distill/fit.md) · [Experiments](HISTORY.md)
 
 **The LC26 learns to drive by imitation using a world model and a separate view of the road.** The world model learns what can happen after a command. The driving policy learns which command to send. LibreCorsa runs the physics and decides whether the car finishes a valid lap.
 
@@ -80,13 +80,13 @@ The following settings share the same trained world model and actor. The names i
 | RISE speed adjustment (*Higher Target*) | Scale the difference from 72 km/h by 1.04. A 252 km/h target becomes 259.2. Lower targets below 72 decrease slightly. No further training. | [1:47.380 on RISE](../evidence/speed/README.md) |
 | Road-edge guidance (*Road Edges*) | Replace the camera estimator with [road boundaries in three image rows](../scripts/transfer6/camera.py), a fitted bend estimate and a speed rule bounded to 75.6–115.2 km/h. | [North Loop and South Loop](../evidence/transfer/README.md) both finished cleanly. Peak speed was about 107 km/h. |
 | RISE 1.08 | Multiply the difference from 72 km/h by 1.08. A 252 km/h target becomes 266.4. | [1:46.518 on RISE](../evidence/speed8/README.md) on the RTX 3090. |
-| RISE 1.12 | Use 1.12 instead of 1.08 in the same calculation. | [Left the track after Turn 13](../evidence/speed8/README.md#why-keep-the-112-failure) on the Mac. The matched GPU trial is pending. |
+| RISE 1.12 | Use 1.12 instead of 1.08 in the same calculation. | [1:45.766 on the GPU](../evidence/speed8/README.md). [Off track after Turn 13](../evidence/speed8/README.md#why-keep-the-112-failure) in the Mac recording. |
 | Faster road-edge guidance | Start the speed rule 2 m/s higher. Keep the original limits. | [5.254–6.322 seconds saved](../evidence/matrix8/pace/README.md) on the four known roads. |
 | Automatic camera selection | Measure how well the pixels match pavement between green shoulders. Choose the original road-edge method or the 1.04 camera. | [Five clean development runs](../evidence/guidance8/README.md). Each kept its initial choice for the whole drive. |
 
 The [faster automatic setting](../evidence/guidance8/fast/README.md) keeps the same selection rule. It combines the 1.08 camera with faster road-edge guidance. The two automatic configurations each finished all five familiar roads. No trial changed the camera method within a drive.
 
-The [original visual student](../evidence/distill/README.md) took 2:10.354. Changes to the training targets, policy and speed calibration reduced that time across several revisions. The last change from 1.04 to 1.08 saved 0.862 s on the GPU without retraining. The [three original settings](../evidence/matrix8/README.md) each failed on at least one circuit. The two original test layouts each had one fixed start and shared the training roads’ appearance.
+The [original visual student](../evidence/distill/README.md) took 2:10.354. Changes to the training targets, policy and speed calibration reduced that time across several revisions. On the GPU, moving from 1.04 to 1.08 saved 0.862 s. Moving from 1.08 to 1.12 saved a further 0.752 s without retraining. The [three original settings](../evidence/matrix8/README.md) each failed on at least one circuit. The two original test layouts each had one fixed start and shared the training roads’ appearance.
 
 ## How accurate were the predictions?
 

@@ -2,11 +2,11 @@
 
 **Can a race car learn when to brake without a map?** We built a driver for [LibreCorsa’s LC26](https://github.com/librecorsa/librecorsa) that sees a 64 × 64 camera image, speed and turn rate. It learns from a faster controller that knows one circuit.
 
-**[Watch RISE Short with sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.08.mp4)** · [Watch North Loop](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/north-loop-faster.mp4) · [Predicted vs. actual](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/forecast.mp4) · [All films](evidence/showcase/README.md)
+**[Watch RISE Short with sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4)** · [Watch North Loop](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/north-loop-faster.mp4) · [Predicted vs. actual](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/forecast.mp4) · [All films](evidence/showcase/README.md)
 
-[![LibreCorsa LC26 crosses the finish line in 1:46.518. Select for the continuous lap with engine sound.](docs/media/rise-finish.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.08.mp4)
+[![LibreCorsa LC26 crosses the finish line in 1:45.766. Select for the continuous lap with engine sound.](docs/media/rise-finish.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4)
 
-- **Speed.** On RISE Short, the training circuit, the camera driver improved from 2:10.354 to **1:46.518** across several versions on the GPU. It reached **293.8 km/h**. [Sector times and comparison](evidence/speed8/README.md)
+- **Speed.** On RISE Short, the training circuit, the camera driver improved from 2:10.354 to **1:45.766** across several versions on the GPU. It reached **290.7 km/h**. [Sector times and comparison](evidence/speed8/README.md)
 - **Unfamiliar turns.** The original RISE baseline crashed on both new layouts. A version that reads road edges and requests lower speeds [finished both on its first try](evidence/transfer/README.md). Both roads shared the same visual style as the training roads.
 
 ## Run the driver
@@ -20,9 +20,9 @@ make setup
 make demo
 ```
 
-`make demo` opens LibreCorsa and starts the LC26. Use `make evaluate` for a headless RISE run or `make roads` for North Loop. Run [`make forecast`](scripts/driver/predict.md) to compare predictions with the next 32 game frames. The default demo uses the earlier 1.04 setting. Try `make demo DRIVER_ARGS="--driver adaptive-fast"` for the [same driver on all five circuits](evidence/guidance8/fast/README.md).
+`make demo` opens LibreCorsa and starts the LC26. Use `make evaluate` for a headless RISE run or `make roads` for North Loop. Run [`make forecast`](scripts/driver/predict.md) to compare predictions with the next 32 game frames. The demo uses 1.04. The fastest filmed run used `--driver gain-1.12`. Try `make demo DRIVER_ARGS="--driver adaptive-fast"` for the [same driver on all five circuits](evidence/guidance8/fast/README.md).
 
-[Setup and controls](scripts/driver/README.md) · [Download weights and circuits](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.8.0) · [Local timing](evidence/demo/README.md)
+[Setup and controls](scripts/driver/README.md) · [Download weights and circuits](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.8.1) · [Local timing](evidence/demo/README.md)
 
 ## What did the driver learn?
 
@@ -36,7 +36,7 @@ The game runs the physics. The driver gets no position, lap clock, map or teache
 
 ## Where did the driver fail?
 
-A more aggressive [1.12 attempt on the Mac](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4) reached 295.94 km/h but went off track after Turn 13. A previous unfilmed check finished. [Why the two runs matter](evidence/speed8/README.md#why-keep-the-112-failure)
+The same 1.12 setting that finished fastest on the GPU [failed on the Mac](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4). The car left the road after Turn 13. A previous unfilmed check finished. [Why the two runs matter](evidence/speed8/README.md#why-keep-the-112-failure)
 
 
 [![Balanced on the left stays on track. Attack on the right accelerates between bends and runs wide.](docs/media/south-hairpin.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/turn-seven.mp4)

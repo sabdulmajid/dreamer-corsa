@@ -27,7 +27,7 @@ make demo
 | `make forecast` | [Compare the next 32 game frames with Dreamer’s prediction](predict.md) |
 | `make evaluate` | RISE Short with no visible window, using the 1.04 setting |
 | `make demo DRIVER_ARGS="--driver gain-1.08"` | The RISE setting in the [1:46.518 film](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.08.mp4) |
-| `make evaluate DRIVER_ARGS="--driver gain-1.12 --record"` | A fresh run with a silent recording of the game canvas |
+| `make evaluate DRIVER_ARGS="--driver gain-1.12 --record"` | The [1:45.766 setting](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4) with a silent recording of the game canvas. This setting also [failed on a Mac](../../evidence/speed8/README.md#why-keep-the-112-failure). |
 | `make evaluate DRIVER_ARGS="--driver baseline --seed 2"` | Original learned speed estimate and a different random seed |
 | `make roads` | North Loop with the original road-edge estimate, in headless Chrome |
 | `make roads DRIVER_ARGS="--road south --driver edges-fast"` | South Loop with a 2 m/s higher cruise target |
