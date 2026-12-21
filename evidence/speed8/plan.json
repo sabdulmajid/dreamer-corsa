@@ -1,0 +1,17 @@
+{
+  "question": "Does increasing the same speed estimate further reduce clean lap time on RISE Short?",
+  "scope": "Development on RISE Short only. No training, map, teacher, or test-road selection.",
+  "source": "Early Brake (RISE baseline)",
+  "source_sha256": "fbcb61adffb392b4a43d38646c28da6195abc87796334433ddbe7ba5f6ecda13",
+  "calibration": "Multiply only column 1 of the original camera w2 by the specified factor. The speed pivot is 20 m/s. Do not compound the changes.",
+  "control_gain": 1.04,
+  "control_time_ms": 107380,
+  "new_gains": [1.08, 1.12],
+  "attempts_per_new_gain": 1,
+  "seed": 1,
+  "initial_speed_mps": 5,
+  "game": "910669354127b71c3905c8cae0d31aefb695532a",
+  "runner": "077342825d27c5825351aa0ea36586280dfc4c44",
+  "conditions": "Same LC26, mean controls, 25 Hz, 9000-step limit, fixed start and GPU profile as the control. Keep failed attempts.",
+  "criterion": "Lowest game time among completed laps with zero off-track time and contact from reset. Require source and action replay audits."
+}
