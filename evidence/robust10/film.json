@@ -1,0 +1,109 @@
+{
+  "fit_seed": 367,
+  "case": 7,
+  "event": {
+    "start": 477,
+    "steps": 16,
+    "kind": "band"
+  },
+  "start": 422,
+  "end": 597,
+  "sound": "fallback",
+  "control_hz": 25,
+  "plan_sha256": "8eb377547939c7d24a539bd45c94e3b3b872071a30911b931896313c4615dc94",
+  "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "panes": [
+    {
+      "arm": "original",
+      "trace_sha256": "ff5791b23880780085ef42d0f0a6b575c380f6c48e87e45747a1257d23bd05a7",
+      "actions": 504,
+      "termination_reason": "off_track",
+      "max": {
+        "speed_mps": 3.0055957722652238e-12,
+        "yaw_rad_s": 3.0302427234119023e-12,
+        "position_m": 2.730836625172811e-11,
+        "quaternion": 6.154043400726403e-14
+      },
+      "renderer": "Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version",
+      "frames": 83,
+      "start": 422,
+      "end": 505,
+      "bundle_sha256": "7c75843174e4d3a3403421c37cf1b1ef17ad3edb60340b3197e210b160ffa029",
+      "worker_sha256": "8426704e10a130c150afbc031446df3051dae0425971baf5f11e13032b42e0e5"
+    },
+    {
+      "arm": "fallback",
+      "trace_sha256": "0ada55ecde449c7dcf51af96b587e2f97d4f5149263ee4c4000732378e4f0e64",
+      "actions": 2886,
+      "termination_reason": "lap_complete",
+      "max": {
+        "speed_mps": 2.7192470497539034e-11,
+        "yaw_rad_s": 5.6485927046878714e-12,
+        "position_m": 6.056671656201228e-11,
+        "quaternion": 7.543594128482495e-13
+      },
+      "renderer": "Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version",
+      "frames": 175,
+      "start": 422,
+      "end": 597,
+      "bundle_sha256": "7c75843174e4d3a3403421c37cf1b1ef17ad3edb60340b3197e210b160ffa029",
+      "worker_sha256": "8426704e10a130c150afbc031446df3051dae0425971baf5f11e13032b42e0e5"
+    },
+    {
+      "arm": "memory",
+      "trace_sha256": "9a97d3138c2a91840a52c91593e746262e87d6f11f65da1cf1653fe71e3b27fb",
+      "actions": 523,
+      "termination_reason": "off_track",
+      "max": {
+        "speed_mps": 4.249045559845399e-12,
+        "yaw_rad_s": 3.749778265671466e-12,
+        "position_m": 1.297128459193106e-11,
+        "quaternion": 2.0308188665265326e-13
+      },
+      "renderer": "Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version",
+      "frames": 102,
+      "start": 422,
+      "end": 524,
+      "bundle_sha256": "7c75843174e4d3a3403421c37cf1b1ef17ad3edb60340b3197e210b160ffa029",
+      "worker_sha256": "8426704e10a130c150afbc031446df3051dae0425971baf5f11e13032b42e0e5"
+    }
+  ],
+  "film": {
+    "replay": {
+      "source_sha256": "4ac4c5614835e64f13b01f16cf0492d462c57c691de075b464c40d3af1140030",
+      "track": "rwanda_official_short",
+      "reference": false,
+      "frames": 597,
+      "recorded_pose": true,
+      "corrections": 595,
+      "max_position_error_m": 1.1374233532693354e-13,
+      "max_quaternion_delta": 8.251404730349502e-15,
+      "max_speed_error_mps": 1.5010215292932116e-12,
+      "max_yaw_error_rad_s": 1.9584334154387761e-13,
+      "gear_changes": 16,
+      "max_rpm": 12192,
+      "video_sha256": "2c4e449651aafdd26646a873f1726c7c8b016ae3e52ec85e1ee62f80cf613801",
+      "audio_sha256": "a383a635599344ecf79f7a2e25f9fb3e21a92539388bf02e502cc89fa3f82ac8",
+      "duration_s": 7,
+      "lane": "fallback",
+      "windows": [
+        {
+          "start": 422,
+          "frames": 175
+        }
+      ],
+      "silent_tail_s": 0
+    },
+    "sha256": "63787d34432c428d535795283006d2ab49c58802753c22106898b75bdbaf3627",
+    "bytes": 4446472,
+    "frames": 175,
+    "duration_s": 7.0,
+    "audio_hz": 48000,
+    "channels": 2,
+    "mono_rms_db": -16.48
+  },
+  "checked_panes": 525,
+  "max_mean_luma_error": 1.3155381944444444,
+  "poster_frame": 63,
+  "poster_sha256": "0d1b1d0455201308d524eab82f6495ecf0ff54e8095af5dd3d3866a49841f91d"
+}
