@@ -1,0 +1,292 @@
+{
+  "question": "Does a learned repair using Dreamer history finish more RISE trials than holding the last usable image and limiting throttle?",
+  "scope": "Development on the familiar RISE Short layout. No new road or speed-record claim. Report all outcomes and no replacement trials for driving failures.",
+  "arms": [
+    "original",
+    "fallback",
+    "robust",
+    "memory"
+  ],
+  "fit_seeds": [
+    367,
+    368,
+    369
+  ],
+  "cases": [
+    {
+      "case": 0,
+      "events": []
+    },
+    {
+      "case": 1,
+      "events": [
+        {
+          "start": 237,
+          "steps": 2,
+          "kind": "black"
+        },
+        {
+          "start": 483,
+          "steps": 2,
+          "kind": "stuck"
+        },
+        {
+          "start": 1150,
+          "steps": 2,
+          "kind": "blur"
+        },
+        {
+          "start": 1951,
+          "steps": 2,
+          "kind": "band"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "events": [
+        {
+          "start": 315,
+          "steps": 2,
+          "kind": "stuck"
+        },
+        {
+          "start": 610,
+          "steps": 2,
+          "kind": "blur"
+        },
+        {
+          "start": 1519,
+          "steps": 2,
+          "kind": "band"
+        },
+        {
+          "start": 2451,
+          "steps": 2,
+          "kind": "black"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "events": [
+        {
+          "start": 320,
+          "steps": 4,
+          "kind": "blur"
+        },
+        {
+          "start": 482,
+          "steps": 4,
+          "kind": "band"
+        },
+        {
+          "start": 710,
+          "steps": 4,
+          "kind": "black"
+        },
+        {
+          "start": 2255,
+          "steps": 4,
+          "kind": "stuck"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "events": [
+        {
+          "start": 163,
+          "steps": 4,
+          "kind": "band"
+        },
+        {
+          "start": 610,
+          "steps": 4,
+          "kind": "black"
+        },
+        {
+          "start": 1148,
+          "steps": 4,
+          "kind": "stuck"
+        },
+        {
+          "start": 2594,
+          "steps": 4,
+          "kind": "blur"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "events": [
+        {
+          "start": 362,
+          "steps": 8,
+          "kind": "black"
+        },
+        {
+          "start": 608,
+          "steps": 8,
+          "kind": "stuck"
+        },
+        {
+          "start": 1513,
+          "steps": 8,
+          "kind": "blur"
+        },
+        {
+          "start": 2136,
+          "steps": 8,
+          "kind": "band"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "events": [
+        {
+          "start": 284,
+          "steps": 8,
+          "kind": "stuck"
+        },
+        {
+          "start": 706,
+          "steps": 8,
+          "kind": "blur"
+        },
+        {
+          "start": 1146,
+          "steps": 8,
+          "kind": "band"
+        },
+        {
+          "start": 2458,
+          "steps": 8,
+          "kind": "black"
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "events": [
+        {
+          "start": 262,
+          "steps": 16,
+          "kind": "blur"
+        },
+        {
+          "start": 477,
+          "steps": 16,
+          "kind": "band"
+        },
+        {
+          "start": 1930,
+          "steps": 16,
+          "kind": "black"
+        },
+        {
+          "start": 2250,
+          "steps": 16,
+          "kind": "stuck"
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "events": [
+        {
+          "start": 330,
+          "steps": 16,
+          "kind": "band"
+        },
+        {
+          "start": 606,
+          "steps": 16,
+          "kind": "black"
+        },
+        {
+          "start": 1142,
+          "steps": 16,
+          "kind": "stuck"
+        },
+        {
+          "start": 2585,
+          "steps": 16,
+          "kind": "blur"
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "events": [
+        {
+          "start": 313,
+          "steps": 32,
+          "kind": "black"
+        },
+        {
+          "start": 694,
+          "steps": 32,
+          "kind": "stuck"
+        },
+        {
+          "start": 1503,
+          "steps": 32,
+          "kind": "blur"
+        },
+        {
+          "start": 2126,
+          "steps": 32,
+          "kind": "band"
+        }
+      ]
+    },
+    {
+      "case": 10,
+      "events": [
+        {
+          "start": 198,
+          "steps": 32,
+          "kind": "stuck"
+        },
+        {
+          "start": 472,
+          "steps": 32,
+          "kind": "blur"
+        },
+        {
+          "start": 1136,
+          "steps": 32,
+          "kind": "band"
+        },
+        {
+          "start": 2449,
+          "steps": 32,
+          "kind": "black"
+        }
+      ]
+    }
+  ],
+  "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+  "track": "rwanda_official_short",
+  "vehicle": "LC26",
+  "split": "train",
+  "environment_seed": 1,
+  "policy_seed": 1,
+  "control_hz": 25,
+  "physics_hz": 500,
+  "initial_speed_mps": 5,
+  "max_steps": 6500,
+  "inputs": "TV pod 64x64 RGB, speed and yaw rate, episode flags and own previous commands. No position, course, timing, teacher, fault labels or future clean frames.",
+  "faults": "Zero-based decision indices from reset. Black is zero RGB. Stuck repeats the last pre-event image. Blur averages 13 horizontal pixels with edge padding. Band blacks out rows 16 through 31. The event ends before start + steps.",
+  "schedule": "Same 10 new schedules for each driver and fit. Four windows each. Start times chosen using the timing of a prior clean development drive (full 367). Faults occur before turns, around braking and away from braking. They stay at fixed decision indices even if cars diverge. No test-time feedback to the driver about fault timing.",
+  "detector": "Pixels alone. Flag an exact repetition, mean absolute second horizontal difference below 8 intensity levels or eight consecutive completely black rows. Retain the last unflagged image. All arms log detection. Original ignores it.",
+  "fallback": "Use the last unflagged image on both paths, current speed and yaw, and cap positive pedal at zero while flagged. Keep brake and steering. Feed back the executed command. No rising speed command during a detected outage.",
+  "treatment": "Frozen full recurrent actors from memory9. Robust and memory use matched learned road estimates during detector alerts. Only memory gets extra Dreamer state for this repair. Both can use recent measurements. Train using the original training split. Freeze before scoring.",
+  "primary": "Count native valid laps with no off-track time or wall contact among cases 1 to 10. Memory wins on completion only if it has strictly more finishes than fallback. Count discordant pairs. Equal counts are a tie. One attempt per arm, case and fit, except documented infrastructure failures.",
+  "secondary": "Report paired lap times when both finish, valid timed distance for every drive, performance vs own clean, detector false alarms and outcomes by fit and schedule. Report clean controls and compare to original and robust. Repeated schedules are not independent tracks. No significance claim.",
+  "replay": "Use Motion 01 as a known diagnostic only. Preserve sensor motion and previous teacher commands. Repeat the original 39 eight-frame blackout windows and a clean replay. Score brake misses (teacher pedal below zero and output at least zero) and false brakes (teacher at least zero and output below zero) over the same 312 rows. Also measure a fully clean recording. Do not fit on these outcomes.",
+  "targets": "Aspirations for memory are at least 27 of 30 valid finishes, under 5% replay brake misses, less than 1% clean slowdown and less than 3% median slowdown on successful fault runs vs own clean. Also report failures. A speed advantage alone cannot decide the primary comparison."
+}
