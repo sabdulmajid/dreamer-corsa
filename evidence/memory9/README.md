@@ -44,6 +44,8 @@ Ranges show the lowest and highest counts across fitting seeds. The **smallest**
 
 A [camera check](../closed9/probe.json) found that a black image produced an estimated target speed of 226.5 km/h. That exceeded the actual speed at all 42 braking points. Clean images produced targets below the actual speed at all 42. This replay measured requests. We did not execute these blackout commands in the game.
 
+In a second exploratory test, we changed only the camera’s target speed estimate to its value on black frames. Each fit braked on just 4 of 42 decisions. Changing only the bend estimate left 41–42 brake requests. The target speed also changes the calculated speed error. [Compare all six inputs](../../docs/STUDIES.md#which-input-caused-the-missed-braking) · [Inspect the measurements](swap.json)
+
 ## How we kept the comparison fair
 
 - **Same training data.** Seven slower demonstrations and recovery runs supplied 44,202 examples. [Motion 02–04](../pace/high-speed-data.json) added 7,439 examples. Motion 01 supplied only the replay for this experiment. Earlier research already used it as a probe. The four recordings share the same circuit and similar trajectories.

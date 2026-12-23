@@ -31,8 +31,9 @@ check:
 	@$(PYTHON) scripts/guidance8/verify.py --fast
 	@$(PYTHON) -B scripts/action9/verify.py
 	@$(PYTHON) -B scripts/memory9/verify.py
+	@$(PYTHON) -B scripts/memory9/swap.py
 	@$(PYTHON) -B scripts/closed9/probe.py --check
-	@$(PYTHON) -B -m unittest scripts.action9.test_score
+	@$(PYTHON) -B -m unittest scripts.action9.test_score scripts.memory9.test_swap
 
 demo evaluate smoke forecast:
 	@test -x "$(VENV)/bin/python" || { echo "Run make setup first."; exit 1; }
