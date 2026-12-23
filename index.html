@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c1015">
-<meta name="description" content="A racing driver that uses a 64 × 64 camera and DreamerV3. Compare a clean lap with a failed attempt, then test how well the model predicts a change in braking.">
+<meta name="description" content="Can DreamerV3 help a simulated race car finish when the camera fails? Compare four drivers on matched RISE Short runs, then inspect why braking failed.">
 <meta name="referrer" content="no-referrer">
-<title>Dreamer Corsa · Learning to race without a map</title>
+<title>Dreamer Corsa · Racing through camera failures</title>
 <style>
 :root {
   color-scheme: dark;
@@ -52,7 +52,7 @@ section { padding-block: clamp(3.5rem, 6.4vw, 6rem); border-bottom: 1px solid va
 .grid > * { min-width: 0 }
 .hero { padding-block: clamp(2rem, 4.2vw, 4rem) }
 h1, h2, h3, p, figure, dl, dd { margin: 0 }
-h1, h2 { letter-spacing: -.057em; line-height: 1.02; font-weight: 740; text-wrap: balance }
+h1, h2 { letter-spacing: -.042em; line-height: 1.03; font-weight: 730; text-wrap: balance }
 h1 { font-size: clamp(3.5rem, 5.45vw, 5rem); margin-bottom: 1.5rem }
 h1 em { color: var(--accent); font-style: inherit }
 h2 { font-size: clamp(2.2rem, 3.65vw, 3.5rem); margin-bottom: 1rem }
@@ -216,6 +216,69 @@ footer .links { margin-top: 0; margin-bottom: 1rem }
   .stats { gap: 1rem }
   .options span { font-size: .76rem }
 }
+/* Every column uses the same matched starts. Bars encode clean finishes only. */
+#memory-laps { color: var(--accent) }
+#fallback-laps { color: var(--blue) }
+#film.wide { aspect-ratio: 16/9 }
+#film.wide + #play svg { width: clamp(2.3rem, 4.5vw, 4rem); padding: clamp(.62rem, 1vw, .9rem); transform: translateY(-32%) }
+#race-text { line-height: 1.48 }
+#results { align-items: start }
+#results .summary { padding-top: .85rem }
+#results p { max-width: 55ch }
+.method { margin: 1.55rem 0 1rem; padding: 0; list-style: none }
+.method li { border-top: 1px solid var(--line); padding: .7rem 0; color: var(--muted); font-size: .94rem }
+.method strong { color: var(--ink) }
+.method li:first-child strong { color: var(--accent) }
+.method li:nth-child(2) strong { color: var(--blue) }
+#timing .options { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) }
+#timing span { padding: .62rem .1rem; font-size: .84rem; white-space: nowrap }
+#timing .options + .fine { margin-top: .6rem }
+#results table { margin: .7rem 0 1rem }
+#results td, #results th { padding: .68rem .35rem }
+#results td { font-family: var(--mono); color: var(--ink); font-size: .94rem; font-weight: 550 }
+#results tbody th { font-size: .94rem; letter-spacing: -.02em }
+#totals .score { display: flex; justify-content: flex-end; align-items: center; gap: .8rem }
+#totals .score span { flex: 0 0 7ch; white-space: nowrap }
+#totals .completion { min-width: 3rem; flex: 1; height: .65rem; background: #303b46; border-radius: 1px }
+#totals .completion b { display: block; height: 100%; background: #a6b7c9 }
+#totals tr:first-child .completion b { background: var(--accent) }
+#totals tr:nth-child(2) .completion b { background: var(--blue) }
+#totals th:first-child { width: 35% }
+#totals th:last-child { width: 22% }
+#results .finding { font-size: 1rem }
+#results .fine a { color: inherit }
+#results details { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: 1rem }
+summary { cursor: pointer; font-weight: 620; color: var(--accent); padding-block: .42rem }
+#results .pick { margin-top: 1rem }
+#one-pair tr:last-child > * { border: none }
+#results td.failed { color: #ffbe95 }
+#archive { border-bottom: 1px solid var(--line) }
+#archive > summary { padding-block: 1.65rem; font-size: 1.1rem }
+#archive > summary span { color: var(--muted); font-size: .9rem; font-weight: 400; padding-left: .65rem }
+#archive[open] > summary { border-bottom: 1px solid var(--line) }
+#archive section:last-child { border: none }
+@media (min-width: 821px) and (max-width: 1170px), (max-width: 650px) {
+  #timing .options { grid-template-columns: repeat(4, minmax(0,1fr)) }
+  #timing .options label:first-child { grid-column: span 2 }
+}
+@media (max-width: 540px) {
+  #results th, #results td, #results tbody th { font-size: .84rem; padding: .65rem .1rem }
+  #results thead th { font-size: .78rem }
+  #totals .score { gap: .35rem }
+  #totals .completion { min-width: .6rem }
+  #totals th:last-child { width: 26% }
+  #archive > summary span { display: block; padding: .5rem 0 0 1rem }
+  .switch { column-gap: .9rem; row-gap: 0 }
+}
+@media (max-width: 380px) {
+  #timing span { font-size: .73rem }
+  #match { font-size: .86rem; padding-inline: .45rem }
+  #results .plot { padding-inline: .74rem }
+  #results th, #results td, #results tbody th { font-size: .78rem }
+  #results thead th { font-size: .7rem }
+  #totals th:first-child { width: 31% }
+  .switch button { font-size: .78rem }
+}
 </style>
 <noscript><style>.switch, #experiment, #frame-choice, .legend, #turn { display: none }</style></noscript>
 </head>
@@ -224,31 +287,32 @@ footer .links { margin-top: 0; margin-bottom: 1rem }
 <header>
   <a class="wordmark" href="#main"><svg class="mark" aria-hidden="true" viewBox="0 0 34 27" fill="currentColor"><path d="M0 27 10 0h6L6 27zm9 0L19 0h6L15 27zm9 0L28 0h6L24 27z"/></svg>Dreamer Corsa</a>
   <nav aria-label="Project">
-    <a href="#pedal-test">Pedal test</a>
+    <a href="#results">Results</a>
     <a href="#blackout">Camera test</a>
-    <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/docs/STUDIES.md">Research</a>
+    <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/docs/ROBUSTNESS.md">Research</a>
     <a href="https://github.com/sabdulmajid/dreamer-corsa">GitHub ↗</a>
   </nav>
 </header>
 <main id="main">
   <section class="grid hero" aria-labelledby="headline">
     <div>
-      <p class="kicker">Autonomous racing <span>/ LibreCorsa LC26</span></p>
-      <h1 id="headline">Can a race car learn <em>when to brake?</em></h1>
-      <p class="lead">We trained a driver to race without a map. It uses DreamerV3’s memory, a 64 × 64 camera image, speed and turn rate to choose steering and pedals 25 times per simulated second.</p>
-      <dl class="stats">
-        <div><dt>Best camera lap</dt><dd>1:45.766</dd></div>
-        <div><dt>Peak on that lap</dt><dd>290.7 <small>km/h</small></dd></div>
+      <p class="kicker">Dreamer Corsa 1.0 <span>· Simulation</span></p>
+      <h1 id="headline">Can memory beat a <em>simple fallback?</em></h1>
+      <p class="lead" id="race-text">We tested camera faults in 30 pairs of drives. One driver used DreamerV3’s memory to estimate the road ahead. The other kept the last clear image and cut the throttle.</p>
+      <dl class="stats" aria-label="Clean finishes with camera faults">
+        <div><dt>Memory finishes</dt><dd id="memory-laps">17 / 30</dd></div>
+        <div><dt>Fallback finishes</dt><dd id="fallback-laps">22 / 30</dd></div>
       </dl>
       <div class="links">
-        <a class="button" href="#pedal-test">Try the pedal test ↓</a>
-        <a href="https://github.com/sabdulmajid/dreamer-corsa#run-the-driver">Run the driver ↗</a>
+        <a class="button" href="#results">Compare all four drivers ↓</a>
+        <a href="https://github.com/sabdulmajid/dreamer-corsa#run-the-driver">Run locally ↗</a>
       </div>
     </div>
-    <figure aria-label="Two recorded drives on the RISE Short training circuit">
+    <figure aria-label="Recorded drives on RISE Short">
       <div class="switch" role="group" aria-label="Choose a recording">
-        <button aria-pressed="true" id="clean">Clean lap · RTX 3090</button>
-        <button aria-pressed="false" id="failed">Off track · Apple M2</button>
+        <button aria-pressed="false" id="faults" hidden>Camera faults</button>
+        <button aria-pressed="true" id="clean">Fast lap</button>
+        <button aria-pressed="false" id="failed">Off track</button>
       </div>
       <div class="frame">
         <video id="film" aria-label="Clean lap on RISE Short" aria-describedby="film-note" playsinline preload="none" poster="media/rise-finish.png"></video>
@@ -258,83 +322,84 @@ footer .links { margin-top: 0; margin-bottom: 1rem }
       </div>
       <figcaption>
         <div class="row">
-          <span>RISE Short · Training circuit · Sound</span>
+          <span>RISE Short · LibreCorsa LC26 · Sound</span>
           <button id="turn" aria-controls="film">Play Turn 13 at 1:34</button>
           <a id="mp4" href="https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4">Open MP4 ↗</a>
         </div>
         <p id="notice" role="status" hidden></p>
-        <p id="film-note" class="detail"><strong>Same driver, same speed setting.</strong> At 4,670 m the GPU car had started turning left. The Mac car was still turning right and went off track after Turn 13. The cause remains unknown. <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/speed8/README.md#did-the-car-just-brake-too-late">Compare the runs</a></p>
+        <div id="film-note">
+          <p id="fault-note" class="detail" hidden><strong id="clip-fault"></strong> The large views replay the drives. The insets recreate the 64 × 64 camera inputs. The reconstructed engine sound follows the <span id="clip-sound"></span>. <a id="clip-start" href="#results">Inspect these runs</a></p>
+          <p id="lap-note" class="detail"><strong>Earlier speed test · 1:45.766 at up to 290.7 km/h.</strong> At 4,670 m the GPU car had started turning left. The Mac car was still turning right and went off track after Turn 13. The cause remains unknown. <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/speed8/README.md#did-the-car-just-brake-too-late">Compare the runs</a></p>
+        </div>
         <noscript><a href="https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4">Open the Turn 13 recording</a></noscript>
       </figcaption>
     </figure>
   </section>
 
-  <section class="grid" id="pedal-test" aria-labelledby="pedal-title">
-    <div>
-      <p class="kicker">01 / Prediction <span>· Pilot study</span></p>
-      <h2 id="pedal-title">What if the driver changed the pedal?</h2>
-      <p>We replayed four moments from an earlier <a href="https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4">1:47.380 lap</a>. We changed the pedal for eight decisions and kept the recorded steering. How much faster or slower did the car go?</p>
-      <form id="experiment">
-        <label for="moment" class="pick">Time from reset</label>
-        <select id="moment">
-          <option value="282">11.28 s</option>
-          <option value="1150">46.00 s</option>
-          <option value="1200" selected>48.00 s · West Hill Hairpin</option>
-          <option value="2250">90.00 s</option>
-        </select>
-        <fieldset>
-          <legend>Pedal change for 0.32 seconds</legend>
-          <div class="options">
-            <label><input type="radio" name="pedal" value="-0.35"><span>−0.35 toward brake</span></label>
-            <label><input type="radio" name="pedal" value="0.35" checked><span>+0.35 toward throttle</span></label>
-          </div>
-        </fieldset>
-      </form>
-      <p class="fine">The pedal ranges from −1 for full braking to +1 for full throttle. The simulator limits the changed input to that range. After 0.32 s we resumed the original commands.</p>
-    </div>
-    <div>
-      <figure class="plot" aria-label="Speed differences at two forecast horizons">
-        <h3>Speed change vs. original replay</h3>
-        <div class="legend"><span>LC26 physics</span><span>DreamerV3 decoder</span></div>
-        <div id="result" aria-live="polite" aria-atomic="true"></div>
-        <p class="fine">Positive means faster. The decoder reads speed from Dreamer’s predicted state. We averaged three matched model runs. The controls select saved results in km/h.</p>
-        <noscript>At 48.00 s, reducing braking left the car 10.52 km/h faster after 0.32 s. Dreamer predicted +7.49 km/h. After 1.28 s, Dreamer predicted −0.32 km/h and the simulator measured +9.26 km/h.</noscript>
-      </figure>
+  <section id="results" class="grid" aria-labelledby="race-question">
+    <div class="summary">
+      <p class="kicker">01 / Driving test <span>· RISE Short</span></p>
+      <h2 id="race-question">What happens when the camera fails?</h2>
+      <p>We tested four drivers on one familiar circuit. Each used 64 × 64 images, speed and turn rate to steer and control the pedals 25 times per simulated second. They received no map or fault schedule.</p>
+      <ul class="method">
+        <li><strong>Memory repair.</strong> Predict the bend and target speed from the last clear view, motion and DreamerV3’s memory.</li>
+        <li><strong>Simple fallback.</strong> Keep the last clear image. Allow braking and steering. Cut the throttle.</li>
+        <li><strong>Basic repair.</strong> Predict the same two values from the last clear view and motion alone.</li>
+        <li><strong>Original.</strong> Keep driving on the faulty image.</li>
+      </ul>
+      <p class="fine">We trained the base driver three times. Each version tried all four methods. The fault detector saw pixels only. Compare the two repairs to see what Dreamer’s memory adds to the forecast.</p>
+      <p class="fine">Each pair used the same fault schedule. In 11 of 30 pairs, memory repair and the fallback issued different commands before the first fault. The cause is unknown. In the other 19 pairs, the fallback still led 13 to 9.</p>
       <div class="links">
-        <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/forecast8/README.md">Pilot methods and errors</a>
-        <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/docs/STUDIES.md">Latest studies ↗</a>
+        <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/docs/ROBUSTNESS.md">Research report ↗</a>
+        <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/robust10/README.md">All 132 runs</a>
       </div>
     </div>
-  </section>
-
-  <section id="study" class="grid" aria-labelledby="study-title">
-    <div>
-      <p class="kicker">02 / Follow-up <span>· Nine RISE drives</span></p>
-      <h2 id="study-title">Do imagined states help predict speed?</h2>
-      <p>We compared two models trained on the same laps. Both use recent motion and proposed controls. One also gets Dreamer’s prediction of the next state. We tested both on nine existing drives on the training circuit.</p>
-      <p>We planned 144 pedal changes at 72 moments. The replay had already drifted at two moments, so we excluded four changes. Of the remaining 140, we scored the 107 that moved the pedal by at least 0.10 on average.</p>
-      <div class="links">
-        <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/action9/README.md">Methods and drive results ↗</a>
-        <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/action9/results.json">Study data</a>
+    <div class="plot">
+      <h3>Clean finishes by driver</h3>
+      <div id="interactive" hidden>
+        <form id="timing">
+          <fieldset>
+            <legend>Duration of each camera fault</legend>
+            <div class="options">
+              <label><input type="radio" name="duration" value="-1" checked><span>All faults</span></label>
+              <label><input type="radio" name="duration" value="0"><span>None</span></label>
+              <label><input type="radio" name="duration" value="80"><span>80 ms</span></label>
+              <label><input type="radio" name="duration" value="160"><span>160 ms</span></label>
+              <label><input type="radio" name="duration" value="320"><span>320 ms</span></label>
+              <label><input type="radio" name="duration" value="640"><span>640 ms</span></label>
+              <label><input type="radio" name="duration" value="1280"><span>1.28 s</span></label>
+            </div>
+            <p class="fine" id="design"></p>
+          </fieldset>
+        </form>
+        <table id="totals" aria-label="Valid finishes and average timed lap distance">
+          <thead><tr><th scope="col">Driver</th><th scope="col">Clean finishes</th><th scope="col">Mean lap<br>distance</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <p class="finding" id="pair-margin"></p>
+          <p class="fine" id="pair-time"></p>
+        </div>
+        <details id="match-detail">
+          <summary>Inspect one set of four drives</summary>
+          <label class="pick" for="match">Case and training seed</label>
+          <select id="match"></select>
+          <p class="fine" id="event-list"></p>
+          <table id="one-pair" aria-label="Outcomes of the selected four runs">
+            <thead><tr><th scope="col">Driver</th><th scope="col">Result</th><th scope="col" aria-label="Timed lap distance">Lap %</th><th scope="col">Faults<br>reached</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="fine" id="invalid-laps" hidden></p>
+        </details>
+        <p class="fine">A clean finish requires a valid lap with no track departure or wall contact. Mean distance includes failed runs and excludes the approach to the start line.</p>
       </div>
+      <noscript><p>The interactive results require JavaScript. Read the <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/robust10/README.md">complete results</a>.</p></noscript>
     </div>
-    <figure class="plot" aria-labelledby="error-title">
-      <h3 id="error-title">Mean absolute error in km/h</h3>
-      <div class="comparison" id="scores">
-        <div class="scale" aria-hidden="true"><span>4</span><span>2</span><span>0</span></div>
-        <div class="column"><span>Motion only</span><b style="--value:76.9011%">3.076</b></div>
-        <div class="column"><span>Motion + Dreamer</span><b style="--value:76.5284%">3.061</b></div>
-      </div>
-      <figcaption>
-        <p class="finding">Adding Dreamer lowered the error by 0.015 km/h on average. That’s less than 0.5%.</p>
-        <p class="fine">We measured the error in the predicted speed difference over 1.28 s. Each drive has equal weight. Lower is better. This test measures prediction accuracy only.</p>
-      </figcaption>
-    </figure>
   </section>
 
   <section id="blackout" class="grid" aria-labelledby="blackout-title">
     <div>
-      <p class="kicker">03 / Camera test <span>· Exploratory replay</span></p>
+      <p class="kicker">02 / Camera test <span>· Exploratory replay</span></p>
       <h2 id="blackout-title">Which input changed braking?</h2>
       <p>The same image feeds two networks. The road camera estimates the bend and target speed. Dreamer updates its memory. We tested each input with eight black frames at 39 points in one RISE replay. Speed and yaw rate followed the recording.</p>
       <p class="finding">When only the road camera saw black, all nine policies requested nearly full throttle at all 42 braking points. When only Dreamer saw black, all nine still requested braking at every point.</p>
@@ -379,12 +444,103 @@ footer .links { margin-top: 0; margin-bottom: 1rem }
     </figure>
   </section>
 
+  <section aria-labelledby="model">
+    <p class="kicker">03 / Training <span>· Simulation only</span></p>
+    <h2 id="model">From pixels to pedals</h2>
+    <div class="steps">
+      <div>
+        <h3><span class="tag">01</span> Remember motion</h3>
+        <p>DreamerV3’s world model learns to predict future images and motion. It updates its memory every 40 ms of simulated time. We fine-tuned it on three fast laps of RISE Short, the training circuit.</p>
+      </div>
+      <div>
+        <h3><span class="tag">02</span> Read the road</h3>
+        <p>A second network estimates the bend and target speed from the image. We trained it on ten RISE recordings. These included the three fast laps and examples of recovery after a steering error.</p>
+      </div>
+      <div>
+        <h3><span class="tag">03</span> Choose a command</h3>
+        <p>The driver learns from steering and speed corrections and from a controller that <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/pace/README.md">lapped RISE in 1:32.820</a>. It chooses one steering and pedal command at a time.</p>
+      </div>
+    </div>
+    <p class="memory"><strong>What changed for this test?</strong> We froze the driver. We trained two small networks on the same <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/pace/high-speed-data.json">three fast laps</a> to predict how the road camera’s estimates would change over the next 32 steps. When the detector flags a bad frame, either repair can supply those estimates for up to 1.28 seconds.</p>
+    <div class="links">
+      <a class="button" href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/docs/MODEL.md">Explore the architecture ↗</a>
+      <a href="https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v1.0.0">Get the release</a>
+      <a href="https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/forecast.mp4">Watch the image forecasts</a>
+    </div>
+  </section>
+
+  <details id="archive">
+    <summary>Earlier experiments <span>Change the pedal, compare forecasts and explore new roads</span></summary>
+  <section class="grid" id="pedal-test" aria-labelledby="pedal-title">
+    <div>
+      <p class="kicker">Prediction <span>· Pilot study</span></p>
+      <h2 id="pedal-title">What if the driver changed the pedal?</h2>
+      <p>We replayed four moments from an earlier <a href="https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4">1:47.380 lap</a>. We changed the pedal for eight decisions and kept the recorded steering. How much faster or slower did the car go?</p>
+      <form id="experiment">
+        <label for="moment" class="pick">Time from reset</label>
+        <select id="moment">
+          <option value="282">11.28 s</option>
+          <option value="1150">46.00 s</option>
+          <option value="1200" selected>48.00 s · West Hill Hairpin</option>
+          <option value="2250">90.00 s</option>
+        </select>
+        <fieldset>
+          <legend>Pedal change for 0.32 seconds</legend>
+          <div class="options">
+            <label><input type="radio" name="pedal" value="-0.35"><span>−0.35 toward brake</span></label>
+            <label><input type="radio" name="pedal" value="0.35" checked><span>+0.35 toward throttle</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <p class="fine">The pedal ranges from −1 for full braking to +1 for full throttle. The simulator limits the changed input to that range. After 0.32 s we resumed the original commands.</p>
+    </div>
+    <div>
+      <figure class="plot" aria-label="Speed differences at two forecast horizons">
+        <h3>Speed change vs. original replay</h3>
+        <div class="legend"><span>LC26 physics</span><span>DreamerV3 decoder</span></div>
+        <div id="result" aria-live="polite" aria-atomic="true"></div>
+        <p class="fine">Positive means faster. The decoder reads speed from Dreamer’s predicted state. We averaged three matched model runs. The controls select saved results in km/h.</p>
+        <noscript>At 48.00 s, reducing braking left the car 10.52 km/h faster after 0.32 s. Dreamer predicted +7.49 km/h. After 1.28 s, Dreamer predicted −0.32 km/h and the simulator measured +9.26 km/h.</noscript>
+      </figure>
+      <div class="links">
+        <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/forecast8/README.md">Pilot methods and errors</a>
+        <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/docs/STUDIES.md">Latest studies ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="study" class="grid" aria-labelledby="study-title">
+    <div>
+      <p class="kicker">Follow-up <span>· Nine RISE drives</span></p>
+      <h2 id="study-title">Do imagined states help predict speed?</h2>
+      <p>We compared two models trained on the same laps. Both use recent motion and proposed controls. One also gets Dreamer’s prediction of the next state. We tested both on nine existing drives on the training circuit.</p>
+      <p>We planned 144 pedal changes at 72 moments. The replay had already drifted at two moments, so we excluded four changes. Of the remaining 140, we scored the 107 that moved the pedal by at least 0.10 on average.</p>
+      <div class="links">
+        <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/action9/README.md">Methods and drive results ↗</a>
+        <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/action9/results.json">Study data</a>
+      </div>
+    </div>
+    <figure class="plot" aria-labelledby="error-title">
+      <h3 id="error-title">Mean absolute error in km/h</h3>
+      <div class="comparison" id="scores">
+        <div class="scale" aria-hidden="true"><span>4</span><span>2</span><span>0</span></div>
+        <div class="column"><span>Motion only</span><b style="--value:76.9011%">3.076</b></div>
+        <div class="column"><span>Motion + Dreamer</span><b style="--value:76.5284%">3.061</b></div>
+      </div>
+      <figcaption>
+        <p class="finding">Adding Dreamer lowered the error by 0.015 km/h on average. That’s less than 0.5%.</p>
+        <p class="fine">We measured the error in the predicted speed difference over 1.28 s. Each drive has equal weight. Lower is better. This test measures prediction accuracy only.</p>
+      </figcaption>
+    </figure>
+  </section>
+
   <section id="transfer" class="grid" aria-labelledby="transfer-title">
     <div>
-      <p class="kicker">04 / Transfer <span>· First attempts</span></p>
+      <p class="kicker">Transfer <span>· First attempts</span></p>
       <h2 id="transfer-title">Two new roads. Two clean finishes.</h2>
       <p>The original camera driver crashed on both layouts. We kept the world model and driving policy fixed. We used Arc Park and Switchback to teach a second camera method to estimate bends from road edges. A separate rule reduced target speeds.</p>
       <p>North Loop and South Loop were new at the time of this test. The four circuits share the same road colors and generator. Each driver had one attempt per test road.</p>
+      <p class="fine">In a <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/docs/STUDIES.md">separate memory study</a>, all 36 attempts on the four generated roads ended in collisions without road-edge guidance.</p>
       <div class="links">
         <a href="https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/new-roads.mp4">Watch the comparison ↗</a>
         <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/transfer/README.md">Read the protocol</a>
@@ -405,41 +561,20 @@ footer .links { margin-top: 0; margin-bottom: 1rem }
     </div>
   </section>
 
-  <section aria-labelledby="model">
-    <p class="kicker">05 / Training <span>· Simulation only</span></p>
-    <h2 id="model">From pixels to pedals</h2>
-    <div class="steps">
-      <div>
-        <h3><span class="tag">01</span> Remember motion</h3>
-        <p>DreamerV3’s world model learns to predict future images and motion. It updates its memory every 40 ms of simulated time. We fine-tuned it on three fast laps of RISE Short, the training circuit.</p>
-      </div>
-      <div>
-        <h3><span class="tag">02</span> Read the road</h3>
-        <p>A second network estimates the bend and target speed from the image. We trained it on ten RISE recordings. These included the three fast laps and examples of recovery after a steering error.</p>
-      </div>
-      <div>
-        <h3><span class="tag">03</span> Choose a command</h3>
-        <p>The driver learns from steering and speed corrections and from a controller that <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/pace/README.md">lapped RISE in 1:32.820</a>. It chooses one command at a time. We test forecasts separately.</p>
-      </div>
-    </div>
-    <p class="memory"><a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/docs/STUDIES.md">Does memory help the driver finish?</a> We trained each version three times. Without separate road-edge guidance, all 36 attempts on the four generated roads ended in collisions. The comparison includes the RISE training circuit and all failed runs.</p>
-    <div class="links">
-      <a class="button" href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/docs/MODEL.md">Explore the architecture ↗</a>
-      <a href="https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.8.1">Download the driver and circuits</a>
-      <a href="https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/forecast.mp4">Watch the image forecasts</a>
-    </div>
-  </section>
+  </details>
 </main>
 <footer>
   <div class="links">
     <a href="https://github.com/sabdulmajid/dreamer-corsa">Source code</a>
     <a href="https://github.com/sabdulmajid/dreamer-corsa/releases">Releases</a>
-    <a href="early-pilot.html">Archive before the first lap</a>
+    <a href="https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.9.0">Previous viewer · v0.9.0</a>
+    <a href="early-pilot.html">Early experiments</a>
     <a href="https://github.com/sabdulmajid/dreamer-corsa/blob/main/evidence/showcase/README.md#credits">Footage, sound and licenses</a>
   </div>
   <p>Independent research using <a href="https://librecorsa.org">LibreCorsa</a> and <a href="https://danijar.com/dreamer3/">DreamerV3</a>. RISE Motordrome by Alp Yalay, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. We replayed the recorded controls to reconstruct engine sound.</p>
 </footer>
 
+<script id="race-data" type="application/json">{"sha256":"7cad492d735718235211d799419cfe6c5b337b6ab02926db34a99c09de28121d","film":{"poster":"media/camera-faults.png","case":7,"seed":367,"sound":"fallback","kind":"band"},"schedules":[{"case":0,"ms":0,"groups":[{"seed":367,"outcomes":[[108458,100.0,"lap_complete",0,0],[108458,100.0,"lap_complete",0,0],[108458,100.0,"lap_complete",0,0],[108458,100.0,"lap_complete",0,0]]},{"seed":368,"outcomes":[[108606,100.0,"lap_complete",0,0],[108528,100.0,"lap_complete",0,0],[108570,100.0,"lap_complete",0,0],[108848,100.0,"lap_complete",0,0]]},{"seed":369,"outcomes":[[108646,100.0,"lap_complete",0,0],[108574,100.0,"lap_complete",0,0],[108726,100.0,"lap_complete",0,0],[108528,100.0,"lap_complete",0,0]]}],"events":[]},{"case":1,"ms":80,"groups":[{"seed":367,"outcomes":[[108484,100.0,"lap_complete",4,0],[108580,100.0,"lap_complete",4,0],[108434,100.0,"lap_complete",4,0],[108874,100.0,"lap_complete",4,0]]},{"seed":368,"outcomes":[[108576,100.0,"lap_complete",4,0],[108396,100.0,"lap_complete",4,0],[108432,100.0,"lap_complete",4,0],[null,71.299,"off_track",4,0.4140000000000003]]},{"seed":369,"outcomes":[[108618,100.0,"lap_complete",4,0],[108650,100.0,"lap_complete",4,0],[108492,100.0,"lap_complete",4,0],[null,71.292,"off_track",4,0.4140000000000003]]}],"events":[["black",9480],["stuck",19320],["blur",46000],["band",78040]]},{"case":2,"ms":80,"groups":[{"seed":367,"outcomes":[[108496,100.0,"lap_complete",4,0],[108572,100.0,"lap_complete",4,0],[108454,100.0,"lap_complete",4,0],[108574,100.0,"lap_complete",4,0]]},{"seed":368,"outcomes":[[108540,100.0,"lap_complete",4,0],[108614,100.0,"lap_complete",4,0],[108570,100.0,"lap_complete",4,0],[108784,100.0,"lap_complete",4,0]]},{"seed":369,"outcomes":[[108574,100.0,"lap_complete",4,0],[108808,100.0,"lap_complete",4,0],[108618,100.0,"lap_complete",4,0],[108478,100.0,"lap_complete",4,0]]}],"events":[["stuck",12600],["blur",24400],["band",60760],["black",98040]]},{"case":3,"ms":160,"groups":[{"seed":367,"outcomes":[[108456,100.0,"lap_complete",4,0],[108594,100.0,"lap_complete",4,0],[108854,100.0,"lap_complete",4,0],[null,16.567,"off_track",2,0.4240000000000003]]},{"seed":368,"outcomes":[[108604,100.0,"lap_complete",4,0],[108732,100.0,"lap_complete",4,0],[108730,100.0,"lap_complete",4,0],[null,16.556,"off_track",2,0.4120000000000003]]},{"seed":369,"outcomes":[[108678,100.0,"lap_complete",4,0],[108894,100.0,"lap_complete",4,0],[108788,100.0,"lap_complete",4,0],[null,16.566,"off_track",2,0.4120000000000003]]}],"events":[["blur",12800],["band",19280],["black",28400],["stuck",90200]]},{"case":4,"ms":160,"groups":[{"seed":367,"outcomes":[[108446,100.0,"lap_complete",4,0],[108574,100.0,"lap_complete",4,0],[108576,100.0,"lap_complete",4,0],[108624,100.0,"lap_complete",4,0]]},{"seed":368,"outcomes":[[108660,100.0,"lap_complete",4,0],[108850,100.0,"lap_complete",4,0],[108586,100.0,"lap_complete",4,0],[108536,100.0,"lap_complete",4,0]]},{"seed":369,"outcomes":[[109000,100.0,"lap_complete",4,0],[108638,100.0,"lap_complete",4,0],[108530,100.0,"lap_complete",4,0],[108412,100.0,"lap_complete",4,0]]}],"events":[["band",6520],["black",24400],["stuck",45920],["blur",103760]]},{"case":5,"ms":320,"groups":[{"seed":367,"outcomes":[[108746,100.0,"lap_complete",4,0],[109110,100.0,"lap_complete",4,0],[108750,100.0,"lap_complete",4,0],[null,76.342,"off_track",4,0.4100000000000003]]},{"seed":368,"outcomes":[[108704,100.0,"lap_complete",4,0],[108898,100.0,"lap_complete",4,0],[108526,100.0,"lap_complete",4,0],[null,76.222,"off_track",4,0.4240000000000003]]},{"seed":369,"outcomes":[[108730,100.0,"lap_complete",4,0],[108828,100.0,"lap_complete",4,0],[109012,100.0,"lap_complete",4,0],[null,76.244,"off_track",4,0.43400000000000033]]}],"events":[["black",14480],["stuck",24320],["blur",60520],["band",85440]]},{"case":6,"ms":320,"groups":[{"seed":367,"outcomes":[[null,8.714,"off_track",1,0.43200000000000033],[null,87.746,"off_track",4,0.4040000000000003],[null,87.005,"off_track",4,0.4100000000000003],[null,86.778,"off_track",4,0.4260000000000003]]},{"seed":368,"outcomes":[[109082,100.0,"lap_complete",4,0],[108778,100.0,"lap_complete",4,0],[null,87.233,"off_track",4,0.4060000000000003],[null,86.801,"off_track",4,0.4300000000000003]]},{"seed":369,"outcomes":[[null,8.616,"off_track",1,0.4100000000000003],[null,87.636,"off_track",4,0.4260000000000003],[null,87.036,"off_track",4,0.43600000000000033],[null,86.826,"off_track",4,0.43200000000000033]]}],"events":[["stuck",11360],["blur",28240],["band",45840],["black",98320]]},{"case":7,"ms":640,"groups":[{"seed":367,"outcomes":[[null,16.578,"off_track",2,0.4100000000000003],[109326,100.0,"lap_complete",4,0],[null,16.368,"off_track",2,0.43600000000000033],[null,16.118,"off_track",2,0.4280000000000003]]},{"seed":368,"outcomes":[[null,16.608,"off_track",2,0.4080000000000003],[null,80.196,"off_track",4,0.4080000000000003],[null,8.643,"off_track",1,0.4060000000000003],[null,16.129,"off_track",2,0.4060000000000003]]},{"seed":369,"outcomes":[[null,16.564,"off_track",2,0.43600000000000033],[109208,100.0,"lap_complete",4,0],[null,7.081,"off_track",1,0.4260000000000003],[null,16.118,"off_track",2,0.4180000000000003]]}],"events":[["blur",10480],["band",19080],["black",77200],["stuck",90000]]},{"case":8,"ms":640,"groups":[{"seed":367,"outcomes":[[null,99.695,"invalid_lap_complete",4,0.3940000000000003],[109526,100.0,"lap_complete",4,0],[108812,100.0,"lap_complete",4,0],[108808,100.0,"lap_complete",4,0]]},{"seed":368,"outcomes":[[null,91.724,"off_track",4,0.4200000000000003],[109104,100.0,"lap_complete",4,0],[null,92.906,"off_track",4,0.4120000000000003],[108760,100.0,"lap_complete",4,0]]},{"seed":369,"outcomes":[[109276,100.0,"lap_complete",4,0],[109186,100.0,"lap_complete",4,0],[108696,100.0,"lap_complete",4,0],[108816,100.0,"lap_complete",4,0]]}],"events":[["band",13200],["black",24240],["stuck",45680],["blur",103400]]},{"case":9,"ms":1280,"groups":[{"seed":367,"outcomes":[[null,24.614,"off_track",2,0.43400000000000033],[109848,100.0,"lap_complete",4,0],[null,23.42,"collision",2,0.36600000000000027],[null,9.545,"off_track",1,0.4100000000000003]]},{"seed":368,"outcomes":[[null,54.587,"off_track",3,0.43800000000000033],[null,54.243,"off_track",3,0.4220000000000003],[null,23.31,"collision",2,0.35600000000000026],[null,9.52,"off_track",1,0.4060000000000003]]},{"seed":369,"outcomes":[[null,24.903,"off_track",2,0.4220000000000003],[null,52.825,"off_track",3,0.4120000000000003],[null,23.328,"off_track",2,0.4160000000000003],[null,9.47,"off_track",1,0.4300000000000003]]}],"events":[["black",12520],["stuck",27760],["blur",60120],["band",85040]]},{"case":10,"ms":1280,"groups":[{"seed":367,"outcomes":[[null,3.862,"collision",1,0.1520000000000001],[null,86.738,"off_track",4,0.4080000000000003],[null,3.875,"collision",1,0.1380000000000001],[null,17.025,"off_track",2,0.43400000000000033]]},{"seed":368,"outcomes":[[null,4.13,"collision",1,0.3160000000000002],[null,86.491,"off_track",4,0.43600000000000033],[null,3.942,"collision",1,0.1320000000000001],[null,16.767,"off_track",2,0.4200000000000003]]},{"seed":369,"outcomes":[[null,4.269,"off_track",1,0.4100000000000003],[null,86.454,"off_track",4,0.4300000000000003],[null,4.049,"collision",1,0.21200000000000016],[null,16.797,"off_track",2,0.4200000000000003]]}],"events":[["stuck",7920],["blur",18880],["band",45440],["black",97960]]}]}</script>
 <script id="pilot-data" type="application/json">
 [
   {"origin": 282, "offset": -0.35, "8": {"physics": -6.136621, "native": -3.699458}, "32": {"physics": -5.103571, "native": 1.835838}},
@@ -455,6 +590,7 @@ footer .links { margin-top: 0; margin-bottom: 1rem }
 <script>
 'use strict';
 const get = id => document.getElementById(id);
+const race = JSON.parse(get('race-data').textContent);
 const video = get('film');
 const play = get('play');
 const link = get('mp4');
@@ -465,7 +601,17 @@ const recordings = {
            url: 'https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4',
            label: 'RISE Short attempt that went off track after Turn 13'}
 };
+if (race?.film) {
+  recordings.faults = {poster: race.film.poster,
+    url: 'https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/camera-faults.mp4',
+    label: 'Camera interruption on RISE Short'};
+  get('faults').hidden = false;
+}
 function selectRun(name) {
+  const faults = name === 'faults';
+  get('turn').hidden = get('lap-note').hidden = faults;
+  get('fault-note').hidden = !faults;
+  video.classList.toggle('wide', faults);
   const run = recordings[name];
   video.pause();
   video.removeAttribute('src');
@@ -498,7 +644,145 @@ function playFrom(seconds) {
 }
 play.onclick = () => playFrom(0);
 get('turn').onclick = () => playFrom(94);
-selectRun('clean');
+selectRun(race?.film ? 'faults' : 'clean');
+
+// Each group is a matched start. Keep the driver order in sync with refresh.py.
+// A row stores valid lap time (or null), timed distance, outcome, faults reached and time off track.
+const drivers = ['Memory repair', 'Simple fallback', 'Basic repair', 'Original'];
+const selected = get('match');
+const labels = {black:'Camera blackout', stuck:'Frozen image', blur:'Horizontal blur', band:'Blocked strip'};
+const failures = {collision:'Collision', off_track:'Off track', stalled:'Stalled',
+                  time_limit:'Time limit', invalid_lap_complete:'Invalid lap'};
+const durationLabel = ms => ms === 1280 ? '1.28 s' : ms ? ms+' ms' : 'No faults';
+const median = values => {
+  values.sort((a,b) => a-b);
+  const i = Math.floor(values.length / 2);
+  return values.length%2 ? values[i] : (values[i-1]+values[i])/2;
+};
+const resultTable = (id, values) => {
+  const body = get(id).tBodies[0];
+  body.replaceChildren();
+  drivers.forEach((name, i) => {
+    const row = body.insertRow();
+    const title = document.createElement('th');
+    title.scope = 'row';
+    title.textContent = name;
+    row.append(title);
+    values(row, i);
+  });
+};
+function showMatch() {
+  const [test, seed] = selected.value.split('-').map(Number);
+  const schedule = race.schedules.find(item => item.case === test);
+  const match = schedule.groups.find(group => group.seed === seed);
+  const labelsByTime = schedule.events.map(([fault, ms]) => labels[fault]+' at '+(ms/1000).toFixed(2)+' s');
+  get('event-list').textContent = test === 0 ? 'No camera fault was scheduled.' :
+    'Time from reset. '+labelsByTime.join(' · ')+'. A drive can end before the next fault.';
+  const invalid = [];
+  resultTable('one-pair', (row, i) => {
+    const [ms, progress, outcome, reached, offTrack] = match.outcomes[i];
+    const result = row.insertCell();
+    if (ms === null) {
+      result.className = 'failed';
+      result.textContent = failures[outcome] || outcome.replaceAll('_',' ');
+      if (outcome === 'invalid_lap_complete') {
+        invalid.push(drivers[i]+' reached the finish but spent '+offTrack.toFixed(3)+
+          ' s off track. The simulator counted '+progress.toFixed(3)+'% of the timed distance and rejected the lap.');
+      }
+    } else {
+      result.textContent = Math.floor(ms/60000)+':'+(ms%60000/1000).toFixed(3).padStart(6,'0');
+    }
+    row.insertCell().textContent = progress.toFixed(1)+'%';
+    row.insertCell().textContent = test ? reached+' / '+schedule.events.length : '—';
+  });
+  get('invalid-laps').textContent = invalid.join(' ');
+  get('invalid-laps').hidden = !invalid.length;
+}
+function showDuration() {
+  const ms = Number(get('timing').elements.duration.value);
+  const tests = race.schedules.filter(s => ms < 0 ? s.case > 0 : s.ms === ms);
+  const groups = tests.flatMap(s => s.groups);
+  const n = groups.length;
+  get('design').textContent = ms === 0
+    ? 'Three training runs per driver. These laps used a clear camera and count separately.'
+    : (ms < 0 ? 'Ten schedules' : 'Two schedules')+' × three training runs per driver. Each schedule includes a blackout, a frozen image, blur and a blocked strip.';
+  selected.replaceChildren();
+  for (const test of tests) for (const g of test.groups) {
+    const label = durationLabel(test.ms)+' · Case '+test.case+' · Seed '+g.seed;
+    selected.add(new Option(label, test.case+'-'+g.seed));
+  }
+  resultTable('totals', (row, i) => {
+    const data = groups.map(g => g.outcomes[i]);
+    const count = data.filter(d => d[0] !== null).length;
+    const cell = row.insertCell();
+    const score = document.createElement('div');
+    score.className = 'score';
+    const track = document.createElement('div');
+    track.className = 'completion';
+    track.setAttribute('aria-hidden','true');
+    const bar = document.createElement('b');
+    bar.style.width = (100*count/n)+'%';
+    track.append(bar);
+    const total = document.createElement('span');
+    total.textContent = count+' / '+n;
+    score.append(track, total);
+    cell.append(score);
+    row.insertCell().textContent = (data.reduce((sum,d) => sum+d[1], 0)/n).toFixed(1)+'%';
+  });
+  const diffs = [];
+  let memoryOnly = 0, fallbackOnly = 0;
+  for (const {outcomes} of groups) {
+    const m = outcomes[0][0], f = outcomes[1][0];
+    if (m !== null && f !== null) diffs.push(m-f);
+    else if (m !== null) memoryOnly++;
+    else if (f !== null) fallbackOnly++;
+  }
+  const gap = memoryOnly-fallbackOnly;
+  const neither = n-memoryOnly-fallbackOnly-diffs.length;
+  const advantage = gap > 0 ? 'Memory repair' : 'The simple fallback';
+  const other = gap > 0 ? 'the fallback' : 'memory repair';
+  get('pair-margin').textContent = gap === 0
+    ? 'Memory repair and the fallback each finished '+(diffs.length+memoryOnly)+' of '+n+' laps.'
+    : advantage+' finished '+Math.abs(gap)+' more '+(Math.abs(gap) === 1 ? 'lap' : 'laps')+' than '+other+'.';
+  const outcomes = [];
+  if (memoryOnly) outcomes.push('Only memory finished in '+memoryOnly+'.');
+  if (fallbackOnly) outcomes.push('Only the fallback finished in '+fallbackOnly+'.');
+  if (neither) outcomes.push('Neither finished in '+neither+'.');
+  const detail = ['Both finished in '+diffs.length+' of '+n+' pairs.', ...outcomes].join(' ');
+  const timing = get('pair-time');
+  if (diffs.length) {
+    const delta = median(diffs);
+    const label = delta === 0 ? 'was zero.' : 'favored '+(delta < 0 ? 'memory repair' : 'the fallback')+
+      ' by '+(Math.abs(delta)/1000).toFixed(Number.isInteger(delta) ? 3 : 4)+' s.';
+    timing.textContent = detail+' For pairs with two valid laps, the median time difference '+label;
+  } else {
+    timing.textContent = outcomes.join(' ')+' No pair had two valid times to compare.';
+  }
+  showMatch();
+}
+if (race) {
+  get('interactive').hidden = false;
+  get('timing').onchange = showDuration;
+  selected.onchange = showMatch;
+  showDuration();
+}
+if (race?.film) {
+  const clip = race.film;
+  const test = race.schedules.find(t => t.case === clip.case);
+  const issue = clip.kind === 'band' ? 'A black strip hid a quarter of the image' : labels[clip.kind];
+  get('clip-fault').textContent = issue+' for '+durationLabel(test.ms)+'.';
+  get('clip-sound').textContent = clip.sound === 'memory' ? 'memory driver' : 'simple fallback';
+  get('clip-start').href = '#match-detail';
+  get('clip-start').onclick = () => {
+    get('timing').elements.duration.value = String(test.ms);
+    showDuration();
+    selected.value = test.case+'-'+clip.seed;
+    showMatch();
+    get('match-detail').open = true;
+    selected.focus({preventScroll:true});
+  };
+}
+
 
 // These eight rows are recorded results. No live model runs in this page.
 const cases = JSON.parse(get('pilot-data').textContent);
@@ -591,6 +875,14 @@ function renderBrakes() {
 }
 frameChoice.onchange = renderBrakes;
 renderBrakes();
+function openEarlierStudy() {
+  const target = get(location.hash.slice(1));
+  if (!target || !get('archive').contains(target) || get('archive').open) return;
+  get('archive').open = true;
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange', openEarlierStudy);
+openEarlierStudy();
 </script>
 </body>
 </html>
