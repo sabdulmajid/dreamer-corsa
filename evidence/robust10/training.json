@@ -1,0 +1,58 @@
+{
+  "seed": 810,
+  "batch": 128,
+  "updates": 3000,
+  "horizon": 32,
+  "anchors": 7343,
+  "training_rows": 7439,
+  "batch_loss": {
+    "anchor": [
+      [
+        1,
+        0.5111081004142761
+      ],
+      [
+        1000,
+        0.35564589500427246
+      ],
+      [
+        2000,
+        0.35722559690475464
+      ],
+      [
+        3000,
+        0.340057373046875
+      ]
+    ],
+    "memory": [
+      [
+        1,
+        0.5143539309501648
+      ],
+      [
+        1000,
+        0.21969537436962128
+      ],
+      [
+        2000,
+        0.2119719386100769
+      ],
+      [
+        3000,
+        0.200335294008255
+      ]
+    ]
+  },
+  "method": "paired supervised residual forecasts of frozen clean camera features",
+  "weights_sha256": "345cdd06044095d394e999cdcf361fc8c0bd85aa78305cb277d89d95c2c9eebe",
+  "base_sha256": "7b59762c2a116329471422bbc6b9f30303cf683a0c03492f5c715326699f8a1d",
+  "motion_sha256": [
+    "233ce4155ce04819340b77110baf4662b355852bf52f14764d5f9e250e605463",
+    "9e9ea8e8161f7ea1eabbc3b6a3a29bae280044d9e247ef050c6636c775616dde",
+    "ca677faf7204e9dd98e0b9fed69430f49c3ecbec2570263b445c739268473870"
+  ],
+  "jax": "0.4.33",
+  "numpy": "1.26.4",
+  "fit_sha256": "456f0408cf487e01bf9933193cdabef9195b1220c5da8ca02b5c44ebf1eeaef1",
+  "model_sha256": "e2ca37eb4eb3fd974bb30fed5be962b526cf41336674af0fc7eff33cc5b8ecea"
+}
