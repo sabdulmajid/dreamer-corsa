@@ -1,0 +1,5339 @@
+{
+  "protocol_sha256": "64fef6c875213c07c2e7550fe5cf419a80a60d37f4cf8879cca894945803d03c",
+  "pairs_sha256": "03836fc6aa2f3c619806147806e2b003e6619af8e338fa760fa71a4a2dabb008",
+  "world_sha256": "d5aa5143efb6bab2ad094830573b81bd55f205a29a414271847627eb45204c2f",
+  "head_sha256": "ab573148716bc024fca48bca31d300a4bf887ea68a1a0ec9ddabce37c033d846",
+  "revised_sha256": "b94e480659e6c09b5b9d352ca501bb5b3eaa0faba4a6454a56d02be8e8307106",
+  "script_sha256": {
+    "action9/branch.ts": "2d0ac6251d244e14bab2ef53037bfd49fdd754a8edebbf318319bdd722268ed6",
+    "action9/run.py": "f859ab36077dd94261ae2fef28ab80ef54f57fd18ed326ae85bf60dd958d6535",
+    "pace/physics.ts": "c8b1bff8d62ebb9af3db016911ff381af1bcd9ff231ee47896a0c531dbcbc11e",
+    "limit/motion.py": "d715a0a2d5ffdb0d62c800d1339399d0ddcda8011bba567060bdd1e611d1745b",
+    "forecast8/run.py": "411ab3d828149a3624bced64cbfb59fd5623e7da06d5e56dffabf2629cb4304f",
+    "forecast8/response.py": "58ad7be80a764ca91a3104579000363ab3991e6c34a5261ad9f089b4dd078750",
+    "distill/fit_probe.py": "ebabef9b3537b963c7ecfe1bb3dc92f042acecc1792a994b815334dc86983f96",
+    "distill/fit_world.py": "1da25819701787af397a98a07cba4167c3f070d5e1afc220d4ab08ed26bab94f"
+  },
+  "summary": {
+    "attempts": 144,
+    "active": 107,
+    "rejected": 4,
+    "failed": 0,
+    "scored": 140,
+    "valid_steps": 4480,
+    "clipped_pulses": 58,
+    "clipped_commands": 348,
+    "primary": {
+      "zero": 4.38587959,
+      "motion": 3.07604444,
+      "augmented": 3.06113638,
+      "revised": 2.94876427,
+      "decoder": 4.99522877
+    },
+    "yaw": {
+      "zero": 0.02548577,
+      "motion": 0.03195305,
+      "augmented": 0.03192676,
+      "revised": 0.03483049,
+      "decoder": 0.03454963
+    },
+    "steps": {
+      "8": {
+        "usable": 107,
+        "speed": {
+          "zero": 4.64514838,
+          "motion": 2.63424702,
+          "augmented": 2.62411533,
+          "revised": 2.41147023,
+          "decoder": 7.00630682
+        },
+        "yaw": {
+          "zero": 0.030993,
+          "motion": 0.04625389,
+          "augmented": 0.04621561,
+          "revised": 0.05290957,
+          "decoder": 0.06247363
+        },
+        "direction": {
+          "eligible": 95,
+          "hits": {
+            "zero": 0,
+            "motion": 85,
+            "augmented": 84,
+            "revised": 83,
+            "decoder": 71,
+            "pedal": 95
+          }
+        }
+      },
+      "16": {
+        "usable": 107,
+        "speed": {
+          "zero": 5.16241371,
+          "motion": 3.64274717,
+          "augmented": 3.62329838,
+          "revised": 3.28503809,
+          "decoder": 4.7771963
+        },
+        "yaw": {
+          "zero": 0.0244753,
+          "motion": 0.03046756,
+          "augmented": 0.03042381,
+          "revised": 0.03169909,
+          "decoder": 0.02683638
+        },
+        "direction": {
+          "eligible": 99,
+          "hits": {
+            "zero": 0,
+            "motion": 75,
+            "augmented": 75,
+            "revised": 76,
+            "decoder": 67,
+            "pedal": 99
+          }
+        }
+      },
+      "32": {
+        "usable": 107,
+        "speed": {
+          "zero": 4.85138175,
+          "motion": 3.75942099,
+          "augmented": 3.74457135,
+          "revised": 4.11165448,
+          "decoder": 5.19361182
+        },
+        "yaw": {
+          "zero": 0.01922736,
+          "motion": 0.02268572,
+          "augmented": 0.02267584,
+          "revised": 0.02415571,
+          "decoder": 0.02099575
+        },
+        "direction": {
+          "eligible": 102,
+          "hits": {
+            "zero": 0,
+            "motion": 79,
+            "augmented": 79,
+            "revised": 77,
+            "decoder": 38,
+            "pedal": 97
+          }
+        }
+      }
+    },
+    "augmented_minus_motion": -0.01490806,
+    "drive_range": [
+      -0.0364213,
+      -0.00473593
+    ],
+    "leave_one_out_range": [
+      -0.01617957,
+      -0.0122189
+    ],
+    "drive_differences": {
+      "balanced": -0.01571466,
+      "late-brake": -0.01767072,
+      "attack": -0.0364213,
+      "early-brake": -0.01777484,
+      "speed-adjusted": -0.01814684,
+      "corner-exit": -0.00473593,
+      "sprint": -0.0126866,
+      "rise108": -0.00526334,
+      "rise112": -0.00575831
+    }
+  },
+  "including_small": {
+    "primary": {
+      "zero": 3.40030208,
+      "motion": 2.4267424,
+      "augmented": 2.41499422,
+      "revised": 2.32646189,
+      "decoder": 3.86788526
+    },
+    "yaw": {
+      "zero": 0.01953389,
+      "motion": 0.02462355,
+      "augmented": 0.02460257,
+      "revised": 0.02684201,
+      "decoder": 0.02654286
+    },
+    "steps": {
+      "8": {
+        "usable": 140,
+        "speed": {
+          "zero": 3.61061559,
+          "motion": 2.06069464,
+          "augmented": 2.05313175,
+          "revised": 1.88870957,
+          "decoder": 5.40227821
+        },
+        "yaw": {
+          "zero": 0.02391915,
+          "motion": 0.03640651,
+          "augmented": 0.03637726,
+          "revised": 0.04178694,
+          "decoder": 0.04842264
+        },
+        "direction": {
+          "eligible": 98,
+          "hits": {
+            "zero": 0,
+            "motion": 88,
+            "augmented": 87,
+            "revised": 85,
+            "decoder": 73,
+            "pedal": 98
+          }
+        }
+      },
+      "16": {
+        "usable": 140,
+        "speed": {
+          "zero": 4.00861935,
+          "motion": 2.8800488,
+          "augmented": 2.86505112,
+          "revised": 2.624497,
+          "decoder": 3.71935693
+        },
+        "yaw": {
+          "zero": 0.01879953,
+          "motion": 0.02358297,
+          "augmented": 0.02354973,
+          "revised": 0.02476029,
+          "decoder": 0.02071206
+        },
+        "direction": {
+          "eligible": 103,
+          "hits": {
+            "zero": 0,
+            "motion": 78,
+            "augmented": 78,
+            "revised": 79,
+            "decoder": 69,
+            "pedal": 103
+          }
+        }
+      },
+      "32": {
+        "usable": 140,
+        "speed": {
+          "zero": 3.75701803,
+          "motion": 2.9723951,
+          "augmented": 2.95939814,
+          "revised": 3.19309649,
+          "decoder": 4.03256505
+        },
+        "yaw": {
+          "zero": 0.01460062,
+          "motion": 0.0170683,
+          "augmented": 0.01706051,
+          "revised": 0.01827663,
+          "decoder": 0.01589398
+        },
+        "direction": {
+          "eligible": 105,
+          "hits": {
+            "zero": 0,
+            "motion": 80,
+            "augmented": 80,
+            "revised": 78,
+            "decoder": 39,
+            "pedal": 100
+          }
+        }
+      }
+    },
+    "augmented_minus_motion": -0.01174819,
+    "drive_range": [
+      -0.02733776,
+      -0.00316281
+    ],
+    "leave_one_out_range": [
+      -0.01282136,
+      -0.00979949
+    ],
+    "drive_differences": {
+      "balanced": -0.01471006,
+      "late-brake": -0.0144266,
+      "attack": -0.02733776,
+      "early-brake": -0.01341542,
+      "speed-adjusted": -0.01186108,
+      "corner-exit": -0.00316281,
+      "sprint": -0.0123425,
+      "rise108": -0.00445287,
+      "rise112": -0.00402459
+    }
+  },
+  "valid_coverage": {
+    "attempts": 140,
+    "active": 107,
+    "rejected": 0,
+    "failed": 0,
+    "scored": 140,
+    "valid_steps": 4480,
+    "clipped_pulses": 56,
+    "clipped_commands": 342
+  },
+  "active_coverage": {
+    "attempts": 107,
+    "active": 107,
+    "rejected": 0,
+    "failed": 0,
+    "scored": 107,
+    "valid_steps": 3424,
+    "clipped_pulses": 23,
+    "clipped_commands": 81
+  },
+  "drives": {
+    "balanced": {
+      "attempts": 16,
+      "active": 15,
+      "rejected": 0,
+      "failed": 0,
+      "scored": 16,
+      "valid_steps": 512,
+      "clipped_pulses": 6,
+      "clipped_commands": 31
+    },
+    "late-brake": {
+      "attempts": 16,
+      "active": 13,
+      "rejected": 0,
+      "failed": 0,
+      "scored": 16,
+      "valid_steps": 512,
+      "clipped_pulses": 7,
+      "clipped_commands": 38
+    },
+    "attack": {
+      "attempts": 16,
+      "active": 12,
+      "rejected": 0,
+      "failed": 0,
+      "scored": 16,
+      "valid_steps": 512,
+      "clipped_pulses": 7,
+      "clipped_commands": 39
+    },
+    "early-brake": {
+      "attempts": 16,
+      "active": 12,
+      "rejected": 0,
+      "failed": 0,
+      "scored": 16,
+      "valid_steps": 512,
+      "clipped_pulses": 7,
+      "clipped_commands": 43
+    },
+    "speed-adjusted": {
+      "attempts": 16,
+      "active": 9,
+      "rejected": 2,
+      "failed": 0,
+      "scored": 14,
+      "valid_steps": 448,
+      "clipped_pulses": 7,
+      "clipped_commands": 45
+    },
+    "corner-exit": {
+      "attempts": 16,
+      "active": 11,
+      "rejected": 0,
+      "failed": 0,
+      "scored": 16,
+      "valid_steps": 512,
+      "clipped_pulses": 7,
+      "clipped_commands": 43
+    },
+    "sprint": {
+      "attempts": 16,
+      "active": 15,
+      "rejected": 0,
+      "failed": 0,
+      "scored": 16,
+      "valid_steps": 512,
+      "clipped_pulses": 3,
+      "clipped_commands": 22
+    },
+    "rise108": {
+      "attempts": 16,
+      "active": 11,
+      "rejected": 0,
+      "failed": 0,
+      "scored": 16,
+      "valid_steps": 512,
+      "clipped_pulses": 7,
+      "clipped_commands": 45
+    },
+    "rise112": {
+      "attempts": 16,
+      "active": 9,
+      "rejected": 2,
+      "failed": 0,
+      "scored": 14,
+      "valid_steps": 448,
+      "clipped_pulses": 7,
+      "clipped_commands": 42
+    }
+  },
+  "examples": [
+    {
+      "drive": "balanced",
+      "origin": 183,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -5.79877291,
+          "zero": 0.0,
+          "motion": -0.80474263,
+          "augmented": -0.79895557,
+          "revised": -0.68430633,
+          "decoder": -0.19193573
+        },
+        "16": {
+          "physics": -6.2581405,
+          "zero": 0.0,
+          "motion": 3.28143693,
+          "augmented": 3.25610352,
+          "revised": 0.8317051,
+          "decoder": -0.03197937
+        },
+        "32": {
+          "physics": -5.51381658,
+          "zero": 0.0,
+          "motion": 3.99800214,
+          "augmented": 3.93086727,
+          "revised": 1.08598895,
+          "decoder": -0.00059967
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 551,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -5.53922811,
+          "zero": 0.0,
+          "motion": -6.74211752,
+          "augmented": -6.75116899,
+          "revised": -5.27273968,
+          "decoder": -0.02132721
+        },
+        "16": {
+          "physics": -7.57278013,
+          "zero": 0.0,
+          "motion": -6.48255458,
+          "augmented": -6.51437363,
+          "revised": -7.91156956,
+          "decoder": -0.00030212
+        },
+        "32": {
+          "physics": -7.12278806,
+          "zero": 0.0,
+          "motion": -5.99188427,
+          "augmented": -6.05168967,
+          "revised": -6.56738744,
+          "decoder": -0.00010529
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 918,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -7.74804321,
+          "zero": 0.0,
+          "motion": -4.73958457,
+          "augmented": -4.74366845,
+          "revised": -3.88865789,
+          "decoder": -2.4147171
+        },
+        "16": {
+          "physics": -8.40317811,
+          "zero": 0.0,
+          "motion": -4.27953118,
+          "augmented": -4.30833959,
+          "revised": -7.81833786,
+          "decoder": -0.28884888
+        },
+        "32": {
+          "physics": -6.72913605,
+          "zero": 0.0,
+          "motion": -3.93211964,
+          "augmented": -3.96917159,
+          "revised": -7.68150242,
+          "decoder": -5.67696533
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 1286,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -5.45193032,
+          "zero": 0.0,
+          "motion": -5.8648392,
+          "augmented": -5.83280338,
+          "revised": -2.83634005,
+          "decoder": -20.79664993
+        },
+        "16": {
+          "physics": -6.34775812,
+          "zero": 0.0,
+          "motion": -5.81739016,
+          "augmented": -5.7907194,
+          "revised": -3.7298072,
+          "decoder": -1.71848602
+        },
+        "32": {
+          "physics": -5.50600839,
+          "zero": 0.0,
+          "motion": -6.48124146,
+          "augmented": -6.51317041,
+          "revised": -4.29937435,
+          "decoder": 0.8359314
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 1653,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.59275721,
+          "zero": 0.0,
+          "motion": -1.0113584,
+          "augmented": -1.00724268,
+          "revised": -0.54561539,
+          "decoder": 1.4862854
+        },
+        "16": {
+          "physics": -3.24245813,
+          "zero": 0.0,
+          "motion": 2.50848569,
+          "augmented": 2.4796861,
+          "revised": 1.00687366,
+          "decoder": -0.79828949
+        },
+        "32": {
+          "physics": -3.00314266,
+          "zero": 0.0,
+          "motion": 3.26400046,
+          "augmented": 3.18524871,
+          "revised": 1.26461047,
+          "decoder": -0.5144577
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 2021,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -10.38970779,
+          "zero": 0.0,
+          "motion": -6.35179842,
+          "augmented": -6.39063416,
+          "revised": -9.1543172,
+          "decoder": -17.6918335
+        },
+        "16": {
+          "physics": -10.29698359,
+          "zero": 0.0,
+          "motion": -6.56225739,
+          "augmented": -6.59854165,
+          "revised": -13.17078594,
+          "decoder": -4.74392395
+        },
+        "32": {
+          "physics": -8.97053563,
+          "zero": 0.0,
+          "motion": -7.20009272,
+          "augmented": -7.22036219,
+          "revised": -15.64898393,
+          "decoder": 0.28993836
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 2388,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -3.79808258,
+          "zero": 0.0,
+          "motion": -4.93180149,
+          "augmented": -4.92198623,
+          "revised": -4.20196914,
+          "decoder": -7.83357239
+        },
+        "16": {
+          "physics": -4.23303025,
+          "zero": 0.0,
+          "motion": -3.95483675,
+          "augmented": -3.9551833,
+          "revised": -6.02756167,
+          "decoder": 0.45199585
+        },
+        "32": {
+          "physics": -4.54679453,
+          "zero": 0.0,
+          "motion": -3.48085019,
+          "augmented": -3.54692411,
+          "revised": -4.95855974,
+          "decoder": 9.67557221
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 2756,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -3.82617937,
+          "zero": 0.0,
+          "motion": -6.04678626,
+          "augmented": -6.01130032,
+          "revised": -3.2930261,
+          "decoder": -14.48216858
+        },
+        "16": {
+          "physics": -5.85980606,
+          "zero": 0.0,
+          "motion": -5.80318518,
+          "augmented": -5.78573235,
+          "revised": -5.09961111,
+          "decoder": -0.47317658
+        },
+        "32": {
+          "physics": -6.50499715,
+          "zero": 0.0,
+          "motion": -5.74004784,
+          "augmented": -5.82007867,
+          "revised": -6.39029112,
+          "decoder": 0.6473465
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 183,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.12744519,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 2.05919219,
+          "zero": 0.0,
+          "motion": 0.93910741,
+          "augmented": 0.93307754,
+          "revised": 0.08743966,
+          "decoder": 0.05056
+        },
+        "16": {
+          "physics": 2.50455144,
+          "zero": 0.0,
+          "motion": -1.27313024,
+          "augmented": -1.26992068,
+          "revised": -1.04141197,
+          "decoder": 0.00812531
+        },
+        "32": {
+          "physics": 2.19264555,
+          "zero": 0.0,
+          "motion": -1.716101,
+          "augmented": -1.69354895,
+          "revised": -1.15410289,
+          "decoder": 0.00020142
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 551,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00416365,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.01539855,
+          "zero": 0.0,
+          "motion": 0.0802437,
+          "augmented": 0.08038466,
+          "revised": 0.07250401,
+          "decoder": -5.493e-05
+        },
+        "16": {
+          "physics": 0.02105429,
+          "zero": 0.0,
+          "motion": 0.07680387,
+          "augmented": 0.0771897,
+          "revised": 0.10574909,
+          "decoder": -0.00010986
+        },
+        "32": {
+          "physics": 0.02268587,
+          "zero": 0.0,
+          "motion": 0.07072385,
+          "augmented": 0.07138867,
+          "revised": 0.08527266,
+          "decoder": -7.324e-05
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 918,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.17863401,
+      "clipped": 4,
+      "steps": {
+        "8": {
+          "physics": 3.56837456,
+          "zero": 0.0,
+          "motion": 2.43800064,
+          "augmented": 2.43476551,
+          "revised": 1.19400756,
+          "decoder": -5.20052948
+        },
+        "16": {
+          "physics": 3.67200083,
+          "zero": 0.0,
+          "motion": 1.38253166,
+          "augmented": 1.3937465,
+          "revised": 1.59782371,
+          "decoder": 0.42866363
+        },
+        "32": {
+          "physics": 3.41443747,
+          "zero": 0.0,
+          "motion": 1.02762889,
+          "augmented": 1.07185587,
+          "revised": 1.52583801,
+          "decoder": -2.50553284
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 1286,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 0.54482401,
+          "zero": 0.0,
+          "motion": 5.11134543,
+          "augmented": 5.07682606,
+          "revised": 2.55001066,
+          "decoder": 18.45842743
+        },
+        "16": {
+          "physics": 0.91352134,
+          "zero": 0.0,
+          "motion": 4.34760148,
+          "augmented": 4.31912885,
+          "revised": 3.86176099,
+          "decoder": 0.89579315
+        },
+        "32": {
+          "physics": 0.9185907,
+          "zero": 0.0,
+          "motion": 4.70100449,
+          "augmented": 4.69636901,
+          "revised": 4.71322012,
+          "decoder": -2.55067749
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 1653,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.29414524,
+      "clipped": 3,
+      "steps": {
+        "8": {
+          "physics": 3.58128416,
+          "zero": 0.0,
+          "motion": 0.64565991,
+          "augmented": 0.64251575,
+          "revised": 0.25959221,
+          "decoder": 0.05553589
+        },
+        "16": {
+          "physics": 4.20501328,
+          "zero": 0.0,
+          "motion": -2.8702869,
+          "augmented": -2.84744738,
+          "revised": -1.20892698,
+          "decoder": -0.00113525
+        },
+        "32": {
+          "physics": 3.99234808,
+          "zero": 0.0,
+          "motion": -3.60470428,
+          "augmented": -3.54633222,
+          "revised": -1.4257737,
+          "decoder": -9.613e-05
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 2021,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 6.99185549,
+          "zero": 0.0,
+          "motion": 6.85934143,
+          "augmented": 6.8745069,
+          "revised": 5.25708017,
+          "decoder": 11.08721924
+        },
+        "16": {
+          "physics": 7.45702887,
+          "zero": 0.0,
+          "motion": 7.34738299,
+          "augmented": 7.36085301,
+          "revised": 8.50148159,
+          "decoder": 1.21056519
+        },
+        "32": {
+          "physics": 6.83357514,
+          "zero": 0.0,
+          "motion": 8.1733595,
+          "augmented": 8.18511087,
+          "revised": 10.14169345,
+          "decoder": -0.08372955
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 2388,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.13864252,
+      "clipped": 5,
+      "steps": {
+        "8": {
+          "physics": 0.73522488,
+          "zero": 0.0,
+          "motion": 2.05176075,
+          "augmented": 2.04676652,
+          "revised": 0.92004003,
+          "decoder": 3.33148041
+        },
+        "16": {
+          "physics": 1.44756659,
+          "zero": 0.0,
+          "motion": 1.05344152,
+          "augmented": 1.05140417,
+          "revised": 1.15573876,
+          "decoder": 1.62782593
+        },
+        "32": {
+          "physics": 1.63190792,
+          "zero": 0.0,
+          "motion": 0.7356223,
+          "augmented": 0.74158121,
+          "revised": 0.92888941,
+          "decoder": -0.23770752
+        }
+      }
+    },
+    {
+      "drive": "balanced",
+      "origin": 2756,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.30480478,
+      "clipped": 3,
+      "steps": {
+        "8": {
+          "physics": 0.85223565,
+          "zero": 0.0,
+          "motion": 5.23022402,
+          "augmented": 5.19998871,
+          "revised": 2.25931267,
+          "decoder": 4.11172486
+        },
+        "16": {
+          "physics": 2.11482181,
+          "zero": 0.0,
+          "motion": 4.9543879,
+          "augmented": 4.93467462,
+          "revised": 4.05825911,
+          "decoder": 0.36443024
+        },
+        "32": {
+          "physics": 2.63471631,
+          "zero": 0.0,
+          "motion": 4.8681538,
+          "augmented": 4.91242661,
+          "revised": 5.27879118,
+          "decoder": 0.6602417
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 108,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -9.41485836,
+          "zero": 0.0,
+          "motion": -4.23291422,
+          "augmented": -4.23233941,
+          "revised": -2.93646897,
+          "decoder": 0.1138916
+        },
+        "16": {
+          "physics": -9.04412624,
+          "zero": 0.0,
+          "motion": -2.35469282,
+          "augmented": -2.36522568,
+          "revised": -3.43707936,
+          "decoder": 0.0265686
+        },
+        "32": {
+          "physics": -8.98146356,
+          "zero": 0.0,
+          "motion": -1.50691901,
+          "augmented": -1.52340539,
+          "revised": -2.94559023,
+          "decoder": 0.00020142
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 325,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -4.77337347,
+          "zero": 0.0,
+          "motion": 2.14433731,
+          "augmented": 2.1647016,
+          "revised": 1.30295556,
+          "decoder": -0.57387543
+        },
+        "16": {
+          "physics": -5.45178521,
+          "zero": 0.0,
+          "motion": 7.92030428,
+          "augmented": 7.89005251,
+          "revised": 3.9268441,
+          "decoder": 0.05620422
+        },
+        "32": {
+          "physics": -4.95844154,
+          "zero": 0.0,
+          "motion": 8.00217758,
+          "augmented": 7.89725675,
+          "revised": 3.83527371,
+          "decoder": -0.16360474
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 543,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -9.1750405,
+          "zero": 0.0,
+          "motion": -3.90524497,
+          "augmented": -3.9062357,
+          "revised": -2.68095011,
+          "decoder": -0.04013672
+        },
+        "16": {
+          "physics": -8.77656039,
+          "zero": 0.0,
+          "motion": -1.76959414,
+          "augmented": -1.79157365,
+          "revised": -3.0166351,
+          "decoder": -0.0072876
+        },
+        "32": {
+          "physics": -4.81168561,
+          "zero": 0.0,
+          "motion": -0.98332643,
+          "augmented": -1.0160665,
+          "revised": -2.62897517,
+          "decoder": -0.00028839
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 760,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -4.72128794,
+          "zero": 0.0,
+          "motion": -5.08885196,
+          "augmented": -5.07306399,
+          "revised": -2.9353425,
+          "decoder": -6.01910248
+        },
+        "16": {
+          "physics": -6.01863244,
+          "zero": 0.0,
+          "motion": -5.38010899,
+          "augmented": -5.39871361,
+          "revised": -4.47210677,
+          "decoder": -1.46030731
+        },
+        "32": {
+          "physics": -7.31902648,
+          "zero": 0.0,
+          "motion": -7.34594587,
+          "augmented": -7.3929555,
+          "revised": -6.00916965,
+          "decoder": 1.90927735
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 977,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -3.62762819,
+          "zero": 0.0,
+          "motion": 2.37657175,
+          "augmented": 2.38961045,
+          "revised": 1.83018281,
+          "decoder": -0.01100922
+        },
+        "16": {
+          "physics": -4.20651179,
+          "zero": 0.0,
+          "motion": 8.20336496,
+          "augmented": 8.16275828,
+          "revised": 5.25012705,
+          "decoder": 0.01149902
+        },
+        "32": {
+          "physics": -3.70410451,
+          "zero": 0.0,
+          "motion": 7.68666086,
+          "augmented": 7.5608006,
+          "revised": 6.36788749,
+          "decoder": 0.00047608
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 1194,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -4.63414699,
+          "zero": 0.0,
+          "motion": -6.1019436,
+          "augmented": -6.06139524,
+          "revised": -3.57797498,
+          "decoder": -14.65385742
+        },
+        "16": {
+          "physics": -4.92931003,
+          "zero": 0.0,
+          "motion": -5.68474708,
+          "augmented": -5.64594656,
+          "revised": -4.65300003,
+          "decoder": -1.88745575
+        },
+        "32": {
+          "physics": -4.27667223,
+          "zero": 0.0,
+          "motion": -6.56821773,
+          "augmented": -6.59087462,
+          "revised": -5.60102421,
+          "decoder": 0.03218537
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 1412,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.27822338,
+          "zero": 0.0,
+          "motion": -1.6919828,
+          "augmented": -1.71159061,
+          "revised": -1.11288742,
+          "decoder": 0.5285202
+        },
+        "16": {
+          "physics": -2.86680631,
+          "zero": 0.0,
+          "motion": 1.55898974,
+          "augmented": 1.49187998,
+          "revised": 0.36430556,
+          "decoder": 0.24343872
+        },
+        "32": {
+          "physics": -2.07673616,
+          "zero": 0.0,
+          "motion": 2.0552659,
+          "augmented": 1.96575441,
+          "revised": 0.64627771,
+          "decoder": 0.01544037
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 1629,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -4.34643854,
+          "zero": 0.0,
+          "motion": -6.52426319,
+          "augmented": -6.50223833,
+          "revised": -5.38626107,
+          "decoder": -3.77387695
+        },
+        "16": {
+          "physics": -4.62612137,
+          "zero": 0.0,
+          "motion": -4.58738508,
+          "augmented": -4.60813777,
+          "revised": -5.42271452,
+          "decoder": -4.9717804
+        },
+        "32": {
+          "physics": -4.25129072,
+          "zero": 0.0,
+          "motion": -5.04154287,
+          "augmented": -5.13013849,
+          "revised": -6.00422865,
+          "decoder": -0.37633209
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 108,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00014044,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.00278593,
+          "zero": 0.0,
+          "motion": 0.00167685,
+          "augmented": 0.00167634,
+          "revised": 0.00140635,
+          "decoder": -4.578e-05
+        },
+        "16": {
+          "physics": 0.00295486,
+          "zero": 0.0,
+          "motion": 0.00086677,
+          "augmented": 0.0008707,
+          "revised": 0.0019997,
+          "decoder": 3.204e-05
+        },
+        "32": {
+          "physics": 0.0024756,
+          "zero": 0.0,
+          "motion": 0.00052247,
+          "augmented": 0.00052923,
+          "revised": 0.00181601,
+          "decoder": -0.00010986
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 325,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.02435575,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.37640769,
+          "zero": 0.0,
+          "motion": 0.2205789,
+          "augmented": 0.21880887,
+          "revised": 0.01664358,
+          "decoder": 0.03675842
+        },
+        "16": {
+          "physics": 0.5994311,
+          "zero": 0.0,
+          "motion": -0.48869827,
+          "augmented": -0.48961004,
+          "revised": -0.57371828,
+          "decoder": 0.00463257
+        },
+        "32": {
+          "physics": 0.54400031,
+          "zero": 0.0,
+          "motion": -0.58255121,
+          "augmented": -0.57661999,
+          "revised": -0.60272578,
+          "decoder": -9.613e-05
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 543,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00270002,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.0351931,
+          "zero": 0.0,
+          "motion": 0.0304125,
+          "augmented": 0.03041138,
+          "revised": 0.01635794,
+          "decoder": 0.00016937
+        },
+        "16": {
+          "physics": 0.03340078,
+          "zero": 0.0,
+          "motion": 0.01183922,
+          "augmented": 0.01201286,
+          "revised": 0.01637444,
+          "decoder": -2.289e-05
+        },
+        "32": {
+          "physics": 0.03253429,
+          "zero": 0.0,
+          "motion": 0.00548279,
+          "augmented": 0.00575069,
+          "revised": 0.01390726,
+          "decoder": 1.831e-05
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 760,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 0.83424649,
+          "zero": 0.0,
+          "motion": 4.13104168,
+          "augmented": 4.11577174,
+          "revised": 2.00192826,
+          "decoder": 8.38598328
+        },
+        "16": {
+          "physics": 1.39866481,
+          "zero": 0.0,
+          "motion": 3.72754603,
+          "augmented": 3.76493461,
+          "revised": 4.37340551,
+          "decoder": 3.89433746
+        },
+        "32": {
+          "physics": 1.1969438,
+          "zero": 0.0,
+          "motion": 4.92763045,
+          "augmented": 5.05613672,
+          "revised": 6.43048964,
+          "decoder": -2.3888031
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 977,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.13108826,
+      "clipped": 6,
+      "steps": {
+        "8": {
+          "physics": 1.38100525,
+          "zero": 0.0,
+          "motion": -1.84679594,
+          "augmented": -1.84882437,
+          "revised": -1.2569862,
+          "decoder": -0.12567901
+        },
+        "16": {
+          "physics": 1.64971195,
+          "zero": 0.0,
+          "motion": -3.27538157,
+          "augmented": -3.25241218,
+          "revised": -2.19261862,
+          "decoder": -0.01675415
+        },
+        "32": {
+          "physics": 1.53512839,
+          "zero": 0.0,
+          "motion": -2.87003587,
+          "augmented": -2.82054811,
+          "revised": -2.31113147,
+          "decoder": -0.00428924
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 1194,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.34889617,
+      "clipped": 1,
+      "steps": {
+        "8": {
+          "physics": 0.93187909,
+          "zero": 0.0,
+          "motion": 4.93035932,
+          "augmented": 4.89223695,
+          "revised": 2.55733669,
+          "decoder": 13.96734925
+        },
+        "16": {
+          "physics": 0.75303427,
+          "zero": 0.0,
+          "motion": 3.98821839,
+          "augmented": 3.95462538,
+          "revised": 4.06698305,
+          "decoder": -3.99445496
+        },
+        "32": {
+          "physics": 0.66930631,
+          "zero": 0.0,
+          "motion": 4.45714347,
+          "augmented": 4.47849352,
+          "revised": 5.20021289,
+          "decoder": 1.93867035
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 1412,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.27847945,
+      "clipped": 3,
+      "steps": {
+        "8": {
+          "physics": 2.71967908,
+          "zero": 0.0,
+          "motion": 1.48889609,
+          "augmented": 1.50056572,
+          "revised": 0.61675235,
+          "decoder": -0.58635407
+        },
+        "16": {
+          "physics": 3.13834652,
+          "zero": 0.0,
+          "motion": -1.47366677,
+          "augmented": -1.42374419,
+          "revised": -0.28479052,
+          "decoder": -0.07498627
+        },
+        "32": {
+          "physics": 2.68127575,
+          "zero": 0.0,
+          "motion": -1.92063323,
+          "augmented": -1.84911997,
+          "revised": -0.44085195,
+          "decoder": -0.00470581
+        }
+      }
+    },
+    {
+      "drive": "late-brake",
+      "origin": 1629,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.24114065,
+      "clipped": 4,
+      "steps": {
+        "8": {
+          "physics": 3.02458149,
+          "zero": 0.0,
+          "motion": 0.2230215,
+          "augmented": 0.21055479,
+          "revised": -0.25277371,
+          "decoder": -0.90341034
+        },
+        "16": {
+          "physics": 3.18578269,
+          "zero": 0.0,
+          "motion": -2.78454255,
+          "augmented": -2.75543935,
+          "revised": -1.59755044,
+          "decoder": 1.72380066
+        },
+        "32": {
+          "physics": 3.27650381,
+          "zero": 0.0,
+          "motion": -4.17997842,
+          "augmented": -4.05915094,
+          "revised": -2.11190464,
+          "decoder": 0.33622284
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 106,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -9.654355,
+          "zero": 0.0,
+          "motion": -4.36630471,
+          "augmented": -4.36402396,
+          "revised": -3.07294014,
+          "decoder": 0.09164886
+        },
+        "16": {
+          "physics": -9.46555033,
+          "zero": 0.0,
+          "motion": -2.60047377,
+          "augmented": -2.60971094,
+          "revised": -3.66649434,
+          "decoder": 0.90839538
+        },
+        "32": {
+          "physics": -9.19179956,
+          "zero": 0.0,
+          "motion": -1.74836736,
+          "augmented": -1.75955926,
+          "revised": -3.08490121,
+          "decoder": 0.18560944
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 320,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -6.49247086,
+          "zero": 0.0,
+          "motion": 1.93049163,
+          "augmented": 1.94814639,
+          "revised": 1.16132886,
+          "decoder": -0.76253357
+        },
+        "16": {
+          "physics": -8.23466393,
+          "zero": 0.0,
+          "motion": 7.64298883,
+          "augmented": 7.60881595,
+          "revised": 3.79622186,
+          "decoder": -0.09859314
+        },
+        "32": {
+          "physics": -7.85258749,
+          "zero": 0.0,
+          "motion": 8.17397804,
+          "augmented": 8.05801612,
+          "revised": 3.75233411,
+          "decoder": -0.01249237
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 534,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -8.47618696,
+          "zero": 0.0,
+          "motion": -4.9972384,
+          "augmented": -5.01148929,
+          "revised": -3.73589785,
+          "decoder": -0.11376343
+        },
+        "16": {
+          "physics": -8.66729343,
+          "zero": 0.0,
+          "motion": -3.35259492,
+          "augmented": -3.38516789,
+          "revised": -4.3764213,
+          "decoder": -0.01999054
+        },
+        "32": {
+          "physics": -4.51393617,
+          "zero": 0.0,
+          "motion": -2.42406838,
+          "augmented": -2.46735599,
+          "revised": -3.44717994,
+          "decoder": -0.00148773
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 748,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -6.2320282,
+          "zero": 0.0,
+          "motion": -6.1154889,
+          "augmented": -6.09849767,
+          "revised": -7.94350862,
+          "decoder": -5.08068695
+        },
+        "16": {
+          "physics": -7.29699669,
+          "zero": 0.0,
+          "motion": -5.72716906,
+          "augmented": -5.76874583,
+          "revised": -11.01936536,
+          "decoder": -0.87330322
+        },
+        "32": {
+          "physics": -8.39726328,
+          "zero": 0.0,
+          "motion": -6.07754441,
+          "augmented": -6.27192309,
+          "revised": -14.05611918,
+          "decoder": 0.06442108
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 962,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.04467638,
+          "zero": 0.0,
+          "motion": 1.57975,
+          "augmented": 1.59133186,
+          "revised": 0.91462122,
+          "decoder": -0.04880676
+        },
+        "16": {
+          "physics": -0.80928851,
+          "zero": 0.0,
+          "motion": 6.99068108,
+          "augmented": 6.95150026,
+          "revised": 3.46482382,
+          "decoder": -0.00045776
+        },
+        "32": {
+          "physics": 3.34835675,
+          "zero": 0.0,
+          "motion": 6.73999992,
+          "augmented": 6.63041519,
+          "revised": 3.39384668,
+          "decoder": 7.782e-05
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 1176,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -7.627315,
+          "zero": 0.0,
+          "motion": -9.47294366,
+          "augmented": -9.43549843,
+          "revised": -8.90404469,
+          "decoder": -6.89858093
+        },
+        "16": {
+          "physics": -8.15738495,
+          "zero": 0.0,
+          "motion": -10.97508596,
+          "augmented": -10.93316523,
+          "revised": -12.07642918,
+          "decoder": -4.39195404
+        },
+        "32": {
+          "physics": -6.41501538,
+          "zero": 0.0,
+          "motion": -12.48977814,
+          "augmented": -12.53081442,
+          "revised": -14.13776801,
+          "decoder": 0.14263458
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 1390,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.77077629,
+          "zero": 0.0,
+          "motion": -1.31308659,
+          "augmented": -1.33583067,
+          "revised": -0.34275992,
+          "decoder": 0.08543243
+        },
+        "16": {
+          "physics": -3.19961429,
+          "zero": 0.0,
+          "motion": 2.36129356,
+          "augmented": 2.28959365,
+          "revised": 1.14745085,
+          "decoder": 0.07900544
+        },
+        "32": {
+          "physics": -2.44067195,
+          "zero": 0.0,
+          "motion": 2.77669319,
+          "augmented": 2.67799834,
+          "revised": 1.22805234,
+          "decoder": 0.0058136
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 1604,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -5.16654009,
+          "zero": 0.0,
+          "motion": -2.08650215,
+          "augmented": -2.08109051,
+          "revised": -2.05375143,
+          "decoder": 4.54512177
+        },
+        "16": {
+          "physics": -5.27493323,
+          "zero": 0.0,
+          "motion": -3.2343013,
+          "augmented": -3.25354724,
+          "revised": -3.01151971,
+          "decoder": -1.27751312
+        },
+        "32": {
+          "physics": -4.72763682,
+          "zero": 0.0,
+          "motion": -4.12935034,
+          "augmented": -4.1925947,
+          "revised": -3.48429958,
+          "decoder": -0.43860626
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 106,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.0001128,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.00218775,
+          "zero": 0.0,
+          "motion": 0.00137157,
+          "augmented": 0.00137091,
+          "revised": 0.00118875,
+          "decoder": -1.831e-05
+        },
+        "16": {
+          "physics": 0.0022132,
+          "zero": 0.0,
+          "motion": 0.00078186,
+          "augmented": 0.00078488,
+          "revised": 0.00163705,
+          "decoder": -6.866e-05
+        },
+        "32": {
+          "physics": 0.0018724,
+          "zero": 0.0,
+          "motion": 0.000509,
+          "augmented": 0.00051415,
+          "revised": 0.00144809,
+          "decoder": -1.373e-05
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 320,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00368132,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.03089935,
+          "zero": 0.0,
+          "motion": -0.00151339,
+          "augmented": -0.00183712,
+          "revised": -0.0212333,
+          "decoder": 0.00680237
+        },
+        "16": {
+          "physics": 0.04248677,
+          "zero": 0.0,
+          "motion": -0.07959312,
+          "augmented": -0.07939045,
+          "revised": -0.07447287,
+          "decoder": 0.00079193
+        },
+        "32": {
+          "physics": 0.04024691,
+          "zero": 0.0,
+          "motion": -0.09029213,
+          "augmented": -0.08914553,
+          "revised": -0.07344874,
+          "decoder": 0.00010529
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 534,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00041433,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.00144893,
+          "zero": 0.0,
+          "motion": 0.00583584,
+          "augmented": 0.00585545,
+          "revised": 0.00562852,
+          "decoder": 9.613e-05
+        },
+        "16": {
+          "physics": -0.06882761,
+          "zero": 0.0,
+          "motion": 0.0038782,
+          "augmented": 0.00391846,
+          "revised": 0.00717384,
+          "decoder": 9.16e-06
+        },
+        "32": {
+          "physics": 0.00053298,
+          "zero": 0.0,
+          "motion": 0.00278672,
+          "augmented": 0.00283864,
+          "revised": 0.00589694,
+          "decoder": -1.831e-05
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 748,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.31419455,
+      "clipped": 1,
+      "steps": {
+        "8": {
+          "physics": 2.15213796,
+          "zero": 0.0,
+          "motion": 3.25537514,
+          "augmented": 3.24953974,
+          "revised": 2.24867902,
+          "decoder": 5.27660523
+        },
+        "16": {
+          "physics": 2.76118383,
+          "zero": 0.0,
+          "motion": 2.20378011,
+          "augmented": 2.24971972,
+          "revised": 3.77168792,
+          "decoder": -1.30095978
+        },
+        "32": {
+          "physics": 2.7426578,
+          "zero": 0.0,
+          "motion": 2.19930631,
+          "augmented": 2.34516446,
+          "revised": 5.35895416,
+          "decoder": -0.28162537
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 962,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00022945,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.00071337,
+          "zero": 0.0,
+          "motion": -0.00111905,
+          "augmented": -0.00113053,
+          "revised": -0.00014198,
+          "decoder": 4.578e-05
+        },
+        "16": {
+          "physics": 0.00122629,
+          "zero": 0.0,
+          "motion": -0.00469517,
+          "augmented": -0.004672,
+          "revised": -0.00121773,
+          "decoder": 8.697e-05
+        },
+        "32": {
+          "physics": 0.0013054,
+          "zero": 0.0,
+          "motion": -0.00453007,
+          "augmented": -0.00445985,
+          "revised": -0.00122086,
+          "decoder": -0.00012817
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 1176,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 4.67257433,
+          "zero": 0.0,
+          "motion": 5.70171008,
+          "augmented": 5.66828153,
+          "revised": 3.65105962,
+          "decoder": 12.64947052
+        },
+        "16": {
+          "physics": 4.51457767,
+          "zero": 0.0,
+          "motion": 5.14334042,
+          "augmented": 5.10548493,
+          "revised": 5.51417665,
+          "decoder": 1.654422
+        },
+        "32": {
+          "physics": 4.08118752,
+          "zero": 0.0,
+          "motion": 5.56039578,
+          "augmented": 5.57198874,
+          "revised": 6.89694856,
+          "decoder": -0.15202331
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 1390,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.22429917,
+      "clipped": 4,
+      "steps": {
+        "8": {
+          "physics": 2.23712171,
+          "zero": 0.0,
+          "motion": 0.00272465,
+          "augmented": 0.02020134,
+          "revised": 0.50354495,
+          "decoder": -0.15284729
+        },
+        "16": {
+          "physics": 2.57042043,
+          "zero": 0.0,
+          "motion": -1.77210029,
+          "augmented": -1.72616036,
+          "revised": -0.15156434,
+          "decoder": -0.03370972
+        },
+        "32": {
+          "physics": 2.13830824,
+          "zero": 0.0,
+          "motion": -1.84842076,
+          "augmented": -1.78744026,
+          "revised": -0.28008299,
+          "decoder": -0.00203705
+        }
+      }
+    },
+    {
+      "drive": "attack",
+      "origin": 1604,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.26991941,
+      "clipped": 2,
+      "steps": {
+        "8": {
+          "physics": 1.27009293,
+          "zero": 0.0,
+          "motion": 0.00438785,
+          "augmented": -0.00623603,
+          "revised": -0.25526865,
+          "decoder": 17.01264496
+        },
+        "16": {
+          "physics": 1.60883528,
+          "zero": 0.0,
+          "motion": -4.21665825,
+          "augmented": -4.19410594,
+          "revised": -4.57869406,
+          "decoder": -3.31858978
+        },
+        "32": {
+          "physics": 1.50321892,
+          "zero": 0.0,
+          "motion": -6.10230201,
+          "augmented": -6.01326823,
+          "revised": -6.06178043,
+          "decoder": -0.46955109
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 179,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -6.81252713,
+          "zero": 0.0,
+          "motion": -0.09565802,
+          "augmented": -0.08511236,
+          "revised": -0.2427901,
+          "decoder": 0.03193817
+        },
+        "16": {
+          "physics": -7.21319733,
+          "zero": 0.0,
+          "motion": 4.27821864,
+          "augmented": 4.25861314,
+          "revised": 1.45649492,
+          "decoder": 0.01044159
+        },
+        "32": {
+          "physics": -5.08225689,
+          "zero": 0.0,
+          "motion": 4.73026144,
+          "augmented": 4.66178805,
+          "revised": 1.57313757,
+          "decoder": 4.578e-05
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 537,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -6.50349435,
+          "zero": 0.0,
+          "motion": -7.26825927,
+          "augmented": -7.28096462,
+          "revised": -5.3173795,
+          "decoder": 0.09907379
+        },
+        "16": {
+          "physics": -8.18206851,
+          "zero": 0.0,
+          "motion": -7.36776779,
+          "augmented": -7.40226749,
+          "revised": -8.65009106,
+          "decoder": 0.03146667
+        },
+        "32": {
+          "physics": -8.88494671,
+          "zero": 0.0,
+          "motion": -6.78242685,
+          "augmented": -6.84391897,
+          "revised": -7.38988958,
+          "decoder": 0.00091095
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 895,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -7.66644342,
+          "zero": 0.0,
+          "motion": -4.80651056,
+          "augmented": -4.810551,
+          "revised": -4.91596428,
+          "decoder": -0.1802948
+        },
+        "16": {
+          "physics": -7.27342707,
+          "zero": 0.0,
+          "motion": -3.26915502,
+          "augmented": -3.29678644,
+          "revised": -5.48318697,
+          "decoder": -1.77541351
+        },
+        "32": {
+          "physics": -7.45040952,
+          "zero": 0.0,
+          "motion": -2.50600775,
+          "augmented": -2.56381723,
+          "revised": -4.68819953,
+          "decoder": 1.59423981
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 1253,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -4.29938771,
+          "zero": 0.0,
+          "motion": -6.12389623,
+          "augmented": -6.09807466,
+          "revised": -3.90335346,
+          "decoder": -19.6003212
+        },
+        "16": {
+          "physics": -5.74017153,
+          "zero": 0.0,
+          "motion": -6.42562586,
+          "augmented": -6.40656705,
+          "revised": -6.10424031,
+          "decoder": -1.41366577
+        },
+        "32": {
+          "physics": -4.78140023,
+          "zero": 0.0,
+          "motion": -7.29949955,
+          "augmented": -7.33484222,
+          "revised": -7.49377185,
+          "decoder": 2.76005402
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 1611,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.30677102,
+          "zero": 0.0,
+          "motion": -0.94638077,
+          "augmented": -0.94080674,
+          "revised": -0.78610145,
+          "decoder": -0.24650574
+        },
+        "16": {
+          "physics": -0.07666375,
+          "zero": 0.0,
+          "motion": 3.06207021,
+          "augmented": 3.03433512,
+          "revised": 0.49708731,
+          "decoder": -0.02937927
+        },
+        "32": {
+          "physics": 1.23526737,
+          "zero": 0.0,
+          "motion": 3.60740433,
+          "augmented": 3.54373454,
+          "revised": 0.75644578,
+          "decoder": -0.00026093
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 1969,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.33646898,
+      "clipped": 1,
+      "steps": {
+        "8": {
+          "physics": -8.87633301,
+          "zero": 0.0,
+          "motion": -6.24800545,
+          "augmented": -6.30331135,
+          "revised": -12.17713443,
+          "decoder": -10.63544311
+        },
+        "16": {
+          "physics": -9.47975879,
+          "zero": 0.0,
+          "motion": -6.26662176,
+          "augmented": -6.34884034,
+          "revised": -17.48201568,
+          "decoder": -0.17614746
+        },
+        "32": {
+          "physics": -8.36792282,
+          "zero": 0.0,
+          "motion": -6.94131082,
+          "augmented": -6.9975813,
+          "revised": -20.48362259,
+          "decoder": 0.38702087
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 2327,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.3003267,
+          "zero": 0.0,
+          "motion": -4.40082494,
+          "augmented": -4.39508931,
+          "revised": -3.22288296,
+          "decoder": -0.97768249
+        },
+        "16": {
+          "physics": -4.04613279,
+          "zero": 0.0,
+          "motion": -2.54675331,
+          "augmented": -2.55651141,
+          "revised": -3.71858232,
+          "decoder": -0.01511536
+        },
+        "32": {
+          "physics": -4.22915386,
+          "zero": 0.0,
+          "motion": -1.88015382,
+          "augmented": -1.90630387,
+          "revised": -2.96487106,
+          "decoder": 0.00448608
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 2685,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -1.11677432,
+          "zero": 0.0,
+          "motion": -5.59913115,
+          "augmented": -5.55934735,
+          "revised": -2.06314141,
+          "decoder": -16.35665131
+        },
+        "16": {
+          "physics": -3.36963709,
+          "zero": 0.0,
+          "motion": -5.18592667,
+          "augmented": -5.16072597,
+          "revised": -3.03725144,
+          "decoder": 0.27768402
+        },
+        "32": {
+          "physics": -4.04995984,
+          "zero": 0.0,
+          "motion": -5.14359809,
+          "augmented": -5.23062954,
+          "revised": -3.79269458,
+          "decoder": 1.71350098
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 179,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.05607463,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.94003546,
+          "zero": 0.0,
+          "motion": -0.25018656,
+          "augmented": -0.25114996,
+          "revised": -0.34606687,
+          "decoder": -0.00324097
+        },
+        "16": {
+          "physics": 0.94022786,
+          "zero": 0.0,
+          "motion": -0.75502304,
+          "augmented": -0.7502607,
+          "revised": -0.64942432,
+          "decoder": -0.00086975
+        },
+        "32": {
+          "physics": 0.65079716,
+          "zero": 0.0,
+          "motion": -0.76860533,
+          "augmented": -0.75682467,
+          "revised": -0.57613034,
+          "decoder": -9.155e-05
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 537,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.05582719,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.10857141,
+          "zero": 0.0,
+          "motion": 1.17320317,
+          "augmented": 1.17556123,
+          "revised": 0.74593813,
+          "decoder": -0.01961975
+        },
+        "16": {
+          "physics": 0.42259263,
+          "zero": 0.0,
+          "motion": 1.1805342,
+          "augmented": 1.18609578,
+          "revised": 1.15041818,
+          "decoder": -0.00553894
+        },
+        "32": {
+          "physics": 0.4411223,
+          "zero": 0.0,
+          "motion": 1.08042172,
+          "augmented": 1.08941158,
+          "revised": 0.9325871,
+          "decoder": -0.00027924
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 895,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.13282739,
+      "clipped": 5,
+      "steps": {
+        "8": {
+          "physics": 2.20711465,
+          "zero": 0.0,
+          "motion": 1.63358193,
+          "augmented": 1.63178863,
+          "revised": 1.15379787,
+          "decoder": -0.04134521
+        },
+        "16": {
+          "physics": 2.57424785,
+          "zero": 0.0,
+          "motion": 0.82685987,
+          "augmented": 0.8300385,
+          "revised": 1.24163285,
+          "decoder": -0.00878449
+        },
+        "32": {
+          "physics": 1.98038977,
+          "zero": 0.0,
+          "motion": 0.52932067,
+          "augmented": 0.5360513,
+          "revised": 1.0797882,
+          "decoder": -0.00097046
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 1253,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 0.8159315,
+          "zero": 0.0,
+          "motion": 4.97612615,
+          "augmented": 4.95168274,
+          "revised": 2.45502573,
+          "decoder": 13.16229859
+        },
+        "16": {
+          "physics": 1.34061298,
+          "zero": 0.0,
+          "motion": 4.26070975,
+          "augmented": 4.25645974,
+          "revised": 3.52168381,
+          "decoder": 1.05706787
+        },
+        "32": {
+          "physics": 1.52949046,
+          "zero": 0.0,
+          "motion": 4.66854179,
+          "augmented": 4.73164343,
+          "revised": 4.43508086,
+          "decoder": 1.55497742
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 1611,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00126474,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.00498396,
+          "zero": 0.0,
+          "motion": 0.0028464,
+          "augmented": 0.0028262,
+          "revised": 0.00177119,
+          "decoder": 0.00061798
+        },
+        "16": {
+          "physics": 0.00672891,
+          "zero": 0.0,
+          "motion": -0.01170467,
+          "augmented": -0.01160391,
+          "revised": -0.00022892,
+          "decoder": 8.697e-05
+        },
+        "32": {
+          "physics": 0.00610825,
+          "zero": 0.0,
+          "motion": -0.0136072,
+          "augmented": -0.01337484,
+          "revised": -0.00078572,
+          "decoder": 2.747e-05
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 1969,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 8.35556601,
+          "zero": 0.0,
+          "motion": 7.00818769,
+          "augmented": 7.04896824,
+          "revised": 11.01542004,
+          "decoder": 31.45606842
+        },
+        "16": {
+          "physics": 8.63779976,
+          "zero": 0.0,
+          "motion": 7.56016628,
+          "augmented": 7.6136175,
+          "revised": 15.73950197,
+          "decoder": 2.30976105
+        },
+        "32": {
+          "physics": 7.88588666,
+          "zero": 0.0,
+          "motion": 8.56910857,
+          "augmented": 8.6035849,
+          "revised": 17.87241094,
+          "decoder": -0.08368836
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 2327,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.03691187,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.26734158,
+          "zero": 0.0,
+          "motion": 0.43604067,
+          "augmented": 0.43533836,
+          "revised": 0.0581976,
+          "decoder": 0.05045013
+        },
+        "16": {
+          "physics": 0.47187336,
+          "zero": 0.0,
+          "motion": 0.24152144,
+          "augmented": 0.24281612,
+          "revised": -0.02593878,
+          "decoder": 0.00714111
+        },
+        "32": {
+          "physics": 0.47465042,
+          "zero": 0.0,
+          "motion": 0.1732858,
+          "augmented": 0.17639291,
+          "revised": -0.04360831,
+          "decoder": 0.00025635
+        }
+      }
+    },
+    {
+      "drive": "early-brake",
+      "origin": 2685,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.28661467,
+      "clipped": 5,
+      "steps": {
+        "8": {
+          "physics": 0.47982957,
+          "zero": 0.0,
+          "motion": 4.64094144,
+          "augmented": 4.60884247,
+          "revised": 2.1745869,
+          "decoder": 3.89289551
+        },
+        "16": {
+          "physics": 2.09872098,
+          "zero": 0.0,
+          "motion": 4.29862101,
+          "augmented": 4.27034362,
+          "revised": 4.03348805,
+          "decoder": 0.48978424
+        },
+        "32": {
+          "physics": 2.3560544,
+          "zero": 0.0,
+          "motion": 4.26261933,
+          "augmented": 4.27936603,
+          "revised": 5.2082995,
+          "decoder": 0.8522049
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 177,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -6.6120539,
+          "zero": 0.0,
+          "motion": 0.18908269,
+          "augmented": 0.19851681,
+          "revised": 0.04960918,
+          "decoder": 0.09379577
+        },
+        "16": {
+          "physics": -7.29204177,
+          "zero": 0.0,
+          "motion": 4.69382568,
+          "augmented": 4.66836018,
+          "revised": 1.87643543,
+          "decoder": 0.02285156
+        },
+        "32": {
+          "physics": -5.03924121,
+          "zero": 0.0,
+          "motion": 4.87227329,
+          "augmented": 4.79633642,
+          "revised": 1.85995243,
+          "decoder": 0.00044403
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 532,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -5.79273071,
+          "zero": 0.0,
+          "motion": -6.62000242,
+          "augmented": -6.62820137,
+          "revised": -5.04972755,
+          "decoder": 0.01360474
+        },
+        "16": {
+          "physics": -8.18316594,
+          "zero": 0.0,
+          "motion": -6.29876833,
+          "augmented": -6.32947563,
+          "revised": -7.51517789,
+          "decoder": 0.00997925
+        },
+        "32": {
+          "physics": -9.01345259,
+          "zero": 0.0,
+          "motion": -5.56133244,
+          "augmented": -5.61791478,
+          "revised": -5.80115104,
+          "decoder": 0.00045776
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 886,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -7.78766913,
+          "zero": 0.0,
+          "motion": -3.52846166,
+          "augmented": -3.5248311,
+          "revised": -2.33938228,
+          "decoder": 0.00459595
+        },
+        "16": {
+          "physics": -9.57904096,
+          "zero": 0.0,
+          "motion": -1.18203117,
+          "augmented": -1.19209774,
+          "revised": -2.48342343,
+          "decoder": 0.00195007
+        },
+        "32": {
+          "physics": -7.04796353,
+          "zero": 0.0,
+          "motion": -0.41880589,
+          "augmented": -0.43948234,
+          "revised": -2.19991952,
+          "decoder": 0.00016022
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 1241,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -6.48324975,
+          "zero": 0.0,
+          "motion": -7.56584164,
+          "augmented": -7.54173165,
+          "revised": -5.82154013,
+          "decoder": -20.03264008
+        },
+        "16": {
+          "physics": -7.11072118,
+          "zero": 0.0,
+          "motion": -7.84448131,
+          "augmented": -7.82981458,
+          "revised": -7.74151014,
+          "decoder": -0.95300903
+        },
+        "32": {
+          "physics": -5.02175437,
+          "zero": 0.0,
+          "motion": -8.26747645,
+          "augmented": -8.32530145,
+          "revised": -9.09536944,
+          "decoder": 0.25640259
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 1596,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.2907666,
+          "zero": 0.0,
+          "motion": -1.24116097,
+          "augmented": -1.23154064,
+          "revised": -0.86840187,
+          "decoder": -0.67537536
+        },
+        "16": {
+          "physics": 0.07997142,
+          "zero": 0.0,
+          "motion": 2.49281072,
+          "augmented": 2.47190085,
+          "revised": 0.16886623,
+          "decoder": -0.08844452
+        },
+        "32": {
+          "physics": 6.60286289,
+          "zero": 0.0,
+          "motion": 2.95427002,
+          "augmented": 2.89293962,
+          "revised": 0.42694962,
+          "decoder": -0.612117
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 1951,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.34226064,
+      "clipped": 1,
+      "steps": {
+        "8": {
+          "physics": -7.29810332,
+          "zero": 0.0,
+          "motion": -5.71756776,
+          "augmented": -5.77984392,
+          "revised": -9.55551992,
+          "decoder": -8.47377319
+        },
+        "16": {
+          "physics": -7.44447768,
+          "zero": 0.0,
+          "motion": -5.49631812,
+          "augmented": -5.59448626,
+          "revised": -12.45700851,
+          "decoder": -0.78925781
+        },
+        "32": {
+          "physics": -5.89849094,
+          "zero": 0.0,
+          "motion": -5.72065787,
+          "augmented": -5.82450514,
+          "revised": -14.80872362,
+          "decoder": 0.10058899
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 2305,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -1.99974456,
+          "zero": 0.0,
+          "motion": -4.36814286,
+          "augmented": -4.3575559,
+          "revised": -3.25112855,
+          "decoder": -0.57443848
+        },
+        "16": {
+          "physics": -4.1133071,
+          "zero": 0.0,
+          "motion": -2.59627665,
+          "augmented": -2.59984664,
+          "revised": -3.88615267,
+          "decoder": -0.37595673
+        },
+        "32": {
+          "physics": -4.58084104,
+          "zero": 0.0,
+          "motion": -1.92479215,
+          "augmented": -1.94686454,
+          "revised": -3.06786985,
+          "decoder": -0.01679535
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 2660,
+      "offset": -0.35,
+      "active": false,
+      "rejection": {
+        "decision": 2649,
+        "max_speed_error_mps": 1.0733616253588707e-05,
+        "max_yaw_error_rad_s": 5.721880887765707e-06
+      },
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {}
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 177,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.0565783,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.91157743,
+          "zero": 0.0,
+          "motion": -0.00064701,
+          "augmented": -0.00323178,
+          "revised": -0.25564967,
+          "decoder": -0.02395477
+        },
+        "16": {
+          "physics": 0.97684686,
+          "zero": 0.0,
+          "motion": -0.78986252,
+          "augmented": -0.78707358,
+          "revised": -0.81523119,
+          "decoder": -0.00506287
+        },
+        "32": {
+          "physics": 0.80630815,
+          "zero": 0.0,
+          "motion": -0.82976089,
+          "augmented": -0.81824936,
+          "revised": -0.74129512,
+          "decoder": -7.324e-05
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 532,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.01614597,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.07741882,
+          "zero": 0.0,
+          "motion": 0.30397182,
+          "augmented": 0.30446026,
+          "revised": 0.1953249,
+          "decoder": -0.00083313
+        },
+        "16": {
+          "physics": 0.09240889,
+          "zero": 0.0,
+          "motion": 0.2873413,
+          "augmented": 0.28877399,
+          "revised": 0.27910918,
+          "decoder": -0.00024261
+        },
+        "32": {
+          "physics": 0.10964421,
+          "zero": 0.0,
+          "motion": 0.2521085,
+          "augmented": 0.25457093,
+          "revised": 0.20902507,
+          "decoder": -4.58e-06
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 886,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00341862,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.02386915,
+          "zero": 0.0,
+          "motion": 0.03315842,
+          "augmented": 0.03311763,
+          "revised": 0.01760875,
+          "decoder": 0.0
+        },
+        "16": {
+          "physics": 0.03721098,
+          "zero": 0.0,
+          "motion": 0.00944763,
+          "augmented": 0.00954932,
+          "revised": 0.01670027,
+          "decoder": 1.373e-05
+        },
+        "32": {
+          "physics": 0.03136592,
+          "zero": 0.0,
+          "motion": 0.00207306,
+          "augmented": 0.00228764,
+          "revised": 0.01426393,
+          "decoder": -3.662e-05
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 1241,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 1.86602853,
+          "zero": 0.0,
+          "motion": 4.97272941,
+          "augmented": 4.9583068,
+          "revised": 2.23574928,
+          "decoder": 12.89022674
+        },
+        "16": {
+          "physics": 1.7265866,
+          "zero": 0.0,
+          "motion": 4.06685918,
+          "augmented": 4.08298341,
+          "revised": 2.9551221,
+          "decoder": 1.6629364
+        },
+        "32": {
+          "physics": 1.0809302,
+          "zero": 0.0,
+          "motion": 4.03573955,
+          "augmented": 4.14094018,
+          "revised": 3.61754864,
+          "decoder": 0.03665772
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 1596,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00060126,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.00221548,
+          "zero": 0.0,
+          "motion": 0.00169846,
+          "augmented": 0.0016825,
+          "revised": 0.00187574,
+          "decoder": 0.00042114
+        },
+        "16": {
+          "physics": 0.00337041,
+          "zero": 0.0,
+          "motion": -0.00462954,
+          "augmented": -0.00459488,
+          "revised": 0.00126866,
+          "decoder": 0.0001236
+        },
+        "32": {
+          "physics": 0.00338403,
+          "zero": 0.0,
+          "motion": -0.00534237,
+          "augmented": -0.00525633,
+          "revised": 0.00086024,
+          "decoder": -4.12e-05
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 1951,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 7.72980356,
+          "zero": 0.0,
+          "motion": 6.55563957,
+          "augmented": 6.60442488,
+          "revised": 8.79350362,
+          "decoder": 11.94623566
+        },
+        "16": {
+          "physics": 7.91626003,
+          "zero": 0.0,
+          "motion": 6.78536867,
+          "augmented": 6.85549988,
+          "revised": 11.40258136,
+          "decoder": 1.22011871
+        },
+        "32": {
+          "physics": 7.26214513,
+          "zero": 0.0,
+          "motion": 7.22520644,
+          "augmented": 7.28697665,
+          "revised": 13.29682611,
+          "decoder": -0.00853729
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 2305,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00299677,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.01347446,
+          "zero": 0.0,
+          "motion": 0.03566745,
+          "augmented": 0.0355855,
+          "revised": 0.02865503,
+          "decoder": 0.00244446
+        },
+        "16": {
+          "physics": 0.02351832,
+          "zero": 0.0,
+          "motion": 0.02079659,
+          "augmented": 0.02084341,
+          "revised": 0.03715407,
+          "decoder": 0.00041657
+        },
+        "32": {
+          "physics": 0.02159951,
+          "zero": 0.0,
+          "motion": 0.01522618,
+          "augmented": 0.01541283,
+          "revised": 0.03030913,
+          "decoder": -4.58e-06
+        }
+      }
+    },
+    {
+      "drive": "speed-adjusted",
+      "origin": 2660,
+      "offset": 0.35,
+      "active": false,
+      "rejection": {
+        "decision": 2649,
+        "max_speed_error_mps": 1.0733616253588707e-05,
+        "max_yaw_error_rad_s": 5.721880887765707e-06
+      },
+      "realized": 0.26419507,
+      "clipped": 4,
+      "steps": {}
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 179,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -6.92353018,
+          "zero": 0.0,
+          "motion": -0.03517565,
+          "augmented": -0.02600003,
+          "revised": -0.41319333,
+          "decoder": 0.04368439
+        },
+        "16": {
+          "physics": -7.62674851,
+          "zero": 0.0,
+          "motion": 4.37587275,
+          "augmented": 4.34963418,
+          "revised": 1.18486418,
+          "decoder": 0.01370544
+        },
+        "32": {
+          "physics": -5.351166,
+          "zero": 0.0,
+          "motion": 4.6943039,
+          "augmented": 4.61899831,
+          "revised": 1.30907562,
+          "decoder": 0.00016937
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 539,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -4.70530906,
+          "zero": 0.0,
+          "motion": -7.18151109,
+          "augmented": -7.18994449,
+          "revised": -5.15603507,
+          "decoder": 0.20077514
+        },
+        "16": {
+          "physics": -6.16803293,
+          "zero": 0.0,
+          "motion": -7.18735435,
+          "augmented": -7.22041255,
+          "revised": -8.01969725,
+          "decoder": -0.01159973
+        },
+        "32": {
+          "physics": -7.40321159,
+          "zero": 0.0,
+          "motion": -6.49638527,
+          "augmented": -6.5570471,
+          "revised": -6.5001972,
+          "decoder": 0.00105743
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 899,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -8.60146511,
+          "zero": 0.0,
+          "motion": -4.57015951,
+          "augmented": -4.57099831,
+          "revised": -5.61363763,
+          "decoder": -0.05045014
+        },
+        "16": {
+          "physics": -7.72957442,
+          "zero": 0.0,
+          "motion": -3.58178931,
+          "augmented": -3.59302536,
+          "revised": -10.22060969,
+          "decoder": 0.00629883
+        },
+        "32": {
+          "physics": -7.46474123,
+          "zero": 0.0,
+          "motion": -2.78514756,
+          "augmented": -2.79446211,
+          "revised": -8.00104674,
+          "decoder": -0.00233002
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 1258,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -3.36313405,
+          "zero": 0.0,
+          "motion": -5.61897714,
+          "augmented": -5.59272981,
+          "revised": -3.70518987,
+          "decoder": -15.85849915
+        },
+        "16": {
+          "physics": -4.81667924,
+          "zero": 0.0,
+          "motion": -6.02165254,
+          "augmented": -6.0060812,
+          "revised": -6.44707428,
+          "decoder": 0.99039001
+        },
+        "32": {
+          "physics": -3.44471238,
+          "zero": 0.0,
+          "motion": -6.3675822,
+          "augmented": -6.42678645,
+          "revised": -8.05879087,
+          "decoder": 4.27859802
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 1618,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.62007248,
+          "zero": 0.0,
+          "motion": -1.9727211,
+          "augmented": -1.96813717,
+          "revised": -1.34142663,
+          "decoder": -0.27154083
+        },
+        "16": {
+          "physics": -1.38000736,
+          "zero": 0.0,
+          "motion": 1.4098947,
+          "augmented": 1.39137889,
+          "revised": -0.58827942,
+          "decoder": -0.01448364
+        },
+        "32": {
+          "physics": 0.71691368,
+          "zero": 0.0,
+          "motion": 2.00261079,
+          "augmented": 1.97574301,
+          "revised": -0.26798155,
+          "decoder": 0.06382141
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 1977,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.34254337,
+      "clipped": 1,
+      "steps": {
+        "8": {
+          "physics": -9.30146369,
+          "zero": 0.0,
+          "motion": -6.60562578,
+          "augmented": -6.65820579,
+          "revised": -10.1815018,
+          "decoder": -26.89602356
+        },
+        "16": {
+          "physics": -9.31320977,
+          "zero": 0.0,
+          "motion": -6.59346416,
+          "augmented": -6.6618712,
+          "revised": -12.94261304,
+          "decoder": -1.24440765
+        },
+        "32": {
+          "physics": -7.48661164,
+          "zero": 0.0,
+          "motion": -6.73698944,
+          "augmented": -6.73799345,
+          "revised": -15.23736669,
+          "decoder": 0.81224671
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 2337,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.05179914,
+          "zero": 0.0,
+          "motion": -4.35688781,
+          "augmented": -4.34578659,
+          "revised": -3.22041311,
+          "decoder": -0.40471802
+        },
+        "16": {
+          "physics": -3.9768291,
+          "zero": 0.0,
+          "motion": -2.62743762,
+          "augmented": -2.6309663,
+          "revised": -4.19848605,
+          "decoder": -0.06227875
+        },
+        "32": {
+          "physics": -4.16315901,
+          "zero": 0.0,
+          "motion": -1.95773245,
+          "augmented": -1.97879451,
+          "revised": -3.37160224,
+          "decoder": -0.00193176
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 2697,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -0.86202874,
+          "zero": 0.0,
+          "motion": -5.03755659,
+          "augmented": -4.99020795,
+          "revised": -1.49801057,
+          "decoder": -14.90524292
+        },
+        "16": {
+          "physics": -2.44977435,
+          "zero": 0.0,
+          "motion": -4.27085643,
+          "augmented": -4.23212521,
+          "revised": -2.58972628,
+          "decoder": -0.96163788
+        },
+        "32": {
+          "physics": -2.95662136,
+          "zero": 0.0,
+          "motion": -4.10855778,
+          "augmented": -4.1373496,
+          "revised": -3.28786254,
+          "decoder": 2.43736267
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 179,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00760516,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.0679467,
+          "zero": 0.0,
+          "motion": -0.05418723,
+          "augmented": -0.05430591,
+          "revised": -0.02526597,
+          "decoder": -0.00057678
+        },
+        "16": {
+          "physics": 0.0757714,
+          "zero": 0.0,
+          "motion": -0.10944509,
+          "augmented": -0.10871837,
+          "revised": -0.0568596,
+          "decoder": -0.00019226
+        },
+        "32": {
+          "physics": 0.04987645,
+          "zero": 0.0,
+          "motion": -0.10375153,
+          "augmented": -0.10213401,
+          "revised": -0.05050478,
+          "decoder": -1.373e-05
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 539,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.02739546,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.10886079,
+          "zero": 0.0,
+          "motion": 0.61170599,
+          "augmented": 0.61351391,
+          "revised": 0.24369338,
+          "decoder": -0.0183609
+        },
+        "16": {
+          "physics": 0.18873239,
+          "zero": 0.0,
+          "motion": 0.61526976,
+          "augmented": 0.6186031,
+          "revised": 0.28637104,
+          "decoder": -0.00498047
+        },
+        "32": {
+          "physics": 0.23921008,
+          "zero": 0.0,
+          "motion": 0.55468484,
+          "augmented": 0.55977518,
+          "revised": 0.21265732,
+          "decoder": -0.00015106
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 899,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.08342266,
+      "clipped": 7,
+      "steps": {
+        "8": {
+          "physics": 3.64946663,
+          "zero": 0.0,
+          "motion": 1.69981226,
+          "augmented": 1.70215177,
+          "revised": 4.0378038,
+          "decoder": 1.75026855
+        },
+        "16": {
+          "physics": 3.30309606,
+          "zero": 0.0,
+          "motion": 2.27386711,
+          "augmented": 2.27596944,
+          "revised": 9.88248949,
+          "decoder": -0.26195068
+        },
+        "32": {
+          "physics": 2.89234677,
+          "zero": 0.0,
+          "motion": 2.06045163,
+          "augmented": 2.05906509,
+          "revised": 8.36459055,
+          "decoder": -0.00041199
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 1258,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 1.05411684,
+          "zero": 0.0,
+          "motion": 5.1099321,
+          "augmented": 5.08364637,
+          "revised": 3.25199713,
+          "decoder": 11.56225433
+        },
+        "16": {
+          "physics": 1.9451372,
+          "zero": 0.0,
+          "motion": 4.56792746,
+          "augmented": 4.56100556,
+          "revised": 5.33653853,
+          "decoder": 1.20868835
+        },
+        "32": {
+          "physics": 1.96347458,
+          "zero": 0.0,
+          "motion": 4.64959945,
+          "augmented": 4.71193927,
+          "revised": 6.93071452,
+          "decoder": 0.01403046
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 1618,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00016208,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.0006479,
+          "zero": 0.0,
+          "motion": 0.00086383,
+          "augmented": 0.00086161,
+          "revised": 0.00099376,
+          "decoder": 6.409e-05
+        },
+        "16": {
+          "physics": 0.0011304,
+          "zero": 0.0,
+          "motion": -0.00073523,
+          "augmented": -0.00072521,
+          "revised": 0.00107036,
+          "decoder": -4.58e-06
+        },
+        "32": {
+          "physics": 0.00348198,
+          "zero": 0.0,
+          "motion": -0.00100341,
+          "augmented": -0.00098214,
+          "revised": 0.00091635,
+          "decoder": 0.0
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 1977,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.34999999,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 5.49681803,
+          "zero": 0.0,
+          "motion": 7.0530442,
+          "augmented": 7.09392815,
+          "revised": 8.74069146,
+          "decoder": 11.76456299
+        },
+        "16": {
+          "physics": 5.82160761,
+          "zero": 0.0,
+          "motion": 7.44185602,
+          "augmented": 7.52842152,
+          "revised": 11.2662384,
+          "decoder": 6.02075043
+        },
+        "32": {
+          "physics": 5.37878938,
+          "zero": 0.0,
+          "motion": 7.71233603,
+          "augmented": 7.83807223,
+          "revised": 12.96541325,
+          "decoder": 0.34320374
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 2337,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00340778,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.01217637,
+          "zero": 0.0,
+          "motion": 0.04882317,
+          "augmented": 0.04870671,
+          "revised": 0.00845238,
+          "decoder": 0.00389099
+        },
+        "16": {
+          "physics": 0.03656506,
+          "zero": 0.0,
+          "motion": 0.02422396,
+          "augmented": 0.02423024,
+          "revised": 0.01058984,
+          "decoder": 0.00056305
+        },
+        "32": {
+          "physics": 0.03432229,
+          "zero": 0.0,
+          "motion": 0.01573088,
+          "augmented": 0.01593926,
+          "revised": 0.00831815,
+          "decoder": -2.747e-05
+        }
+      }
+    },
+    {
+      "drive": "corner-exit",
+      "origin": 2697,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.25744505,
+      "clipped": 3,
+      "steps": {
+        "8": {
+          "physics": 0.2464143,
+          "zero": 0.0,
+          "motion": 3.50865878,
+          "augmented": 3.47199918,
+          "revised": 1.64022951,
+          "decoder": 3.01701965
+        },
+        "16": {
+          "physics": 1.16153997,
+          "zero": 0.0,
+          "motion": 2.91692883,
+          "augmented": 2.88510099,
+          "revised": 2.56843926,
+          "decoder": 0.34200439
+        },
+        "32": {
+          "physics": 1.33042406,
+          "zero": 0.0,
+          "motion": 2.78692527,
+          "augmented": 2.78835287,
+          "revised": 3.23105652,
+          "decoder": -0.01730805
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 156,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -6.41627029,
+          "zero": 0.0,
+          "motion": -0.25398284,
+          "augmented": -0.24590713,
+          "revised": -0.16002706,
+          "decoder": -0.0324234
+        },
+        "16": {
+          "physics": -6.80442743,
+          "zero": 0.0,
+          "motion": 4.06780864,
+          "augmented": 4.04570043,
+          "revised": 1.24974404,
+          "decoder": -0.00113068
+        },
+        "32": {
+          "physics": -6.01122345,
+          "zero": 0.0,
+          "motion": 4.56668805,
+          "augmented": 4.49845511,
+          "revised": 1.34366574,
+          "decoder": -0.00028381
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 469,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -12.98616253,
+          "zero": 0.0,
+          "motion": -7.17614472,
+          "augmented": -7.23807238,
+          "revised": -10.28552415,
+          "decoder": -28.07195435
+        },
+        "16": {
+          "physics": -12.48734849,
+          "zero": 0.0,
+          "motion": -7.42136646,
+          "augmented": -7.51806478,
+          "revised": -13.21008792,
+          "decoder": -3.4022644
+        },
+        "32": {
+          "physics": -12.03552,
+          "zero": 0.0,
+          "motion": -7.63473612,
+          "augmented": -7.69791639,
+          "revised": -14.25761214,
+          "decoder": 0.12828827
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 781,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -5.12775152,
+          "zero": 0.0,
+          "motion": -4.94271578,
+          "augmented": -4.93879502,
+          "revised": -3.07438132,
+          "decoder": -7.21612244
+        },
+        "16": {
+          "physics": -5.73259637,
+          "zero": 0.0,
+          "motion": -5.60489889,
+          "augmented": -5.6455679,
+          "revised": -5.51230463,
+          "decoder": -0.87395325
+        },
+        "32": {
+          "physics": -8.099545,
+          "zero": 0.0,
+          "motion": -6.03702145,
+          "augmented": -6.14520707,
+          "revised": -6.50704669,
+          "decoder": 0.09291687
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 1094,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.19144772,
+          "zero": 0.0,
+          "motion": 2.53306525,
+          "augmented": 2.54484214,
+          "revised": 1.57488074,
+          "decoder": -0.03824616
+        },
+        "16": {
+          "physics": -2.59806175,
+          "zero": 0.0,
+          "motion": 8.89686912,
+          "augmented": 8.85327605,
+          "revised": 5.11135243,
+          "decoder": 0.00076904
+        },
+        "32": {
+          "physics": -2.42629153,
+          "zero": 0.0,
+          "motion": 11.18364714,
+          "augmented": 11.01788206,
+          "revised": 7.41039647,
+          "decoder": -0.10916748
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 1407,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -6.82854372,
+          "zero": 0.0,
+          "motion": -5.24205057,
+          "augmented": -5.25647103,
+          "revised": -4.75560553,
+          "decoder": -18.62876129
+        },
+        "16": {
+          "physics": -6.9491387,
+          "zero": 0.0,
+          "motion": -7.44532491,
+          "augmented": -7.4503687,
+          "revised": -7.88931122,
+          "decoder": -0.27285919
+        },
+        "32": {
+          "physics": -6.26031288,
+          "zero": 0.0,
+          "motion": -7.84691169,
+          "augmented": -7.79797942,
+          "revised": -8.02935173,
+          "decoder": 0.02112579
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 1720,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -7.17753649,
+          "zero": 0.0,
+          "motion": -8.9548662,
+          "augmented": -8.93970597,
+          "revised": -11.58655047,
+          "decoder": -8.78455353
+        },
+        "16": {
+          "physics": -7.14654435,
+          "zero": 0.0,
+          "motion": -9.77574311,
+          "augmented": -9.7676266,
+          "revised": -14.79505096,
+          "decoder": -8.52948303
+        },
+        "32": {
+          "physics": -6.92589576,
+          "zero": 0.0,
+          "motion": -10.17923841,
+          "augmented": -10.32594433,
+          "revised": -16.60436049,
+          "decoder": -0.02728729
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 2032,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.19492605,
+          "zero": 0.0,
+          "motion": -3.68572711,
+          "augmented": -3.69268165,
+          "revised": -1.94088431,
+          "decoder": -0.55460815
+        },
+        "16": {
+          "physics": -2.76538727,
+          "zero": 0.0,
+          "motion": -1.71987201,
+          "augmented": -1.7477882,
+          "revised": -1.70272034,
+          "decoder": 0.06895294
+        },
+        "32": {
+          "physics": -2.00501898,
+          "zero": 0.0,
+          "motion": -1.30937818,
+          "augmented": -1.34747508,
+          "revised": -1.67797212,
+          "decoder": 0.0077774
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 2345,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -11.2141851,
+          "zero": 0.0,
+          "motion": -11.09493743,
+          "augmented": -11.05750226,
+          "revised": -9.35335522,
+          "decoder": -9.45255432
+        },
+        "16": {
+          "physics": -11.03113712,
+          "zero": 0.0,
+          "motion": -16.52522732,
+          "augmented": -16.42415429,
+          "revised": -13.98352064,
+          "decoder": 0.61203003
+        },
+        "32": {
+          "physics": -10.10829547,
+          "zero": 0.0,
+          "motion": -20.33279349,
+          "augmented": -20.1852486,
+          "revised": -14.80080254,
+          "decoder": -0.15332336
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 156,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.09646519,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 2.11033963,
+          "zero": 0.0,
+          "motion": 0.17407656,
+          "augmented": 0.17146741,
+          "revised": -0.46365503,
+          "decoder": 0.00316315
+        },
+        "16": {
+          "physics": 2.21002466,
+          "zero": 0.0,
+          "motion": -1.18038246,
+          "augmented": -1.1744633,
+          "revised": -1.23885192,
+          "decoder": -0.00030212
+        },
+        "32": {
+          "physics": 1.92639109,
+          "zero": 0.0,
+          "motion": -1.3534217,
+          "augmented": -1.33370311,
+          "revised": -1.17411818,
+          "decoder": 1.373e-05
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 469,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 7.08848201,
+          "zero": 0.0,
+          "motion": 6.98843367,
+          "augmented": 7.03400224,
+          "revised": 7.18968002,
+          "decoder": 17.82179718
+        },
+        "16": {
+          "physics": 6.40165399,
+          "zero": 0.0,
+          "motion": 7.31103202,
+          "augmented": 7.41583759,
+          "revised": 9.30093378,
+          "decoder": 5.3199646
+        },
+        "32": {
+          "physics": 5.21529453,
+          "zero": 0.0,
+          "motion": 7.57599528,
+          "augmented": 7.74010687,
+          "revised": 10.04470789,
+          "decoder": 0.76327972
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 781,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 1.34868484,
+          "zero": 0.0,
+          "motion": 3.56518835,
+          "augmented": 3.56157695,
+          "revised": 2.29410128,
+          "decoder": 5.77606659
+        },
+        "16": {
+          "physics": 2.36534504,
+          "zero": 0.0,
+          "motion": 2.75530483,
+          "augmented": 2.81422682,
+          "revised": 3.90178757,
+          "decoder": 1.25904236
+        },
+        "32": {
+          "physics": 2.2348326,
+          "zero": 0.0,
+          "motion": 2.82123038,
+          "augmented": 2.95869682,
+          "revised": 4.85864213,
+          "decoder": -2.61692047
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 1094,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.16632771,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 2.03560156,
+          "zero": 0.0,
+          "motion": -0.95723827,
+          "augmented": -0.96454233,
+          "revised": -0.79119807,
+          "decoder": 0.01388855
+        },
+        "16": {
+          "physics": 2.27726633,
+          "zero": 0.0,
+          "motion": -4.29214289,
+          "augmented": -4.27253708,
+          "revised": -2.63153383,
+          "decoder": 0.00032044
+        },
+        "32": {
+          "physics": 2.09030873,
+          "zero": 0.0,
+          "motion": -5.46663359,
+          "augmented": -5.38825069,
+          "revised": -3.61170093,
+          "decoder": -0.00011902
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 1407,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 3.22714303,
+          "zero": 0.0,
+          "motion": 1.69178345,
+          "augmented": 1.71205103,
+          "revised": 0.83024369,
+          "decoder": -1.01711426
+        },
+        "16": {
+          "physics": 3.56342005,
+          "zero": 0.0,
+          "motion": -1.45506308,
+          "augmented": -1.38514056,
+          "revised": -0.78170032,
+          "decoder": 0.47601013
+        },
+        "32": {
+          "physics": 3.18404465,
+          "zero": 0.0,
+          "motion": -2.22181868,
+          "augmented": -2.1149802,
+          "revised": -1.12201419,
+          "decoder": 0.00843201
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 1720,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 8.88620696,
+          "zero": 0.0,
+          "motion": 8.05470215,
+          "augmented": 8.0368325,
+          "revised": 6.45008672,
+          "decoder": 5.07309265
+        },
+        "16": {
+          "physics": 8.99417336,
+          "zero": 0.0,
+          "motion": 8.41543385,
+          "augmented": 8.40112915,
+          "revised": 7.42485914,
+          "decoder": 0.46235504
+        },
+        "32": {
+          "physics": 7.84589017,
+          "zero": 0.0,
+          "motion": 8.73961286,
+          "augmented": 8.858443,
+          "revised": 8.27573212,
+          "decoder": 0.00750275
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 2032,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.25026794,
+      "clipped": 6,
+      "steps": {
+        "8": {
+          "physics": 1.43600312,
+          "zero": 0.0,
+          "motion": 2.61765885,
+          "augmented": 2.62151311,
+          "revised": 1.32867184,
+          "decoder": -0.19330444
+        },
+        "16": {
+          "physics": 1.97604557,
+          "zero": 0.0,
+          "motion": 0.99759467,
+          "augmented": 1.01733341,
+          "revised": 1.01745764,
+          "decoder": -0.0249939
+        },
+        "32": {
+          "physics": 1.85078913,
+          "zero": 0.0,
+          "motion": 0.63424936,
+          "augmented": 0.6635339,
+          "revised": 0.96239832,
+          "decoder": -0.00162964
+        }
+      }
+    },
+    {
+      "drive": "sprint",
+      "origin": 2345,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 3.26303702,
+          "zero": 0.0,
+          "motion": 3.30783167,
+          "augmented": 3.27844689,
+          "revised": 1.7952184,
+          "decoder": 28.64089508
+        },
+        "16": {
+          "physics": 3.82540019,
+          "zero": 0.0,
+          "motion": 1.29272487,
+          "augmented": 1.26191432,
+          "revised": 1.25257354,
+          "decoder": 2.58213501
+        },
+        "32": {
+          "physics": 3.6108339,
+          "zero": 0.0,
+          "motion": 0.94928221,
+          "augmented": 0.92499103,
+          "revised": 1.10898994,
+          "decoder": -0.04842224
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 176,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -6.87445343,
+          "zero": 0.0,
+          "motion": 0.79016777,
+          "augmented": 0.80341882,
+          "revised": 0.43507912,
+          "decoder": 0.11620789
+        },
+        "16": {
+          "physics": -6.58179404,
+          "zero": 0.0,
+          "motion": 5.50012542,
+          "augmented": 5.47456845,
+          "revised": 2.38492176,
+          "decoder": 0.02849121
+        },
+        "32": {
+          "physics": -6.26561516,
+          "zero": 0.0,
+          "motion": 5.47572625,
+          "augmented": 5.39342379,
+          "revised": 2.25947647,
+          "decoder": 0.00055847
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 528,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -6.0793804,
+          "zero": 0.0,
+          "motion": -6.36961581,
+          "augmented": -6.37611375,
+          "revised": -4.87296223,
+          "decoder": -0.02567139
+        },
+        "16": {
+          "physics": -7.92255989,
+          "zero": 0.0,
+          "motion": -5.88094707,
+          "augmented": -5.91036783,
+          "revised": -7.03209765,
+          "decoder": 7.782e-05
+        },
+        "32": {
+          "physics": -8.51644704,
+          "zero": 0.0,
+          "motion": -5.10388321,
+          "augmented": -5.15803355,
+          "revised": -5.31716135,
+          "decoder": 9.15e-06
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 880,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -9.13144334,
+          "zero": 0.0,
+          "motion": -4.88880608,
+          "augmented": -4.89190478,
+          "revised": -6.03653302,
+          "decoder": -0.24439544
+        },
+        "16": {
+          "physics": -10.35083462,
+          "zero": 0.0,
+          "motion": -3.42798965,
+          "augmented": -3.43370894,
+          "revised": -8.2825494,
+          "decoder": -0.01370087
+        },
+        "32": {
+          "physics": -8.24274111,
+          "zero": 0.0,
+          "motion": -2.56716664,
+          "augmented": -2.56094856,
+          "revised": -7.67205654,
+          "decoder": 0.28213348
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 1232,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -5.21944977,
+          "zero": 0.0,
+          "motion": -6.28631798,
+          "augmented": -6.26083314,
+          "revised": -4.12810245,
+          "decoder": -14.42109146
+        },
+        "16": {
+          "physics": -5.81139594,
+          "zero": 0.0,
+          "motion": -6.18679634,
+          "augmented": -6.17453255,
+          "revised": -5.74994594,
+          "decoder": -1.06063385
+        },
+        "32": {
+          "physics": -5.06607674,
+          "zero": 0.0,
+          "motion": -6.86131811,
+          "augmented": -6.92839808,
+          "revised": -6.96682041,
+          "decoder": -0.58355713
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 1584,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.29975844,
+          "zero": 0.0,
+          "motion": -1.70671368,
+          "augmented": -1.70246656,
+          "revised": -1.15700911,
+          "decoder": -0.07567291
+        },
+        "16": {
+          "physics": -0.98849122,
+          "zero": 0.0,
+          "motion": 1.76145043,
+          "augmented": 1.74013227,
+          "revised": -0.32182198,
+          "decoder": -0.00637665
+        },
+        "32": {
+          "physics": 3.57375607,
+          "zero": 0.0,
+          "motion": 2.29362683,
+          "augmented": 2.24813968,
+          "revised": -0.03259963,
+          "decoder": -9.155e-05
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 1936,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000001,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -7.38233426,
+          "zero": 0.0,
+          "motion": -6.63029454,
+          "augmented": -6.66040965,
+          "revised": -13.50537105,
+          "decoder": -14.36216125
+        },
+        "16": {
+          "physics": -7.31597878,
+          "zero": 0.0,
+          "motion": -6.10969068,
+          "augmented": -6.15711778,
+          "revised": -17.15264792,
+          "decoder": -0.5217041
+        },
+        "32": {
+          "physics": -4.90957184,
+          "zero": 0.0,
+          "motion": -5.80913614,
+          "augmented": -5.83675198,
+          "revised": -19.80554248,
+          "decoder": 0.21188965
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 2288,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.23394564,
+          "zero": 0.0,
+          "motion": -4.49967358,
+          "augmented": -4.48559018,
+          "revised": -3.38917031,
+          "decoder": 1.17896576
+        },
+        "16": {
+          "physics": -4.47903382,
+          "zero": 0.0,
+          "motion": -2.83152379,
+          "augmented": -2.81444045,
+          "revised": -4.11914421,
+          "decoder": -1.77598114
+        },
+        "32": {
+          "physics": -5.26189564,
+          "zero": 0.0,
+          "motion": -2.05420091,
+          "augmented": -1.98645106,
+          "revised": -3.0272385,
+          "decoder": -1.00625152
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 2640,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -0.79574893,
+          "zero": 0.0,
+          "motion": -5.50750927,
+          "augmented": -5.4676855,
+          "revised": -2.42235215,
+          "decoder": -8.39677277
+        },
+        "16": {
+          "physics": -2.33653657,
+          "zero": 0.0,
+          "motion": -5.00562874,
+          "augmented": -4.97404192,
+          "revised": -4.02513664,
+          "decoder": 0.55966187
+        },
+        "32": {
+          "physics": -2.70084453,
+          "zero": 0.0,
+          "motion": -4.9061845,
+          "augmented": -4.96677187,
+          "revised": -4.93163605,
+          "decoder": 0.78565979
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 176,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.01058581,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.08370699,
+          "zero": 0.0,
+          "motion": 0.01258282,
+          "augmented": 0.01206807,
+          "revised": -0.0435555,
+          "decoder": -0.00426178
+        },
+        "16": {
+          "physics": 0.12195375,
+          "zero": 0.0,
+          "motion": -0.15686255,
+          "augmented": -0.15630746,
+          "revised": -0.1519965,
+          "decoder": -0.00098419
+        },
+        "32": {
+          "physics": 0.10351879,
+          "zero": 0.0,
+          "motion": -0.16533099,
+          "augmented": -0.16297125,
+          "revised": -0.13890282,
+          "decoder": -3.204e-05
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 528,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.0448871,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.48162588,
+          "zero": 0.0,
+          "motion": 0.82889737,
+          "augmented": 0.83097298,
+          "revised": 0.51238164,
+          "decoder": -0.00182648
+        },
+        "16": {
+          "physics": 0.42068026,
+          "zero": 0.0,
+          "motion": 0.78292351,
+          "augmented": 0.78730779,
+          "revised": 0.59459145,
+          "decoder": -0.00073242
+        },
+        "32": {
+          "physics": 0.62002907,
+          "zero": 0.0,
+          "motion": 0.68135144,
+          "augmented": 0.68819474,
+          "revised": 0.422165,
+          "decoder": 0.0
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 880,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.05753357,
+      "clipped": 7,
+      "steps": {
+        "8": {
+          "physics": 0.84660098,
+          "zero": 0.0,
+          "motion": 0.58822127,
+          "augmented": 0.58927624,
+          "revised": 0.65340657,
+          "decoder": 1.75354156
+        },
+        "16": {
+          "physics": 1.16404145,
+          "zero": 0.0,
+          "motion": 0.23944995,
+          "augmented": 0.25670055,
+          "revised": 0.86246172,
+          "decoder": 0.13864746
+        },
+        "32": {
+          "physics": 0.94429064,
+          "zero": 0.0,
+          "motion": 0.11635941,
+          "augmented": 0.1591211,
+          "revised": 0.82992609,
+          "decoder": 0.31677704
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 1232,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 0.45683082,
+          "zero": 0.0,
+          "motion": 4.63152699,
+          "augmented": 4.61002852,
+          "revised": 2.4412472,
+          "decoder": 13.22496643
+        },
+        "16": {
+          "physics": 0.27548739,
+          "zero": 0.0,
+          "motion": 3.40263915,
+          "augmented": 3.40595949,
+          "revised": 3.43715289,
+          "decoder": 1.2157013
+        },
+        "32": {
+          "physics": 0.32041066,
+          "zero": 0.0,
+          "motion": 3.48978539,
+          "augmented": 3.55848228,
+          "revised": 4.3103528,
+          "decoder": 0.39105377
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 1584,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00031138,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.00110787,
+          "zero": 0.0,
+          "motion": 0.00125583,
+          "augmented": 0.00125213,
+          "revised": 0.00140855,
+          "decoder": 5.951e-05
+        },
+        "16": {
+          "physics": 0.00173495,
+          "zero": 0.0,
+          "motion": -0.00176361,
+          "augmented": -0.00174299,
+          "revised": 0.00133149,
+          "decoder": -1.831e-05
+        },
+        "32": {
+          "physics": 0.001675,
+          "zero": 0.0,
+          "motion": -0.00218563,
+          "augmented": -0.00214312,
+          "revised": 0.00108193,
+          "decoder": 2.747e-05
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 1936,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.32930548,
+      "clipped": 1,
+      "steps": {
+        "8": {
+          "physics": 7.12474897,
+          "zero": 0.0,
+          "motion": 6.52799028,
+          "augmented": 6.53673125,
+          "revised": 8.97628801,
+          "decoder": 9.92174377
+        },
+        "16": {
+          "physics": 7.04039091,
+          "zero": 0.0,
+          "motion": 6.54351912,
+          "augmented": 6.5345588,
+          "revised": 10.66606014,
+          "decoder": 2.89771728
+        },
+        "32": {
+          "physics": 6.53242822,
+          "zero": 0.0,
+          "motion": 6.36414198,
+          "augmented": 6.31902174,
+          "revised": 12.48050928,
+          "decoder": 0.00592804
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 2288,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00181005,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.00817178,
+          "zero": 0.0,
+          "motion": 0.0225288,
+          "augmented": 0.02248174,
+          "revised": 0.02009782,
+          "decoder": 0.00184021
+        },
+        "16": {
+          "physics": 0.01354701,
+          "zero": 0.0,
+          "motion": 0.01375375,
+          "augmented": 0.01378318,
+          "revised": 0.02656727,
+          "decoder": 0.00019684
+        },
+        "32": {
+          "physics": 0.01292823,
+          "zero": 0.0,
+          "motion": 0.00978771,
+          "augmented": 0.00990387,
+          "revised": 0.02044506,
+          "decoder": 6.409e-05
+        }
+      }
+    },
+    {
+      "drive": "rise108",
+      "origin": 2640,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.28455358,
+      "clipped": 5,
+      "steps": {
+        "8": {
+          "physics": 0.32638907,
+          "zero": 0.0,
+          "motion": 4.29561907,
+          "augmented": 4.26304592,
+          "revised": 1.87860174,
+          "decoder": 6.00930633
+        },
+        "16": {
+          "physics": 1.16215875,
+          "zero": 0.0,
+          "motion": 3.85538082,
+          "augmented": 3.82687337,
+          "revised": 3.30773405,
+          "decoder": 1.19945068
+        },
+        "32": {
+          "physics": 1.36417294,
+          "zero": 0.0,
+          "motion": 3.76396285,
+          "augmented": 3.76122539,
+          "revised": 4.12439322,
+          "decoder": 0.3949173
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 174,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -7.06933,
+          "zero": 0.0,
+          "motion": 0.96520337,
+          "augmented": 0.97570804,
+          "revised": 0.51746975,
+          "decoder": 0.2013565
+        },
+        "16": {
+          "physics": -6.61635283,
+          "zero": 0.0,
+          "motion": 5.91256187,
+          "augmented": 5.88372821,
+          "revised": 2.64867481,
+          "decoder": 0.24385529
+        },
+        "32": {
+          "physics": -6.52178299,
+          "zero": 0.0,
+          "motion": 5.83242149,
+          "augmented": 5.72436236,
+          "revised": 2.49758325,
+          "decoder": 0.31186981
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 524,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -7.23826137,
+          "zero": 0.0,
+          "motion": -6.02368349,
+          "augmented": -6.0272665,
+          "revised": -4.7225781,
+          "decoder": -0.20253296
+        },
+        "16": {
+          "physics": -7.90808783,
+          "zero": 0.0,
+          "motion": -5.33878656,
+          "augmented": -5.36333068,
+          "revised": -6.60859147,
+          "decoder": -0.05815887
+        },
+        "32": {
+          "physics": -7.94377702,
+          "zero": 0.0,
+          "motion": -4.54617677,
+          "augmented": -4.59384771,
+          "revised": -4.92923711,
+          "decoder": -0.00089264
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 874,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -6.84655744,
+          "zero": 0.0,
+          "motion": -3.32112148,
+          "augmented": -3.31633421,
+          "revised": -2.03325735,
+          "decoder": -0.06939697
+        },
+        "16": {
+          "physics": -8.71305422,
+          "zero": 0.0,
+          "motion": -0.84255975,
+          "augmented": -0.85546702,
+          "revised": -1.75743134,
+          "decoder": -0.12153168
+        },
+        "32": {
+          "physics": -6.59744535,
+          "zero": 0.0,
+          "motion": -0.08049078,
+          "augmented": -0.1108686,
+          "revised": -1.44661755,
+          "decoder": 0.11127777
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 1223,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -6.04215309,
+          "zero": 0.0,
+          "motion": -6.83460208,
+          "augmented": -6.80120127,
+          "revised": -4.58226019,
+          "decoder": -16.48750534
+        },
+        "16": {
+          "physics": -7.00303216,
+          "zero": 0.0,
+          "motion": -6.89738404,
+          "augmented": -6.87237181,
+          "revised": -6.00694433,
+          "decoder": -0.87672272
+        },
+        "32": {
+          "physics": -5.13361754,
+          "zero": 0.0,
+          "motion": -7.67406467,
+          "augmented": -7.73087751,
+          "revised": -7.18481143,
+          "decoder": -0.66767578
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 1573,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -2.30351475,
+          "zero": 0.0,
+          "motion": -1.66522368,
+          "augmented": -1.66005029,
+          "revised": -1.1418555,
+          "decoder": -0.00668335
+        },
+        "16": {
+          "physics": -0.96476173,
+          "zero": 0.0,
+          "motion": 1.77610065,
+          "augmented": 1.75807238,
+          "revised": -0.33355297,
+          "decoder": 0.00402832
+        },
+        "32": {
+          "physics": 3.68082452,
+          "zero": 0.0,
+          "motion": 2.29977262,
+          "augmented": 2.2572296,
+          "revised": -0.03821869,
+          "decoder": 0.00010986
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 1922,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -5.98286613,
+          "zero": 0.0,
+          "motion": -7.21695139,
+          "augmented": -7.24050917,
+          "revised": -11.26385314,
+          "decoder": -11.52761078
+        },
+        "16": {
+          "physics": -6.88369905,
+          "zero": 0.0,
+          "motion": -7.7994674,
+          "augmented": -7.8352335,
+          "revised": -16.62142751,
+          "decoder": -3.97703247
+        },
+        "32": {
+          "physics": -6.45034583,
+          "zero": 0.0,
+          "motion": -8.51940025,
+          "augmented": -8.54731892,
+          "revised": -19.48422503,
+          "decoder": 0.16226806
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 2272,
+      "offset": -0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35000002,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": -3.2245381,
+          "zero": 0.0,
+          "motion": -4.63344584,
+          "augmented": -4.62248545,
+          "revised": -3.543306,
+          "decoder": -0.43658294
+        },
+        "16": {
+          "physics": -4.54279224,
+          "zero": 0.0,
+          "motion": -3.07396651,
+          "augmented": -3.0769981,
+          "revised": -4.39473325,
+          "decoder": 0.18975677
+        },
+        "32": {
+          "physics": -5.15578634,
+          "zero": 0.0,
+          "motion": -2.26136599,
+          "augmented": -2.28495251,
+          "revised": -3.18272713,
+          "decoder": -0.00919647
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 2622,
+      "offset": -0.35,
+      "active": false,
+      "rejection": {
+        "decision": 2433,
+        "max_speed_error_mps": 1.0345989082338747e-05,
+        "max_yaw_error_rad_s": 8.419450595709144e-06
+      },
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {}
+    },
+    {
+      "drive": "rise112",
+      "origin": 174,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00177734,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.0108849,
+          "zero": 0.0,
+          "motion": -0.00275832,
+          "augmented": -0.00281932,
+          "revised": -0.00230126,
+          "decoder": -9.613e-05
+        },
+        "16": {
+          "physics": 0.01302862,
+          "zero": 0.0,
+          "motion": -0.03032311,
+          "augmented": -0.0301885,
+          "revised": -0.01159704,
+          "decoder": 0.0
+        },
+        "32": {
+          "physics": 0.01124939,
+          "zero": 0.0,
+          "motion": -0.03054826,
+          "augmented": -0.03009949,
+          "revised": -0.01091977,
+          "decoder": 2.747e-05
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 524,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00275631,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.00106321,
+          "zero": 0.0,
+          "motion": 0.04666023,
+          "augmented": 0.04672386,
+          "revised": 0.03907249,
+          "decoder": 0.0003067
+        },
+        "16": {
+          "physics": 0.00134637,
+          "zero": 0.0,
+          "motion": 0.04166171,
+          "augmented": 0.04188437,
+          "revised": 0.05084539,
+          "decoder": 6.409e-05
+        },
+        "32": {
+          "physics": 0.00412539,
+          "zero": 0.0,
+          "motion": 0.03542414,
+          "augmented": 0.03580538,
+          "revised": 0.03706578,
+          "decoder": 0.0
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 874,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.06014707,
+      "clipped": 7,
+      "steps": {
+        "8": {
+          "physics": 1.19215861,
+          "zero": 0.0,
+          "motion": 0.63374601,
+          "augmented": 0.63251485,
+          "revised": 0.17901061,
+          "decoder": -0.15706787
+        },
+        "16": {
+          "physics": 1.42456524,
+          "zero": 0.0,
+          "motion": 0.10979716,
+          "augmented": 0.11435916,
+          "revised": 0.01716246,
+          "decoder": 1.62268982
+        },
+        "32": {
+          "physics": 1.23262209,
+          "zero": 0.0,
+          "motion": -0.03996191,
+          "augmented": -0.03033729,
+          "revised": -0.02752136,
+          "decoder": -0.00075531
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 1223,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.35,
+      "clipped": 0,
+      "steps": {
+        "8": {
+          "physics": 1.08149462,
+          "zero": 0.0,
+          "motion": 4.45474907,
+          "augmented": 4.42997336,
+          "revised": 1.99302367,
+          "decoder": 13.84920959
+        },
+        "16": {
+          "physics": 1.30952532,
+          "zero": 0.0,
+          "motion": 3.17547745,
+          "augmented": 3.1789454,
+          "revised": 3.06956397,
+          "decoder": 1.73887482
+        },
+        "32": {
+          "physics": 0.95046318,
+          "zero": 0.0,
+          "motion": 3.20239971,
+          "augmented": 3.2824797,
+          "revised": 3.9058604,
+          "decoder": -0.76097717
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 1573,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00032037,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.0011039,
+          "zero": 0.0,
+          "motion": 0.00140559,
+          "augmented": 0.00140087,
+          "revised": 0.00141875,
+          "decoder": -2.747e-05
+        },
+        "16": {
+          "physics": 0.00188705,
+          "zero": 0.0,
+          "motion": -0.00181274,
+          "augmented": -0.001794,
+          "revised": 0.00150216,
+          "decoder": 0.00010986
+        },
+        "32": {
+          "physics": 0.0018249,
+          "zero": 0.0,
+          "motion": -0.00227843,
+          "augmented": -0.00223618,
+          "revised": 0.00124104,
+          "decoder": -3.204e-05
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 1922,
+      "offset": 0.35,
+      "active": true,
+      "rejection": null,
+      "realized": 0.32756065,
+      "clipped": 1,
+      "steps": {
+        "8": {
+          "physics": 6.64688052,
+          "zero": 0.0,
+          "motion": 6.78608583,
+          "augmented": 6.79839072,
+          "revised": 7.5770702,
+          "decoder": 5.52238769
+        },
+        "16": {
+          "physics": 7.09293618,
+          "zero": 0.0,
+          "motion": 7.36388468,
+          "augmented": 7.36153225,
+          "revised": 10.46378932,
+          "decoder": 0.8299942
+        },
+        "32": {
+          "physics": 6.34800735,
+          "zero": 0.0,
+          "motion": 8.08945913,
+          "augmented": 8.05701811,
+          "revised": 11.11652802,
+          "decoder": 0.06885223
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 2272,
+      "offset": 0.35,
+      "active": false,
+      "rejection": null,
+      "realized": 0.00054999,
+      "clipped": 8,
+      "steps": {
+        "8": {
+          "physics": 0.00272249,
+          "zero": 0.0,
+          "motion": 0.00704823,
+          "augmented": 0.00703382,
+          "revised": 0.00679416,
+          "decoder": 0.0003479
+        },
+        "16": {
+          "physics": 0.00394053,
+          "zero": 0.0,
+          "motion": 0.00454967,
+          "augmented": 0.00455769,
+          "revised": 0.00909542,
+          "decoder": 8.24e-05
+        },
+        "32": {
+          "physics": 0.00384554,
+          "zero": 0.0,
+          "motion": 0.00329175,
+          "augmented": 0.00332707,
+          "revised": 0.00680046,
+          "decoder": 0.0
+        }
+      }
+    },
+    {
+      "drive": "rise112",
+      "origin": 2622,
+      "offset": 0.35,
+      "active": false,
+      "rejection": {
+        "decision": 2433,
+        "max_speed_error_mps": 1.0345989082338747e-05,
+        "max_yaw_error_rad_s": 8.419450595709144e-06
+      },
+      "realized": 0.31132099,
+      "clipped": 2,
+      "steps": {}
+    }
+  ]
+}
