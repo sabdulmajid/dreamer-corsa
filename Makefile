@@ -3,7 +3,7 @@ VENV ?= .venv-driver
 DRIVER = PYTHONPATH=python:. "$(VENV)/bin/python" -u -m scripts.driver.run
 DRIVER_ARGS ?=
 
-.PHONY: help setup check demo evaluate smoke roads forecast
+.PHONY: help setup check demo evaluate smoke roads forecast compare probe
 help:
 	@echo "make setup     Install dependencies and verify the LC26 weights"
 	@echo "make smoke     Drive for one simulated second without a window"
@@ -11,6 +11,8 @@ help:
 	@echo "make forecast  Compare Dreamer predictions with 32 game frames"
 	@echo "make evaluate  Run a headless lap and save telemetry"
 	@echo "make roads     Test road-edge guidance on North Loop"
+	@echo "make compare   Drive with and without Dreamer's memory on RISE"
+	@echo "make probe     Check the road camera on a black frame"
 	@echo "make check     Check public records without installing the game"
 
 setup:
@@ -27,6 +29,10 @@ check:
 	@$(PYTHON) scripts/driver/verify_speed.py
 	@$(PYTHON) scripts/guidance8/verify.py
 	@$(PYTHON) scripts/guidance8/verify.py --fast
+	@$(PYTHON) -B scripts/action9/verify.py
+	@$(PYTHON) -B scripts/memory9/verify.py
+	@$(PYTHON) -B scripts/closed9/probe.py --check
+	@$(PYTHON) -B -m unittest scripts.action9.test_score
 
 demo evaluate smoke forecast:
 	@test -x "$(VENV)/bin/python" || { echo "Run make setup first."; exit 1; }
@@ -35,3 +41,11 @@ demo evaluate smoke forecast:
 roads:
 	@test -x "$(VENV)/bin/python" || { echo "Run make setup first."; exit 1; }
 	@PYTHONPATH=python:. "$(VENV)/bin/python" -u -m scripts.driver.roads $(DRIVER_ARGS)
+
+compare:
+	@test -x "$(VENV)/bin/python" || { echo "Run make setup first."; exit 1; }
+	@PYTHONPATH=python:. "$(VENV)/bin/python" -u -m scripts.closed9.compare $(DRIVER_ARGS)
+
+probe:
+	@test -x "$(VENV)/bin/python" || { echo "Run make setup first."; exit 1; }
+	@PYTHONPATH=python:. "$(VENV)/bin/python" -B -m scripts.closed9.probe

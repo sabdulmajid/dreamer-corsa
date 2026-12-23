@@ -1,0 +1,20 @@
+{
+  "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+  "camera_setting": 1.0,
+  "black_bend": 0.0,
+  "black_target_kmh": 226.477,
+  "braking_subset": {
+    "motion_sha256": "b3207dc4650d235af0a7b697e6273d398a89e6569b46604404b58e8bd11d7570",
+    "count": 42,
+    "speed_range_kmh": [
+      101.891,
+      180.34
+    ],
+    "normal_target_range_kmh": [
+      88.43,
+      153.428
+    ],
+    "normal_below_speed": 42,
+    "black_above_speed": 42
+  }
+}

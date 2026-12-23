@@ -56,7 +56,7 @@ The 70 accepted starting points gave 140 valid alternatives. All finished the 32
 
 ## What we compared
 
-The [two matched regressions](../../scripts/limit/motion.py) learned one-step changes in speed and yaw rate from the same 114 windows in [Motion 02–04](../pace/high-speed-data.json). Each feeds predicted motion into its next step. Both use the same regularization. We reused [their weights](../limit/motion.json) and the [frozen Dreamer checkpoint](../distill/probe.json). We did no new training.
+The [two matched regressions](../../scripts/limit/motion.py) learned one-step changes in speed and yaw rate from the same 114 windows in [Motion 02–04](../pace/high-speed-data.json). Each feeds predicted motion into its next step. Both fits use a ridge penalty of 0.5. The augmented fit [multiplies the 512 Dreamer features by 0.005](../../scripts/limit/motion.py#L71-L79) before applying that penalty. This reduces their influence. The small gain applies to this specific fit. It does not measure all the information available in Dreamer. We reused [their weights](../limit/motion.json) and the [frozen Dreamer checkpoint](../distill/probe.json). We did no new training.
 
 - **Motion only** uses the last two motion readings, the previous command and the next proposed command. These give 28 features.
 - **Motion + Dreamer** adds 512 features from the deterministic part of Dreamer's imagined state at each step. This is the primary comparison.
