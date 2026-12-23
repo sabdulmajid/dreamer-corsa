@@ -1,0 +1,21 @@
+{
+  "source_commit": "1a70639539a77b395a4c844226b3512af6034f6e",
+  "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "plan_sha256": "8eb377547939c7d24a539bd45c94e3b3b872071a30911b931896313c4615dc94",
+  "model_sha256": "345cdd06044095d394e999cdcf361fc8c0bd85aa78305cb277d89d95c2c9eebe",
+  "training_sha256": "38cf886762969e3e28d04531e2ab64468469a7a6bb011f1d5e1e43bad0d91f8d",
+  "weights_sha256": {
+    "367": "7b59762c2a116329471422bbc6b9f30303cf683a0c03492f5c715326699f8a1d",
+    "368": "3c08968123c97c107fda0ab817750d7186aecbfde68e44de1fdd4996cba45846",
+    "369": "beb1c4daeac25575a055799fd0f4fc23ee74b0cb43664864ef6d64b4dd633cfb"
+  },
+  "files_sha256": {
+    "scripts/robust10/sensor.py": "ffe22832d73685a4474ff1f7058b6c78272ea0975b72a580d491edb38d00edfa",
+    "scripts/robust10/model.py": "e2ca37eb4eb3fd974bb30fed5be962b526cf41336674af0fc7eff33cc5b8ecea",
+    "scripts/robust10/drive.py": "478cbe227f3efdf6b1efd64358bea6eb3584b1fe9b6261f88b4f3d0892b817be",
+    "scripts/robust10/fit.py": "456f0408cf487e01bf9933193cdabef9195b1220c5da8ca02b5c44ebf1eeaef1",
+    "scripts/memory9/policy.py": "65ba5b34aee2dd481ee1509006d497ecfa0920df7275d93fdbefdb786e8e70e3",
+    "python/corsa_learning/visual_actor.py": "0224d3771c83f0e3ac92306eb7beac9d949faa2e290bcac841f991bc251d1190",
+    "python/corsa_learning/policy.py": "0a79408ccabfdc01bb13de7e8c791666bcd289189901e8b33f187236ef541a5b"
+  }
+}
