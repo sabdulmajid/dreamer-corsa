@@ -78,6 +78,21 @@ def validate(trials, rows):
     return sum(len(group) == 4 and len(set(group)) == 1 for group in seen.values())
 
 
+def identical_approaches(trials, rows):
+    """Post hoc sensitivity check. Keep the main result over every scheduled pair."""
+    from scripts.robust10.verify import compare
+
+    history = {tuple(r[:3]): r[-1] for r in rows if r[-1]}
+    by_key = {key(r): r for r in trials}
+    pairs = []
+    for seed, case, arm in history:
+        if arm == 'memory':
+            m, f = (seed, case, arm), (seed, case, 'fallback')
+            if history[m] == history.get(f):
+                pairs.append((by_key[m], by_key[f]))
+    return compare(pairs)
+
+
 def verify(folder=None):
     trials = read(REPORT)['attempts']
     if folder:
@@ -92,6 +107,9 @@ def verify(folder=None):
     matched = validate(trials, published)
     print(f'{len(published)} interruptions. Identical state and command histories up to '
           f'the first fault in {matched}/30 four-driver groups.')
+    s = identical_approaches(trials, published)
+    print(f"Post hoc check on {s['pairs']} identical approaches. Valid finishes for memory "
+          f"{s['both_valid'] + s['candidate_only']}, fallback {s['both_valid'] + s['reference_only']}.")
 
 
 if __name__ == '__main__':

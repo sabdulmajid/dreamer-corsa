@@ -4,7 +4,7 @@
 
 **The LC26 learns to drive by imitation using a world model and a separate view of the road.** The world model learns what can happen after a command. The driving policy learns which command to send. LibreCorsa runs the physics and decides whether the car finishes a valid lap.
 
-At the [West Hill Hairpin](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4), the driver has to brake before the tightest part of the bend. A single image shows the road ahead. Earlier images and steering commands give context about how the car got there. The policy receives both kinds of information. We have yet to measure how much each contributes to the lap time.
+At the [West Hill Hairpin](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4), the driver has to brake before the tightest part of the bend. A single image shows the road ahead. Earlier images and steering commands give context about how the car got there. We tested [how memory changes the drive](STUDIES.md) and [whether it can replace missing road information](ROBUSTNESS.md).
 
 ## One driving decision
 
@@ -111,6 +111,14 @@ A [second study](../evidence/action9/README.md) compared 107 active pedal change
 ### What if the camera goes black?
 
 The two networks read the same image. A [replay test](../evidence/memory9/README.md) let us change their inputs independently. With a black image, the road network estimates a straight road and a target of 226.5 km/h. On 42 recorded braking decisions, the drivers requested nearly full throttle even when Dreamer still received a clear image. The [input tests](STUDIES.md#what-did-the-average-miss) show why we need to measure missed braking separately from average error.
+
+### How can the driver handle a damaged view?
+
+We kept the world model, road network and three fitted driving policies fixed. A detector checks the incoming pixels. The **Simple fallback** holds the last usable image and cuts positive throttle while the detector raises an alert.
+
+We trained two networks to estimate what the road network would have seen over the next 32 steps. **Basic repair** uses the last usable bend, target speed, car speed and turn rate. **Memory repair** also receives the 512 recurrent values from Dreamer at that step. Both supply estimates to the existing driving policy. The car can still accelerate, steer and brake.
+
+The [camera fault study](ROBUSTNESS.md) explains how we formed the targets and scored the 132 simulator runs. The [comparison film](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/camera-faults.mp4) shows how one bend went wrong.
 
 ### Would more pixels help?
 

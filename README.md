@@ -1,25 +1,33 @@
 # Dreamer Corsa
 
-**Can a race car learn when to brake without a map?** We built a driver for [LibreCorsa’s LC26](https://github.com/librecorsa/librecorsa) that sees a 64 × 64 camera image, speed and turn rate. It learns from a faster controller that knows one circuit.
+We taught a simulated race car to drive from a **64 × 64 camera image, speed and turn rate**. It learned from a controller that knows the circuit. The learned driver uses DreamerV3’s memory and a separate road network to steer, accelerate and brake in [LibreCorsa](https://github.com/librecorsa/librecorsa).
 
-**[Download the interactive viewer](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.9.0/Dreamer-Corsa.html)** · [Watch RISE Short with sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4) · [Predicted vs. actual](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/forecast.mp4) · [All films](evidence/showcase/README.md)
+**[Explore 132 drives](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/Dreamer-Corsa.html)** · [Watch the comparison with sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/camera-faults.mp4) · [Read the four-page report](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/Dreamer-Corsa-study.pdf) · [How the model works](docs/MODEL.md)
 
-[![LibreCorsa LC26 crosses the finish line in 1:45.766. Select for the continuous lap with engine sound.](docs/media/rise-finish.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4)
+## Can memory help when the camera fails?
 
-- **Speed.** On RISE Short, the training circuit, the camera driver improved from 2:10.354 to **1:45.766** across several versions on the GPU. It reached **290.7 km/h**. [Sector times and comparison](evidence/speed8/README.md)
-- **Unfamiliar turns.** The original RISE baseline crashed on both new layouts. A version that reads road edges and requests lower speeds [finished both on its first try](evidence/transfer/README.md). Both roads shared the same visual style as the training roads.
+[![Three LC26 drivers at the same bend during a camera fault. Select for the replay.](docs/media/camera-faults.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/camera-faults.mp4)
 
-## When the camera goes black
+*Case 7, fit 367. A black band covers the road for 0.64 s. The small views recreate the damaged input. The large views and engine sound come from [replaying the recorded commands](scripts/robust10/film/README.md).*
 
-We trained three versions of the driver three times each to test how much Dreamer’s memory helps. On one recorded drive, **every driver missed all 42 braking commands** during short camera blackouts. Each requested nearly full throttle. Yet the average pedal error fell.
+**The simple fallback finished 22 of 30 trials with camera faults. Memory repair finished 17.** The fallback finished every trial that Memory repair finished, plus five more. On their 17 shared finishes, Memory repair was faster in 13, with a median advantage of **0.098 s**.
 
-We changed one input at a time. Replacing only the road network’s speed estimate with its value on a black image cut braking from 41–42 requests to 4 per driver. The car followed the recorded path in this test.
+A recorded lap suggested a different result. We hid the camera image for 0.32 s at a time. Each trained policy missed **one of 42** braking commands with Memory repair and **seven of 42** with the fallback. In live driving, each command changes the next view.
 
-In 45 separate game runs, all nine drivers finished RISE. Keeping Dreamer’s memory saved 0.145 s on average over resetting it each frame. Without road-edge guidance all 36 attempts on the four generated roads ended in collisions. [See the input tests and all 45 drives](docs/STUDIES.md) · [Check the pedal forecasts](evidence/action9/README.md)
+| Response | Valid laps with camera faults |
+| --- | ---: |
+| Original, use the damaged image | 10/30 |
+| Simple fallback, hold the image and cut throttle | 22/30 |
+| Basic repair, predict from the last road and motion readings | 17/30 |
+| Memory repair, add Dreamer’s recent history to the prediction | 17/30 |
+
+We ran ten fault schedules with three trained policies on RISE Short, the training circuit. All 12 clean controls finished. In 11 pairs, commands differed before the first fault. The fallback still led **13 to 9** in the other 19 pairs. [See the training data, limits and failure analysis](docs/ROBUSTNESS.md) · [Inspect every run](evidence/robust10/README.md) · [Earlier memory tests](docs/STUDIES.md)
 
 ## Run the driver
 
-Use Git, Make, Python 3.11, Node.js 24 with npm and Chrome with hardware acceleration. We tested the local driver on an Apple M2 Mac.
+Run `make results` with Python 3.11 and Make to check the comparison without installing the game. The [interactive viewer](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/Dreamer-Corsa.html) opens locally in a browser. Only the films and external links need internet access.
+
+To drive, use Git, Make, Python 3.11, Node.js 24 with npm and Chrome with hardware acceleration. We tested the local driver on an Apple M2 Mac.
 
 ```sh
 git clone --recurse-submodules https://github.com/sabdulmajid/dreamer-corsa.git
@@ -30,9 +38,9 @@ make demo
 
 `make demo` opens LibreCorsa and starts the LC26. Use `make evaluate` for a headless RISE run or `make roads` for North Loop. Run [`make forecast`](scripts/driver/predict.md) to compare predictions with the next 32 game frames. The demo uses 1.04. The fastest filmed run used `--driver gain-1.12`. Try `make demo DRIVER_ARGS="--driver adaptive-fast"` for the [same driver on all five circuits](evidence/guidance8/fast/README.md).
 
-Run `make compare` to drive with and without Dreamer’s memory. Use `make probe` to see what the camera predicts for a black image. The [interactive viewer](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.9.0) opens locally in a browser. Only the films and external links need internet access.
+Use [`make duel`](scripts/robust10/README.md) to run the fallback and Memory repair on the schedule in the film. This starts two headless games. Your result can differ from the WATcloud runs. Use `make compare` to test the older drivers or `make probe` to inspect the road estimate for a black frame.
 
-[Setup and controls](scripts/driver/README.md) · [Download weights and circuits](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v0.9.0) · [Local timing](evidence/demo/README.md)
+[Setup and controls](scripts/driver/README.md) · [Download weights and circuits](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v1.0.0) · [Local timing](evidence/demo/README.md)
 
 ## What did the driver learn?
 
@@ -40,9 +48,15 @@ Run `make compare` to drive with and without Dreamer’s memory. Use `make probe
 2. **Read the road.** We used ten RISE recordings, including recovery manoeuvres, to teach a second network to estimate the bend and target speed from pixels.
 3. **Choose controls.** We trained a driving policy to imitate the controller and follow steering and speed corrections. Every 40 ms of simulated time it combines Dreamer’s memory with the road estimate to request steering and either throttle or brake.
 
-The game runs the physics. The driver gets no position, lap clock, map or teacher command. It chooses one command at a time. We test future predictions separately. At one hairpin, [braking less](evidence/forecast8/README.md) left the car 10.52 km/h faster after 0.32 s. Dreamer predicted 7.49 km/h more. At 1.28 s it predicted the wrong direction.
+The game runs the physics. The driver gets no position, lap clock, map or teacher command. It chooses one command at a time. We test Dreamer’s image and motion predictions separately. At one hairpin, [braking less](evidence/forecast8/README.md) left the car 10.52 km/h faster after 0.32 s. Dreamer predicted 7.49 km/h more. At 1.28 s it predicted the wrong direction.
 
 **[Follow one decision through the model](docs/MODEL.md)** · [Training data and updates](docs/MODEL.md#what-the-driver-learned) · [Train from new recordings](scripts/distill/fit.md)
+
+## How fast did it go?
+
+[![LibreCorsa LC26 crosses the finish line in 1:45.766. Select for the continuous lap with engine sound.](docs/media/rise-finish.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4)
+
+On RISE Short, the training circuit, the camera driver improved from 2:10.354 to **1:45.766** across several versions on the GPU. It reached **290.7 km/h**. [Sector times and comparison](evidence/speed8/README.md) [Predicted vs. actual](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/forecast.mp4) · [All films](evidence/showcase/README.md)
 
 ## Where did the driver fail?
 
