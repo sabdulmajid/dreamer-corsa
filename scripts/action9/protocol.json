@@ -1,0 +1,38 @@
+{
+  "question": "Does adding imagined Dreamer state to the same motion regression lower error when we change the signed pedal?",
+  "design": "Retrospective development study on existing RISE Short recordings. Timing, crashes and some forecast results were known before selecting these rules. No new test roads.",
+  "base_commit": "1fa94c816562bf45d3809eb94e84093ae74a285c",
+  "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "track": "rwanda_official_short",
+  "audits_under_evidence": {
+    "balanced": "limit/a",
+    "late-brake": "limit/b",
+    "attack": "limit/c",
+    "early-brake": "limit/d",
+    "speed-adjusted": "speed/higher-target",
+    "corner-exit": "speed/corner-exit",
+    "sprint": "speed/sprint",
+    "rise108": "speed8/rise108",
+    "rise112": "speed8/rise112"
+  },
+  "origins": "For each drive with N recorded actions, use floor((2*k+1)*N/16) for k = 0..7. These are decision indices since reset. Keep all nine runs, including the three failed drives.",
+  "context": "Reset model memory at the start of each 32-observation window. The final observation is at the origin. Use only past inputs and proposed commands after that.",
+  "branches": "Replay from reset including the approach. Compare both shifts to the same unmodified replay. Shift only the signed pedal and clip each requested command to [-1,1]. Keep recorded steering throughout. Resume recorded pedals after the pulse. Reject any reference replay with a speed or yaw discrepancy over 1e-5 in SI units.",
+  "step_ms": 40,
+  "context_steps": 32,
+  "future_steps": 32,
+  "pulse_steps": 8,
+  "offsets": [-0.35, 0.35],
+  "seeds": [678, 679, 680],
+  "clipping": "Include every pulse in the archive. Score active pulses with mean absolute realized change in the requested pedal of at least 0.10. Also report the result including clipped and near-zero changes. Report clipping counts.",
+  "failure": "Record the first failure step and reason on every continuation. Truncate both members before either first fails. Report coverage and failures. Never replace an origin. Retain every valid prefix, including on failed drives.",
+  "predictors": {
+    "zero": "Predict zero difference.",
+    "motion": "Frozen action_motion weights in evidence/limit/motion.json, trained on Motion 02-04.",
+    "augmented": "Frozen augmented weights from the same fit, adding imagined Dreamer features.",
+    "revised": "Frozen revised regression from evidence/forecast8/response.json.",
+    "decoder": "Direct Dreamer motion prediction from the same frozen world."
+  },
+  "primary": "Predict speed change versus the same recorded continuation. Take the absolute error in km/h after differencing paired forecasts with common seeds. Average over draws and valid steps per pulse, then active pulses per drive, then drives equally. Report augmented minus motion, per-drive differences, range and leave-one-drive-out range. Negative favors adding Dreamer.",
+  "secondary": "Same metric for yaw rate in rad/s. Also score 0.32, 0.64 and 1.28 seconds separately. For direction accuracy at these steps, use the sign of the mean speed effect across draws only where absolute physics response is at least 1 km/h. Include the sign of the pedal shift as a trivial comparator. No independent-sample significance claims."
+}
