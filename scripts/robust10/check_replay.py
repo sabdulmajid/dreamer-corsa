@@ -1,5 +1,6 @@
 """Recompute replay metrics from per-window counts. No ML dependencies required."""
 import argparse
+import json
 from itertools import product
 from math import fsum, isfinite
 from pathlib import Path
@@ -10,7 +11,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from scripts.robust10.verify import (ARMS, FREEZE, HERE, PLAN, ROOT, SEEDS, check,
-                                    digest, json, read, verify_freeze)
+                                    digest, read, verify_freeze)
 
 
 COLUMNS = ['frames', 'teacher_brakes', 'missed_brakes', 'false_brakes',

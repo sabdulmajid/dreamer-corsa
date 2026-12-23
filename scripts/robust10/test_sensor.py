@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from .sensor import Detector, Faults
+from scripts.robust10.sensor import Detector, Faults
 
 
 class TestSensor(unittest.TestCase):

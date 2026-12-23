@@ -2,10 +2,18 @@
 from unittest import TestCase
 from unittest.mock import patch
 
-from scripts.robust10.verify import ARMS, PLAN, SEEDS, TRACK, compare, read, reached, score
+from scripts.robust10.verify import (ARMS, FREEZE, PLAN, SEEDS, TRACK, compare, read, reached,
+                                    score, verify_freeze)
 
 
 class LiveScores(TestCase):
+    def test_unmatched_training_records(self):
+        frozen = read(FREEZE)
+        verify_freeze(self.plan, frozen)
+        for field in ('model_sha256', 'training_sha256'):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify_freeze(self.plan, {**frozen, field: '1'*64})
+
     def setUp(self):
         self.plan = read(PLAN)
         self.freeze = dict(source_commit='a'*40, plan_sha256='b'*64, model_sha256='c'*64,

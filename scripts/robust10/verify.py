@@ -66,9 +66,19 @@ def verify_freeze(plan, freeze):
     check(re.fullmatch('[0-9a-f]{40}', freeze['source_commit']), 'Missing source commit')
     check(freeze['game_commit'] == plan['game_commit'] ==
           read(ROOT / 'evidence/closed9/plan.json')['game_commit'], 'Game version')
-    base = read(ROOT / 'evidence/memory9/replay.json')['weights_sha256']
+    data = read(ROOT / 'evidence/memory9/replay.json')
+    base = data['weights_sha256']
     check(freeze['weights_sha256'] == {str(s): base[f'full-{s}'] for s in SEEDS}, 'Base fits')
     check(re.fullmatch('[0-9a-f]{64}', freeze['model_sha256']), 'Model digest')
+    training = HERE / 'training.json'
+    check(digest(training) == freeze['training_sha256'], 'Training report changed')
+    fit = read(training)
+    check(fit['motion_sha256'] == data['motion'] and data['probe_sha256'] not in data['motion']
+          and fit['base_sha256'] == base['full-367'], 'Training inputs')
+    check(fit['weights_sha256'] == freeze['model_sha256']
+          and fit['fit_sha256'] == freeze['files_sha256']['scripts/robust10/fit.py']
+          and fit['model_sha256'] == freeze['files_sha256']['scripts/robust10/model.py'],
+          'Training source or weights')
     check(freeze['files_sha256'], 'No source files')
     for name, expected in freeze['files_sha256'].items():
         path = (ROOT / name).resolve()
