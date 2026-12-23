@@ -1,0 +1,27 @@
+{
+  "design": "Refit the same actor and projection separately for each input set. Freeze the original 1.00 camera and the adapted RISE world model.",
+  "arms": {
+    "full": "Road and motion inputs plus the recurrent posterior with previous actions.",
+    "road": "Road and motion inputs alone. Remove the posterior at both training and inference.",
+    "reset": "Road and motion inputs plus the posterior at a fresh reset for every observation. Mask history and previous action."
+  },
+  "training": {
+    "world_sha256": "d5aa5143efb6bab2ad094830573b81bd55f205a29a414271847627eb45204c2f",
+    "camera_sha256": "d866e77b1ea9753e5494b9fef3c6f162fa0d0f7916aafff4f43c000bab026415",
+    "fit_seeds": [367, 368, 369],
+    "updates": 9500,
+    "ceiling_mps": 85.0,
+    "bend_accel": 23.0,
+    "throttle_gain": 0.23,
+    "data": "Seven original RISE episodes and Motion 02 through 04. Use the existing distillation sampler, labels, optimizer and loss. Keep only the final update for each fit."
+  },
+  "replay": {
+    "data": "Motion 01 only, a separate recording of the same circuit. Use the actual preceding action for full. Never provide the current target to the policy.",
+    "primary": "Mean absolute steering and signed pedal errors against recorded commands on all clean frames. Compare full minus reset within fit seed, then average across the seeds. Lower error is better.",
+    "secondary": "Compare road to full and reset. Replay again with black RGB in the last eight frames of every complete 64-frame block. Compare error on the affected rows against the same clean rows. Keep speed, yaw and recorded history. Do not reset at block boundaries.",
+    "posterior_seed": 892,
+    "block_length": 64,
+    "black_frames": 8
+  },
+  "selection": "Use no test label or simulated score to select a checkpoint, seed, hyperparameter or arm. The first fit seed is available for a separate paired driving test."
+}

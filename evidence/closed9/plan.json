@@ -1,0 +1,20 @@
+{
+  "question": "Does giving a refitted actor recurrent Dreamer features improve clean driving relative to resetting the same model each step or omitting its features?",
+  "comparison": "A development test on five familiar circuits. No held-out claim, video record or lap ranking.",
+  "arms": ["full", "reset", "road"],
+  "fit_seeds": [367, 368, 369],
+  "roads": ["rise", "arc-park", "switchback", "north", "south"],
+  "schedule": "Run all 45 combinations once. Rotate arm order by fitting seed. Permit retries only for infrastructure failures. A smoke test uses seed 367 and 25 controls on RISE and Arc Park and does not count.",
+  "policy": "Use the matching memory9 fit after 9500 updates. Use its unscaled camera, fresh state per drive and mean actions. No teacher, steering guide, gain adjustment or driver selection.",
+  "vehicle": "LC26",
+  "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "environment_seed": 1,
+  "policy_seed": 1,
+  "control_hz": 25,
+  "physics_hz": 500,
+  "initial_speed_mps": 5,
+  "max_steps": 6500,
+  "primary": "Count native valid laps by arm and road. Disallow all off-track or wall contact.",
+  "secondary": "For every drive include valid timed distance as a percentage of circuit length, excluding approach and capped at 100. Average over all 15 drives per arm. Compare within road and fit seed. Report game times only for clean finishes.",
+  "interpretation": "Full versus reset changes access to past observations and past controls together. Road keeps the harness but masks the Dreamer state. No speed or latency advantage is inferred from disabling inputs."
+}
