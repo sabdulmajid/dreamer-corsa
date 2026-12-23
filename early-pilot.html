@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dreamer Corsa · Experiments</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0a101c;color:#eef3fb}*{box-sizing:border-box}body{margin:0}main{max-width:1000px;margin:auto;padding:52px 24px}a{color:#8bc4ff}h1{font-size:42px;letter-spacing:-1px;margin:10px 0}p{line-height:1.6;color:#b4c2d8}.label{color:#76d6be;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700}.notice{background:#172338;border-left:3px solid #edbd78;padding:18px 22px;margin:28px 0}.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{border:1px solid #314158;background:#111b2b;border-radius:12px;padding:24px}.card h2{font-size:20px;margin-top:0}.card strong{color:#f0d29d}.action{display:inline-block;background:#1e405a;padding:12px 16px;border-radius:7px;color:#fff;text-decoration:none}footer{margin-top:32px;font-size:14px;color:#9eafc8}@media(max-width:650px){main{padding:30px 18px}.cards{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+<main>
+<div class="label">World models · Visual control · Open evidence</div>
+<h1>Dreamer Corsa</h1>
+<p>The experiment trains DreamerV3 to drive from camera images in LibreCorsa. The target is a full lap on a track excluded from training. Recorded videos show the driver and compare the model's predicted images with actual future images.</p>
+<div class="notice"><strong>Work in progress. No learned full lap yet.</strong><p>The first training pilot and its untrained baseline both completed 0 of 3 laps. The pilot exposed a reset-seed fault that limited training to a small part of the track. The next stage corrects that fault. These videos are failure evidence, not a successful driver demonstration.</p></div>
+<div class="cards">
+<article class="card"><h2>10,000-step training pilot</h2><p><strong>0 / 3 valid laps</strong> · 589 optimizer updates</p><p>Watch the continuous evaluation, the car view with its policy camera, and genuine decoded predictions. All three failed attempts are included.</p><a class="action" href="pilot-10000/">Watch the trained pilot</a></article>
+<article class="card"><h2>Untrained baseline</h2><p><strong>0 / 3 valid laps</strong> · 0 optimizer updates</p><p>The initial parameters use the same model and fixed-start evaluation schedule. The continuous camera recordings provide a comparison with the pilot.</p><a class="action" href="initial/">Watch the baseline</a></article>
+</div>
+<p>Physics advances at 500 Hz. The policy acts at 25 Hz and receives a 64 × 64 camera image, speed, and yaw rate. It receives no map or racing line. The spectator view replays saved poses; the camera inset contains the exact recorded observations.</p>
+<footer><a href="https://github.com/sabdulmajid/dreamer-corsa">Source, setup, and research plan</a> · <a href="training-10000.json">Measured pilot summary</a>. Each viewer includes episode records, model and track identifiers, and artifact hashes.</footer>
+</main>
