@@ -51,7 +51,10 @@ def profile():
                 game_commit=read(PLAN)['game_commit'], tracks=tracks(),
                 observation='64x64 TV pod RGB, speed, yaw rate, episode flags',
                 control='mean steering and signed pedal', teacher_enabled=False,
-                assisted=False, filmed=False, renderer='Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version')
+                external_steering_guide=False, video_retained=False,
+                game_setup=dict(assistPreset='semi_pro', autoGearbox=True, autoClutch=True,
+                                autoOvertake=False, gamepadAssistEnabled=False, realism='full'),
+                renderer='Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version')
 
 
 def validate(row, route, plan):
@@ -123,6 +126,7 @@ def score(rows, weights, routes, plan):
 def audit_local(folder, details):
     """Verify game records and action alignment again before publishing summaries."""
     import numpy as np
+    from corsa_env.game_lap import valid_native_lap
     from scripts.distill.audit_transfer import measure
     from scripts.evidence.audit_game import audit_records
     row = read(folder / 'result.json')
@@ -132,6 +136,9 @@ def audit_local(folder, details):
     actions = np.array([r.pop('action') for r in records], np.float32)
     proof = {**audit_records(records, actions), **measure(records)}
     check(all(row[k] == v for k, v in proof.items()), 'Trace mismatch')
+    check(bool(valid_native_lap(records[-1]['info'])) == row['native_valid_lap'], 'Invalid lap')
+    setup = records[0]['info']['fidelity']['driving_setup']
+    check(all(setup[k] == v for k, v in details['game_setup'].items()), 'Wrong game setup')
     for r in records:
         i = r['info']
         check(i['mode'] == 'agent' and i['seed'] == 1 and i['initial_speed_mps'] == 5
@@ -143,7 +150,7 @@ def audit_local(folder, details):
     for k in META[:-1]:
         check(row.pop(k) == route[k], f'Mismatched {k}')
     if not row['native_valid_lap']:
-        row['native_lap_ms'] = None
+        check(row['native_lap_ms'] is None, 'Check the clock of an invalid attempt')
     return dict(**row, trace_sha256=digest(trace))
 
 
