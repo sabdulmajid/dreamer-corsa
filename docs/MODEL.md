@@ -98,13 +98,19 @@ On [39 clips from Motion 01](../evidence/distill/README.md#did-the-world-model-i
 | Before high-speed adaptation | 124.34 | 37.67 |
 | After high-speed adaptation | 51.08 | 39.36 |
 
-Fine-tuning reduced speed error and increased image error. Repeating the last observation won both comparisons. These results measure prediction quality on one circuit. They leave open how much the learned state improves driving.
+Fine-tuning reduced speed error and increased image error. Repeating the last observation won both comparisons. These results measure prediction quality on one circuit. We tested the effect of memory on the [driver’s commands and lap outcomes](STUDIES.md) separately.
 
 ### Could the model tell the driver to brake less?
 
 We replayed the same approach in the game and changed the pedal for eight decisions. The [braking study](../evidence/forecast8/README.md) compares the speed change in the game with the change Dreamer predicted. At West Hill, lighter braking left the LC26 9.26 km/h faster at 1.28 s. Dreamer predicted 0.32 km/h slower. Across eight changes, the average error in the predicted speed effect was 6.64 km/h. Predicting zero effect gave 6.58 km/h. We kept these forecasts out of control decisions.
 
 You can [run a prediction check](../scripts/driver/predict.md) from fresh game frames. The model sees 32 observations, then predicts 32 more from the commands alone. A command sequence from a recorded drive answers a different question from changing the pedal in the simulator.
+
+A [second study](../evidence/action9/README.md) compared 107 active pedal changes across nine recorded drives. Adding Dreamer’s imagined state to a motion regression reduced average speed-change error from 3.076 to 3.061 km/h. Dreamer’s own decoder had an error of 4.995 km/h. These models forecast the effect of proposed commands. The driver still selects one action at a time.
+
+### What if the camera goes black?
+
+The two networks read the same image. A [replay test](../evidence/memory9/README.md) let us change their inputs independently. With a black image, the road network estimates a straight road and a target of 226.5 km/h. On 42 recorded braking decisions, the drivers requested nearly full throttle even when Dreamer still received a clear image. The [input tests](STUDIES.md#what-did-the-average-miss) show why we need to measure missed braking separately from average error.
 
 ### Would more pixels help?
 
