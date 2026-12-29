@@ -1,43 +1,56 @@
-# Teach the driving policy to recover
+# How the driver learned to correct its mistakes
 
-The [earlier camera study](../../evidence/line12/README.md) brought the car closer to the instructor’s line. The car still left the road on every matched attempt. Here we train the part of Dreamer that chooses steering and pedals. A faster split only counts as a faster lap if the car finishes cleanly.
+A demonstration shows what to do when the car is already on the racing line. The hard case comes one decision later. If the learner turned too little, it now sees a different road from the one the instructor saw. Copying the instructor’s next command can leave it wide of the corner.
+
+We trained the **policy**, the network that chooses steering, throttle and braking, on both situations. We kept DreamerV3’s world model and the two camera networks fixed. The [scored driver](../../evidence/policy13/README.md) combines this retrained policy with the original one.
+
+[Run the selected policy](#run-the-selected-policy) · [Rebuild the test circuits](#rebuild-and-drive-the-reserved-circuits) · [Training commands](#training-record)
 
 ## What reaches the driver?
 
-Every 40 ms, the driver gets a 64 × 64 colour image, forward speed and turn rate. The frozen recurrent world model updates its memory using those observations and the last issued action. The policy also reads the road from the current image. It gets no position, timing, map, circuit name or teacher command.
+LibreCorsa sends one 64 × 64 colour image, forward speed and turn rate every 40 ms. Dreamer’s [world model](../../docs/MODEL.md) combines those readings with its previous memory and the last command the car actually received. The policies use that updated memory to choose the next command. The driver gets no map, track position, circuit name, clock or instructor command.
 
-The [camera selector](../guidance8/camera.py) measures the visible contrast between asphalt and grass. It keeps a running score so that a single unusual frame does not switch the estimator. When the road edges are clear, their positions supply the main bend and speed estimates. Otherwise the original camera network supplies them.
+Two different calculations use a percentage. One changes the estimate of the road. The other changes the controls.
 
-The [new camera](../line12/README.md) predicts bend, speed, distance from the line and points 8, 16 and 32 metres along it. On the road-edge branch we limit its corrections and give them 15% weight. Otherwise we use the 40% blend from the previous study. Eleven additional inputs describe the path, speed errors and rotation. Both branches share one [trained actor](policy.py). The driver can combine its commands with the original actor’s commands. Both read the same current memory. Only the command sent to the game enters the next memory update.
+1. **Estimate the road.** The [image selector](../guidance8/camera.py) checks the contrast between asphalt and grass. When it can see both road edges clearly, they provide the main bend and speed estimates. Otherwise the original camera network supplies them. The [racing-line network](../line12/README.md) uses the same image to estimate the bend, speed, current offset and three points on the demonstrated path. Those points lie 8, 16 and 32 metres ahead.
+2. **Use the new estimates.** On RISE, the retrained policy gives the racing-line estimates 40% weight. It [limits the old speed estimate](../line12/policy.py) to at most 4 m/s above the new one before mixing. When road edges guide the car, the path estimate supplies a [bounded correction](../line12/fusion.py) with 15% weight. Eleven additional values describe the path, speed errors and rotation.
+3. **Combine commands.** Both policies use the same memory. At each step, the [selected driver](policy.py) takes **40% of the retrained policy’s command and 60% of the original policy’s command**. For example, if they request 50% and 100% throttle, the car gets 80%. Only the issued command enters the next memory update.
 
-## What the optimizer changed
+The weights in step 3 stay fixed on every circuit. This is a weighted average of two current decisions. The [earlier smoothing experiment](../../evidence/smooth11/README.md) averaged commands over time.
 
-The [feature builder](features.py) checks each recording against its manifest and matches the image crop to its training label. It runs the frozen Dreamer encoder and recurrent model from the start of each recording, with the actual preceding actions. We include 1,423 forward-facing launch examples that the camera fit omitted.
+## Where the training targets came from
 
-| Training source | Rows | Target |
-|---|---:|---|
-| Motion 02–04 on RISE Short and four road-edge drives on Arc Park and Switchback | 16,568 | Recorded steering and pedal at the measured motion |
-| Sixteen earlier RISE drives, policy seeds 1–3 | 36,112 | Corrected command from the learner’s actual position, heading, speed and turn rate |
+A target is the command we ask the policy to produce for one observation. The [feature builder](features.py) checks each recording, aligns the image with the command and rebuilds Dreamer’s memory from the start of the drive. It uses the commands that actually led to the recorded images, even when we replace a bad command as a training target.
 
-The [target builder](targets.py) uses circuit position only during data preparation. For a displaced car it estimates the direction to the instructor’s path. It limits the extra steering as speed increases, reduces speed demand when misaligned and limits throttle during excess rotation. These are approximate teaching commands. A controller did not drive 36,112 successful recoveries.
+| Source | Observations | How we set the target |
+| --- | ---: | --- |
+| Three laps from the [RISE motion controller](../../docs/RISE_PACE.md) and four drives following road edges on Arc Park and Switchback | 16,568 | Use the recorded steering and pedal commands at the recorded speed and turn rate. |
+| Sixteen earlier attempts by the learner on RISE | 36,112 | Calculate a correction for the car’s actual position, heading, speed and turn rate. |
+| **23 recordings** | **52,680** | Includes 1,423 examples from the approach to the start line. |
 
-No earlier learner observation was more than 4 m/s above the instructor’s speed. In half of each batch, we vary speed by −6 to +10 m/s relative to the instructor and add turn-rate noise with a standard deviation of 0.29 rad/s. We recalculate the command targets. These are altered policy inputs with the original images and histories. They are not simulated vehicle transitions.
+The [correction rules](targets.py) compare the learner’s position with the instructor’s path during data preparation. If the car points across the line, they reduce the requested speed. At high speed they limit how sharply the car steers back. They also limit throttle when the car rotates too quickly. These targets are estimates. The recordings do not contain 36,112 successful recoveries.
 
-[Training](fit.py) starts from the original 1.12 driver. We update the mean-action network, its input projection and a new projection for the eleven path features. The two cameras and the world model stay frozen. We use supervised imitation learning with 3,600 batches of 256 examples, with extra weight on steering errors. The policy does not plan a route by searching imagined futures.
+There were few examples of arriving too fast. Across the 36,112 learner observations, the car never exceeded the instructor’s speed by more than 4 m/s. For half of each training batch we varied speed from 6 m/s below to 10 m/s above the demonstrated speed, subject to limits. We also added noise to the turn rate with a standard deviation of 0.29 rad/s. We recalculated the target while keeping the image and history fixed. This taught responses to altered readings without simulating new vehicle motion.
 
-## How we test it
+## What the training changed
 
-- [Recorded observations](probe.py) isolate how the actor reacts to altered speed and rotation on Motion 01. This lap was excluded from the new fits. It shows another drive on a familiar circuit.
-- [Development runs](select.py) use seed 9 on RISE Short to choose a policy. The decision rule prefers a clean finish, then the shorter time. No clean finish means we compare distance before failure.
-- [Full lap tests](run.py) use the same LC26, starting speed, approach and physics clock. The target is three clean times below 105,642 ms on seeds 11, 12 and 13. A new seed on the same road only tests repeatability.
-- [Steering disturbance](recovery_test.py) tests one 160 ms steering error on a straight using seed 10. This cannot establish recovery from a spin.
-- [Two new roads](roads.py) compare the selected driver with adaptive-fast. Both use the same image-based selector. We reserve both road families before selection and make no changes to the driver between circuits. The roads have new geometry but share a visual style.
+We started with the original RISE driver’s policy and its 1.12 camera calibration. The [training code](fit.py) updated the part of the policy that produces the mean command and the two transformations that combine its inputs. We ran 3,600 updates with 256 examples per update on a WATcloud RTX 2080 Ti. The training objective gave steering error five times the weight of pedal error.
 
-The training scripts require original recording archives and a pinned feature file. We keep those large files outside Git. The released network and training scripts alone cannot recreate the training set.
+This is **supervised imitation learning**. The training objective measures errors in the requested commands. The simulator measures lap time separately. Dreamer supplies memory during driving. The policy does not search through imagined laps.
+
+### What the recorded images could tell us
+
+We kept one more instructor lap, Motion 01, out of these fits. On 2,342 usable observations from that lap, we measured how far the commands differed from the instructor’s. We also [repeated the calculation](probe.py) after adding 8 m/s to the speed reading. The car did not move in response to those requests.
+
+| Policy on the recording | Mean absolute steering error | Mean absolute pedal error | Brake requests with 8 m/s added |
+| --- | ---: | ---: | ---: |
+| Original RISE driver | 0.0802 | 0.5337 | 67.2% |
+| Original policy with the racing-line camera | 0.0597 | 0.5473 | 76.0% |
+| Retrained policy alone | 0.0384 | 0.2714 | 90.4% |
+
+Steering and pedal commands range from −1 to +1. Negative pedal values request braking. We counted brake requests stronger than 5%. This test used the camera network throughout. The retrained policy alone came closest to the instructor, yet it left the road after 2,388 m in the [development drive](../../evidence/policy13/README.md#which-driver-did-we-race). That result led us to use the blend.
 
 ## Run the selected policy
-
-[See the scores and film](../../evidence/policy13/README.md). We selected **40% of the new steering and pedal commands plus 60% of the original commands**. This setting is separate from the visual estimates above. The recorded Motion 01 probe measures the new policy alone with the selector disabled.
 
 Start at the repository root after [setup](../../README.md#run-the-driver). The download contains the new camera and policy. Setup supplies the original policy and world model. Use a new output directory for each run. These commands assume Python 3.11, Chrome and Node 24.
 
@@ -55,13 +68,13 @@ for mode in drive verify; do
 done
 ```
 
-The first command in the loop drives the car. The second recomputes every command from recorded observations and writes `11-stock/verified.json`. Here `stock` means no additional control filter. Use `--smoke` in both calls with a separate output directory for a 100-command check. A different renderer can change the driving outcome. Keep the original result even if the car leaves the road.
+The first pass through the loop drives the car. The second recomputes every command from recorded observations and writes `11-stock/verified.json`. Here `stock` means no additional control filter. Use `--smoke` in both calls with a separate output directory for a 100-command check. A different renderer can change the driving outcome. Keep the original result even if the car leaves the road.
 
 ## Training record
 
 We ran the fit on WATcloud with JAX 0.4.33 and Optax 0.2.3. See the [optimizer log](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/fit.json). The training archive contains 23 recordings. The driver selected the camera network for every RISE recording and road edges for every generated road. The image style can therefore reveal which type of road the car is on.
 
-The following commands describe the original training job for a local archive. `ARCHIVE` must contain the original manifests and recordings in the [feature builder’s directory structure](features.py). Set `LINE` to the [camera weights](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.1/line.npz). Feature extraction checks the input files. Fitting checks the exact feature archive hash. Different numerical backends can produce different bytes.
+**The original recordings stay outside Git.** The release is sufficient for driving and new evaluations. Repeating the training job requires the local archive. `ARCHIVE` must contain the original manifests and recordings in the [feature builder’s directory structure](features.py). Set `LINE` to the [camera weights](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.1/line.npz). Feature extraction checks the input files. Fitting checks the exact feature archive hash. Different numerical backends can produce different bytes.
 
 ```sh
 export PYTHONPATH=python:.

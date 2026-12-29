@@ -1,65 +1,103 @@
-# Can the driver finish a faster lap?
+# Three clean laps under 1:43 on RISE Short
 
-**Yes on RISE Short.** The new driver beat the previous best of 1:45.642 in three scored starts. All three times fell within 0.256 seconds. On two new circuits the car stayed on the road, but it lost about half a second to the existing driver on each.
+Our LC26 driver completed the three scored starts on RISE Motordrome Short in **1:42.184, 1:42.440 and 1:42.362**. Each beat the previous best of 1:45.642. On two unfamiliar layouts the same driver finished cleanly and lost about half a second per lap to the existing adaptive driver.
 
-[Watch the 1:42.184 lap with engine sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/RISE-recovery.mp4) · [Run the driver](../../scripts/policy13/README.md) · [Download weights and records](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v1.1.0-alpha.2)
+[Watch the fastest lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/RISE-recovery.mp4) · [Training and setup](../../scripts/policy13/README.md) · [All measurements](results.json) · [Release files](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v1.1.0-alpha.2)
 
-## How we chose the driver
+## Which driver did we race?
 
-The [earlier racing-line camera](../line12/README.md) helped on the first part of RISE Short. The car still left the road. We kept that camera, the original road network and DreamerV3’s memory fixed. We trained the policy that turns these signals into steering, throttle and brake commands. The [training notes](../../scripts/policy13/README.md) separate recorded commands from corrections calculated for earlier driving mistakes.
+The [first racing-line experiment](../line12/README.md) brought the car closer to the instructor’s path over the first 3 km. The car still went off track on all three scored starts with that camera. We then retrained the policy to choose controls from the new camera readings and DreamerV3’s memory. We kept both camera networks and the world model fixed.
 
-We tried two settings on development seed 9. The retrained policy alone left the road 2,388 m into the timed lap. Combining 40% of its commands with 60% of the original policy’s commands gave **1:42.368**. We [fixed that combination](selection.json) before testing it. Both policies read the same memory. Only the command sent to the car enters the next memory update.
+We used a separate start on RISE Short to choose between two settings.
 
-## RISE Short on WATcloud
+| Development test, seed 9 | Result |
+| --- | ---: |
+| Retrained policy alone | Off track after 2,388 m |
+| 40% retrained commands + 60% original commands | 1:42.368 |
 
-We used the LC26 in the original LibreCorsa simulation. The car starts at 5 m/s about 200 m before the clock starts. The game updates physics 500 times a second. The driver acts 25 times a second. Each pair used the same RTX 3090 renderer, starting state and first image. We kept every scored attempt. We varied the policy seed on the same training circuit.
+Every 40 ms, the **blended driver** combines two steering requests and two pedal requests. Both policies see the same recent history. The game receives one steering command and one pedal command. We [locked the weights and mix](selection.json) before scoring the driver. The development lap does not count toward the three tests.
 
-| Policy seed | Original 1.12 | New driver | Peak speed of new driver |
-|---|---:|---:|---:|
+## How much faster was it?
+
+We set [one target](rise.md) before testing. The blended driver had to finish all three starts below 1:45.642 with no contact or time off track. We counted every attempt. The game measured the lap after a 200 m approach.
+
+| Policy seed | Original RISE driver | Blended driver | Blended driver’s top speed |
+| ---: | ---: | ---: | ---: |
 | 11 | Off track at 3,438 m | **1:42.184** | 295.1 km/h |
 | 12 | 1:46.630 | **1:42.440** | 294.7 km/h |
 | 13 | Off track at 3,436 m | **1:42.362** | 295.2 km/h |
 
-The median was **1:42.362**. The previous best came from a different seed on a GTX 1080. Seed 12 was the only pair in which both cars finished. The gain in that pair was **4.190 s**. The mean absolute change over 100 ms fell 16.2% for steering and 23.8% for the signed pedal. These measures describe the controls. They do not measure passenger comfort.
+The median was **1:42.362**. Just **0.256 s** separated the fastest and slowest laps. Each seed changes how Dreamer samples its internal state. The trained weights and circuit stayed fixed. These three starts measure repeatability on a familiar track.
 
-| Native sector | Previous best | New best | Time saved |
-|---|---:|---:|---:|
-| 1 | 27.406 s | 26.020 s | 1.386 s |
-| 2 | 38.386 s | 37.760 s | 0.626 s |
-| 3 | 39.850 s | 38.404 s | 1.446 s |
-| Total | 1:45.642 | 1:42.184 | **3.458 s** |
+### Comparing best laps gives a gain of 3.458 seconds
 
-The gap to the [historical 1:25.688 reference](../line12/README.md) fell from 19.954 to 16.496 seconds. The reference supplied no training observations. It is a comparison on physics version 538, with no claim of optimality.
+The [previous best](../line12/README.md) came from an earlier run on a GTX 1080. The new best came from seed 11 on an RTX 3090. The game recorded the following times for the three sections of the 5,340 m circuit.
 
-## What happened on new roads?
+| Sector | Previous best | New best | Time saved | Gap to the historical reference |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 27.406 s | 26.020 s | 1.386 s | 4.644 s |
+| 2 | 38.386 s | 37.760 s | 0.626 s | 4.152 s |
+| 3 | 39.850 s | 38.404 s | 1.446 s | 7.700 s |
+| **Lap** | **1:45.642** | **1:42.184** | **3.458 s** | **16.496 s** |
 
-We reserved two new circuit families before choosing the policy. Their layout identifiers and parent hashes were absent from our training and previous test records. Each driver had one attempt per circuit on an Apple M2. The initial states and images matched. All four attempts finished without contact or time off the road.
+Sector 3 produced the largest gain. It also accounts for nearly half the remaining gap. The reference is McWheelyam’s [recorded 1:25.688 on physics version 538](../line12/results.json). We excluded that recording from training. It gives us a fixed comparison for this version of LibreCorsa. The fastest possible lap remains unknown.
 
-| Layout seed | Length | Original adaptive-fast | New driver | Extra time | Change in steering movement | Change in pedal movement |
-|---|---:|---:|---:|---:|---:|---:|
-| 130269 | 2,725 m | 1:29.192 | 1:29.734 | +0.542 s | −2.8% | −8.5% |
-| 130279 | 3,110 m | 1:41.704 | 1:42.184 | +0.480 s | −7.4% | −11.1% |
+### The only pair with two finishes gives a gain of 4.190 seconds
 
-Movement uses the same 100 ms measure. The identical 1:42.184 times on layout 130279 and RISE came from different recordings. The new driver peaked near 114 km/h on the generated roads. Their curvature, speed settings and appearance differ from RISE.
+For each pair we matched the starting state, first image, policy seed and renderer. Only **seed 12** produced two valid times. We cannot assign a time difference to the two failures.
 
-The driver received no position, map, circuit identifier, teacher or clock. Its image selector used the camera network throughout RISE and road edges throughout both new circuits. On the latter, the learned path still adjusted the road estimate and supplied inputs to the policy. The two roads share the scenery used in training. This supports clean driving on new layouts within that setting. It cannot rule out memorization of RISE or establish that the learned racing line transfers at high speed.
+| Seed 12 measurement | Original RISE driver | Blended driver |
+| --- | ---: | ---: |
+| Lap time | 1:46.630 | 1:42.440 |
+| Top speed | 290.2 km/h | 294.7 km/h |
+| Share of timed lap at 95% throttle or more | 53.3% | 44.1% |
+| Share of timed lap at 5% brake or more | 17.1% | 17.3% |
+| Mean steering change over 100 ms | 0.0313 | 0.0262 |
+| Mean pedal change over 100 ms | 0.1633 | 0.1245 |
 
-## Can the driver correct a steering error?
+The faster driver spent less of the lap near full throttle. Its average steering change fell **16.2%** and its average pedal change fell **23.8%**. We compared the game’s applied controls 100 ms apart and averaged the absolute differences. One unit means steering from centre to full lock or moving from zero to full throttle or brake. This measures control movement. A single pair cannot tell us which change made the lap faster.
 
-We added 9% of full left steering for 160 ms on a straight. The driver received the actual resulting commands in its history. It received no warning. We required a measurable excursion, a temporary violation and a return inside the [predefined limits](pulse.md) by two seconds after release. Both drivers passed and drove cleanly until the 14.4 s test ended.
+## Did the car recover from a steering error?
 
-| Measurement | Original 1.12 | New driver |
-|---|---:|---:|
-| Peak sideways change from pulse onset | 1.116 m | 0.743 m |
-| Peak absolute turn rate | 0.318 rad/s | 0.437 rad/s |
-| Distance from road centre after 2 s | 0.485 m | 0.301 m |
-| Speed after 2 s | 274.46 km/h | 273.15 km/h |
+We added 9% of full left steering for 160 ms on a straight. The driver received no warning. Its memory included the actual command sent to the car. We ran this [short test](pulse.md) once per driver on an Apple M2 using seed 10.
 
-One pixel differed at reset. The cars were 34.61 m and 28.26 m past the start at pulse onset. The new driver moved less sideways but turned more sharply. This single pair on a straight cannot establish better recovery in corners.
+| Measurement | Original RISE driver | Blended driver |
+| --- | ---: | ---: |
+| Largest sideways change from the starting offset | 1.116 m | 0.743 m |
+| Highest absolute turn rate | 0.318 rad/s | 0.437 rad/s |
+| Distance from road centre two seconds after release | 0.485 m | 0.301 m |
+| Speed at that point | 274.46 km/h | 273.15 km/h |
+
+**Both recovered.** Each car moved at least 0.5 m sideways and briefly exceeded the turn-rate limit. By two seconds after release, the last ten readings for each car met all three limits. The car stayed within 2 m of the road centre, turned at most 0.30 radians per second and travelled at least 55 m/s.
+
+Neither car ever crossed the 2 m boundary during the measurement. The blended driver moved less sideways and reached a higher turn rate. At the start of the disturbance, the original car was 34.61 m past the timing line. The other was 28.26 m past it. One initial pixel differed. Both stayed on track until the test ended at 14.4 seconds. This test tells us little about recovery from a spin or a missed corner.
+
+## Did the speed gain carry over to new circuits?
+
+**No.** We reserved [two new layouts](roads.md) before selecting the policy. The roads had different turns and familiar scenery. We compared the blended driver with the existing **adaptive driver** (`adaptive-fast`), which can already follow visible road edges. Each had one attempt per circuit on an Apple M2. Both started with identical vehicle states and images on each road.
+
+| Circuit length and layout seed | Adaptive driver | Blended driver | Extra time |
+| --- | ---: | ---: | ---: |
+| 2,725 m · 130269 | 1:29.192 | 1:29.734 | +0.542 s |
+| 3,110 m · 130279 | 1:41.704 | 1:42.184 | +0.480 s |
+
+All four runs finished without contact or time off track. Average steering changes fell by 2.8% on the shorter circuit and 7.4% on the longer one. Pedal changes fell 8.5% and 11.1%. We used the same 100 ms measure as on RISE. The 1:42.184 on the longer road happens to match the best RISE time. They are separate recordings.
+
+Both drivers used the road edges on **every decision** here. The blended driver also used the learned path to adjust its estimates. Top speed was about 114 km/h. On RISE the blended driver used the camera network throughout and reached 295 km/h.
+
+The earlier camera experiment used [different roads and different guidance](../line12/README.md#other-starts). Its two crashes and these two clean finishes cannot isolate the effect of retraining. Finishing unfamiliar turns with familiar scenery leaves open whether the driver recognizes RISE from its appearance.
 
 ## Check the evidence
 
-- [RISE plan](rise.md) · [New-road plan](roads.md) · [Steering test](pulse.md) · [Results, file hashes and training record](results.json)
-- We checked the simulator clock and recomputed 14,477 scored RISE commands, 10,045 new-road commands and 720 steering-test commands from saved inputs. Recomputing commands cannot reproduce the behavior of a fresh browser run with different pixels.
-- The [film](../../scripts/policy13/film.py) shows all 2,710 decisions for seed 11 in order. It enlarges the actual 64 × 64 image. The display uses recorded positions for the map and interpolates the previous best at equal distance. Neither enters the driver. The [engine sound](../../scripts/showcase/AUDIO.md) comes from replaying the controls with the recorded poses. The other results are timing records without films.
-- From the repository root, run `make check` to check the public summaries. Run `python3.11 evidence/policy13/verify.py PATH_TO_DOWNLOADS` to also check the downloaded `actor.npz` and `RISE-recovery.mp4`. Exact replays and training require the original local archives.
+The [release](https://github.com/sabdulmajid/dreamer-corsa/tree/v1.1.0-alpha.2) identifies the code. [results.json](results.json) records the game version, model and track hashes, settings, seeds, simulation times and outcomes. WATcloud hosted the RISE timing runs. The LC26 started at 5 m/s. LibreCorsa ran 500 physics updates per second with 25 driver decisions per second.
+
+| Scored test | Drives | Commands reproduced from saved inputs |
+| --- | ---: | ---: |
+| RISE Short | 6 | 14,477 |
+| Steering error | 2 | 720 |
+| Unfamiliar circuits | 4 | 10,045 |
+| **Total** | **12** | **25,242** |
+
+The [film](../../scripts/policy13/film.py) shows all 2,710 decisions from seed 11 in order. It enlarges the actual camera image. The map and time difference come from the recordings and appear only in the display. The [engine sound](../../scripts/showcase/AUDIO.md) comes from replaying the commands with the recorded poses. The other tests have timing records only.
+
+Run `make check` from the repository root to check the public records. To check downloaded copies of `actor.npz` and `RISE-recovery.mp4`, run `python3.11 evidence/policy13/verify.py PATH_TO_DOWNLOADS`. Recomputing the original commands requires the private recordings. A new browser run can differ.

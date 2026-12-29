@@ -1,14 +1,16 @@
 # How the LC26 driver works
 
-[Project overview](../README.md) · [Watch the 1:45.766 lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4) · [Run it locally](../scripts/driver/README.md) · [Training instructions](../scripts/distill/fit.md) · [Experiments](HISTORY.md)
+[Project overview](../README.md) · [Watch the original driver’s 1:45.766 lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4) · [Run it locally](../scripts/driver/README.md) · [Training instructions](../scripts/distill/fit.md) · [Experiments](HISTORY.md)
 
 **The LC26 learns to drive by imitation using a world model and a separate view of the road.** The world model learns what can happen after a command. The driving policy learns which command to send. LibreCorsa runs the physics and decides whether the car finishes a valid lap.
 
 At the [West Hill Hairpin](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4), the driver has to brake before the tightest part of the bend. A single image shows the road ahead. Earlier images and steering commands give context about how the car got there. We tested [how memory changes the drive](STUDIES.md) and [whether it can replace missing road information](ROBUSTNESS.md).
 
-The [new racing-line policy](../scripts/policy13/README.md) builds on the original driver described here. We froze both camera networks and Dreamer’s world model. We retrained the part that chooses commands. The [three scored RISE runs](../evidence/policy13/README.md) used a fixed blend of 40% new and 60% original commands.
+The [latest driver](../scripts/policy13/README.md) adds a racing-line estimate and combines the commands of two policies that share the same memory. It [completed three laps under 1:43](../evidence/policy13/README.md).
 
 ## One driving decision
+
+The diagram follows the original RISE driver. See [how the two policies work together](../scripts/policy13/README.md#what-reaches-the-driver) for the changes in the latest release.
 
 ```mermaid
 flowchart TD
@@ -52,6 +54,8 @@ Consider a brake command. Before seeing the next image, the RSSM can predict a d
 The [predicted and actual footage](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/forecast.mp4) tests a recorded action sequence. It cannot show what would have happened if the driver had braked earlier.
 
 ## What the driver learned
+
+This section covers the original driver. The [later policy training set](../scripts/policy13/README.md#where-the-training-targets-came-from) reuses some of the same laps. The two example counts overlap.
 
 All RISE data came from the built-in LC26 on RISE Motordrome Short. A transition pairs the current observation and command with the next observation. Each sequence stops at the episode boundary. The full [data inventory](../evidence/showcase/README.md#training-data) identifies the runs and their uses.
 

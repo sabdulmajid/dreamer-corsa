@@ -2,6 +2,25 @@
 
 [Current study and videos](../README.md)
 
+## From road edges to racing lines
+
+The films use the model names from each experiment. The links below explain what changed and which circuits the car had already seen.
+
+| Question | Finding | Evidence |
+| --- | --- | --- |
+| Could a new camera teach a racing line? | The car came closer to the demonstrated path over the first 3 km. It finished none of three matched starts. | [Camera test](../evidence/line12/README.md) · [Turn 13 spin](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.1/RISE-Short-turn13.mp4) |
+| Would smoothing commands prevent a crash? | With and without the filter, the driver finished two of six starts. | [Control smoothing](../evidence/smooth11/README.md) |
+| Could memory help when the camera failed? | A simple fallback finished 22 of 30 trials, compared with 17 for memory repair. | [Camera failures](ROBUSTNESS.md) · [Film with sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/camera-faults.mp4) · [Four-page report](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/Dreamer-Corsa-study.pdf) |
+| Could one driver handle both kinds of road? | A selector used the image to choose road edges or the camera network. One fixed driver finished all five familiar circuits. | [Selector](../evidence/guidance8/README.md) · [Faster settings](../evidence/guidance8/fast/README.md) |
+| Did the fast RISE setting always work? | It ran 1:45.766 on a GPU and left the road after Turn 13 in a separate Mac recording. | [Full lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4) · [Mac failure](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4) · [Timing checks](../evidence/speed8/README.md) |
+| Could the car follow the edges of an unfamiliar road? | It completed North Loop and South Loop on its first attempts. The same method failed on RISE. | [Track layouts](../evidence/transfer/README.md) · [Comparison film](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/new-roads.mp4) · [All five circuits](../evidence/matrix8/README.md) |
+
+[![Two earlier drivers approach Turn 7. Select for a nine-second comparison.](media/south-hairpin.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/turn-seven.mp4)
+
+At 3,400 m, the driver on the right used 99.7% throttle at 119.6 km/h. The driver on the left used 1.7% at 104.2 km/h. The car on the right ran wide about 27 m later. The cars also took different lines, so these [readings](../evidence/limit/corner.json) cannot isolate the effect of throttle.
+
+[Film archive](../evidence/showcase/README.md) · [Camera resolution](../evidence/resolution/README.md) · [Memory experiments](STUDIES.md) · [Build a circuit](VARIANTS.md) · [Game interface](ACTUAL_GAME.md)
+
 ## Distillation and new venues (v0.4.0)
 
 **Can a camera driver learn a racing line from fast laps and use it on a new circuit?** A DreamerV3 driver trained in LibreCorsa's built-in LC26 cut **5.900 seconds** from the previous driver's RISE lap and reached **232.7 km/h**. It went farther on both new circuits. It finished neither.
