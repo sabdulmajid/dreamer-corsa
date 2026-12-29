@@ -22,6 +22,7 @@ setup:
 	@$(DRIVER) --prepare
 
 check:
+	@$(PYTHON) -B evidence/policy13/verify.py
 	@$(PYTHON) -B evidence/smooth11/check.py
 	@$(PYTHON) -B evidence/line12/verify.py
 	@$(PYTHON) scripts/limit/verify.py

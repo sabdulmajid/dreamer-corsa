@@ -6,6 +6,8 @@
 
 At the [West Hill Hairpin](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4), the driver has to brake before the tightest part of the bend. A single image shows the road ahead. Earlier images and steering commands give context about how the car got there. We tested [how memory changes the drive](STUDIES.md) and [whether it can replace missing road information](ROBUSTNESS.md).
 
+The [new racing-line policy](../scripts/policy13/README.md) builds on the original driver described here. We froze both camera networks and Dreamer’s world model. We retrained the part that chooses commands. The [three scored RISE runs](../evidence/policy13/README.md) used a fixed blend of 40% new and 60% original commands.
+
 ## One driving decision
 
 ```mermaid

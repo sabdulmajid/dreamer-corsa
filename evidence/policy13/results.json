@@ -1,0 +1,1255 @@
+{
+  "source_base_commit": "c0f2d04b60f87d501ed19b7c5e1c00de76291a66",
+  "release": "v1.1.0-alpha.2",
+  "source": {
+    "scripts/policy13/features.py": "30b4c0c26013bf5b500961a5c3275ac5563a2fd6414df19bfe385419325c49de",
+    "scripts/policy13/film.py": "0dc9cf170619e5a19320c3c0b6a59c153dbd70523047f7c25510c37e1ee239f1",
+    "scripts/policy13/fit.py": "8a4318901658c33ef86e89edbe3e6f064ca52460cde989bb33d73828df69b63c",
+    "scripts/policy13/policy.py": "33abb568ad856f8f5553ce8e57be7a889ae273af4c8958ff93bf8ba5fde3b933",
+    "scripts/policy13/prepare_roads.py": "15638a228807400da950e82a564b661b1fe2a51b3b521240354327ccca85934f",
+    "scripts/policy13/probe.py": "3800a48c92e1f86b0b987adf1698dabbc314d9e890ff77fbca6fef021e300821",
+    "scripts/policy13/recovery_test.py": "53c5e20c2167667bfa426e7ebaa286627ecb4a23f05a8bf3ddea2103348f8575",
+    "scripts/policy13/roads.py": "67fe5c579b8bd7752e5541ff42987c417b14378770bf1792e837fed022ce7124",
+    "scripts/policy13/run.py": "987d08fc8b8fd9a44679f5c33d801236445d6e12d91373e0c9c702c521835d4d",
+    "scripts/policy13/select.py": "1744954bfdc83b4afd12416ec3da8c21abcc855271a270a6247db19b572fc114",
+    "scripts/policy13/targets.py": "daf1490ed19600e266d1b7842e27dbff1b8153a093d3369eb47ec3c2cbe927d4"
+  },
+  "profile": {
+    "game": "LibreCorsa LC26",
+    "physics_hz": 500,
+    "control_hz": 25,
+    "launch_mps": 5,
+    "action": [
+      "steering",
+      "signed pedal"
+    ],
+    "observations": [
+      "64x64 RGB",
+      "speed",
+      "yaw rate",
+      "episode flags"
+    ],
+    "teacher": false,
+    "filter": "stock",
+    "rise_split": "train geometry",
+    "transfer_split": "test geometry",
+    "transfer_renderer": "Apple M2"
+  },
+  "fit": {
+    "pilot": false,
+    "updates": 3600,
+    "batch": 256,
+    "seed": 367,
+    "platform": "gpu",
+    "device_kind": "NVIDIA GeForce RTX 2080 Ti",
+    "jax": "0.4.33",
+    "optax": "0.2.3",
+    "memory_bytes": 17752064,
+    "base_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+    "line_sha256": "05479d0841cba658c037c2ffbf7ee4b633106184b1a2790ba64c3ca35dafd7c2",
+    "data_sha256": "0196744b7396f0ef3c70976b17adfa12d93af3339196b530e1388d879d3d9662",
+    "actor_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+    "changed": [
+      "path_projection",
+      "pol/head/action/mean/bias",
+      "pol/head/action/mean/kernel",
+      "pol/mlp/linear0/bias",
+      "pol/mlp/linear0/kernel",
+      "pol/mlp/linear1/bias",
+      "pol/mlp/linear1/kernel",
+      "pol/mlp/linear2/bias",
+      "pol/mlp/linear2/kernel",
+      "pol/mlp/norm0/scale",
+      "pol/mlp/norm1/scale",
+      "pol/mlp/norm2/scale",
+      "projection"
+    ],
+    "history": [
+      {
+        "step": 1,
+        "batch_mae": [
+          0.05340273678302765,
+          0.43852055072784424
+        ]
+      },
+      {
+        "step": 600,
+        "batch_mae": [
+          0.03770124539732933,
+          0.22185231745243073
+        ]
+      },
+      {
+        "step": 1200,
+        "batch_mae": [
+          0.040375493466854095,
+          0.22559837996959686
+        ]
+      },
+      {
+        "step": 1800,
+        "batch_mae": [
+          0.03553419187664986,
+          0.24634015560150146
+        ]
+      },
+      {
+        "step": 2400,
+        "batch_mae": [
+          0.03481997922062874,
+          0.19452126324176788
+        ]
+      },
+      {
+        "step": 3000,
+        "batch_mae": [
+          0.038034211844205856,
+          0.20156079530715942
+        ]
+      },
+      {
+        "step": 3600,
+        "batch_mae": [
+          0.037753619253635406,
+          0.2277153730392456
+        ]
+      }
+    ],
+    "training_probe_before": [
+      0.050570644438266754,
+      0.4239213764667511
+    ],
+    "training_probe_after": [
+      0.03210566192865372,
+      0.16153016686439514
+    ],
+    "rows": 52680,
+    "launch_rows": 1423,
+    "code": {
+      "policy.py": "33abb568ad856f8f5553ce8e57be7a889ae273af4c8958ff93bf8ba5fde3b933",
+      "fit.py": "8a4318901658c33ef86e89edbe3e6f064ca52460cde989bb33d73828df69b63c",
+      "targets.py": "daf1490ed19600e266d1b7842e27dbff1b8153a093d3369eb47ec3c2cbe927d4"
+    }
+  },
+  "labels": {
+    "violations": 0,
+    "max_increase": 0.0,
+    "source_sha256": "daf1490ed19600e266d1b7842e27dbff1b8153a093d3369eb47ec3c2cbe927d4",
+    "inputs": {
+      "train": "2343fd61ace811e1e8fa73f9db9dd3df3b044ca5844495de1eca5dddc38fa710",
+      "recover": "32b2ea2e2a5a9fffd9d715b2ddf62229aa5a1b744056e3145f8343b5cde10707",
+      "roads": "3a3f2153ed0d6c8f32480d5bd10ecbd36ede139d9b8bbd7d892633cb660d07b2"
+    },
+    "training_rows": 52680,
+    "direct_rows": 16568,
+    "relabelled_rows": 36112,
+    "launch_rows": 1423,
+    "direct_max_abs_error": [
+      0.0,
+      0.0
+    ],
+    "relabelled_mean_abs_change": [
+      0.07377540320158005,
+      0.34443673491477966
+    ],
+    "synthetic_plus_8_mps_brake_count": 52680,
+    "relabelled_overspeed_gt_4mps": 0,
+    "relabelled_overspeed_gt_1mps": 484,
+    "excess_rotation_above_099_count": 142,
+    "max_pedal_at_those_rows": 0.0021706819534301758,
+    "mirrored_max_error": 0.0,
+    "note": "Label checks only. No simulated driving. Plus 8 m/s is relative to the demonstrated speed."
+  },
+  "recorded_probe": {
+    "scope": "Motion 01, timed rows with valid labels. This changes policy inputs only. All histories use the recorded preceding controls. A sensitivity check cannot establish successful driving.",
+    "actor_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+    "lap_sha256": "b3207dc4650d235af0a7b697e6273d398a89e6569b46604404b58e8bd11d7570",
+    "observations": 2342,
+    "drivers": {
+      "original": {
+        "action_mae": [
+          0.08017793297767639,
+          0.5336781740188599
+        ],
+        "brake_fraction": 0.36848847139197266,
+        "brake_at_plus8": 0.6720751494449189,
+        "less_pedal_at_plus8": 0.7190435525192144,
+        "steer_against_yaw_fraction": 0.8539709649871904
+      },
+      "camera40": {
+        "action_mae": [
+          0.05973159894347191,
+          0.5473100543022156
+        ],
+        "brake_fraction": 0.34244235695986336,
+        "brake_at_plus8": 0.7604611443210931,
+        "less_pedal_at_plus8": 0.7553373185311699,
+        "steer_against_yaw_fraction": 0.9376601195559351
+      },
+      "refit": {
+        "action_mae": [
+          0.03842819109559059,
+          0.2713505029678345
+        ],
+        "brake_fraction": 0.09479077711357814,
+        "brake_at_plus8": 0.9039282664389411,
+        "less_pedal_at_plus8": 0.9816396242527754,
+        "steer_against_yaw_fraction": 0.977796754910333
+      }
+    }
+  },
+  "reference": {
+    "policy_seed": 6,
+    "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+    "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+    "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "inputs_sha256": "c88d3131e4e05f79f795424dd2f4abcf3c3bf497846fb26248faabfba004dd25",
+    "trace_sha256": "a2481a65df649fcecbaaa50fca57ba18685be9565dce9c5583449cf3e58a0f12",
+    "simulation_seconds": 111.8,
+    "native_lap_ms": 105642,
+    "native_valid_lap": true,
+    "sector_ms": [
+      27406,
+      38386,
+      39850
+    ],
+    "renderer": "NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GeForce GTX 1080 (0x00001B80)), NVIDIA",
+    "driver": "gain-1.12",
+    "track_id": "rwanda_official_short",
+    "actions": 2795,
+    "reproduced_actions": 2795
+  },
+  "rise": {
+    "selection": "4f4611fa2475c47c24ace4c97550f6dde0fd8740723171a8d59012df123e96c1",
+    "protocol": "cff0e1c52ce6e6743eae036fb48c17b3008198bb3921cf5a3046b99a8aba62f7",
+    "mix": 0.4,
+    "actor": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+    "trials": [
+      {
+        "policy_seed": 9,
+        "mix": 0.4,
+        "model_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+        "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+        "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+        "track_id": "rwanda_official_short",
+        "renderer": "NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GeForce RTX 3090 (0x00002204)), NVIDIA",
+        "environment_seed": 1,
+        "actions": 2715,
+        "simulation_seconds": 108.60000000000001,
+        "native_valid_lap": true,
+        "native_lap_ms": 102368,
+        "termination_reason": "lap_complete",
+        "on_road_timed_m": 5340,
+        "on_road_from_reset_m": 5540.859,
+        "off_track_s": 0,
+        "contact_s": 0,
+        "first_failure_tick": null,
+        "sector_ms": [
+          26108,
+          37850,
+          38410
+        ],
+        "trace_sha256": "22eef1e626b13e0faf1d6c66ee7d8c02cdb640c48c2ba061c521c8bb421cde90",
+        "inputs_sha256": "eadaa6f8ef89c9bf54d7cb38cc7392628adcbfd4d02686f7e1b10874cc19d2da",
+        "reproduced_actions": 2715,
+        "guidance": {
+          "camera_frames": 2715,
+          "edge_frames": 0,
+          "switches": 0
+        },
+        "stage": "development",
+        "actor": "recovery",
+        "timed": {
+          "mean_abs_100ms": [
+            0.025893395064891533,
+            0.12367729572742
+          ],
+          "p95_abs_100ms": [
+            0.08259972929954529,
+            0.523066807538271
+          ],
+          "full_throttle_pct": 44.670209440450144,
+          "braking_pct": 17.231947483588623,
+          "start_kmh": 232.91349606835882,
+          "peak_kmh": 294.3481440736627
+        },
+        "native_ticks": 54300,
+        "track_length_m": 5340,
+        "approach_m": 199.983,
+        "peak_from_reset_kmh": 294.35,
+        "current_fidelity_verified": true
+      },
+      {
+        "policy_seed": 9,
+        "mix": 1.0,
+        "model_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+        "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+        "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+        "track_id": "rwanda_official_short",
+        "renderer": "NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GeForce RTX 3090 (0x00002204)), NVIDIA",
+        "environment_seed": 1,
+        "actions": 1207,
+        "simulation_seconds": 48.28,
+        "native_valid_lap": false,
+        "native_lap_ms": null,
+        "termination_reason": "off_track",
+        "on_road_timed_m": 2388.245,
+        "on_road_from_reset_m": 2588.227,
+        "off_track_s": 0.4100000000000003,
+        "contact_s": 0,
+        "first_failure_tick": 24135,
+        "sector_ms": null,
+        "trace_sha256": "309834350f30c48a9a5ce0c72da34981d362da1f9d6a66e979910a901cd3e834",
+        "inputs_sha256": "e93a2a0e7a8a555ae5a77184c83a59d33e1ba30bd08569ca80ec07c0aff496b2",
+        "reproduced_actions": 1207,
+        "guidance": {
+          "camera_frames": 1207,
+          "edge_frames": 0,
+          "switches": 0
+        },
+        "stage": "development",
+        "actor": "recovery",
+        "timed": null,
+        "native_ticks": 24140,
+        "track_length_m": 5340,
+        "approach_m": 199.983,
+        "peak_from_reset_kmh": 290.13,
+        "current_fidelity_verified": true
+      },
+      {
+        "policy_seed": 11,
+        "mix": null,
+        "model_sha256": null,
+        "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+        "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+        "track_id": "rwanda_official_short",
+        "renderer": "NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GeForce RTX 3090 (0x00002204)), NVIDIA",
+        "environment_seed": 1,
+        "actions": 1758,
+        "simulation_seconds": 70.32000000000001,
+        "native_valid_lap": false,
+        "native_lap_ms": null,
+        "termination_reason": "off_track",
+        "on_road_timed_m": 3438.352,
+        "on_road_from_reset_m": 3638.335,
+        "off_track_s": 0.4040000000000003,
+        "contact_s": 0,
+        "first_failure_tick": 35158,
+        "sector_ms": null,
+        "trace_sha256": "c92622c0b4cb772864496e2489ad024c4d603c1dacc57c0281af25492fdb3f1e",
+        "inputs_sha256": "2e964bb4ce235fa86caa5e36b9a195c5b628da4921e3ee2dcfb04e55865e0ec1",
+        "reproduced_actions": 1758,
+        "guidance": null,
+        "stage": "evaluation",
+        "actor": "original",
+        "timed": null,
+        "native_ticks": 35160,
+        "track_length_m": 5340,
+        "approach_m": 199.983,
+        "peak_from_reset_kmh": 295.46,
+        "current_fidelity_verified": true
+      },
+      {
+        "policy_seed": 11,
+        "mix": 0.4,
+        "model_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+        "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+        "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+        "track_id": "rwanda_official_short",
+        "renderer": "NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GeForce RTX 3090 (0x00002204)), NVIDIA",
+        "environment_seed": 1,
+        "actions": 2710,
+        "simulation_seconds": 108.4,
+        "native_valid_lap": true,
+        "native_lap_ms": 102184,
+        "termination_reason": "lap_complete",
+        "on_road_timed_m": 5340,
+        "on_road_from_reset_m": 5540.019,
+        "off_track_s": 0,
+        "contact_s": 0,
+        "first_failure_tick": null,
+        "sector_ms": [
+          26020,
+          37760,
+          38404
+        ],
+        "trace_sha256": "94aaa14d779adf810425bf063378513e658c7f0b8f73655d94cf5f2b504af143",
+        "inputs_sha256": "264783e61b5de8b8e382f7a949ca0be12b284f7100724af820531d1ea04ff974",
+        "reproduced_actions": 2710,
+        "guidance": {
+          "camera_frames": 2710,
+          "edge_frames": 0,
+          "switches": 0
+        },
+        "stage": "evaluation",
+        "actor": "recovery",
+        "timed": {
+          "mean_abs_100ms": [
+            0.026327048513553327,
+            0.1231216264287254
+          ],
+          "p95_abs_100ms": [
+            0.08887498033046719,
+            0.4970973879098892
+          ],
+          "full_throttle_pct": 43.04392077037501,
+          "braking_pct": 17.067251233069758,
+          "start_kmh": 232.99042002531948,
+          "peak_kmh": 295.06811179506246
+        },
+        "native_ticks": 54200,
+        "track_length_m": 5340,
+        "approach_m": 199.983,
+        "peak_from_reset_kmh": 295.07,
+        "current_fidelity_verified": true
+      },
+      {
+        "policy_seed": 12,
+        "mix": null,
+        "model_sha256": null,
+        "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+        "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+        "track_id": "rwanda_official_short",
+        "renderer": "NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GeForce RTX 3090 (0x00002204)), NVIDIA",
+        "environment_seed": 1,
+        "actions": 2819,
+        "simulation_seconds": 112.76,
+        "native_valid_lap": true,
+        "native_lap_ms": 106630,
+        "termination_reason": "lap_complete",
+        "on_road_timed_m": 5340,
+        "on_road_from_reset_m": 5541.214,
+        "off_track_s": 0,
+        "contact_s": 0,
+        "first_failure_tick": null,
+        "sector_ms": [
+          27826,
+          38786,
+          40018
+        ],
+        "trace_sha256": "5b32c9dd340c4093f6bc9c582292aab786a59d9908f60930d102ad23d3d1dc1d",
+        "inputs_sha256": "d215b6fc00b9e699aada7b7f31cd16ef9f289e5c402d3d08d7ee0c9de79c4666",
+        "reproduced_actions": 2819,
+        "guidance": null,
+        "stage": "evaluation",
+        "actor": "original",
+        "timed": {
+          "mean_abs_100ms": [
+            0.031297558800108004,
+            0.16333255930480686
+          ],
+          "p95_abs_100ms": [
+            0.0964942620303481,
+            0.7062316834926605
+          ],
+          "full_throttle_pct": 53.31145081121635,
+          "braking_pct": 17.10588014630029,
+          "start_kmh": 233.63184548247534,
+          "peak_kmh": 290.1971211677859
+        },
+        "native_ticks": 56380,
+        "track_length_m": 5340,
+        "approach_m": 199.983,
+        "peak_from_reset_kmh": 290.2,
+        "current_fidelity_verified": true
+      },
+      {
+        "policy_seed": 12,
+        "mix": 0.4,
+        "model_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+        "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+        "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+        "track_id": "rwanda_official_short",
+        "renderer": "NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GeForce RTX 3090 (0x00002204)), NVIDIA",
+        "environment_seed": 1,
+        "actions": 2717,
+        "simulation_seconds": 108.68,
+        "native_valid_lap": true,
+        "native_lap_ms": 102440,
+        "termination_reason": "lap_complete",
+        "on_road_timed_m": 5340,
+        "on_road_from_reset_m": 5541.318,
+        "off_track_s": 0,
+        "contact_s": 0,
+        "first_failure_tick": null,
+        "sector_ms": [
+          25968,
+          37884,
+          38588
+        ],
+        "trace_sha256": "e2a7169bbd8502034162856d63a0ec344cb5351307e3f676593872b74a3a680f",
+        "inputs_sha256": "0dd1c48169f279f6643ea54df802897c40dda52678c624e886f79e04e5f707d2",
+        "reproduced_actions": 2717,
+        "guidance": {
+          "camera_frames": 2717,
+          "edge_frames": 0,
+          "switches": 0
+        },
+        "stage": "evaluation",
+        "actor": "recovery",
+        "timed": {
+          "mean_abs_100ms": [
+            0.02622662000669213,
+            0.12449622446655112
+          ],
+          "p95_abs_100ms": [
+            0.08136245608329773,
+            0.5105638685636222
+          ],
+          "full_throttle_pct": 44.123389301054274,
+          "braking_pct": 17.297930495900037,
+          "start_kmh": 232.56232899430807,
+          "peak_kmh": 294.72842509222335
+        },
+        "native_ticks": 54340,
+        "track_length_m": 5340,
+        "approach_m": 199.983,
+        "peak_from_reset_kmh": 294.73,
+        "current_fidelity_verified": true
+      },
+      {
+        "policy_seed": 13,
+        "mix": null,
+        "model_sha256": null,
+        "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+        "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+        "track_id": "rwanda_official_short",
+        "renderer": "NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GeForce RTX 3090 (0x00002204)), NVIDIA",
+        "environment_seed": 1,
+        "actions": 1758,
+        "simulation_seconds": 70.32000000000001,
+        "native_valid_lap": false,
+        "native_lap_ms": null,
+        "termination_reason": "off_track",
+        "on_road_timed_m": 3436.225,
+        "on_road_from_reset_m": 3636.208,
+        "off_track_s": 0.4160000000000003,
+        "contact_s": 0,
+        "first_failure_tick": 35152,
+        "sector_ms": null,
+        "trace_sha256": "75de3b34e56bd427103ab4485995bc99208a2d45c1375b70b37d67d68b059595",
+        "inputs_sha256": "f43dad6f9c9934354d4280368847d3908bff3a50a39514a2146e2b5b510d425b",
+        "reproduced_actions": 1758,
+        "guidance": null,
+        "stage": "evaluation",
+        "actor": "original",
+        "timed": null,
+        "native_ticks": 35160,
+        "track_length_m": 5340,
+        "approach_m": 199.983,
+        "peak_from_reset_kmh": 296.03,
+        "current_fidelity_verified": true
+      },
+      {
+        "policy_seed": 13,
+        "mix": 0.4,
+        "model_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+        "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+        "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+        "track_id": "rwanda_official_short",
+        "renderer": "NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GeForce RTX 3090 (0x00002204)), NVIDIA",
+        "environment_seed": 1,
+        "actions": 2715,
+        "simulation_seconds": 108.60000000000001,
+        "native_valid_lap": true,
+        "native_lap_ms": 102362,
+        "termination_reason": "lap_complete",
+        "on_road_timed_m": 5340,
+        "on_road_from_reset_m": 5541.78,
+        "off_track_s": 0,
+        "contact_s": 0,
+        "first_failure_tick": null,
+        "sector_ms": [
+          26010,
+          37890,
+          38462
+        ],
+        "trace_sha256": "0d8b765f6938fa3053ea34b8cbf45479674f9297378eb5ebf6945cb66c7533e9",
+        "inputs_sha256": "ba11eb49ceadea6d85a4dd5fc5ad2a979f34e3429f8184fa03e27aceb8855c64",
+        "reproduced_actions": 2715,
+        "guidance": {
+          "camera_frames": 2715,
+          "edge_frames": 0,
+          "switches": 0
+        },
+        "stage": "evaluation",
+        "actor": "recovery",
+        "timed": {
+          "mean_abs_100ms": [
+            0.026862082570580877,
+            0.1259703846069115
+          ],
+          "p95_abs_100ms": [
+            0.08890926837921143,
+            0.519611656665802
+          ],
+          "full_throttle_pct": 43.76819522869815,
+          "braking_pct": 16.99849553545261,
+          "start_kmh": 233.2373429032518,
+          "peak_kmh": 295.2470817684891
+        },
+        "native_ticks": 54300,
+        "track_length_m": 5340,
+        "approach_m": 199.983,
+        "peak_from_reset_kmh": 295.25,
+        "current_fidelity_verified": true
+      }
+    ],
+    "pairs": [
+      {
+        "seed": 11,
+        "initial_state_equal": true,
+        "initial_pixels_different": 0,
+        "original_ms": null,
+        "recovery_ms": 102184,
+        "gain_ms": null,
+        "beats_target": true
+      },
+      {
+        "seed": 12,
+        "initial_state_equal": true,
+        "initial_pixels_different": 0,
+        "original_ms": 106630,
+        "recovery_ms": 102440,
+        "gain_ms": 4190,
+        "beats_target": true
+      },
+      {
+        "seed": 13,
+        "initial_state_equal": true,
+        "initial_pixels_different": 0,
+        "original_ms": null,
+        "recovery_ms": 102362,
+        "gain_ms": null,
+        "beats_target": true
+      }
+    ]
+  },
+  "pulse": {
+    "protocol_sha256": "70d69219810a0c9102d800aed6620c49f588405a6c66e0406d64fac3006e33c8",
+    "selection_sha256": "4f4611fa2475c47c24ace4c97550f6dde0fd8740723171a8d59012df123e96c1",
+    "same_initial_state": true,
+    "initial_rgb_pixels_changed": 1,
+    "initial_absolute_channel_difference": 0.0017903645833333333,
+    "original": {
+      "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+      "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+      "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+      "driver": "gain-1.12",
+      "source": {
+        "control.py": "6c76fa1a5df3d568217a0b57cb482b96d5c749feb75282c1a24f28ea45985b85",
+        "drive.py": "15c3cfd3efd50b434ede69f110305fcc15e3e9c130122db8bb7d894477500b5b"
+      },
+      "harness_sha256": "53c5e20c2167667bfa426e7ebaa286627ecb4a23f05a8bf3ddea2103348f8575",
+      "policy_seed": 10,
+      "environment_seed": 1,
+      "pilot": false,
+      "trace_sha256": "8568bb2e94d51107880462247968eb43be205f4508af7685c5c9f34cc90c0536",
+      "inputs_sha256": "271470c90484ff7358206cee902477438d25771a9d12516c821dd202bea330af",
+      "gate": null,
+      "actions": 360,
+      "native_ticks": 7200,
+      "simulation_seconds": 14.4,
+      "native_valid_lap": false,
+      "native_lap_ms": null,
+      "termination_reason": "time_limit",
+      "legacy_sky_profile": false,
+      "current_fidelity_verified": true,
+      "track_id": "rwanda_official_short",
+      "episode_id": 1,
+      "native_run_id": 1,
+      "pulse_start": 166,
+      "pulse": -0.09,
+      "pulse_decisions": 4,
+      "renderer": "Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version",
+      "clean_to_limit": true,
+      "status": "recovered",
+      "samples": {
+        "166": {
+          "offset_m": -0.27283379780050493,
+          "speed_mps": 68.22098346252982,
+          "yaw_rad_s": -0.01349452115595691,
+          "station_m": 34.60882657794991
+        },
+        "170": {
+          "offset_m": -0.49486934220810314,
+          "speed_mps": 68.89575977864662,
+          "yaw_rad_s": -0.1796863523639134,
+          "station_m": 45.5691385793134
+        },
+        "180": {
+          "offset_m": -1.3022569099300008,
+          "speed_mps": 70.9537334980954,
+          "yaw_rad_s": 0.19496683832958286,
+          "station_m": 73.53297160362308
+        },
+        "195": {
+          "offset_m": -1.0757669100516791,
+          "speed_mps": 73.44696461728915,
+          "yaw_rad_s": 0.052695071796073266,
+          "station_m": 116.85853466391836
+        },
+        "220": {
+          "offset_m": -0.48455901620973507,
+          "speed_mps": 76.24014139265398,
+          "yaw_rad_s": -0.0011929071869263006,
+          "station_m": 192.14733067416637
+        },
+        "360": {
+          "offset_m": -0.723120628309658,
+          "speed_mps": 69.88023104503316,
+          "yaw_rad_s": 0.18294174245135514,
+          "station_m": 585.7615534398301
+        }
+      },
+      "inside_at_start": true,
+      "outside_after_pulse_start": true,
+      "settled": true,
+      "peak_change_m": 1.1160525923885354,
+      "peak_abs_offset_m": 1.3888863901890403,
+      "peak_abs_yaw_rad_s": 0.3177796965405406,
+      "replayed_actions": 360,
+      "actual_delta": [
+        -0.09000000357627869,
+        -0.09000000357627869,
+        -0.09000000357627869,
+        -0.09000000357627869
+      ],
+      "off_track_s": 0,
+      "contact_s": 0,
+      "first_failure_tick": null,
+      "first_outside": 184,
+      "last_outside": 184,
+      "outside_count": 1,
+      "speed_change_kmh": 28.868968548446997
+    },
+    "candidate": {
+      "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+      "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+      "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+      "driver": "gain-1.12",
+      "source": {
+        "control.py": "6c76fa1a5df3d568217a0b57cb482b96d5c749feb75282c1a24f28ea45985b85",
+        "drive.py": "15c3cfd3efd50b434ede69f110305fcc15e3e9c130122db8bb7d894477500b5b",
+        "policy.py": "33abb568ad856f8f5553ce8e57be7a889ae273af4c8958ff93bf8ba5fde3b933",
+        "run.py": "987d08fc8b8fd9a44679f5c33d801236445d6e12d91373e0c9c702c521835d4d"
+      },
+      "model_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+      "mix": 0.4,
+      "camera": "recovery_actor",
+      "line_camera_sha256": "3e904aa6da80a2a505fbab2df50bf65c8bccf43604dd730fab18edaab225a6a9",
+      "gate_sha256": "c2b47c34ec761c250dc5876dc2f24596d42148abfd2a7a9cf4835d2a1005b435",
+      "edge_sha256": "23ef84d072771f6d25acf0ccc1319deb7f77569a960678c345b6aafdca901cf1",
+      "fusion_sha256": "aca676a00386d7d883b3cd5be55b0cc14f38f01a155d550e90e1401d0d98bc45",
+      "blend_sha256": "f85dcc62822ad05af3756bb8d3ec4f6ff6f5c5983fd4680871c7d3989f8f4e92",
+      "harness_sha256": "53c5e20c2167667bfa426e7ebaa286627ecb4a23f05a8bf3ddea2103348f8575",
+      "policy_seed": 10,
+      "environment_seed": 1,
+      "pilot": false,
+      "trace_sha256": "d2b3c6df72c069c0e523a32cc756fc425b15d3b1d11eaae69c7ca4af5d0cc5e9",
+      "inputs_sha256": "87912711c47b38cfbedcc01d4c15dfba3b56a5555f73162522e23070286f6556",
+      "gate": {
+        "camera_frames": 360,
+        "edge_frames": 0,
+        "switches": 0
+      },
+      "actions": 360,
+      "native_ticks": 7200,
+      "simulation_seconds": 14.4,
+      "native_valid_lap": false,
+      "native_lap_ms": null,
+      "termination_reason": "time_limit",
+      "legacy_sky_profile": false,
+      "current_fidelity_verified": true,
+      "track_id": "rwanda_official_short",
+      "episode_id": 1,
+      "native_run_id": 1,
+      "pulse_start": 166,
+      "pulse": -0.09,
+      "pulse_decisions": 4,
+      "renderer": "Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version",
+      "clean_to_limit": true,
+      "status": "recovered",
+      "samples": {
+        "166": {
+          "offset_m": 0.3384384612934012,
+          "speed_mps": 67.06929949235696,
+          "yaw_rad_s": 0.05396649663864219,
+          "station_m": 28.261620277966358
+        },
+        "170": {
+          "offset_m": 0.1872352834839105,
+          "speed_mps": 67.89569669085324,
+          "yaw_rad_s": -0.15640491686195152,
+          "station_m": 39.057510494696544
+        },
+        "180": {
+          "offset_m": -0.4013511912772159,
+          "speed_mps": 69.93659366562196,
+          "yaw_rad_s": 0.017293820167829054,
+          "station_m": 66.6363805412484
+        },
+        "195": {
+          "offset_m": -0.004117395360838068,
+          "speed_mps": 72.53102824690772,
+          "yaw_rad_s": -0.08870810876204445,
+          "station_m": 109.43603194082243
+        },
+        "220": {
+          "offset_m": 0.30098319534044743,
+          "speed_mps": 75.87610292200573,
+          "yaw_rad_s": -0.03946232330539206,
+          "station_m": 183.91724710994004
+        },
+        "360": {
+          "offset_m": -0.16321395020711033,
+          "speed_mps": 76.111174929283,
+          "yaw_rad_s": 0.12698427117466116,
+          "station_m": 609.2304185847179
+        }
+      },
+      "inside_at_start": true,
+      "outside_after_pulse_start": true,
+      "settled": true,
+      "peak_change_m": 0.7429311341434938,
+      "peak_abs_offset_m": 0.40449267285009255,
+      "peak_abs_yaw_rad_s": 0.43706964174039936,
+      "replayed_actions": 360,
+      "actual_delta": [
+        -0.09000000357627869,
+        -0.08999999612569809,
+        -0.09000000357627869,
+        -0.09000000357627869
+      ],
+      "off_track_s": 0,
+      "contact_s": 0,
+      "first_failure_tick": null,
+      "first_outside": 168,
+      "last_outside": 169,
+      "outside_count": 2,
+      "speed_change_kmh": 31.70449234673556
+    }
+  },
+  "reservation": {
+    "released_parents": [
+      "33a5a82448460b8151b54e88fa5e70acbe0d57d7b15583ecc0157b6360a6a2c6",
+      "b776a352b12a60f1a8d8a8efaa9f8a4a2e861f8d3a5ddac4110612dd70208160",
+      "049d14d6cf494a6253195302200ad50cbfd234c0be98600fc187828711da613d",
+      "c8ae556a296a1a5db391c2960261dac1f795885c1d6d3ae493a7165f62f1b1f8"
+    ],
+    "train_tracks": [
+      "dc_arc_b929ad63d39b0c50",
+      "dc_arc_fce3902a4cd7464d",
+      "dc_arc_b929ad63d39b0c50",
+      "dc_arc_fce3902a4cd7464d"
+    ],
+    "registry_sha256": "636d86df644ae549a190a394e68c39c26aa19998d61a13e82a5b955b502c84fe",
+    "source_sha256": "a0cad79a5d5102849a92dfc0007762e9bfe1d7fdd2ac6d726111e0326153761b",
+    "protocol_sha256": "fb0f1c4689c45f546aa918d896ec5686bc6ed538299d57c719957c49796c3ff0",
+    "records": [
+      {
+        "seed": 130261,
+        "parent_id": "b10b6a2501f99f29719d29654fb7967c0cbb35f0478d10928dccbf78691acd4d",
+        "split": "train",
+        "track_id": "dc_arc_6157aecefe9c7782",
+        "layout_sha256": "20f38f236cc39669dc786448ec2adf591b37d56a6df12276efa2f405a9a9c432",
+        "manifest_sha256": "d534aecd79a513061cebe43814b2bb6927f12841d9831936a8bd9142ddc06e5f",
+        "length_m": 2654.43
+      },
+      {
+        "seed": 130269,
+        "parent_id": "2bbaf08a88f664f1353d8b51706e5ddc57aab4045c9108078e2375d164d193bb",
+        "split": "test",
+        "track_id": "dc_arc_3674692365117afc",
+        "layout_sha256": "8f81af222cb1ab76070a9139066f27214d2349207edf2ad89feec39a6a1ee451",
+        "manifest_sha256": "251cc1d4d2c9b254d194f42c2d436392184a2c12aae366a236fff3951d5e4f27",
+        "length_m": 2725.04
+      },
+      {
+        "seed": 130279,
+        "parent_id": "485db5efcf90325f1cd355d9f742baa2f17b4ec1591ff55be196f836cf9c6e78",
+        "split": "test",
+        "track_id": "dc_arc_55fadd7a48f4d80f",
+        "layout_sha256": "f73b256cb199a3a7cc2dc7699a32d63e99809c104b8487e930c655e5c90afe1b",
+        "manifest_sha256": "060a0c7d84335516a9fb85b1bef2401d907a34c170c022878934be7f30a74d6f",
+        "length_m": 3110.32
+      }
+    ]
+  },
+  "history": {
+    "historical_tracks": [
+      "dc_arc_4b01c932f7a757d3",
+      "dc_arc_4c8dd728b2fd13c9",
+      "dc_arc_7d38a2f92844d770",
+      "dc_arc_9507af3427471739",
+      "dc_arc_b77be7bfddf728bf",
+      "dc_arc_b929ad63d39b0c50",
+      "dc_arc_d1c0606132772310",
+      "dc_arc_e63c83ece17f8c8a",
+      "dc_arc_fc51f4870ed841d7",
+      "dc_arc_fce3902a4cd7464d"
+    ],
+    "historical_parents": [
+      "049d14d6cf494a6253195302200ad50cbfd234c0be98600fc187828711da613d",
+      "138e5a4ddae7586ca56a2b05110d6be71f253195366fdcb14ad0ea4725bbc66b",
+      "27d7c25950e68ac07284fb3db41963fbca245a7ee991962dd4f12a55e4236a11",
+      "33a5a82448460b8151b54e88fa5e70acbe0d57d7b15583ecc0157b6360a6a2c6",
+      "356c798592c6d690d302461d94402ff8ab2b94b32629bac2349207ff7ea48b99",
+      "6e4c005e2cc2311f92bf0581e38e7f4a57b5232e1f8ece766a1f404d2a81c2c1",
+      "748965f56ae231d8bc660c5fd35d371479065abd03eb4098413cf9a80d019c3e",
+      "9b7004a8d94e1c913157d35686f1e097d14f5c8a5a8334865ac9a075c7f0f95e",
+      "a190b798c5afc19505a10eda650ec14379f623e036de905beffe182603a27939",
+      "ae8948c3642c5bd40f97fffe8482836071c3e5215967e1324cf92b07696810ad",
+      "b776a352b12a60f1a8d8a8efaa9f8a4a2e861f8d3a5ddac4110612dd70208160",
+      "c8ae556a296a1a5db391c2960261dac1f795885c1d6d3ae493a7165f62f1b1f8",
+      "cfde120b0f4c6a9b14463d04c7d48ff590ca7add2ce0d9aeca1d4a7fb5f996f3"
+    ],
+    "new_parents": {
+      "130261": "b10b6a2501f99f29719d29654fb7967c0cbb35f0478d10928dccbf78691acd4d",
+      "130269": "2bbaf08a88f664f1353d8b51706e5ddc57aab4045c9108078e2375d164d193bb",
+      "130279": "485db5efcf90325f1cd355d9f742baa2f17b4ec1591ff55be196f836cf9c6e78"
+    },
+    "new_tracks": {
+      "130261": "dc_arc_6157aecefe9c7782",
+      "130269": "dc_arc_3674692365117afc",
+      "130279": "dc_arc_55fadd7a48f4d80f"
+    },
+    "files_with_metadata": 1307
+  },
+  "transfer": [
+    {
+      "original": {
+        "driver": "adaptive-fast",
+        "policy_seed": 1,
+        "environment_seed": 1,
+        "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+        "bridge_sha256": "695dc26455ad5a708990de6af184531d65b4193aaa07321767b8dd07b22bc1c3",
+        "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "actor_sha256": null,
+        "mix": null,
+        "source_sha256": {
+          "scripts/line12/roads.py": "292a625fdcd33273dd092219c6be935a25bf171ba44ee7cf04464ad3d534e563",
+          "scripts/driver/run.py": "2d6e04a1777f6204770ece262e03305dd768f0a8c391601e639c6a0c0ae4f0b7",
+          "scripts/guidance8/camera.py": "c2b47c34ec761c250dc5876dc2f24596d42148abfd2a7a9cf4835d2a1005b435",
+          "scripts/transfer6/camera.py": "23ef84d072771f6d25acf0ccc1319deb7f77569a960678c345b6aafdca901cf1",
+          "scripts/policy13/roads.py": "67fe5c579b8bd7752e5541ff42987c417b14378770bf1792e837fed022ce7124"
+        },
+        "actions": 2340,
+        "native_ticks": 46800,
+        "simulation_seconds": 93.60000000000001,
+        "native_valid_lap": true,
+        "native_lap_ms": 89192,
+        "termination_reason": "lap_complete",
+        "legacy_sky_profile": false,
+        "current_fidelity_verified": true,
+        "track_id": "dc_arc_3674692365117afc",
+        "episode_id": 1,
+        "native_run_id": 1,
+        "track_length_m": 2725.04,
+        "approach_m": 90.003,
+        "crossed_start": true,
+        "on_road_from_reset_m": 2815.539,
+        "on_road_timed_m": 2725.04,
+        "timed_pct": 100.0,
+        "peak_from_reset_kmh": 114.15,
+        "first_failure_tick": null,
+        "off_track_s": 0,
+        "contact_s": 0,
+        "timed": {
+          "mean_abs_100ms": [
+            0.007384240282121741,
+            0.036128313121832574
+          ],
+          "p95_abs_100ms": [
+            0.026183037911541758,
+            0.1380678340792656
+          ],
+          "full_throttle_pct": 0.0,
+          "braking_pct": 5.381648578347834
+        },
+        "layout_seed": 130269,
+        "parent": "2bbaf08a88f664f1353d8b51706e5ddc57aab4045c9108078e2375d164d193bb",
+        "manifest_sha256": "251cc1d4d2c9b254d194f42c2d436392184a2c12aae366a236fff3951d5e4f27",
+        "launch_sha256": "6128fe48dd8b7003f5364bc673751de79cc40f0dfabf9059518e2f2dcc85c32e",
+        "trace_sha256": "083bb817bb66e689222d96bc58aebb152ea0802e808505566b12951113de5868",
+        "inputs_sha256": "4ee3b31d4a26f47782ac6a8f454580e0c9d31c4ecad5beefddc9f4836cfbf783",
+        "replayed_actions": 2340,
+        "guidance": {
+          "camera_frames": 0,
+          "edge_frames": 2340,
+          "switches": 0
+        }
+      },
+      "candidate": {
+        "driver": "recovery",
+        "policy_seed": 1,
+        "environment_seed": 1,
+        "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+        "bridge_sha256": "695dc26455ad5a708990de6af184531d65b4193aaa07321767b8dd07b22bc1c3",
+        "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "actor_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+        "mix": 0.4,
+        "source_sha256": {
+          "scripts/line12/roads.py": "292a625fdcd33273dd092219c6be935a25bf171ba44ee7cf04464ad3d534e563",
+          "scripts/driver/run.py": "2d6e04a1777f6204770ece262e03305dd768f0a8c391601e639c6a0c0ae4f0b7",
+          "scripts/guidance8/camera.py": "c2b47c34ec761c250dc5876dc2f24596d42148abfd2a7a9cf4835d2a1005b435",
+          "scripts/transfer6/camera.py": "23ef84d072771f6d25acf0ccc1319deb7f77569a960678c345b6aafdca901cf1",
+          "scripts/policy13/roads.py": "67fe5c579b8bd7752e5541ff42987c417b14378770bf1792e837fed022ce7124",
+          "scripts/line12/net.py": "3e904aa6da80a2a505fbab2df50bf65c8bccf43604dd730fab18edaab225a6a9",
+          "scripts/line12/policy.py": "f85dcc62822ad05af3756bb8d3ec4f6ff6f5c5983fd4680871c7d3989f8f4e92",
+          "scripts/policy13/policy.py": "33abb568ad856f8f5553ce8e57be7a889ae273af4c8958ff93bf8ba5fde3b933"
+        },
+        "actions": 2354,
+        "native_ticks": 47080,
+        "simulation_seconds": 94.16,
+        "native_valid_lap": true,
+        "native_lap_ms": 89734,
+        "termination_reason": "lap_complete",
+        "legacy_sky_profile": false,
+        "current_fidelity_verified": true,
+        "track_id": "dc_arc_3674692365117afc",
+        "episode_id": 1,
+        "native_run_id": 1,
+        "track_length_m": 2725.04,
+        "approach_m": 90.003,
+        "crossed_start": true,
+        "on_road_from_reset_m": 2815.049,
+        "on_road_timed_m": 2725.04,
+        "timed_pct": 100.0,
+        "peak_from_reset_kmh": 113.98,
+        "first_failure_tick": null,
+        "off_track_s": 0,
+        "contact_s": 0,
+        "timed": {
+          "mean_abs_100ms": [
+            0.0071767627352557,
+            0.03307469478905243
+          ],
+          "p95_abs_100ms": [
+            0.02462633897612478,
+            0.11771495640277863
+          ],
+          "full_throttle_pct": 0.0,
+          "braking_pct": 6.017785900550516
+        },
+        "layout_seed": 130269,
+        "parent": "2bbaf08a88f664f1353d8b51706e5ddc57aab4045c9108078e2375d164d193bb",
+        "manifest_sha256": "251cc1d4d2c9b254d194f42c2d436392184a2c12aae366a236fff3951d5e4f27",
+        "launch_sha256": "6128fe48dd8b7003f5364bc673751de79cc40f0dfabf9059518e2f2dcc85c32e",
+        "trace_sha256": "ddb3f480d53b9fa6b90f5451d1e139ba8f692cbe32d2dfdd6195fd470abf9f1f",
+        "inputs_sha256": "d693349d9e33ccb2426be10e9ab7cf87398f332f72952ef509d0c6024f425e59",
+        "replayed_actions": 2354,
+        "guidance": {
+          "camera_frames": 0,
+          "edge_frames": 2354,
+          "switches": 0
+        }
+      },
+      "candidate_minus_original_ms": 542,
+      "initial_state_matched": true,
+      "initial_image_equal": true,
+      "initial_image_mae": 0.0,
+      "replayed_actions": 4694
+    },
+    {
+      "original": {
+        "driver": "adaptive-fast",
+        "policy_seed": 1,
+        "environment_seed": 1,
+        "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+        "bridge_sha256": "695dc26455ad5a708990de6af184531d65b4193aaa07321767b8dd07b22bc1c3",
+        "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "actor_sha256": null,
+        "mix": null,
+        "source_sha256": {
+          "scripts/line12/roads.py": "292a625fdcd33273dd092219c6be935a25bf171ba44ee7cf04464ad3d534e563",
+          "scripts/driver/run.py": "2d6e04a1777f6204770ece262e03305dd768f0a8c391601e639c6a0c0ae4f0b7",
+          "scripts/guidance8/camera.py": "c2b47c34ec761c250dc5876dc2f24596d42148abfd2a7a9cf4835d2a1005b435",
+          "scripts/transfer6/camera.py": "23ef84d072771f6d25acf0ccc1319deb7f77569a960678c345b6aafdca901cf1",
+          "scripts/policy13/roads.py": "67fe5c579b8bd7752e5541ff42987c417b14378770bf1792e837fed022ce7124"
+        },
+        "actions": 2669,
+        "native_ticks": 53380,
+        "simulation_seconds": 106.76,
+        "native_valid_lap": true,
+        "native_lap_ms": 101704,
+        "termination_reason": "lap_complete",
+        "legacy_sky_profile": false,
+        "current_fidelity_verified": true,
+        "track_id": "dc_arc_55fadd7a48f4d80f",
+        "episode_id": 1,
+        "native_run_id": 1,
+        "track_length_m": 3110.32,
+        "approach_m": 110.003,
+        "crossed_start": true,
+        "on_road_from_reset_m": 3221.355,
+        "on_road_timed_m": 3110.32,
+        "timed_pct": 100.0,
+        "peak_from_reset_kmh": 114.16,
+        "first_failure_tick": null,
+        "off_track_s": 0,
+        "contact_s": 0,
+        "timed": {
+          "mean_abs_100ms": [
+            0.00739522468435795,
+            0.036282105273296006
+          ],
+          "p95_abs_100ms": [
+            0.027346909570042044,
+            0.14165624976158142
+          ],
+          "full_throttle_pct": 0.0,
+          "braking_pct": 4.8768976638087
+        },
+        "layout_seed": 130279,
+        "parent": "485db5efcf90325f1cd355d9f742baa2f17b4ec1591ff55be196f836cf9c6e78",
+        "manifest_sha256": "060a0c7d84335516a9fb85b1bef2401d907a34c170c022878934be7f30a74d6f",
+        "launch_sha256": "eeb890d7c328a74b7c9daacde42dd5e0588ec1124b2129b6f7046a32a8b4964a",
+        "trace_sha256": "fdec9b1825c7f04d67b9532122c6dd8e4066e1e942effb87fed7778b44d82c77",
+        "inputs_sha256": "a045459046acfc5e220bd8f23506c687639fa54570aa49b6bc575e67f382696c",
+        "replayed_actions": 2669,
+        "guidance": {
+          "camera_frames": 0,
+          "edge_frames": 2669,
+          "switches": 0
+        }
+      },
+      "candidate": {
+        "driver": "recovery",
+        "policy_seed": 1,
+        "environment_seed": 1,
+        "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+        "bridge_sha256": "695dc26455ad5a708990de6af184531d65b4193aaa07321767b8dd07b22bc1c3",
+        "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+        "actor_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+        "mix": 0.4,
+        "source_sha256": {
+          "scripts/line12/roads.py": "292a625fdcd33273dd092219c6be935a25bf171ba44ee7cf04464ad3d534e563",
+          "scripts/driver/run.py": "2d6e04a1777f6204770ece262e03305dd768f0a8c391601e639c6a0c0ae4f0b7",
+          "scripts/guidance8/camera.py": "c2b47c34ec761c250dc5876dc2f24596d42148abfd2a7a9cf4835d2a1005b435",
+          "scripts/transfer6/camera.py": "23ef84d072771f6d25acf0ccc1319deb7f77569a960678c345b6aafdca901cf1",
+          "scripts/policy13/roads.py": "67fe5c579b8bd7752e5541ff42987c417b14378770bf1792e837fed022ce7124",
+          "scripts/line12/net.py": "3e904aa6da80a2a505fbab2df50bf65c8bccf43604dd730fab18edaab225a6a9",
+          "scripts/line12/policy.py": "f85dcc62822ad05af3756bb8d3ec4f6ff6f5c5983fd4680871c7d3989f8f4e92",
+          "scripts/policy13/policy.py": "33abb568ad856f8f5553ce8e57be7a889ae273af4c8958ff93bf8ba5fde3b933"
+        },
+        "actions": 2682,
+        "native_ticks": 53640,
+        "simulation_seconds": 107.28,
+        "native_valid_lap": true,
+        "native_lap_ms": 102184,
+        "termination_reason": "lap_complete",
+        "legacy_sky_profile": false,
+        "current_fidelity_verified": true,
+        "track_id": "dc_arc_55fadd7a48f4d80f",
+        "episode_id": 1,
+        "native_run_id": 1,
+        "track_length_m": 3110.32,
+        "approach_m": 110.003,
+        "crossed_start": true,
+        "on_road_from_reset_m": 3221.537,
+        "on_road_timed_m": 3110.32,
+        "timed_pct": 100.0,
+        "peak_from_reset_kmh": 114.01,
+        "first_failure_tick": null,
+        "off_track_s": 0,
+        "contact_s": 0,
+        "timed": {
+          "mean_abs_100ms": [
+            0.0068453327209016075,
+            0.03225003641432388
+          ],
+          "p95_abs_100ms": [
+            0.024492427706718445,
+            0.11833779513835907
+          ],
+          "full_throttle_pct": 0.0,
+          "braking_pct": 5.1280043842480225
+        },
+        "layout_seed": 130279,
+        "parent": "485db5efcf90325f1cd355d9f742baa2f17b4ec1591ff55be196f836cf9c6e78",
+        "manifest_sha256": "060a0c7d84335516a9fb85b1bef2401d907a34c170c022878934be7f30a74d6f",
+        "launch_sha256": "eeb890d7c328a74b7c9daacde42dd5e0588ec1124b2129b6f7046a32a8b4964a",
+        "trace_sha256": "4ef67a53ae3780d43307e2e7ae0ac7911e22c4e9968417e346570d2a6abf4259",
+        "inputs_sha256": "85c7b78189f710fb4bdfdb7e724bfaedbd3062c7cb1e1e278e4e2e56e0399b5c",
+        "replayed_actions": 2682,
+        "guidance": {
+          "camera_frames": 0,
+          "edge_frames": 2682,
+          "switches": 0
+        }
+      },
+      "candidate_minus_original_ms": 480,
+      "initial_state_matched": true,
+      "initial_image_equal": true,
+      "initial_image_mae": 0.0,
+      "replayed_actions": 5351
+    }
+  ],
+  "film": {
+    "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+    "model_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+    "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+    "policy_seed": 11,
+    "native_lap_ms": 102184,
+    "trace_sha256": "94aaa14d779adf810425bf063378513e658c7f0b8f73655d94cf5f2b504af143",
+    "sector_ms": [
+      26020,
+      37760,
+      38404
+    ],
+    "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+    "inputs_sha256": "264783e61b5de8b8e382f7a949ca0be12b284f7100724af820531d1ea04ff974",
+    "reproduced_actions": 2710,
+    "mix": 0.4,
+    "footage": "Recorded 64x64 observations in order. Map drawn from recorded positions for display only.",
+    "timing": "One frame per decision plus the final observation and two seconds of finish hold. Gap uses distance interpolation.",
+    "reference_sha256": "a2481a65df649fcecbaaa50fca57ba18685be9565dce9c5583449cf3e58a0f12",
+    "reference_ms": 105642,
+    "development": false,
+    "first_timed_observation": 156,
+    "observations": 2711,
+    "frames": 2761,
+    "renderer_sha256": "0dc9cf170619e5a19320c3c0b6a59c153dbd70523047f7c25510c37e1ee239f1",
+    "file": "RISE-recovery.mp4",
+    "sha256": "6e5d4305eabcbad2b4a2306ccb1af2b6f4494d557d6b94362cbc6a69029975c5",
+    "audio": {
+      "source_sha256": "f045625f3ac6a08019f2aceb5a9f385e212e569f42a49e1abea545267f806f7b",
+      "track": "rwanda_official_short",
+      "reference": false,
+      "frames": 2711,
+      "recorded_pose": true,
+      "corrections": 2709,
+      "max_position_error_m": 1.4210854715202004e-13,
+      "max_quaternion_delta": 2.325344298437364e-14,
+      "max_speed_error_mps": 7.354117315117037e-13,
+      "max_yaw_error_rad_s": 1.0691447727140257e-12,
+      "gear_changes": 61,
+      "max_rpm": 12209,
+      "video_sha256": "34d898719ce41032e4a996ccf81b8d2a039809807597ade26324bc5c617fbdc2",
+      "audio_sha256": "917eb2c3bd1272e44c6ff7b96a94fcc44b78627ce6c9495c8d072492c4dfb7c1",
+      "duration_s": 110.44,
+      "lane": "single",
+      "windows": [
+        {
+          "start": 0,
+          "frames": 2711
+        }
+      ],
+      "silent_tail_s": 2
+    },
+    "duration_s": 110.44,
+    "fps": 25,
+    "decoded_decision_frames": 2710,
+    "mean_rgb_mae": 2.109045665407826,
+    "worst_rgb_mae": 2.4029947916666665
+  }
+}

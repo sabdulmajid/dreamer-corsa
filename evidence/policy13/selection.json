@@ -1,0 +1,243 @@
+{
+  "protocol_sha256": "cff0e1c52ce6e6743eae036fb48c17b3008198bb3921cf5a3046b99a8aba62f7",
+  "actor_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+  "mix": 0.4,
+  "selection_seed": 9,
+  "source": {
+    "control.py": "6c76fa1a5df3d568217a0b57cb482b96d5c749feb75282c1a24f28ea45985b85",
+    "drive.py": "15c3cfd3efd50b434ede69f110305fcc15e3e9c130122db8bb7d894477500b5b",
+    "policy.py": "33abb568ad856f8f5553ce8e57be7a889ae273af4c8958ff93bf8ba5fde3b933",
+    "run.py": "987d08fc8b8fd9a44679f5c33d801236445d6e12d91373e0c9c702c521835d4d"
+  },
+  "selected_trace": "22eef1e626b13e0faf1d6c66ee7d8c02cdb640c48c2ba061c521c8bb421cde90",
+  "development": [
+    {
+      "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+      "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+      "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+      "driver": "gain-1.12",
+      "source": {
+        "control.py": "6c76fa1a5df3d568217a0b57cb482b96d5c749feb75282c1a24f28ea45985b85",
+        "drive.py": "15c3cfd3efd50b434ede69f110305fcc15e3e9c130122db8bb7d894477500b5b",
+        "policy.py": "33abb568ad856f8f5553ce8e57be7a889ae273af4c8958ff93bf8ba5fde3b933",
+        "run.py": "987d08fc8b8fd9a44679f5c33d801236445d6e12d91373e0c9c702c521835d4d"
+      },
+      "model_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+      "mix": 1.0,
+      "camera": "recovery_actor",
+      "line_camera_sha256": "3e904aa6da80a2a505fbab2df50bf65c8bccf43604dd730fab18edaab225a6a9",
+      "gate_sha256": "c2b47c34ec761c250dc5876dc2f24596d42148abfd2a7a9cf4835d2a1005b435",
+      "edge_sha256": "23ef84d072771f6d25acf0ccc1319deb7f77569a960678c345b6aafdca901cf1",
+      "fusion_sha256": "aca676a00386d7d883b3cd5be55b0cc14f38f01a155d550e90e1401d0d98bc45",
+      "blend_sha256": "f85dcc62822ad05af3756bb8d3ec4f6ff6f5c5983fd4680871c7d3989f8f4e92",
+      "arm": "stock",
+      "policy_seed": 9,
+      "environment_seed": 1,
+      "smoke": false,
+      "trace_sha256": "309834350f30c48a9a5ce0c72da34981d362da1f9d6a66e979910a901cd3e834",
+      "inputs_sha256": "e93a2a0e7a8a555ae5a77184c83a59d33e1ba30bd08569ca80ec07c0aff496b2",
+      "renderer": "NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GeForce RTX 3090 (0x00002204)), NVIDIA",
+      "actions": 1207,
+      "native_ticks": 24140,
+      "simulation_seconds": 48.28,
+      "native_valid_lap": false,
+      "native_lap_ms": null,
+      "termination_reason": "off_track",
+      "legacy_sky_profile": false,
+      "current_fidelity_verified": true,
+      "track_id": "rwanda_official_short",
+      "episode_id": 1,
+      "native_run_id": 1,
+      "track_length_m": 5340,
+      "approach_m": 199.983,
+      "crossed_start": true,
+      "on_road_from_reset_m": 2588.227,
+      "on_road_timed_m": 2388.245,
+      "timed_pct": 44.724,
+      "peak_from_reset_kmh": 290.13,
+      "first_failure_tick": 24135,
+      "off_track_s": 0.4100000000000003,
+      "contact_s": 0,
+      "sector_ms": null,
+      "reproduced_actions": 1207,
+      "guidance": {
+        "camera_frames": 1207,
+        "edge_frames": 0,
+        "switches": 0
+      },
+      "run_id": "827793"
+    },
+    {
+      "weights_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+      "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+      "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a",
+      "driver": "gain-1.12",
+      "source": {
+        "control.py": "6c76fa1a5df3d568217a0b57cb482b96d5c749feb75282c1a24f28ea45985b85",
+        "drive.py": "15c3cfd3efd50b434ede69f110305fcc15e3e9c130122db8bb7d894477500b5b",
+        "policy.py": "33abb568ad856f8f5553ce8e57be7a889ae273af4c8958ff93bf8ba5fde3b933",
+        "run.py": "987d08fc8b8fd9a44679f5c33d801236445d6e12d91373e0c9c702c521835d4d"
+      },
+      "model_sha256": "046fcf88b957cdadf6a3ed7c21505963d5e403093e7322804a6998f72d626de3",
+      "mix": 0.4,
+      "camera": "recovery_actor",
+      "line_camera_sha256": "3e904aa6da80a2a505fbab2df50bf65c8bccf43604dd730fab18edaab225a6a9",
+      "gate_sha256": "c2b47c34ec761c250dc5876dc2f24596d42148abfd2a7a9cf4835d2a1005b435",
+      "edge_sha256": "23ef84d072771f6d25acf0ccc1319deb7f77569a960678c345b6aafdca901cf1",
+      "fusion_sha256": "aca676a00386d7d883b3cd5be55b0cc14f38f01a155d550e90e1401d0d98bc45",
+      "blend_sha256": "f85dcc62822ad05af3756bb8d3ec4f6ff6f5c5983fd4680871c7d3989f8f4e92",
+      "arm": "stock",
+      "policy_seed": 9,
+      "environment_seed": 1,
+      "smoke": false,
+      "trace_sha256": "22eef1e626b13e0faf1d6c66ee7d8c02cdb640c48c2ba061c521c8bb421cde90",
+      "inputs_sha256": "eadaa6f8ef89c9bf54d7cb38cc7392628adcbfd4d02686f7e1b10874cc19d2da",
+      "renderer": "NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GeForce RTX 3090 (0x00002204)), NVIDIA",
+      "actions": 2715,
+      "native_ticks": 54300,
+      "simulation_seconds": 108.60000000000001,
+      "native_valid_lap": true,
+      "native_lap_ms": 102368,
+      "termination_reason": "lap_complete",
+      "legacy_sky_profile": false,
+      "current_fidelity_verified": true,
+      "track_id": "rwanda_official_short",
+      "episode_id": 1,
+      "native_run_id": 1,
+      "track_length_m": 5340,
+      "approach_m": 199.983,
+      "crossed_start": true,
+      "on_road_from_reset_m": 5540.859,
+      "on_road_timed_m": 5340,
+      "timed_pct": 100.0,
+      "peak_from_reset_kmh": 294.35,
+      "first_failure_tick": null,
+      "off_track_s": 0,
+      "contact_s": 0,
+      "sector_ms": [
+        26108,
+        37850,
+        38410
+      ],
+      "timed": {
+        "mean_abs_100ms": [
+          0.025893395064891533,
+          0.12367729572742
+        ],
+        "p95_abs_100ms": [
+          0.08259972929954529,
+          0.523066807538271
+        ],
+        "full_throttle_pct": 44.670209440450144,
+        "braking_pct": 17.231947483588623,
+        "start_kmh": 232.91349606835882,
+        "peak_kmh": 294.3481440736627,
+        "markers": [
+          [
+            0,
+            232.9,
+            0,
+            0
+          ],
+          [
+            5774,
+            265.3,
+            5740,
+            5780
+          ],
+          [
+            13066,
+            120.0,
+            13060,
+            13100
+          ],
+          [
+            23485,
+            60.9,
+            23460,
+            23500
+          ],
+          [
+            41256,
+            90.0,
+            41220,
+            41260
+          ],
+          [
+            49324,
+            237.0,
+            49300,
+            49340
+          ],
+          [
+            60060,
+            149.7,
+            60020,
+            60060
+          ],
+          [
+            61601,
+            95.2,
+            61580,
+            61620
+          ],
+          [
+            69771,
+            146.4,
+            69740,
+            69780
+          ],
+          [
+            74995,
+            185.8,
+            74980,
+            75020
+          ],
+          [
+            76672,
+            172.4,
+            76660,
+            76700
+          ],
+          [
+            79622,
+            136.7,
+            79620,
+            79660
+          ],
+          [
+            84518,
+            181.6,
+            84500,
+            84540
+          ],
+          [
+            86827,
+            160.3,
+            86820,
+            86860
+          ],
+          [
+            94362,
+            80.8,
+            94340,
+            94380
+          ],
+          [
+            102368,
+            239.6,
+            102368,
+            102368
+          ]
+        ]
+      },
+      "reproduced_actions": 2715,
+      "guidance": {
+        "camera_frames": 2715,
+        "edge_frames": 0,
+        "switches": 0
+      },
+      "run_id": "827795"
+    }
+  ]
+}

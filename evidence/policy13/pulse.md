@@ -1,0 +1,13 @@
+# Recovery after one steering pulse on RISE Short
+
+Record one run each with the original 1.12 driver and the frozen policy13 driver. Use policy seed 10 and game seed 1 on the same Mac with the LC26. Start at 5 m/s with the usual run-up. Use only camera, speed, yaw rate, reset flags and action history. No reference controller, road position, clock or pulse indicator goes to the driver. Keep every driving outcome. Do not retry a driving failure or tune the model on these results.
+
+A harness adds -0.09 to normalized steering for decisions 166 through 169 inclusive, with zero-based counting from the reset observation. This turns the car left for 160 ms. Clamp the issued steering to [-1, 1], keep the requested pedal and feed the issued controls into Dreamer's recurrent state. The prior training run smooth11/local/1-stock reached this straight at about 68 m/s. The harness does not wait for any particular speed or road position.
+
+The pulse ends at observation 170. Score the response at observation 220, two seconds later. Require no road departure, contact, invalid lap, reversal or early termination through that point. Require the last ten observations, 211 through 220, to show a centreline distance at most 2 m, absolute yaw rate at most 0.30 rad/s and speed at least 55 m/s each. Report if the response was too small to interpret, defined as less than 0.5 m peak change in signed centreline offset relative to observation 166. A successful return requires both a measurable excursion and the stated thresholds. This measures return to a common corridor on one straight. It does not demonstrate restoration of the exact racing line.
+
+Record continuation separately through observation 360 or the first termination. This is a short experiment, never a lap. Report measured pre-pulse and post-pulse conditions. Different drivers can reach different locations at the same decision. There is no unperturbed run of either driver in this test. It cannot isolate the effect of training or establish generalization.
+
+Run a 25-decision pilot with early pulse from decision 10 to 13. It only tests the actuator, tick and replay checks and does not affect selection. Recompute all commands for every run from saved images and motion in a new process. Verify the issued controls at all 20 native ticks per decision.
+
+If a car never leaves the defined corridor, report stability instead of recovery. A recovery requires an in-corridor observation at 166 and at least one violation of the corridor thresholds during observations 167 through 210, followed by settling and a measurable excursion. A run already outside the corridor at 166 is reported separately.

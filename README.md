@@ -4,6 +4,16 @@ We taught a simulated race car to drive from a **64 × 64 camera image, speed an
 
 **[Explore 132 drives](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/Dreamer-Corsa.html)** · [Watch the comparison with sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/camera-faults.mp4) · [Read the four-page report](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/Dreamer-Corsa-study.pdf) · [How the model works](docs/MODEL.md)
 
+## Can a faster driver still finish?
+
+[![The LC26 completes RISE Short in 1:42.184. Click to watch the full recorded driver view with engine sound.](docs/media/recovery-finish.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/RISE-recovery.mp4)
+
+**Three starts, three clean times under 1:45.642.** The new driver ran 1:42.184, 1:42.440 and 1:42.362 on RISE Short, its training circuit. The original driver finished one of those three starts. We kept the world model and cameras fixed, then retrained the driving policy to correct steering and speed when the car strayed from the racing line.
+
+We also tested two circuits that neither training nor model selection used. Both drivers finished both. The new driver made smaller control changes but took about half a second longer on each. It used visible road edges throughout those runs.
+
+[Watch the fastest lap with sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/RISE-recovery.mp4) · [Run the new driver](scripts/policy13/README.md#run-the-selected-policy) · [Check the lap times and recovery test](evidence/policy13/README.md)
+
 ## Can memory help when the camera fails?
 
 [![Three LC26 drivers at the same bend during a camera fault. Select for the replay.](docs/media/camera-faults.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/camera-faults.mp4)
@@ -36,7 +46,7 @@ make setup
 make demo
 ```
 
-`make demo` opens LibreCorsa and starts the LC26. Use `make evaluate` for a headless RISE run or `make roads` for North Loop. Run [`make forecast`](scripts/driver/predict.md) to compare predictions with the next 32 game frames. The demo uses 1.04. The fastest filmed run used `--driver gain-1.12`. Try `make demo DRIVER_ARGS="--driver adaptive-fast"` for the [same driver on all five circuits](evidence/guidance8/fast/README.md).
+`make demo` opens LibreCorsa and starts the LC26. Use `make evaluate` for a headless RISE run or `make roads` for North Loop. Run [`make forecast`](scripts/driver/predict.md) to compare predictions with the next 32 game frames. The demo uses 1.04. The earlier fast driver used `--driver gain-1.12`. The [new policy](scripts/policy13/README.md#run-the-selected-policy) runs separately. Try `make demo DRIVER_ARGS="--driver adaptive-fast"` for the [same driver on all five circuits](evidence/guidance8/fast/README.md).
 
 Use [`make duel`](scripts/robust10/README.md) to run the fallback and Memory repair on the schedule in the film. This starts two headless games. Your result can differ from the WATcloud runs. Use `make compare` to test the older drivers or `make probe` to inspect the road estimate for a black frame.
 
@@ -52,23 +62,17 @@ The game runs the physics. The driver gets no position, lap clock, map or teache
 
 **[Follow one decision through the model](docs/MODEL.md)** · [Training data and updates](docs/MODEL.md#what-the-driver-learned) · [Train from new recordings](scripts/distill/fit.md)
 
-## How fast did it go?
+## What changed after the first camera test?
 
-[![LibreCorsa LC26 crosses the finish line in 1:45.766. Select for the continuous lap with engine sound.](docs/media/rise-finish.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4)
+We first taught a camera network to predict the instructor’s path 8, 16 and 32 metres ahead. With the original driving policy, the car finished **0 of 3** starts. It gained 1.55 s on average over the first 3 km, a distance we chose after the failures. Both drivers collided on both test circuits in that study. The later tests above used two different circuits.
 
-The fastest filmed RISE Short lap took **1:45.766**. The same driver later recorded **1:45.642** in an unfilmed test. It finished one of three matched starts. [Filmed lap and sectors](evidence/speed8/README.md) · [Timing records](evidence/line12/README.md) · [All films](evidence/showcase/README.md)
+We then trained the policy on recorded commands and corrections for earlier driving mistakes. **The retrained policy alone still left the road.** On a separate development start, combining 40% of its commands with 60% of the original driver’s commands gave a clean lap. We fixed that setting before the scored runs.
 
-### Can the car learn a faster racing line?
-
-We trained a second camera model to predict where the instructor drove 8, 16 and 32 metres ahead. The original driving policy used these predictions alongside its usual road estimates.
-
-**The new driver finished 0 of 3 laps.** After seeing the failures, we compared the first 3 km. The new driver reached that point 1.55 s sooner on average. Its mean distance from the instructor’s line fell from 2.26 m to 1.37 m. Both drivers collided on both new test circuits.
-
-[Watch the Turn 13 spin with sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.1/RISE-Short-turn13.mp4) · [How we trained the camera](scripts/line12/README.md) · [Check the results and replay limits](evidence/line12/README.md) · [Does smoothing the controls help?](evidence/smooth11/README.md)
+[Original 1:45.766 film](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4) · [Watch the Turn 13 spin](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.1/RISE-Short-turn13.mp4) · [Camera study and previous best](evidence/line12/README.md) · [Control smoothing](evidence/smooth11/README.md) · [All earlier films](evidence/showcase/README.md)
 
 ## Where did the driver fail?
 
-The same 1.12 setting that set the fastest filmed time on the GPU [failed on the Mac](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4). The car left the road after Turn 13. A previous unfilmed check finished. [Why the two runs matter](evidence/speed8/README.md#why-keep-the-112-failure)
+The original 1.12 driver that ran 1:45.766 on the GPU [failed on the Mac](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4). The car left the road after Turn 13. A previous unfilmed check finished. [Why the two runs matter](evidence/speed8/README.md#why-keep-the-112-failure)
 
 
 [![Balanced on the left stays on track. Attack on the right accelerates between bends and runs wide.](docs/media/south-hairpin.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/turn-seven.mp4)
