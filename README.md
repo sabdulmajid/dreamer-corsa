@@ -56,11 +56,19 @@ The game runs the physics. The driver gets no position, lap clock, map or teache
 
 [![LibreCorsa LC26 crosses the finish line in 1:45.766. Select for the continuous lap with engine sound.](docs/media/rise-finish.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4)
 
-On RISE Short, the training circuit, the camera driver improved from 2:10.354 to **1:45.766** across several versions on the GPU. It reached **290.7 km/h**. [Sector times and comparison](evidence/speed8/README.md) [Predicted vs. actual](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/forecast.mp4) · [All films](evidence/showcase/README.md)
+The fastest filmed RISE Short lap took **1:45.766**. The same driver later recorded **1:45.642** in an unfilmed test. It finished one of three matched starts. [Filmed lap and sectors](evidence/speed8/README.md) · [Timing records](evidence/line12/README.md) · [All films](evidence/showcase/README.md)
+
+### Can the car learn a faster racing line?
+
+We trained a second camera model to predict where the instructor drove 8, 16 and 32 metres ahead. The original driving policy used these predictions alongside its usual road estimates.
+
+**The new driver finished 0 of 3 laps.** After seeing the failures, we compared the first 3 km. The new driver reached that point 1.55 s sooner on average. Its mean distance from the instructor’s line fell from 2.26 m to 1.37 m. Both drivers collided on both new test circuits.
+
+[Watch the Turn 13 spin with sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.1/RISE-Short-turn13.mp4) · [How we trained the camera](scripts/line12/README.md) · [Check the results and replay limits](evidence/line12/README.md) · [Does smoothing the controls help?](evidence/smooth11/README.md)
 
 ## Where did the driver fail?
 
-The same 1.12 setting that finished fastest on the GPU [failed on the Mac](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4). The car left the road after Turn 13. A previous unfilmed check finished. [Why the two runs matter](evidence/speed8/README.md#why-keep-the-112-failure)
+The same 1.12 setting that set the fastest filmed time on the GPU [failed on the Mac](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.0/rise-1.12.mp4). The car left the road after Turn 13. A previous unfilmed check finished. [Why the two runs matter](evidence/speed8/README.md#why-keep-the-112-failure)
 
 
 [![Balanced on the left stays on track. Attack on the right accelerates between bends and runs wide.](docs/media/south-hairpin.gif)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/turn-seven.mp4)

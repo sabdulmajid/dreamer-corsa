@@ -1,0 +1,72 @@
+{
+  "base_commit": "764192f4727b47299fe36c8dec1c18e4bdae5a19",
+  "source_sha256": {
+    "check.py": "160e3f0513ccd9de84f6493bb549bdb2a1dc6f1283c82c31820ddc2eef66dfe9",
+    "control.py": "6c76fa1a5df3d568217a0b57cb482b96d5c749feb75282c1a24f28ea45985b85",
+    "drive.py": "15c3cfd3efd50b434ede69f110305fcc15e3e9c130122db8bb7d894477500b5b",
+    "gain.py": "8730778b7d17b11a9c0173d451c866366b6c169f0bba31d512d3337844d62b32",
+    "labels.py": "c1d3c73611780edd8b0527ff5b5cf07c878d9d4f3a18f6931c0a36ac59fadb03",
+    "score.py": "866154148b9275007ebde2a7190899e3601b3752c7a4933b26ca5637c73e5262",
+    "target.py": "bb93e74e70b71a33512284a9e2578ef840524cc432d8b340cd144fd82b73c237",
+    "test_controls.py": "9d989491462af65247250d804b5e1c3b54e54f8d0ddcb5e6ddbf33ace9bceb5f",
+    "transfer.py": "6aa5e301df5cac7b433b9b1e659b11ebcbac87cd544b3e4959b697e535096d45",
+    "verify_transfer.py": "53274345170ca73839cc589a4756696802ae1257404365eb2a445e615019b6b9"
+  },
+  "game_commit": "910669354127b71c3905c8cae0d31aefb695532a",
+  "checkpoint": "lc26-rise-v1.npz",
+  "checkpoint_sha256": "78460e15763b0c5a7954765cbc59cfd81a2a22dd68bf46538a033986acf5fd12",
+  "tracks": {
+    "rwanda_official_short": {
+      "split": "train",
+      "length_m": 5340,
+      "track_sha256": "3ca057f78bc6d5e0f217873cc8fa38e4809f932cc318c12097e7612571b9b79a"
+    },
+    "dc_arc_9507af3427471739": {
+      "split": "test",
+      "length_m": 2582.06,
+      "track_sha256": "1dcdd3dc6e2d18d547bf1862761fe55ab0c03fa0a03fc086ef58cd6347f938aa",
+      "parent": "ae8948c3642c5bd40f97fffe8482836071c3e5215967e1324cf92b07696810ad",
+      "seed": 85689,
+      "variant": 0,
+      "mirror": false
+    }
+  },
+  "vehicle": "lc26",
+  "environment_seed": 1,
+  "initial_speed_mps": 5,
+  "physics_hz": 500,
+  "control_hz": 25,
+  "observations": [
+    "64 x 64 RGB",
+    "speed (m/s)",
+    "yaw rate (rad/s)",
+    "episode flags",
+    "zero reward"
+  ],
+  "teacher_enabled": false,
+  "autopilot": false,
+  "full_trial_audit_sha256": "3963610c3b77a80e29c614f188de54f66f7d21bc61254187a4bb02c8146a558e",
+  "replay": {
+    "filename": "RISE-Short-smooth.mp4",
+    "sha256": "e475d98b186f39f2d992e84855e473031eef5667040908c5019c9a53c7527bc9",
+    "trace_sha256": "ff9200a7702639fcfe0a2dcd2aee9d0a74b4dfb47c5b65a18298f0ccc406b599",
+    "native_lap_ms": 106108,
+    "native_start_ms": 6116,
+    "native_finish_ms": 112224,
+    "control_samples_checked": 56120,
+    "state_samples_checked": 2807,
+    "max": {
+      "speed_mps": 0,
+      "yaw_rad_s": 0,
+      "position_m": 0,
+      "quaternion": 0,
+      "input": 0,
+      "track_s": 0
+    },
+    "render_mode": "25 Hz action replay in LibreCorsa DriveSession, 500 Hz game physics, TV pod camera",
+    "sound_source": "LibreCorsa LC26 CarAudioEngine driven by 25 Hz replay telemetry",
+    "seconds": 114.28,
+    "terminal_hold_s": 2
+  },
+  "trials_sha256": "bddcc578ab40957738bb00703388016270e5644aa881fce78e64bac06a7aeac6"
+}

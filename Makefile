@@ -22,6 +22,8 @@ setup:
 	@$(DRIVER) --prepare
 
 check:
+	@$(PYTHON) -B evidence/smooth11/check.py
+	@$(PYTHON) -B evidence/line12/verify.py
 	@$(PYTHON) scripts/limit/verify.py
 	@$(PYTHON) scripts/transfer6/results.py
 	@$(PYTHON) scripts/showcase/results.py
