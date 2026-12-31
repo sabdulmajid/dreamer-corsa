@@ -44,7 +44,7 @@ The actor receives no coordinates, map, track identifier, lap clock, distance, f
 
 The same bend can call for more throttle on one lap and braking on another. The camera estimates a target speed from the road ahead. The policy compares it with the speed on the instrument panel.
 
-The **convolutional neural network (CNN)** looks for the same pattern in many places. Its first layer slides each learned filter across the 64 × 24 strip in overlapping patches of 5 × 5 pixels. A filter sensitive to the change from grey asphalt to green grass could detect that boundary on either side of the road. The next two layers combine nearby responses over a wider area.
+The **convolutional neural network (CNN)** looks for the same pattern in many places. Its first layer slides each learned filter across the 64 × 24 strip in overlapping patches of 5 × 5 pixels. A filter sensitive to a sloping edge could detect an edge with the same orientation anywhere in the strip. The next two layers combine nearby responses over a wider area.
 
 Each of the [three layers](../python/corsa_learning/visual_actor.py#L14-L34) halves the width and height. The resulting 8 × 3 grid holds 24 values per position. Two dense layers, with 64 and 16 units, combine those 576 values to predict [how sharply to turn and what speed to aim for](../scripts/distill/fit_camera.py#L89-L119).
 

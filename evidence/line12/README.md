@@ -45,7 +45,7 @@ These silent clips show the images the policy received, enlarged from 64 × 64 p
   </tr>
 </table>
 
-Run 5 shows the spin. The car left the track later, after the clip ends. The [cockpit replay with engine sound](https://aymanam.com/blog/dreamer-corsa#turn-13) shows a separate development run at the same corner. [Download the cockpit replay (MP4)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.1/RISE-Short-turn13.mp4).
+Run 5 shows the spin. The car left the track later, after the clip ends. The [onboard replay with engine sound](https://aymanam.com/blog/dreamer-corsa#turn-13) shows a separate development run on a Mac at the same corner. [Download the onboard replay (MP4)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.1/RISE-Short-turn13.mp4).
 
 ## Which comparison counts?
 
@@ -78,7 +78,7 @@ On 2,434 eligible images from a separate recording of the same track, the new ca
 
 The study used [source base 764192f](https://github.com/sabdulmajid/dreamer-corsa/tree/764192f4727b47299fe36c8dec1c18e4bdae5a19) plus the changes identified by source hashes in [results.json](results.json). It records the game commit, track splits, file hashes, checkpoints, seeds, simulation times and every failure. We reproduced 37,603 decisions from stored observations. The private recordings are required for exact replay.
 
-The cockpit film replays the failed 40% Mac run with engine sound rendered from telemetry. Controls and poses matched exactly. The worst re-rendered camera frame exceeded our image limit. Its mean channel difference was 1.24 levels out of 255 against a limit of 1.00. We kept the failed check.
+For the onboard replay we used the Mac development run (seed 7) with 40% racing-line guidance. We recreated the engine sound from telemetry. Controls and poses matched exactly. The worst re-rendered camera frame exceeded our image limit. Its mean channel difference was 1.24 levels out of 255 against a limit of 1.00. We kept the failed check.
 
 You can [download the experimental camera](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.1/line.npz), [inspect all 21 starts](results.json) or [compare turn times](turns.csv).
 

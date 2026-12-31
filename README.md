@@ -8,7 +8,7 @@ The driver uses a **64 × 64 camera image**, speed and turn rate. We trained it 
 
 [Watch the full lap with engine sound](https://aymanam.com/blog/dreamer-corsa#fastest-lap) or [download the MP4](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/RISE-recovery.mp4).
 
-You can [run this driver](scripts/policy13/README.md#run-the-selected-policy) or [inspect the results](evidence/policy13/README.md).
+Read [Driving with a world model](https://aymanam.com/blog/dreamer-corsa) for the story behind the experiments. You can [run this driver](scripts/policy13/README.md#run-the-selected-policy) or [inspect the results](evidence/policy13/README.md).
 
 ## What changed?
 
@@ -55,11 +55,11 @@ These silent clips show the 64 × 64 images the policy received. Select a clip t
   </tr>
 </table>
 
-The middle clip ends just after the spin, before the car left the track. The [cockpit replay with engine sound](https://aymanam.com/blog/dreamer-corsa#turn-13) shows a separate development run at Turn 13.
+The middle clip ends just after the spin, before the car left the track. The [onboard replay with engine sound](https://aymanam.com/blog/dreamer-corsa#turn-13) shows a separate development run on a Mac at Turn 13.
 
 We kept the camera networks and DreamerV3’s world model fixed. We [retrained the **driving policy**](scripts/policy13/README.md), the network that chooses steering, throttle and braking. We used recorded commands from successful drives and calculated corrections for earlier mistakes.
 
-The retrained policy also went off track when we tested it alone. We then asked both policies for a command at each decision. A mix of **40% retrained and 60% original** finished the development lap. We fixed that mix before the three tests below.
+The retrained policy also went off track when we tested it alone. We then asked both policies for a command at each decision. A mix of **40% retrained and 60% original** finished the development lap. Both policies used the same memory from Dreamer. We fixed that mix before the three tests below.
 
 ## Did it work?
 

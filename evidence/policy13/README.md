@@ -52,12 +52,19 @@ For each pair we matched the starting state, first image, policy seed and render
 | --- | ---: | ---: |
 | Lap time | 1:46.630 | 1:42.440 |
 | Top speed | 290.2 km/h | 294.7 km/h |
+| Time at 95% throttle or more | 56.846 s | 45.200 s |
 | Share of timed lap at 95% throttle or more | 53.3% | 44.1% |
 | Share of timed lap at 5% brake or more | 17.1% | 17.3% |
 | Mean steering change over 100 ms | 0.0313 | 0.0262 |
 | Mean pedal change over 100 ms | 0.1633 | 0.1245 |
 
-The faster driver spent less of the lap near full throttle. Its average steering change fell **16.2%** and its average pedal change fell **23.8%**. We compared the game’s applied controls 100 ms apart and averaged the absolute differences. One unit means steering from centre to full lock or moving from zero to full throttle or brake. This measures control movement. A single pair cannot tell us which change made the lap faster.
+The blended driver spent **11.646 seconds less** at 95% throttle or more. Its average steering change fell **16.2%** and its average pedal change fell **23.8%**. We compared the game’s applied controls 100 ms apart and averaged the absolute differences. One unit means steering from centre to full lock or moving from zero to full throttle or brake. This measures control movement. A single pair cannot tell us which change made the lap faster.
+
+### From the South Hairpin to Lakeside
+
+The blended driver reached Turn 7 at 95.8 km/h, a little slower than the original at 98.6 km/h. Fifty metres later it was travelling at 130.7 km/h against 111.8 km/h. The 367 metres from Turn 7 to Turn 8 took 8.207 seconds instead of 8.968. That section accounted for **0.761 seconds** of the 4.190-second gain on seed 12. The [fastest lap on video](https://aymanam.com/blog/dreamer-corsa#fastest-lap) came from seed 11.
+
+The [75 samples behind the speed chart](south-hairpin.csv) start at the Turn 7 marker, 3,427 metres into the lap. We used [linear interpolation](../../scripts/pace/gap.py#L19-L44) between observations 40 ms apart. The table gives speeds and elapsed times every 5 metres and at the Turn 8 marker. The last four columns give the recorded times on either side of each estimate.
 
 ## Did the car recover from a steering error?
 
