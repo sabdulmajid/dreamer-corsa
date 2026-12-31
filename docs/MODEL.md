@@ -1,10 +1,12 @@
 # How the LC26 driver works
 
-[Project overview](../README.md) · [Watch the original driver’s 1:45.766 lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4) · [Run it locally](../scripts/driver/README.md) · [Training instructions](../scripts/distill/fit.md) · [Experiments](HISTORY.md)
+[Project overview](../README.md)
+
+[Run the original driver](../scripts/driver/README.md), [reproduce its training](../scripts/distill/fit.md) or [explore the experiments](HISTORY.md). [Download its 1:45.766 lap (MP4)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.8.1/rise-1.12-gpu.mp4).
 
 **The LC26 learns to drive by imitation using a world model and a separate view of the road.** The world model learns what can happen after a command. The driving policy learns which command to send. LibreCorsa runs the physics and decides whether the car finishes a valid lap.
 
-At the [West Hill Hairpin](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4), the driver has to brake before the tightest part of the bend. A single image shows the road ahead. Earlier images and steering commands give context about how the car got there. We tested [how memory changes the drive](STUDIES.md) and [whether it can replace missing road information](ROBUSTNESS.md).
+At the West Hill Hairpin, the driver has to brake before the tightest part of the bend. A single image shows the road ahead. Earlier images and steering commands give context about how the car got there. We tested [how memory changes the drive](STUDIES.md) and [whether it can replace missing road information](ROBUSTNESS.md). [Download the lap featuring West Hill (MP4)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.7.0/higher-target.mp4).
 
 The [latest driver](../scripts/policy13/README.md) adds a racing-line estimate and combines the commands of two policies that share the same memory. It [completed three laps under 1:43](../evidence/policy13/README.md).
 
@@ -32,11 +34,38 @@ flowchart TD
 
 1. **Observe.** The [game interface](https://github.com/sabdulmajid/librecorsa/blob/910669354127b71c3905c8cae0d31aefb695532a/src/lib/research/bridge.ts#L45-L83) resizes the entire 1280 × 720 onboard view to 64 × 64 RGB pixels. It also sends forward speed in metres per second and yaw rate in radians per second. Yaw rate measures how quickly the car turns.
 2. **Update memory.** Dreamer encodes the full image and motion. Its recurrent state-space model (RSSM) carries information forward using the previous state and command. It combines that history with the new observation. The resulting **latent state** is a compact description of the scene and motion. Our version has 512 recurrent values and 32 four-way choices represented by 128 entries, for 640 values in total.
-3. **Read the road.** On RISE, a [second camera network](../python/corsa_learning/visual_actor.py#L24-L59) processes rows 12–35 of the same image. It reads this 64 × 24 strip in both orientations, corrects the mirrored turn direction and averages the estimates. It predicts a signed bend and a target speed.
+3. **Read the road.** On RISE, a [second camera network](#how-the-road-network-reads-a-bend) processes rows 12–35 of the same image. It reads this 64 × 24 strip in both orientations, corrects the mirrored turn direction and averages the estimates. It predicts a signed bend and a target speed.
 4. **Choose controls.** A learned transformation converts six inputs into 640 values. The inputs are a constant, bend, turn rate, speed error, target speed and measured speed. The code adds this vector to the normalized Dreamer state. The [actor](../python/corsa_learning/policy.py#L41-L63), the network that chooses controls, takes the mean of its action distribution. A pedal value of −0.75 requests 75% braking. A value of +0.75 requests 75% throttle.
 5. **Drive.** LibreCorsa holds the request for 20 physics ticks of 2 ms. The next update uses the command actually sent. The simulator waits for Python. We get 25 decisions per simulated second. Real-time driving would require the full loop to finish each decision within 40 ms.
 
 The actor receives no coordinates, map, track identifier, lap clock, distance, future image or teacher command. Visual landmarks and action history can still reveal where the car is.
+
+## How the road network reads a bend
+
+The same bend can call for more throttle on one lap and braking on another. The camera estimates a target speed from the road ahead. The policy compares it with the speed on the instrument panel.
+
+The **convolutional neural network (CNN)** looks for the same pattern in many places. Its first layer slides each learned filter across the 64 × 24 strip in overlapping patches of 5 × 5 pixels. A filter sensitive to the change from grey asphalt to green grass could detect that boundary on either side of the road. The next two layers combine nearby responses over a wider area.
+
+Each of the [three layers](../python/corsa_learning/visual_actor.py#L14-L34) halves the width and height. The resulting 8 × 3 grid holds 24 values per position. Two dense layers, with 64 and 16 units, combine those 576 values to predict [how sharply to turn and what speed to aim for](../scripts/distill/fit_camera.py#L89-L119).
+
+We show the network [the strip and its reflection](../python/corsa_learning/visual_actor.py#L37-L43). A right bend becomes a left bend in the mirror, but the target speed should stay the same. This example uses illustrative values.
+
+```python
+# The first output is 100 times curvature in inverse metres, positive to the right.
+# The second is target speed in m/s minus 20.
+bend, speed_delta = 1.2, 8.0
+mirror_bend, mirror_delta = -0.8, 10.0
+
+# Turn the mirrored bend back before averaging. Speed has no direction here.
+curvature = (bend - mirror_bend) / 2 / 100       # 0.01 per metre, a 100 m radius
+target_speed = 20 + (speed_delta + mirror_delta) / 2  # 29 m/s
+```
+
+If the speedometer reads 32 m/s, the car is 3 m/s above the target. The [policy input](../python/corsa_learning/visual_actor.py#L46-L59) includes the speed error (−3 m/s) alongside the bend estimate and the car’s motion. A learned projection converts those inputs into 640 values and adds them to Dreamer’s normalized state. The policy chooses how much to brake or accelerate.
+
+You can test the mirror calculation with a black image. Its reflection is identical, so the two bend estimates cancel exactly. The speed estimates survive the average. With the original 1.00 speed setting, the network [returned 226.5 km/h](../evidence/closed9/probe.json) on a blank image. Run `make probe` after [setup](../README.md#run-the-driver) to reproduce this result or [see how it affected braking](STUDIES.md#which-input-caused-the-missed-braking) on a recorded lap.
+
+The [later racing-line network](../scripts/line12/README.md#what-changed) adds four more outputs. It estimates the car’s current offset from the instructor’s path and the position of that path 8, 16 and 32 metres ahead.
 
 ## Where Dreamer predicts the future
 
@@ -51,7 +80,7 @@ Consider a brake command. Before seeing the next image, the RSSM can predict a d
 | [Driving](../vendor/dreamerv3/dreamerv3/agent.py#L115-L135) | The RSSM updates its state with the latest observation. The actor uses that state and the road estimates to choose one command. It does not simulate and rank alternative manoeuvres. |
 | [Forecast test](../scripts/distill/fit_probe.py#L44-L56) | After 32 observed steps, Dreamer imagines 32 more states using recorded commands and no new observations. The decoder produces 1.28 s of images and motion for comparison with what happened. |
 
-The [predicted and actual footage](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/forecast.mp4) tests a recorded action sequence. It cannot show what would have happened if the driver had braked earlier.
+The forecast uses a recorded sequence of commands. It cannot show what would have happened if the driver had braked earlier. [Download the predicted and actual footage (MP4)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v0.6.0/forecast.mp4).
 
 ## What the driver learned
 
@@ -124,7 +153,7 @@ We kept the world model, road network and three fitted driving policies fixed. A
 
 We trained two networks to estimate what the road network would have seen over the next 32 steps. **Basic repair** uses the last usable bend, target speed, car speed and turn rate. **Memory repair** also receives the 512 recurrent values from Dreamer at that step. Both supply estimates to the existing driving policy. The car can still accelerate, steer and brake.
 
-The [camera fault study](ROBUSTNESS.md) explains how we formed the targets and scored the 132 simulator runs. The [comparison film](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/camera-faults.mp4) shows how one bend went wrong.
+The [camera fault study](ROBUSTNESS.md) explains how we formed the targets and scored the 132 simulator runs. [Download the comparison film (MP4)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/camera-faults.mp4) to see how one bend went wrong.
 
 ### Would more pixels help?
 

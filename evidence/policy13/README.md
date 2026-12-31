@@ -2,7 +2,9 @@
 
 Our LC26 driver completed the three scored starts on RISE Motordrome Short in **1:42.184, 1:42.440 and 1:42.362**. Each beat the previous best of 1:45.642. On two unfamiliar layouts the same driver finished cleanly and lost about half a second per lap to the existing adaptive driver.
 
-[Watch the fastest lap](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/RISE-recovery.mp4) · [Training and setup](../../scripts/policy13/README.md) · [All measurements](results.json) · [Release files](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v1.1.0-alpha.2)
+[Watch the fastest lap](https://aymanam.com/blog/dreamer-corsa#fastest-lap) or [download the MP4](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/RISE-recovery.mp4).
+
+[Training and setup](../../scripts/policy13/README.md), [all measurements](results.json) and [release files](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v1.1.0-alpha.2) are available for the same driver.
 
 ## Which driver did we race?
 
@@ -78,8 +80,8 @@ Neither car ever crossed the 2 m boundary during the measurement. The blended dr
 
 | Circuit length and layout seed | Adaptive driver | Blended driver | Extra time |
 | --- | ---: | ---: | ---: |
-| 2,725 m · 130269 | 1:29.192 | 1:29.734 | +0.542 s |
-| 3,110 m · 130279 | 1:41.704 | 1:42.184 | +0.480 s |
+| 2,725 m (130269) | 1:29.192 | 1:29.734 | +0.542 s |
+| 3,110 m (130279) | 1:41.704 | 1:42.184 | +0.480 s |
 
 All four runs finished without contact or time off track. Average steering changes fell by 2.8% on the shorter circuit and 7.4% on the longer one. Pedal changes fell 8.5% and 11.1%. We used the same 100 ms measure as on RISE. The 1:42.184 on the longer road happens to match the best RISE time. They are separate recordings.
 

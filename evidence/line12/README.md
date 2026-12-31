@@ -2,7 +2,50 @@
 
 **The new driver reached 3 km sooner on all three starts. It finished 0 of 3 laps.** The original driver finished one in **1:45.642**. This was an unfilmed LC26 run on RISE Short, the 5,340 m training circuit.
 
-[Watch the Turn 13 spin with sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.1/RISE-Short-turn13.mp4) · [Download the experimental camera](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.1/line.npz) · [Training method](../../scripts/line12/README.md) · [All 21 starts](results.json) · [Turn times](turns.csv)
+## The three matched attempts
+
+These silent clips show the images the policy received, enlarged from 64 × 64 pixels. Select a clip for playback controls.
+
+<table>
+  <tr>
+    <th>Run 4</th>
+    <th>Run 5</th>
+    <th>Run 6</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://aymanam.com/blog/dreamer-corsa#attempt-4">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="../../docs/media/line12-run4-turn7.png">
+          <img src="../../docs/media/line12-run4-turn7.gif" width="192" alt="The car crosses the edge of the road before the South Hairpin">
+        </picture>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://aymanam.com/blog/dreamer-corsa#attempt-5">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="../../docs/media/line12-run5-turn13.png">
+          <img src="../../docs/media/line12-run5-turn13.gif" width="192" alt="The car spins and starts travelling back along the circuit">
+        </picture>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://aymanam.com/blog/dreamer-corsa#attempt-6">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="../../docs/media/line12-run6-turn7.png">
+          <img src="../../docs/media/line12-run6-turn7.gif" width="192" alt="The car runs wide on the approach to the South Hairpin">
+        </picture>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td>Off before Turn 7</td>
+    <td>Spin after Turn 13</td>
+    <td>Off before Turn 7</td>
+  </tr>
+</table>
+
+Run 5 shows the spin. The car left the track later, after the clip ends. The [cockpit replay with engine sound](https://aymanam.com/blog/dreamer-corsa#turn-13) shows a separate development run at the same corner. [Download the cockpit replay (MP4)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.1/RISE-Short-turn13.mp4).
 
 ## Which comparison counts?
 
@@ -20,7 +63,7 @@ The 1:45.642 lap lost 6.030, 4.778 and 9.146 seconds by sector against McWheelya
 
 ## What changed?
 
-We trained the camera for 4,000 updates on 51,257 examples. Dreamer’s memory, projection and driving policy stayed fixed. We used the car’s position offline to label the path 8, 16 and 32 m ahead. The driver received only the 64 × 64 image, speed and turn rate plus its own history. Every 40 ms it requested steering and a signed pedal. The simulator ran at 500 Hz with the teacher disabled.
+We [trained the camera](../../scripts/line12/README.md) for 4,000 updates on 51,257 examples. Dreamer’s memory, projection and driving policy stayed fixed. We used the car’s position offline to label the path 8, 16 and 32 m ahead. The driver received only the 64 × 64 image, speed and turn rate plus its own history. Every 40 ms it requested steering and a signed pedal. The simulator ran at 500 Hz with the teacher disabled.
 
 On 2,434 eligible images from a separate recording of the same track, the new camera alone reduced mean speed error from 22.58 to 10.27 km/h. Mean sideways prediction errors were 0.29, 0.34 and 0.71 m. Predicting straight ahead did better at 8 m. Speed targets, path estimates and visual features changed together. The test cannot isolate any one change.
 
@@ -35,7 +78,9 @@ On 2,434 eligible images from a separate recording of the same track, the new ca
 
 The study used [source base 764192f](https://github.com/sabdulmajid/dreamer-corsa/tree/764192f4727b47299fe36c8dec1c18e4bdae5a19) plus the changes identified by source hashes in [results.json](results.json). It records the game commit, track splits, file hashes, checkpoints, seeds, simulation times and every failure. We reproduced 37,603 decisions from stored observations. The private recordings are required for exact replay.
 
-The film replays the failed 40% Mac run with engine sound rendered from telemetry. Controls and poses matched exactly. The worst re-rendered camera frame exceeded our image limit. Its mean channel difference was 1.24 levels out of 255 against a limit of 1.00. We kept the failed check.
+The cockpit film replays the failed 40% Mac run with engine sound rendered from telemetry. Controls and poses matched exactly. The worst re-rendered camera frame exceeded our image limit. Its mean channel difference was 1.24 levels out of 255 against a limit of 1.00. We kept the failed check.
+
+You can [download the experimental camera](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.1/line.npz), [inspect all 21 starts](results.json) or [compare turn times](turns.csv).
 
 From the repository root, use Python 3.11 or later to check the published totals. The optional second command checks the five downloaded release assets. Git stores the turn table with LF line endings. The checker restores CRLF before comparing it to the release digest.
 

@@ -4,15 +4,60 @@ Dreamer Corsa drove a simulated race car around RISE Motordrome Short in **1:42.
 
 The driver uses a **64 × 64 camera image**, speed and turn rate. We trained it on RISE in [LibreCorsa](https://github.com/librecorsa/librecorsa). It also finished two unfamiliar circuits, about half a second slower on each than our existing adaptive driver.
 
-[![Watch the 1:42.184 lap from the driver’s camera. The display shows speed, steering, throttle, brake and time gained.](docs/media/recovery-finish.png)](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/RISE-recovery.mp4)
+[![Watch the 1:42.184 lap from the driver’s camera. The display shows speed, steering, throttle, brake and time gained.](docs/media/recovery-finish.png)](https://aymanam.com/blog/dreamer-corsa#fastest-lap)
 
-[Watch the full lap with engine sound](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/RISE-recovery.mp4) · [Run this driver](scripts/policy13/README.md#run-the-selected-policy) · [Inspect the results](evidence/policy13/README.md)
+[Watch the full lap with engine sound](https://aymanam.com/blog/dreamer-corsa#fastest-lap) or [download the MP4](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/RISE-recovery.mp4).
+
+You can [run this driver](scripts/policy13/README.md#run-the-selected-policy) or [inspect the results](evidence/policy13/README.md).
 
 ## What changed?
 
 We used a controller fitted to RISE as an instructor. We trained a camera network to predict its path through each bend. With that estimate, the car followed the instructor’s line more closely. It reached the three-kilometre mark 1.55 seconds sooner on average. **It finished none of the three laps.** We chose that distance [after seeing the failures](evidence/line12/README.md).
 
-We kept the camera networks and DreamerV3’s world model fixed. We retrained the **driving policy**, the network that chooses steering, throttle and braking. We used recorded commands from successful drives and calculated corrections for earlier mistakes.
+These silent clips show the 64 × 64 images the policy received. Select a clip to open the video player.
+
+<table>
+  <tr>
+    <th>Run 4</th>
+    <th>Run 5</th>
+    <th>Run 6</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://aymanam.com/blog/dreamer-corsa#attempt-4">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/line12-run4-turn7.png">
+          <img src="docs/media/line12-run4-turn7.gif" width="192" alt="The car crosses the edge of the road before the South Hairpin">
+        </picture>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://aymanam.com/blog/dreamer-corsa#attempt-5">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/line12-run5-turn13.png">
+          <img src="docs/media/line12-run5-turn13.gif" width="192" alt="The car spins and starts travelling back along the circuit">
+        </picture>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://aymanam.com/blog/dreamer-corsa#attempt-6">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/line12-run6-turn7.png">
+          <img src="docs/media/line12-run6-turn7.gif" width="192" alt="The car runs wide on the approach to the South Hairpin">
+        </picture>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td>Off before Turn 7</td>
+    <td>Spin after Turn 13</td>
+    <td>Off before Turn 7</td>
+  </tr>
+</table>
+
+The middle clip ends just after the spin, before the car left the track. The [cockpit replay with engine sound](https://aymanam.com/blog/dreamer-corsa#turn-13) shows a separate development run at Turn 13.
+
+We kept the camera networks and DreamerV3’s world model fixed. We [retrained the **driving policy**](scripts/policy13/README.md), the network that chooses steering, throttle and braking. We used recorded commands from successful drives and calculated corrections for earlier mistakes.
 
 The retrained policy also went off track when we tested it alone. We then asked both policies for a command at each decision. A mix of **40% retrained and 60% original** finished the development lap. We fixed that mix before the three tests below.
 
@@ -26,7 +71,7 @@ The retrained policy also went off track when we tested it alone. We then asked 
 
 On the new circuits, both drivers used the visible edges of the asphalt for guidance. The layouts were new, but the scenery was familiar. So far, the speed gain is specific to RISE.
 
-[Compare sectors, controls and failures](evidence/policy13/README.md) · [See how we trained the policy](scripts/policy13/README.md) · [Download the weights and evidence](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v1.1.0-alpha.2)
+[Compare sectors, controls and failures](evidence/policy13/README.md) or [download the weights and evidence](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v1.1.0-alpha.2).
 
 ## How the car drives
 
@@ -34,7 +79,7 @@ Every 40 milliseconds, DreamerV3’s **world model** updates its memory using th
 
 The driver gets no map, position, lap clock or instructor commands. We [test Dreamer’s predictions separately](evidence/forecast8/README.md). The driver does not simulate several futures before choosing a move.
 
-[Follow one decision through the model](docs/MODEL.md) · [Explore earlier experiments and films](docs/HISTORY.md)
+[Follow one decision through the model](docs/MODEL.md#one-driving-decision), [see how the camera reads a bend](docs/MODEL.md#how-the-road-network-reads-a-bend) or [explore earlier experiments and films](docs/HISTORY.md).
 
 ## Run the driver
 
@@ -54,7 +99,7 @@ make setup
 
 Run `make check` with Python 3.11 and Make. This checks the public records without installing the game. A fresh drive can differ across computers. Exact replay requires the original recordings, which stay outside Git.
 
-The [stable release](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v1.0.0) covers a separate question. When the camera failed, holding the last image and cutting throttle produced **22 clean finishes in 30 trials**. A system that used Dreamer’s memory to repair missing readings finished **17 of 30**. [Explore all 132 drives](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/Dreamer-Corsa.html) · [Read the study](docs/ROBUSTNESS.md)
+The [stable release](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v1.0.0) covers a separate question. When the camera failed, holding the last image and cutting throttle produced **22 clean finishes in 30 trials**. A system that used Dreamer’s memory to repair missing readings finished **17 of 30**. [Read the study](docs/ROBUSTNESS.md) or [download the viewer for all 132 drives](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.0.0/Dreamer-Corsa.html).
 
 ## Source and licenses
 
@@ -62,6 +107,6 @@ The [game fork](https://github.com/sabdulmajid/librecorsa) is pinned to [`910669
 
 Project integration code uses AGPL-3.0-or-later. Retain upstream copyright and license notices. Dreamer retains its MIT license. Original generated track assets have their own explicit license. Vehicle physics data retains its upstream provenance. The LC26 and RISE ship with the game. The [earlier tests on official venues](evidence/distill/README.md#can-it-drive-a-new-circuit) require separate hosted assets.
 
-RISE Motordrome by Alp Yalay (LibreCorsa), [https://librecorsa.org](https://librecorsa.org). [Circuit license](https://github.com/sabdulmajid/librecorsa/blob/910669354127b71c3905c8cae0d31aefb695532a/public/tracks/rwanda_official/LICENSE.md) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). We used the unmodified short layout.
+RISE Motordrome by Alp Yalay (LibreCorsa), [https://librecorsa.org](https://librecorsa.org). [Circuit license](https://github.com/sabdulmajid/librecorsa/blob/910669354127b71c3905c8cae0d31aefb695532a/public/tracks/rwanda_official/LICENSE.md) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)). We used the unmodified short layout.
 
 [Vehicle, circuit and sound credits](evidence/showcase/README.md#credits)
