@@ -1,0 +1,72 @@
+{
+  "protocol": "corsa-forecast-v1",
+  "sample": {
+    "cases.json": "d4370c55b22344a063b04c7f3e4955c3689382b93ec497beb319ef0e2cb1d80b",
+    "contexts.rgb.gz": "49f810839868d0582fbcf05585db63d410ded5dc496569f6c1bd5f091b74e416"
+  },
+  "seed": 0,
+  "models": {
+    "bench.baselines:Hold": {
+      "reference": {
+        "total": 8,
+        "scored": 8,
+        "inactive": 0,
+        "failures": {},
+        "scored_steps": 256,
+        "speed_mae_kmh": 16.80827614,
+        "yaw_mae_rad_s": 0.18200362
+      },
+      "pedal": {
+        "total": 16,
+        "scored": 12,
+        "inactive": 4,
+        "failures": {},
+        "scored_steps": 384,
+        "speed_mae_kmh": 6.11895527,
+        "yaw_mae_rad_s": 0.03664548
+      },
+      "steering": {
+        "total": 16,
+        "scored": 16,
+        "inactive": 0,
+        "failures": {
+          "offtrack": 8
+        },
+        "scored_steps": 453,
+        "speed_mae_kmh": 1.15167069,
+        "yaw_mae_rad_s": 0.12133996
+      }
+    },
+    "bench.baselines:SimpleDynamics": {
+      "reference": {
+        "total": 8,
+        "scored": 8,
+        "inactive": 0,
+        "failures": {},
+        "scored_steps": 256,
+        "speed_mae_kmh": 7.43179917,
+        "yaw_mae_rad_s": 0.14793653
+      },
+      "pedal": {
+        "total": 16,
+        "scored": 12,
+        "inactive": 4,
+        "failures": {},
+        "scored_steps": 384,
+        "speed_mae_kmh": 3.08770737,
+        "yaw_mae_rad_s": 0.03511923
+      },
+      "steering": {
+        "total": 16,
+        "scored": 16,
+        "inactive": 0,
+        "failures": {
+          "offtrack": 8
+        },
+        "scored_steps": 453,
+        "speed_mae_kmh": 1.15167069,
+        "yaw_mae_rad_s": 0.09670259
+      }
+    }
+  }
+}

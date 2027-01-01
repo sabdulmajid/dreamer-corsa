@@ -10,6 +10,8 @@ The driver uses a **64 × 64 camera image**, speed and turn rate. We trained it 
 
 Read [Driving with a world model](https://aymanam.com/blog/dreamer-corsa) for the story behind the experiments. You can [run this driver](scripts/policy13/README.md#run-the-selected-policy) or [inspect the results](evidence/policy13/README.md).
 
+**[Dreamer Corsa Bench](bench/README.md)** is a separate project in this repository. Test how well your model predicts what happens when the driver changes steering or pedal input. Run `python3 -m bench --verify` from a plain clone with Python 3.11 or later. The sample includes camera images and simulator measurements.
+
 ## What changed?
 
 We used a controller fitted to RISE as an instructor. We trained a camera network to predict its path through each bend. With that estimate, the car followed the instructor’s line more closely. It reached the three-kilometre mark 1.55 seconds sooner on average. **It finished none of the three laps.** We chose that distance [after seeing the failures](evidence/line12/README.md).

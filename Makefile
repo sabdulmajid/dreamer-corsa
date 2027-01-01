@@ -3,8 +3,9 @@ VENV ?= .venv-driver
 DRIVER = PYTHONPATH=python:. "$(VENV)/bin/python" -u -m scripts.driver.run
 DRIVER_ARGS ?=
 
-.PHONY: help setup check demo evaluate smoke roads forecast compare probe results duel
+.PHONY: help setup check demo evaluate smoke roads forecast compare probe results duel bench
 help:
+	@echo "make bench     Verify Dreamer Corsa Bench offline with Python alone"
 	@echo "make setup     Install dependencies and verify the LC26 weights"
 	@echo "make smoke     Drive for one simulated second without a window"
 	@echo "make demo      Watch the driver in Chrome"
@@ -21,7 +22,11 @@ setup:
 	@$(PYTHON) scripts/driver/setup.py --venv "$(VENV)"
 	@$(DRIVER) --prepare
 
-check:
+bench:
+	@$(PYTHON) -B -m bench --verify
+	@$(PYTHON) -B -m unittest bench.test_bench bench.live.test_live
+
+check: bench
 	@$(PYTHON) -B evidence/policy13/verify.py
 	@$(PYTHON) -B evidence/smooth11/check.py
 	@$(PYTHON) -B evidence/line12/verify.py

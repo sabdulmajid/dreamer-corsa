@@ -1,0 +1,2 @@
+# This source revision exposes Dynamics and makes the Lance stack optional.
+stable-worldmodel @ https://github.com/galilai-group/stable-worldmodel/archive/21446f1ede6d5284e981bd7b47f432b994e6d812.zip
