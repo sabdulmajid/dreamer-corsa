@@ -2,7 +2,7 @@
 
 Our LC26 driver completed the three scored starts on RISE Motordrome Short in **1:42.184, 1:42.440 and 1:42.362**. Each beat the previous best of 1:45.642. On two unfamiliar layouts the same driver finished cleanly and lost about half a second per lap to the existing adaptive driver.
 
-[Watch the fastest lap](https://aymanam.com/blog/dreamer-corsa#fastest-lap) or [download the MP4](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/RISE-recovery.mp4).
+[Watch the fastest lap](https://aymanam.com/blog/dreamer-corsa#fastest-lap) or [download the side-by-side replay](https://aymanam.com/downloads/dreamer-corsa/RISE-side-by-side.mp4) (1080p, 47 MB).
 
 [Training and setup](../../scripts/policy13/README.md), [all measurements](results.json) and [release files](https://github.com/sabdulmajid/dreamer-corsa/releases/tag/v1.1.0-alpha.2) are available for the same driver.
 
@@ -107,6 +107,6 @@ The [release](https://github.com/sabdulmajid/dreamer-corsa/tree/v1.1.0-alpha.2) 
 | Unfamiliar circuits | 4 | 10,045 |
 | **Total** | **12** | **25,242** |
 
-The [film](../../scripts/policy13/film.py) shows all 2,710 decisions from seed 11 in order. It enlarges the actual camera image. The map and time difference come from the recordings and appear only in the display. The [engine sound](../../scripts/showcase/AUDIO.md) comes from replaying the commands with the recorded poses. The other tests have timing records only.
+The side-by-side replay shows all 2,710 decisions from seed 11 in order. The left view enlarges the images the model received. We replayed the recorded controls in LibreCorsa to render the onboard view on the right. The map and time difference come from the recordings and appear only in the display. The [engine sound](../../scripts/showcase/AUDIO.md) comes from replaying the commands with the recorded poses. The other tests have timing records only.
 
-Run `make check` from the repository root to check the public records. To check downloaded copies of `actor.npz` and `RISE-recovery.mp4`, run `python3.11 evidence/policy13/verify.py PATH_TO_DOWNLOADS`. Recomputing the original commands requires the private recordings. A new browser run can differ.
+Run `make check` from the repository root to check the public records. The verifier expects the [original release video](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/RISE-recovery.mp4) made with [film.py](../../scripts/policy13/film.py). The side-by-side replay has a different file name and checksum. To check `actor.npz` and `RISE-recovery.mp4`, run `python3.11 evidence/policy13/verify.py PATH_TO_DOWNLOADS`. Recomputing the original commands requires the private recordings. A new browser run can differ.

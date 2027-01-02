@@ -4,9 +4,9 @@ Dreamer Corsa drove a simulated race car around RISE Motordrome Short in **1:42.
 
 The driver uses a **64 × 64 camera image**, speed and turn rate. We trained it on RISE in [LibreCorsa](https://github.com/librecorsa/librecorsa). It also finished two unfamiliar circuits, about half a second slower on each than our existing adaptive driver.
 
-[![Watch the 1:42.184 lap from the driver’s camera. The display shows speed, steering, throttle, brake and time gained.](docs/media/recovery-finish.png)](https://aymanam.com/blog/dreamer-corsa#fastest-lap)
+[![Dreamer Corsa’s 1:42.184 lap with the model’s 64 × 64 input on the left and a synchronized onboard replay on the right.](docs/media/rise-side-by-side.png)](https://aymanam.com/blog/dreamer-corsa#fastest-lap)
 
-[Watch the full lap with engine sound](https://aymanam.com/blog/dreamer-corsa#fastest-lap) or [download the MP4](https://github.com/sabdulmajid/dreamer-corsa/releases/download/v1.1.0-alpha.2/RISE-recovery.mp4).
+[Watch the two views side by side](https://aymanam.com/blog/dreamer-corsa#fastest-lap) with engine sound or [download the 1080p MP4](https://aymanam.com/downloads/dreamer-corsa/RISE-side-by-side.mp4) (47 MB).
 
 Read [Driving with a world model](https://aymanam.com/blog/dreamer-corsa) for the story behind the experiments. You can [run this driver](scripts/policy13/README.md#run-the-selected-policy) or [inspect the results](evidence/policy13/README.md).
 
